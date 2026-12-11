@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <rect x="5" y="18" width="11" height="24" rx="1" fill="#94a3b8"/>
+  <path d="M7.5 21h2.5v2.5H7.5zM11.5 21H14v2.5h-2.5zM7.5 26h2.5v2.5H7.5zM11.5 26H14v2.5h-2.5zM7.5 31h2.5v2.5H7.5zM11.5 31H14v2.5h-2.5z" fill="#e2e8f0"/>
+  <rect x="36" y="22" width="8" height="20" rx="1" fill="#2dd4bf"/>
+  <path d="M38 25h4v2.4h-4zM38 29.5h4v2.4h-4zM38 34h4v2.4h-4z" fill="#ccfbf1"/>
+  <rect x="14" y="6" width="22" height="36" rx="1.5" fill="#60a5fa"/>
+  <path d="M30 6h4.5A1.5 1.5 0 0 1 36 7.5V42h-6z" fill="#3b82f6"/>
+  <path d="M17 10h3.8v3.2H17zM22.5 10h3.8v3.2h-3.8zM17 15h3.8v3.2H17zM22.5 15h3.8v3.2h-3.8zM17 20h3.8v3.2H17zM22.5 20h3.8v3.2h-3.8zM17 25h3.8v3.2H17zM22.5 25h3.8v3.2h-3.8zM17 30h3.8v3.2H17zM22.5 30h3.8v3.2h-3.8z" fill="#dbeafe"/>
+  <path d="M31.6 10h2.8v3.2h-2.8zM31.6 15h2.8v3.2h-2.8zM31.6 20h2.8v3.2h-2.8zM31.6 25h2.8v3.2h-2.8zM31.6 30h2.8v3.2h-2.8z" fill="#93c5fd"/>
+  <rect x="20" y="35.5" width="7" height="6.5" rx="1" fill="#1e3a8a"/>
+  <rect x="3" y="41.5" width="42" height="1.8" rx=".9" fill="#cbd5e1"/>
+</svg>

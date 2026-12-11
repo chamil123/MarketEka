@@ -1,0 +1,25 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    level: 6
+    paths:
+        - app
+        - config
+        - database
+        - routes
+        - tests/Support
+    # Pest test files are left out: PHPStan cannot follow Pest's arch() and expect() chains.
+    # Larastan reads model columns from migrations; list every module folder that has some
+    # (tests/Architecture/ModuleBoundariesTest.php fails if one is missing).
+    databaseMigrationsPath:
+        - app/Modules/Identity/Database/Migrations
+        - app/Modules/Catalogue/Database/Migrations
+        - app/Modules/Notifications/Database/Migrations
+        - app/Modules/Listings/Database/Migrations
+        - app/Modules/Messaging/Database/Migrations
+        - app/Modules/Trust/Database/Migrations
+        - app/Modules/Search/Database/Migrations
+        - app/Modules/Business/Database/Migrations
+        - app/Modules/Billing/Database/Migrations
+    tmpDir: storage/framework/cache/phpstan

@@ -1,0 +1,124 @@
+warning,lang,term
+advance_payment,en,advance
+advance_payment,en,advance payment
+advance_payment,en,deposit
+advance_payment,en,booking fee
+advance_payment,en,booking amount
+advance_payment,en,booking payment
+advance_payment,en,reservation fee
+advance_payment,en,reservation payment
+advance_payment,en,token amount
+advance_payment,en,token payment
+advance_payment,en,holding fee
+advance_payment,en,pay first
+advance_payment,en,pay in advance
+advance_payment,en,half payment
+advance_payment,latn,aththikaram
+advance_payment,latn,athikaram
+advance_payment,latn,attikaram
+advance_payment,latn,advance salli
+advance_payment,latn,booking salli
+advance_payment,latn,salli kalin
+advance_payment,latn,kalin gewanna
+advance_payment,latn,munpanam
+advance_payment,latn,advance panam
+advance_payment,latn,booking panam
+advance_payment,si,අත්තිකාරම
+advance_payment,si,ඇඩ්වාන්ස
+advance_payment,si,අඩ්වාන්ස
+advance_payment,si,තැන්පතු
+advance_payment,si,ඩිපොසිට
+advance_payment,si,බුකින
+advance_payment,si,බුකිං
+advance_payment,si,කලින් ගෙව
+advance_payment,si,කලින් සල්ලි
+advance_payment,si,වෙන් කිරීමේ මුදල
+advance_payment,si,ටෝකන් මුදල
+advance_payment,ta,முற்பண
+advance_payment,ta,அட்வான்ஸ
+advance_payment,ta,வைப்புத்தொகை
+advance_payment,ta,டெபாசிட
+advance_payment,ta,முன்பதிவுக் கட்டண
+advance_payment,ta,முன்பதிவுப் பணம
+advance_payment,ta,டோக்கன் பணம
+advance_payment,ta,முன்கூட்டியே பணம
+advance_payment,ta,முன்கூட்டியே செலுத்த
+receipt_image,en,payment receipt
+receipt_image,en,bank receipt
+receipt_image,en,transfer receipt
+receipt_image,en,bank slip
+receipt_image,en,deposit slip
+receipt_image,en,payment slip
+receipt_image,en,transfer slip
+receipt_image,en,screenshot
+receipt_image,en,payment proof
+receipt_image,en,proof of payment
+receipt_image,en,bank transfer
+receipt_image,en,online transfer
+receipt_image,en,money transferred
+receipt_image,en,transferred the money
+receipt_image,en,sent the money
+receipt_image,en,money sent
+receipt_image,en,already paid
+receipt_image,en,paid already
+receipt_image,en,deposited
+receipt_image,latn,slip eka
+receipt_image,latn,salli damma
+receipt_image,latn,salli dammaa
+receipt_image,latn,salli yawwa
+receipt_image,latn,salli transfer
+receipt_image,latn,transfer kala
+receipt_image,latn,panam anuppinen
+receipt_image,si,රිසිට
+receipt_image,si,ස්ලිප
+receipt_image,si,තිර රුව
+receipt_image,si,ස්ක්‍රීන්ෂොට
+receipt_image,si,සල්ලි දැම්ම
+receipt_image,si,මුදල් තැන්පත් කළා
+receipt_image,si,තැන්පත් කළා
+receipt_image,si,සල්ලි මාරු
+receipt_image,si,මුදල් මාරු
+receipt_image,si,ට්‍රාන්ස්ෆර
+receipt_image,si,ගෙව්වා
+receipt_image,ta,ரசீது
+receipt_image,ta,ஸ்லிப
+receipt_image,ta,வங்கிச் சீட்டு
+receipt_image,ta,ஸ்கிரீன்ஷாட
+receipt_image,ta,பணம் அனுப்பி
+receipt_image,ta,பணம் செலுத்தினேன
+receipt_image,ta,செலுத்திவிட்டேன
+receipt_image,ta,டிரான்ஸ்பர
+receipt_image,ta,வைப்பிலிட்ட
+code_request,en,otp
+code_request,en,one time password
+code_request,en,one-time password
+code_request,en,one time code
+code_request,en,verification code
+code_request,en,sms code
+code_request,en,security code
+code_request,en,pin number
+code_request,en,password
+code_request,en,code you got
+code_request,en,code you received
+code_request,en,6 digit code
+code_request,en,six digit code
+code_request,latn,code eka
+code_request,latn,awa code
+code_request,latn,aawa code
+code_request,latn,ena code
+code_request,latn,code sollunga
+code_request,latn,otp sollunga
+code_request,si,ඕටීපී
+code_request,si,කේතය
+code_request,si,කේත අංකය
+code_request,si,මුරපද
+code_request,si,රහස් අංකය
+code_request,si,කෝඩ් එක
+code_request,si,ආපු කෝඩ්
+code_request,si,එන කෝඩ්
+code_request,si,පින් අංකය
+code_request,ta,ஓடிபி
+code_request,ta,கடவுச்சொல்
+code_request,ta,குறியீட்டை
+code_request,ta,ரகசிய எண்
+code_request,ta,பின் நம்பர்

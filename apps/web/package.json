@@ -1,0 +1,36 @@
+{
+  "name": "web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "api:types": "openapi-typescript ../api/openapi.json -o src/lib/api/schema.d.ts",
+    "check:contract": "node scripts/check-contract.mjs",
+    "check": "npm run check:contract && npm run typecheck && npm run test && npm run build",
+    "test": "vitest run",
+    "perf:weigh": "node scripts/perf/weigh.mjs",
+    "perf:lab": "node scripts/perf/lab.mjs",
+    "perf:fit": "node scripts/perf/fit.mjs",
+    "perf:load": "node scripts/perf/load.mjs"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "openapi-fetch": "0.17.0",
+    "pusher-js": "8.6.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^22.20.7",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "openapi-typescript": "7.13.0",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5",
+    "vitest": "5.1.2"
+  }
+}

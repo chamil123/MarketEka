@@ -1,0 +1,15 @@
+page http://127.0.0.1:3100/ta/ad/kandy-3-arai-veedu-vadagaikku-1003 -> 200
+HTML: 70.4 KB raw, 11.9 KB gzip
+  js      29.2 KB raw     7.5 KB gz  /_next/static/chunks/3mwm0pfu8c8me.js
+  js     223.9 KB raw    69.9 KB gz  /_next/static/chunks/01t2i9pe5vz2-.js
+  js     165.9 KB raw    45.4 KB gz  /_next/static/chunks/2fuxlcqleg9x-.js
+  js       9.7 KB raw     3.8 KB gz  /_next/static/chunks/turbopack-2u1d16houkiyo.js
+  js      13.9 KB raw     3.5 KB gz  /_next/static/chunks/0wj0noag-9_fs.js
+  js       7.7 KB raw     3.2 KB gz  /_next/static/chunks/1elud1o77e445.js
+  js       1.9 KB raw     0.9 KB gz  /_next/static/chunks/2lvmsy0n22cxn.js
+  js       5.2 KB raw     1.9 KB gz  /_next/static/chunks/310vm2bl3xxpt.js
+  img     72.1 KB raw    72.1 KB gz  /img/p5-800.webp
+TOTAL JS (gzip): 136.2 KB in 8 files   [budget 150 KB]
+CSS (gzip): 0.0 KB | fonts preloaded: 0 (0.0 KB) | first image: 72.1 KB  [image budget 250 KB]
+Requests before interactive (html + js + css + fonts + first image): 10  [budget 30]
+Readable without JS: title in HTML = true, description in HTML = true

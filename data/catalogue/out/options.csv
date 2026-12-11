@@ -1,0 +1,897 @@
+attribute,key,parent,position,label_en,label_si,label_ta,translated
+condition,new,,1,New,නව,புதியது,Y
+condition,used,,2,Used,පාවිච්චි කළ,பாவித்தது,Y
+condition,reconditioned,,3,Reconditioned,රීකන්ඩිෂන්,ரீகண்டிஷன்,Y
+condition,refurbished,,4,Refurbished,ප්‍රතිසංස්කරණය කළ,புதுப்பிக்கப்பட்டது,Y
+fuel,petrol,,1,Petrol,පෙට්‍රල්,பெற்றோல்,Y
+fuel,diesel,,2,Diesel,ඩීසල්,டீசல்,Y
+fuel,hybrid,,3,Hybrid,හයිබ්‍රිඩ්,ஹைபிரிட்,Y
+fuel,plug_in_hybrid,,4,Plug-in hybrid,ප්ලග්-ඉන් හයිබ්‍රිඩ්,பிளக்-இன் ஹைபிரிட்,Y
+fuel,electric,,5,Electric,විදුලි,மின்சாரம்,Y
+fuel,cng_lpg,,6,Gas (CNG / LPG),ගෑස් (CNG / LPG),எரிவாயு (CNG / LPG),Y
+transmission,automatic,,1,Automatic,ස්වයංක්‍රීය,தானியங்கி,Y
+transmission,manual,,2,Manual,අතින් (මැනුවල්),கைமுறை (மெனுவல்),Y
+transmission,tiptronic,,3,Tiptronic,ටිප්ට්‍රොනික්,டிப்ட்ரோனிக்,Y
+body_type,hatchback,,1,Hatchback,හැච්බැක්,ஹேட்ச்பேக்,Y
+body_type,saloon,,2,Saloon / sedan,සැලූන් / සෙඩාන්,சலூன் / செடான்,Y
+body_type,estate,,3,Estate / wagon,එස්ටේට් / වැගන්,எஸ்டேட் / வேகன்,Y
+body_type,suv,,4,SUV,SUV,SUV,Y
+body_type,coupe,,5,Coupé,කූපේ,கூபே,Y
+body_type,convertible,,6,Convertible,කන්වර්ටිබල්,கன்வர்ட்டிபிள்,Y
+body_type,mpv,,7,MPV / people carrier,MPV,MPV,Y
+body_type,pickup,,8,Pickup / double cab,පිකප් / ඩබල් කැබ්,பிக்கப் / டபிள் கேப்,Y
+colour,white,,1,White,සුදු,வெள்ளை,Y
+colour,black,,2,Black,කළු,கறுப்பு,Y
+colour,silver,,3,Silver,රිදී,வெள்ளி,Y
+colour,grey,,4,Grey,අළු,சாம்பல்,Y
+colour,blue,,5,Blue,නිල්,நீலம்,Y
+colour,red,,6,Red,රතු,சிவப்பு,Y
+colour,green,,7,Green,කොළ,பச்சை,Y
+colour,brown,,8,Brown,දුඹුරු,மண்ணிறம்,Y
+colour,beige,,9,Beige / gold,බෙස් / රන්වන්,பழுப்பு / தங்க நிறம்,Y
+colour,yellow,,10,Yellow,කහ,மஞ்சள்,Y
+colour,orange,,11,Orange,තැඹිලි,செம்மஞ்சள்,Y
+colour,purple,,12,Purple,දම්,ஊதா,Y
+colour,other,,13,Other,වෙනත්,பிற,Y
+vehicle_features,ac,,1,Air conditioning,වායු සමීකරණය (A/C),குளிரூட்டி (A/C),Y
+vehicle_features,power_steering,,2,Power steering,පවර් ස්ටියරින්,பவர் ஸ்டீயரிங்,Y
+vehicle_features,power_windows,,3,Power windows (power shutters),පවර් ෂටර් (ජනේල),பவர் ஷட்டர் (ஜன்னல்கள்),Y
+vehicle_features,reverse_camera,,4,Reverse camera,රිවර්ස් කැමරාව,ரிவர்ஸ் கேமரா,Y
+vehicle_features,airbags,,5,Airbags,එයාර් බෑග්,ஏர்பேக்குகள்,Y
+vehicle_features,abs,,6,ABS brakes,ABS තිරිංග,ABS பிரேக்,Y
+vehicle_features,alloy_wheels,,7,Alloy wheels,ඇලෝයි රෝද,அலாய் சக்கரங்கள்,Y
+vehicle_features,sunroof,,8,Sunroof,සන්රූෆ්,சன்ரூஃப்,Y
+vehicle_features,push_start,,9,Push start,පුෂ් ස්ටාර්ට්,புஷ் ஸ்டார்ட்,Y
+leasing,no_lease,,1,No lease,ලීසිං නැත,லீசிங் இல்லை,Y
+leasing,seller_settles,,2,Lease to be settled by seller,ලීසිං එක විකුණුම්කරු විසින් පියවයි,லீசிங்கை விற்பனையாளர் செலுத்தி முடிப்பார்,Y
+leasing,transferable,,3,Lease can be transferred,ලීසිං එක පවරා ගත හැක,லீசிங்கை மாற்றிக்கொள்ளலாம்,Y
+truck_body,tipper,,1,Tipper,ටිපර්,டிப்பர்,Y
+truck_body,freezer,,2,Freezer,ශීතකරණ,குளிரூட்டப்பட்டது,Y
+truck_body,flatbed,,3,Flatbed,පැතලි බඳ,தட்டையான பெட்டி,Y
+truck_body,box,,4,Box body,කොටු බඳ,பெட்டி உடல்,Y
+truck_body,crew_cab,,5,Crew cab,ක්‍රූ කැබ්,குரூ கேப்,Y
+truck_body,other,,6,Other,වෙනත්,பிற,Y
+machinery_type,excavator,,1,Excavator,එක්ස්කැවේටරය (බැකෝ),அகழ்வு இயந்திரம்,Y
+machinery_type,backhoe,,2,Backhoe loader (JCB),බැක්හෝ ලෝඩර් (JCB),பேக்ஹோ லோடர் (JCB),Y
+machinery_type,tractor_2w,,3,Two-wheel tractor (land master),අත් ට්‍රැක්ටරය (ලෑන්ඩ් මාස්ටර්),இரு சக்கர உழவு இயந்திரம் (லேண்ட் மாஸ்டர்),Y
+machinery_type,tractor_4w,,4,Four-wheel tractor,රෝද හතරේ ට්‍රැක්ටරය,நான்கு சக்கர உழவு இயந்திரம்,Y
+machinery_type,forklift,,5,Forklift,ෆෝක්ලිෆ්ට්,ஃபோர்க்லிஃப்ட்,Y
+machinery_type,roller,,6,Road roller,රෝලරය,உருளை இயந்திரம்,Y
+machinery_type,crane,,7,Crane,දොඹකරය,பாரந்தூக்கி,Y
+machinery_type,harvester,,8,Harvester,අස්වනු නෙළන යන්ත්‍රය,அறுவடை இயந்திரம்,Y
+machinery_type,other,,9,Other,වෙනත්,பிற,Y
+bike_type,motorbike,,1,Motorbike,යතුරුපැදිය,மோட்டார் சைக்கிள்,Y
+bike_type,scooter,,2,Scooter,ස්කූටරය,ஸ்கூட்டர்,Y
+bike_type,sports,,3,Sports bike,ස්පෝට්ස් බයික්,ஸ்போர்ட்ஸ் பைக்,Y
+bike_type,off_road,,4,Off-road / trail,ඕෆ්-රෝඩ් / ට්‍රේල්,ஓஃப்-ரோட் / டிரெயில்,Y
+bike_type,e_bike,,5,Electric bike,විදුලි බයික්,மின்சார பைக்,Y
+start_type,kick,,1,Kick start,කික් ස්ටාර්ට්,கிக் ஸ்டார்ட்,Y
+start_type,electric,,2,Self start,සෙල්ෆ් ස්ටාර්ට්,செல்ஃப் ஸ்டார்ட்,Y
+start_type,both,,3,Both,දෙකම,இரண்டும்,Y
+stroke,two,,1,2-stroke,ස්ට්‍රෝක් 2,2-ஸ்ட்ரோக்,Y
+stroke,four,,2,4-stroke,ස්ට්‍රෝක් 4,4-ஸ்ட்ரோக்,Y
+bicycle_type,mountain,,1,Mountain,කඳු (Mountain),மலை (Mountain),Y
+bicycle_type,road,,2,Road / racing,රේසිං,பந்தய,Y
+bicycle_type,city,,3,City / everyday,සාමාන්‍ය,சாதாரண,Y
+bicycle_type,kids,,4,Children's,ළමා,சிறுவர்,Y
+bicycle_type,electric,,5,Electric,විදුලි,மின்சார,Y
+bicycle_type,other,,6,Other,වෙනත්,பிற,Y
+boat_type,fishing,,1,Fishing boat,ධීවර බෝට්ටුව,மீன்பிடிப் படகு,Y
+boat_type,oru,,2,Oru / canoe,ඔරුව,தோணி,Y
+boat_type,dinghy,,3,Dinghy / fibre boat,ෆයිබර් බෝට්ටුව,ஃபைபர் படகு,Y
+boat_type,leisure,,4,Leisure / speed boat,විනෝද / වේගවත් බෝට්ටුව,உல்லாச / வேகப் படகு,Y
+boat_type,engine,,5,Outboard engine,බෝට්ටු එන්ජිම,படகு இயந்திரம்,Y
+boat_type,other,,6,Other,වෙනත්,பிற,Y
+part_type,engine,,1,Engine and gearbox parts,එන්ජින් සහ ගියර් කොටස්,இயந்திர மற்றும் கியர் பாகங்கள்,Y
+part_type,body,,2,Body parts,බඳ කොටස්,உடல் பாகங்கள்,Y
+part_type,lights,,3,Lights,ලයිට්,விளக்குகள்,Y
+part_type,electrical,,4,Electrical parts,විදුලි කොටස්,மின் பாகங்கள்,Y
+part_type,tyres_wheels,,5,Tyres and wheels,ටයර් සහ රෝද,டயர்கள் மற்றும் சக்கரங்கள்,Y
+part_type,battery,,6,Batteries,බැටරි,பற்றரிகள்,Y
+part_type,audio,,7,Audio and electronics,ශ්‍රව්‍ය සහ ඉලෙක්ට්‍රොනික,ஒலி மற்றும் இலத்திரனியல்,Y
+part_type,interior,,8,Interior and seats,ඇතුළත කොටස් සහ ආසන,உட்புற பாகங்கள் மற்றும் இருக்கைகள்,Y
+part_type,suspension_brakes,,9,Suspension and brakes,සස්පෙන්ෂන් සහ තිරිංග,சஸ்பென்ஷன் மற்றும் பிரேக்,Y
+part_type,oils,,10,Oils and fluids,තෙල් සහ ද්‍රව,எண்ணெய்கள் மற்றும் திரவங்கள்,Y
+part_type,accessories,,11,Accessories,උපාංග,துணைக்கருவிகள்,Y
+part_type,other,,12,Other,වෙනත්,பிற,Y
+part_vehicle_type,car,,1,Car / SUV / van,කාර් / SUV / වෑන්,கார் / SUV / வேன்,Y
+part_vehicle_type,motorbike,,2,Motorbike / scooter,යතුරුපැදි / ස්කූටර්,மோட்டார் சைக்கிள் / ஸ்கூட்டர்,Y
+part_vehicle_type,three_wheeler,,3,Three-wheeler,ත්‍රිරෝද රථය,முச்சக்கர வண்டி,Y
+part_vehicle_type,lorry_bus,,4,Lorry / bus,ලොරි / බස්,லொறி / பேருந்து,Y
+part_vehicle_type,machinery,,5,Machinery / tractor,යන්ත්‍ර / ට්‍රැක්ටර්,இயந்திரம் / உழவு இயந்திரம்,Y
+part_vehicle_type,other,,6,Other,වෙනත්,பிற,Y
+part_origin,genuine,,1,Genuine,ප්‍රකෘති (Genuine),அசல் (Genuine),Y
+part_origin,aftermarket,,2,After-market,වෙනත් නිෂ්පාදන,பிற தயாரிப்பு,Y
+rental_vehicle_type,car,,1,Car,කාර්,கார்,Y
+rental_vehicle_type,van,,2,Van,වෑන්,வேன்,Y
+rental_vehicle_type,suv,,3,SUV / jeep,SUV / ජීප්,SUV / ஜீப்,Y
+rental_vehicle_type,bus,,4,Bus,බස්,பேருந்து,Y
+rental_vehicle_type,lorry,,5,Lorry,ලොරි,லொறி,Y
+rental_vehicle_type,motorbike,,6,Motorbike / scooter,යතුරුපැදි / ස්කූටර්,மோட்டார் சைக்கிள் / ஸ்கூட்டர்,Y
+rental_vehicle_type,three_wheeler,,7,Three-wheeler,ත්‍රිරෝද රථය,முச்சக்கர வண்டி,Y
+rental_vehicle_type,machinery,,8,Machinery,යන්ත්‍රෝපකරණ,இயந்திரங்கள்,Y
+driver_option,with_driver,,1,With driver,රියදුරු සමඟ,சாரதியுடன்,Y
+driver_option,self_drive,,2,Self-drive,රියදුරු රහිතව,சாரதி இல்லாமல்,Y
+driver_option,either,,3,Either,ඕනෑම එකක්,எதுவும்,Y
+rate_period,hour,,1,Hour,පැයකට,மணித்தியாலத்துக்கு,Y
+rate_period,day,,2,Day,දිනකට,நாளுக்கு,Y
+rate_period,week,,3,Week,සතියකට,வாரத்துக்கு,Y
+rate_period,month,,4,Month,මාසයකට,மாதத்துக்கு,Y
+rate_period,km,,5,Kilometre,කිලෝමීටරයකට,கிலோமீட்டருக்கு,Y
+vehicle_service_type,repair,,1,Repairs and servicing,අලුත්වැඩියා සහ සර්විස්,பழுதுபார்ப்பு மற்றும் சேவிஸ்,Y
+vehicle_service_type,body_paint,,2,Body and paint,බොඩි සහ පේන්ට්,பொடி மற்றும் பெயின்ட்,Y
+vehicle_service_type,detailing,,3,Cleaning and detailing,පිරිසිදු කිරීම,சுத்தம் செய்தல்,Y
+vehicle_service_type,towing,,4,Towing,ඇදගෙන යාම (ටෝයිං),இழுத்துச் செல்லல்,Y
+vehicle_service_type,inspection,,5,Inspection,පරීක්ෂා කිරීම,பரிசோதனை,Y
+vehicle_service_type,other,,6,Other,වෙනත්,பிற,Y
+property_type,house,,1,House,නිවස,வீடு,Y
+property_type,villa,,2,Villa,විලා,வில்லா,Y
+property_type,bungalow,,3,Bungalow,බංගලාව,பங்களா,Y
+property_type,annex,,4,Annex,ඇනෙක්ස්,அனெக்ஸ்,Y
+property_type,apartment,,5,Apartment,මහල් නිවාසය,அடுக்குமாடி வீடு,Y
+property_type,penthouse,,6,Penthouse,පෙන්ට්හවුස්,பென்ட்ஹவுஸ்,Y
+property_type,room,,7,Room,කාමරය,அறை,Y
+property_type,boarding,,8,Boarding place,බෝඩිම,தங்குமிடம் (போடிங்),Y
+furnishing,unfurnished,,1,Unfurnished,ගෘහ භාණ්ඩ නැත,தளபாடங்கள் இல்லை,Y
+furnishing,semi,,2,Semi-furnished,අර්ධ වශයෙන් ගෘහ භාණ්ඩ සහිත,பகுதி தளபாடங்களுடன்,Y
+furnishing,furnished,,3,Furnished,ගෘහ භාණ්ඩ සහිත,தளபாடங்களுடன்,Y
+building_age,under_construction,,1,Under construction,ඉදිවෙමින් පවතී,கட்டுமானத்தில் உள்ளது,Y
+building_age,new,,2,New,අලුත්,புதியது,Y
+building_age,1_5,,3,1–5 years,අවුරුදු 1–5,1–5 வருடங்கள்,Y
+building_age,6_10,,4,6–10 years,අවුරුදු 6–10,6–10 வருடங்கள்,Y
+building_age,11_20,,5,11–20 years,අවුරුදු 11–20,11–20 வருடங்கள்,Y
+building_age,20_plus,,6,Over 20 years,අවුරුදු 20 ට වැඩි,20 வருடங்களுக்கு மேல்,Y
+deed_type,clear,,1,Clear deed,පැහැදිලි ඔප්පුව,தெளிவான உறுதி,Y
+deed_type,other,,2,Other (explain in description),වෙනත් (විස්තරයේ සඳහන් කරන්න),பிற (விளக்கத்தில் குறிப்பிடவும்),Y
+advertised_by,owner,,1,Owner,අයිතිකරු,உரிமையாளர்,Y
+advertised_by,agent,,2,Agent,තැරැව්කරු,தரகர்,Y
+advertised_by,developer,,3,Developer,සංවර්ධක සමාගම,அபிவிருத்தியாளர்,Y
+property_features,ac,,1,Air conditioning,වායු සමීකරණය,குளிரூட்டி,Y
+property_features,hot_water,,2,Hot water,උණු වතුර,சுடுநீர்,Y
+property_features,garden,,3,Garden,වත්ත,தோட்டம்,Y
+property_features,pool,,4,Swimming pool,පිහිනුම් තටාකය,நீச்சல் தடாகம்,Y
+property_features,lift,,5,Lift,සෝපානය,மின்தூக்கி,Y
+property_features,generator,,6,Generator,ජනක යන්ත්‍රය,மின்பிறப்பாக்கி,Y
+property_features,security,,7,Security / CCTV,ආරක්ෂාව / CCTV,பாதுகாப்பு / CCTV,Y
+property_features,mains_water,,8,Mains water,නළ ජලය,குழாய் நீர்,Y
+property_features,well,,9,Well,ළිඳ,கிணறு,Y
+property_features,solar,,10,Solar power,සූර්ය බලශක්තිය,சூரிய சக்தி,Y
+property_features,gym,,11,Gym,ව්‍යායාම ශාලාව,உடற்பயிற்சிக் கூடம்,Y
+land_type,residential,,1,Residential,නේවාසික,குடியிருப்பு,Y
+land_type,commercial,,2,Commercial,වාණිජ,வணிக,Y
+land_type,agricultural,,3,Agricultural,කෘෂිකාර්මික,விவசாய,Y
+land_type,estate,,4,Coconut / tea / rubber land,පොල් / තේ / රබර් ඉඩම,தென்னை / தேயிலை / இறப்பர் காணி,Y
+land_type,paddy,,5,Paddy land,කුඹුරු ඉඩම,வயல் காணி,Y
+land_type,bare,,6,Bare land,හිස් ඉඩම,வெற்றுக் காணி,Y
+price_basis,total,,1,Total price,සම්පූර්ණ මිල,மொத்த விலை,Y
+price_basis,per_perch,,2,Per perch,පර්චසයකට,ஒரு பேர்ச்சுக்கு,Y
+price_basis,per_acre,,3,Per acre,අක්කරයකට,ஒரு ஏக்கருக்கு,Y
+rent_period,night,,1,Night,රාත්‍රියකට,இரவுக்கு,Y
+rent_period,day,,2,Day,දිනකට,நாளுக்கு,Y
+rent_period,month,,3,Month,මාසයකට,மாதத்துக்கு,Y
+rent_period,year,,4,Year,වසරකට,வருடத்துக்கு,Y
+suitable_for,family,,1,Family,පවුල,குடும்பம்,Y
+suitable_for,students,,2,Students,සිසුන්,மாணவர்கள்,Y
+suitable_for,professionals,,3,Working professionals,රැකියා කරන අය,தொழில் புரிபவர்கள்,Y
+suitable_for,women,,4,Women only,කාන්තාවන්ට පමණි,பெண்களுக்கு மட்டும்,Y
+suitable_for,men,,5,Men only,පිරිමින්ට පමණි,ஆண்களுக்கு மட்டும்,Y
+suitable_for,any,,6,Anyone,ඕනෑම අයෙකුට,எவருக்கும்,Y
+commercial_type,shop,,1,Shop,කඩය / සාප්පුව,கடை,Y
+commercial_type,office,,2,Office,කාර්යාලය,அலுவலகம்,Y
+commercial_type,warehouse,,3,Warehouse / store,ගබඩාව,களஞ்சியம்,Y
+commercial_type,factory,,4,Factory,කර්මාන්තශාලාව,தொழிற்சாலை,Y
+commercial_type,hotel,,5,Hotel / guest house,හෝටලය / ආගන්තුක නිවාසය,ஹோட்டல் / விருந்தினர் இல்லம்,Y
+commercial_type,building,,6,Whole building,සම්පූර්ණ ගොඩනැගිල්ල,முழுக் கட்டடம்,Y
+commercial_type,other,,7,Other,වෙනත්,பிற,Y
+storage,16,,1,16 GB,16 GB,16 GB,Y
+storage,32,,2,32 GB,32 GB,32 GB,Y
+storage,64,,3,64 GB,64 GB,64 GB,Y
+storage,128,,4,128 GB,128 GB,128 GB,Y
+storage,256,,5,256 GB,256 GB,256 GB,Y
+storage,512,,6,512 GB,512 GB,512 GB,Y
+storage,1024,,7,1 TB,1 TB,1 TB,Y
+storage,2048,,8,2 TB or more,2 TB හෝ වැඩි,2 TB அல்லது அதிகம்,Y
+ram,2,,1,2 GB,2 GB,2 GB,Y
+ram,3,,2,3 GB,3 GB,3 GB,Y
+ram,4,,3,4 GB,4 GB,4 GB,Y
+ram,6,,4,6 GB,6 GB,6 GB,Y
+ram,8,,5,8 GB,8 GB,8 GB,Y
+ram,12,,6,12 GB,12 GB,12 GB,Y
+ram,16,,7,16 GB,16 GB,16 GB,Y
+ram,24,,8,24 GB,24 GB,24 GB,Y
+ram,32,,9,32 GB,32 GB,32 GB,Y
+ram,64,,10,64 GB or more,64 GB හෝ වැඩි,64 GB அல்லது அதிகம்,Y
+warranty,none,,1,No warranty,වගකීමක් නැත,உத்தரவாதம் இல்லை,Y
+warranty,shop,,2,Shop warranty,කඩේ වගකීම,கடை உத்தரவாதம்,Y
+warranty,company,,3,Company (agent) warranty,සමාගම් (නියෝජිත) වගකීම,நிறுவன (முகவர்) உத்தரவாதம்,Y
+network,4g,,1,4G,4G,4G,Y
+network,5g,,2,5G,5G,5G,Y
+included_items,box,,1,Box,පෙට්ටිය,பெட்டி,Y
+included_items,charger,,2,Charger,චාජරය,சார்ஜர்,Y
+included_items,receipt,,3,Receipt / bill,රිසිට්පත / බිල,ரசீது / பில்,Y
+included_items,earphones,,4,Earphones,ඉයර්ෆෝන්,இயர்போன்,Y
+mobile_accessory_type,case,,1,Case / cover,කවරය,கவர்,Y
+mobile_accessory_type,screen_protector,,2,Screen protector,තිර ආරක්ෂකය,திரைப் பாதுகாப்பு,Y
+mobile_accessory_type,charger,,3,Charger / cable,චාජර් / කේබල්,சார்ஜர் / கேபிள்,Y
+mobile_accessory_type,power_bank,,4,Power bank,පවර් බැංකුව,பவர் பேங்க்,Y
+mobile_accessory_type,headphones,,5,Earphones / headphones,ඉයර්ෆෝන් / හෙඩ්ෆෝන්,இயர்போன் / ஹெட்போன்,Y
+mobile_accessory_type,memory_card,,6,Memory card,මතක කාඩ්පත,மெமரி கார்ட்,Y
+mobile_accessory_type,other,,7,Other,වෙනත්,பிற,Y
+mobile_part_type,display,,1,Display,ඩිස්ප්ලේ,டிஸ்ப்ளே,Y
+mobile_part_type,battery,,2,Battery,බැටරිය,பற்றரி,Y
+mobile_part_type,back_cover,,3,Back cover / housing,පසු කවරය,பின் கவர்,Y
+mobile_part_type,camera,,4,Camera,කැමරාව,கேமரா,Y
+mobile_part_type,charging_port,,5,Charging port,චාජින් පෝට්,சார்ஜிங் போர்ட்,Y
+mobile_part_type,board,,6,Board,බෝඩ් එක,போர்ட்,Y
+mobile_part_type,other,,7,Other,වෙනත්,பிற,Y
+processor,intel_celeron_pentium,,1,Intel Celeron / Pentium,Intel Celeron / Pentium,Intel Celeron / Pentium,Y
+processor,intel_i3,,2,Intel Core i3,Intel Core i3,Intel Core i3,Y
+processor,intel_i5,,3,Intel Core i5,Intel Core i5,Intel Core i5,Y
+processor,intel_i7,,4,Intel Core i7,Intel Core i7,Intel Core i7,Y
+processor,intel_i9,,5,Intel Core i9,Intel Core i9,Intel Core i9,Y
+processor,intel_ultra,,6,Intel Core Ultra,Intel Core Ultra,Intel Core Ultra,Y
+processor,amd_ryzen_3,,7,AMD Ryzen 3,AMD Ryzen 3,AMD Ryzen 3,Y
+processor,amd_ryzen_5,,8,AMD Ryzen 5,AMD Ryzen 5,AMD Ryzen 5,Y
+processor,amd_ryzen_7,,9,AMD Ryzen 7,AMD Ryzen 7,AMD Ryzen 7,Y
+processor,amd_ryzen_9,,10,AMD Ryzen 9,AMD Ryzen 9,AMD Ryzen 9,Y
+processor,apple_m,,11,Apple M series,Apple M ශ්‍රේණිය,Apple M தொடர்,Y
+processor,other,,12,Other,වෙනත්,பிற,Y
+storage_type,ssd,,1,SSD,SSD,SSD,Y
+storage_type,hdd,,2,HDD,HDD,HDD,Y
+storage_type,both,,3,SSD + HDD,SSD + HDD,SSD + HDD,Y
+graphics,integrated,,1,Integrated,ඒකාබද්ධ (Integrated),ஒருங்கிணைந்த (Integrated),Y
+graphics,dedicated,,2,Dedicated graphics card,වෙනම ග්‍රැෆික්ස් කාඩ්පත,தனி கிராஃபிக்ஸ் அட்டை,Y
+computer_part_type,monitor,,1,Monitor,මොනිටරය,மொனிட்டர்,Y
+computer_part_type,keyboard_mouse,,2,Keyboard / mouse,යතුරු පුවරුව / මවුසය,விசைப்பலகை / மவுஸ்,Y
+computer_part_type,printer,,3,Printer / scanner,මුද්‍රණ යන්ත්‍රය / ස්කෑනරය,அச்சுப்பொறி / ஸ்கேனர்,Y
+computer_part_type,storage,,4,Hard disk / SSD,හාඩ් ඩිස්ක් / SSD,ஹார்ட் டிஸ்க் / SSD,Y
+computer_part_type,ram,,5,RAM,RAM,RAM,Y
+computer_part_type,graphics_card,,6,Graphics card,ග්‍රැෆික්ස් කාඩ්පත,கிராஃபிக்ஸ் அட்டை,Y
+computer_part_type,cpu_board,,7,Processor / motherboard,ප්‍රොසෙසරය / මදර්බෝඩ්,செயலி / மதர்போர்ட்,Y
+computer_part_type,networking,,8,Router / networking,රවුටර් / ජාල උපකරණ,ரவுட்டர் / வலையமைப்பு,Y
+computer_part_type,ups,,9,UPS,UPS,UPS,Y
+computer_part_type,other,,10,Other,වෙනත්,பிற,Y
+tv_type,led,,1,LED / LCD,LED / LCD,LED / LCD,Y
+tv_type,oled,,2,OLED,OLED,OLED,Y
+tv_type,qled,,3,QLED,QLED,QLED,Y
+tv_type,other,,4,Other,වෙනත්,பிற,Y
+audio_type,speaker,,1,Speakers,ස්පීකර්,ஸ்பீக்கர்,Y
+audio_type,home_theatre,,2,Home theatre / soundbar,හෝම් තියටර් / සවුන්ඩ්බාර්,ஹோம் தியேட்டர் / சவுண்ட்பார்,Y
+audio_type,headphones,,3,Headphones / earbuds,හෙඩ්ෆෝන් / ඉයර්බඩ්ස්,ஹெட்போன் / இயர்பட்ஸ்,Y
+audio_type,amplifier,,4,Amplifier / mixer,ඇම්ප්ලිෆයර් / මික්සර්,ஆம்ப்ளிஃபையர் / மிக்சர்,Y
+audio_type,microphone,,5,Microphone,මයික්‍රෆෝනය,ஒலிவாங்கி,Y
+audio_type,car_audio,,6,Car audio,වාහන ශ්‍රව්‍ය,வாகன ஒலி,Y
+audio_type,other,,7,Other,වෙනත්,பிற,Y
+camera_type,dslr,,1,DSLR,DSLR,DSLR,Y
+camera_type,mirrorless,,2,Mirrorless,මිරර්ලස්,மிரர்லெஸ்,Y
+camera_type,compact,,3,Compact,කොම්පැක්ට්,கொம்பாக்ட்,Y
+camera_type,action,,4,Action camera,ඇක්ෂන් කැමරාව,ஆக்ஷன் கேமரா,Y
+camera_type,drone,,5,Drone,ඩ්‍රෝන,ட்ரோன்,Y
+camera_type,cctv,,6,CCTV,CCTV,CCTV,Y
+camera_type,lens,,7,Lens,කාචය (ලෙන්ස්),லென்ஸ்,Y
+camera_type,accessory,,8,Accessory,උපාංග,துணைக்கருவி,Y
+console_type,console,,1,Console,කොන්සෝලය,கன்சோல்,Y
+console_type,game,,2,Game,ක්‍රීඩාව,விளையாட்டு,Y
+console_type,accessory,,3,Controller / accessory,කන්ට්‍රෝලර් / උපාංග,கண்ட்ரோலர் / துணைக்கருவி,Y
+appliance_type,fridge,,1,Refrigerator / freezer,ශීතකරණය / ෆ්‍රීසරය,குளிர்சாதனப் பெட்டி / உறைவிப்பான்,Y
+appliance_type,washing_machine,,2,Washing machine,රෙදි සෝදන යන්ත්‍රය,சலவை இயந்திரம்,Y
+appliance_type,cooker,,3,Cooker / oven,කුකරය / උදුන,குக்கர் / அடுப்பு,Y
+appliance_type,microwave,,4,Microwave,මයික්‍රෝවේව්,மைக்ரோவேவ்,Y
+appliance_type,rice_cooker,,5,Rice cooker,රයිස් කුකර්,ரைஸ் குக்கர்,Y
+appliance_type,blender,,6,Blender / grinder,බ්ලෙන්ඩරය / ග්‍රයින්ඩරය,பிளெண்டர் / கிரைண்டர்,Y
+appliance_type,fan,,7,Fan,විදුලි පංකාව,மின்விசிறி,Y
+appliance_type,water_heater,,8,Water heater,වතුර හීටරය,நீர் சூடாக்கி,Y
+appliance_type,iron,,9,Iron,ඉස්ත්‍රික්කය,அயன் பெட்டி,Y
+appliance_type,vacuum,,10,Vacuum cleaner,වැකියුම් ක්ලීනරය,வெற்றிட சுத்திகரிப்பான்,Y
+appliance_type,other,,11,Other,වෙනත්,பிற,Y
+capacity_btu,9000,,1,"9,000 BTU","BTU 9,000","9,000 BTU",Y
+capacity_btu,12000,,2,"12,000 BTU","BTU 12,000","12,000 BTU",Y
+capacity_btu,18000,,3,"18,000 BTU","BTU 18,000","18,000 BTU",Y
+capacity_btu,24000,,4,"24,000 BTU","BTU 24,000","24,000 BTU",Y
+capacity_btu,36000,,5,"36,000 BTU or more","BTU 36,000 හෝ වැඩි","36,000 BTU அல்லது அதிகம்",Y
+ac_type,inverter,,1,Inverter,ඉන්වර්ටර්,இன்வெர்ட்டர்,Y
+ac_type,non_inverter,,2,Non-inverter,ඉන්වර්ටර් නොවන,இன்வெர்ட்டர் அல்லாத,Y
+furniture_type,sofa,,1,Sofa / settee,සෝෆා / සෙටිය,சோபா / செட்டி,Y
+furniture_type,bed,,2,Bed / mattress,ඇඳ / මෙට්ටය,கட்டில் / மெத்தை,Y
+furniture_type,table,,3,Table,මේසය,மேசை,Y
+furniture_type,chair,,4,Chair,පුටුව,கதிரை,Y
+furniture_type,wardrobe,,5,Wardrobe / cupboard,ඇඳුම් අල්මාරිය / කබඩ්,அலுமாரி,Y
+furniture_type,office,,6,Office furniture,කාර්යාල ගෘහ භාණ්ඩ,அலுவலகத் தளபாடங்கள்,Y
+furniture_type,other,,7,Other,වෙනත්,பிற,Y
+material,teak,,1,Teak,තේක්ක,தேக்கு,Y
+material,mahogany,,2,Mahogany,මහෝගනී,மஹோகனி,Y
+material,other_wood,,3,Other wood,වෙනත් ලී,பிற மரம்,Y
+material,steel,,4,Steel / metal,වානේ / ලෝහ,உருக்கு / உலோகம்,Y
+material,plastic,,5,Plastic,ප්ලාස්ටික්,பிளாஸ்டிக்,Y
+material,fabric,,6,Fabric / leather,රෙදි / සම්,துணி / தோல்,Y
+material,rattan,,7,Rattan / cane,වේවැල්,பிரம்பு,Y
+material,other,,8,Other,වෙනත්,பிற,Y
+for_whom,men,,1,Men,පිරිමි,ஆண்கள்,Y
+for_whom,women,,2,Women,කාන්තා,பெண்கள்,Y
+for_whom,boys,,3,Boys,පිරිමි ළමයි,சிறுவர்கள்,Y
+for_whom,girls,,4,Girls,ගැහැණු ළමයි,சிறுமிகள்,Y
+for_whom,unisex,,5,Anyone,ඕනෑම අයෙකුට,எவருக்கும்,Y
+clothing_type,shirts,,1,Shirts / T-shirts,කමිස / ටී-ෂර්ට්,சட்டைகள் / டி-சேர்ட்,Y
+clothing_type,trousers,,2,Trousers / jeans,කලිසම් / ජීන්ස්,காற்சட்டை / ஜீன்ஸ்,Y
+clothing_type,dresses,,3,Dresses / frocks,ගවුම්,கவுன்கள் / ஃப்ரொக்,Y
+clothing_type,sarees,,4,Sarees,සාරි,சேலைகள்,Y
+clothing_type,sarongs,,5,Sarongs,සරම්,சாரங்கள்,Y
+clothing_type,kurta,,6,Kurta / shalwar,කුර්තා / ෂල්වාර්,குர்தா / சல்வார்,Y
+clothing_type,jackets,,7,Jackets,ජැකට්,ஜாக்கெட்,Y
+clothing_type,sportswear,,8,Sportswear,ක්‍රීඩා ඇඳුම්,விளையாட்டு ஆடைகள்,Y
+clothing_type,uniforms,,9,School and work uniforms,පාසල් සහ රැකියා නිල ඇඳුම්,பாடசாலை மற்றும் வேலைச் சீருடைகள்,Y
+clothing_type,other,,10,Other,වෙනත්,பிற,Y
+jewellery_material,gold,,1,Gold,රන්,தங்கம்,Y
+jewellery_material,silver,,2,Silver,රිදී,வெள்ளி,Y
+jewellery_material,gem,,3,Gemstone,මැණික්,இரத்தினக்கல்,Y
+jewellery_material,artificial,,4,Artificial / fashion,කෘත්‍රිම,செயற்கை,Y
+jewellery_material,other,,5,Other,වෙනත්,பிற,Y
+age_group,0_1,,1,Under 1 year,අවුරුද්දට අඩු,1 வயதுக்குக் கீழ்,Y
+age_group,1_3,,2,1–3 years,අවුරුදු 1–3,1–3 வயது,Y
+age_group,3_6,,3,3–6 years,අවුරුදු 3–6,3–6 வயது,Y
+age_group,6_12,,4,6–12 years,අවුරුදු 6–12,6–12 வயது,Y
+age_group,12_plus,,5,Over 12 years,අවුරුදු 12 ට වැඩි,12 வயதுக்கு மேல்,Y
+power_source,electric,,1,Electric,විදුලි,மின்சாரம்,Y
+power_source,petrol,,2,Petrol,පෙට්‍රල්,பெற்றோல்,Y
+power_source,diesel,,3,Diesel,ඩීසල්,டீசல்,Y
+power_source,solar,,4,Solar,සූර්ය,சூரிய சக்தி,Y
+power_source,manual,,5,Manual,අතින් ක්‍රියාකරන,கையால் இயக்கும்,Y
+building_material,cement,,1,Cement,සිමෙන්ති,சீமெந்து,Y
+building_material,sand,,2,Sand,වැලි,மணல்,Y
+building_material,metal,,3,Metal / aggregate,මෙටල් (ගල් කැට),கருங்கல் சல்லி,Y
+building_material,bricks,,4,Bricks / blocks,ගඩොල් / බ්ලොක් ගල්,செங்கற்கள் / கற்கள்,Y
+building_material,roofing,,5,Roofing sheets / tiles,වහල තහඩු / උළු,கூரைத் தகடுகள் / ஓடுகள்,Y
+building_material,floor_tiles,,6,Floor and wall tiles,බිම් සහ බිත්ති ටයිල්,தரை மற்றும் சுவர் ஓடுகள்,Y
+building_material,timber,,7,Timber,දැව,மரம்,Y
+building_material,steel,,8,Steel bars,යකඩ කම්බි,இரும்புக் கம்பிகள்,Y
+building_material,paint,,9,Paint,තීන්ත,பெயின்ட்,Y
+building_material,plumbing_electrical,,10,Plumbing and electrical,ජල නල සහ විදුලි,குழாய் மற்றும் மின்,Y
+building_material,other,,11,Other,වෙනත්,பிற,Y
+sale_unit,bag,,1,Bag,බෑගයට,பைக்கு,Y
+sale_unit,cube,,2,Cube,කියුබ් එකට,கியூப்புக்கு,Y
+sale_unit,sheet,,3,Sheet,තහඩුවට,தகட்டுக்கு,Y
+sale_unit,foot,,4,Foot,අඩියට,அடிக்கு,Y
+sale_unit,piece,,5,Piece,එකකට,ஒன்றுக்கு,Y
+sale_unit,kg,,6,Kilogram,කිලෝවට,கிலோவுக்கு,Y
+sale_unit,lot,,7,Whole lot,සම්පූර්ණ තොගය,முழுத் தொகை,Y
+power_product_type,solar_system,,1,Complete solar system,සම්පූර්ණ සූර්ය පද්ධතිය,முழுமையான சூரிய சக்தி அமைப்பு,Y
+power_product_type,solar_panel,,2,Solar panels,සූර්ය පැනල,சூரியத் தகடுகள்,Y
+power_product_type,inverter,,3,Inverter,ඉන්වර්ටරය,இன்வெர்ட்டர்,Y
+power_product_type,battery,,4,Battery,බැටරිය,பற்றரி,Y
+power_product_type,generator,,5,Generator,ජනක යන්ත්‍රය,மின்பிறப்பாக்கி,Y
+power_product_type,other,,6,Other,වෙනත්,பிற,Y
+animal_type,dog,,1,Dog,බල්ලා,நாய்,Y
+animal_type,cat,,2,Cat,බළලා,பூனை,Y
+animal_type,bird,,3,Bird,කුරුල්ලා,பறவை,Y
+animal_type,fish,,4,Fish,මාළු,மீன்,Y
+animal_type,rabbit,,5,Rabbit,හාවා,முயல்,Y
+animal_type,cattle,,6,Cattle,ගව,மாடு,Y
+animal_type,goat,,7,Goat,එළු,ஆடு,Y
+animal_type,poultry,,8,Poultry,කුකුළු,கோழி,Y
+animal_type,other,,9,Other,වෙනත්,பிற,Y
+sex,male,,1,Male,පිරිමි,ஆண்,Y
+sex,female,,2,Female,ගැහැණු,பெண்,Y
+sex,pair,,3,Pair,යුගලය,ஜோடி,Y
+education_level,primary,,1,Primary (Grade 1–5),ප්‍රාථමික (1–5 ශ්‍රේණි),ஆரம்பப் பிரிவு (தரம் 1–5),Y
+education_level,secondary,,2,Secondary (Grade 6–9),ද්විතීයික (6–9 ශ්‍රේණි),இடைநிலை (தரம் 6–9),Y
+education_level,o_level,,3,O/L,සාමාන්‍ය පෙළ,சாதாரண தரம்,Y
+education_level,a_level,,4,A/L,උසස් පෙළ,உயர் தரம்,Y
+education_level,university,,5,University,විශ්වවිද්‍යාල,பல்கலைக்கழகம்,Y
+education_level,professional,,6,Professional,වෘත්තීය,தொழில்சார்,Y
+education_level,language,,7,Language,භාෂා,மொழி,Y
+education_level,other,,8,Other,වෙනත්,பிற,Y
+teaching_mode,home,,1,Home visits,නිවසට පැමිණ,வீட்டுக்கு வந்து,Y
+teaching_mode,class,,2,Class,පන්තිය,வகுப்பு,Y
+teaching_mode,online,,3,Online,මාර්ගගත,நிகழ்நிலை,Y
+medium,sinhala,,1,Sinhala,සිංහල,சிங்களம்,Y
+medium,tamil,,2,Tamil,දෙමළ,தமிழ்,Y
+medium,english,,3,English,ඉංග්‍රීසි,ஆங்கிலம்,Y
+vehicle_brand,toyota,,1,Toyota,Toyota,Toyota,
+vehicle_brand,nissan,,2,Nissan,Nissan,Nissan,
+vehicle_brand,honda,,3,Honda,Honda,Honda,
+vehicle_brand,suzuki,,4,Suzuki,Suzuki,Suzuki,
+vehicle_brand,mitsubishi,,5,Mitsubishi,Mitsubishi,Mitsubishi,
+vehicle_brand,mazda,,6,Mazda,Mazda,Mazda,
+vehicle_brand,daihatsu,,7,Daihatsu,Daihatsu,Daihatsu,
+vehicle_brand,subaru,,8,Subaru,Subaru,Subaru,
+vehicle_brand,isuzu,,9,Isuzu,Isuzu,Isuzu,
+vehicle_brand,micro,,10,Micro,Micro,Micro,
+vehicle_brand,perodua,,11,Perodua,Perodua,Perodua,
+vehicle_brand,proton,,12,Proton,Proton,Proton,
+vehicle_brand,tata,,13,Tata,Tata,Tata,
+vehicle_brand,mahindra,,14,Mahindra,Mahindra,Mahindra,
+vehicle_brand,hyundai,,15,Hyundai,Hyundai,Hyundai,
+vehicle_brand,kia,,16,Kia,Kia,Kia,
+vehicle_brand,mercedes,,17,Mercedes-Benz,Mercedes-Benz,Mercedes-Benz,
+vehicle_brand,bmw,,18,BMW,BMW,BMW,
+vehicle_brand,audi,,19,Audi,Audi,Audi,
+vehicle_brand,lexus,,20,Lexus,Lexus,Lexus,
+vehicle_brand,land_rover,,21,Land Rover,Land Rover,Land Rover,
+vehicle_brand,ford,,22,Ford,Ford,Ford,
+vehicle_brand,volkswagen,,23,Volkswagen,Volkswagen,Volkswagen,
+vehicle_brand,peugeot,,24,Peugeot,Peugeot,Peugeot,
+vehicle_brand,renault,,25,Renault,Renault,Renault,
+vehicle_brand,mg,,26,MG,MG,MG,
+vehicle_brand,byd,,27,BYD,BYD,BYD,
+vehicle_brand,chery,,28,Chery,Chery,Chery,
+vehicle_brand,dfsk,,29,DFSK,DFSK,DFSK,
+vehicle_brand,ashok_leyland,,30,Ashok Leyland,Ashok Leyland,Ashok Leyland,
+vehicle_brand,hino,,31,Hino,Hino,Hino,
+vehicle_brand,other,,32,Other,වෙනත්,பிற,Y
+vehicle_model,toyota_allion,toyota,1,Allion,Allion,Allion,
+vehicle_model,toyota_aqua,toyota,2,Aqua,Aqua,Aqua,
+vehicle_model,toyota_axio,toyota,3,Axio,Axio,Axio,
+vehicle_model,toyota_belta,toyota,4,Belta,Belta,Belta,
+vehicle_model,toyota_camry,toyota,5,Camry,Camry,Camry,
+vehicle_model,toyota_c_hr,toyota,6,C-HR,C-HR,C-HR,
+vehicle_model,toyota_corolla,toyota,7,Corolla,Corolla,Corolla,
+vehicle_model,toyota_corolla_cross,toyota,8,Corolla Cross,Corolla Cross,Corolla Cross,
+vehicle_model,toyota_dyna,toyota,9,Dyna,Dyna,Dyna,
+vehicle_model,toyota_fortuner,toyota,10,Fortuner,Fortuner,Fortuner,
+vehicle_model,toyota_hiace,toyota,11,Hiace,Hiace,Hiace,
+vehicle_model,toyota_hilux,toyota,12,Hilux,Hilux,Hilux,
+vehicle_model,toyota_kdh,toyota,13,KDH,KDH,KDH,
+vehicle_model,toyota_land_cruiser,toyota,14,Land Cruiser,Land Cruiser,Land Cruiser,
+vehicle_model,toyota_land_cruiser_prado,toyota,15,Land Cruiser Prado,Land Cruiser Prado,Land Cruiser Prado,
+vehicle_model,toyota_noah,toyota,16,Noah,Noah,Noah,
+vehicle_model,toyota_passo,toyota,17,Passo,Passo,Passo,
+vehicle_model,toyota_premio,toyota,18,Premio,Premio,Premio,
+vehicle_model,toyota_prius,toyota,19,Prius,Prius,Prius,
+vehicle_model,toyota_raize,toyota,20,Raize,Raize,Raize,
+vehicle_model,toyota_roomy,toyota,21,Roomy,Roomy,Roomy,
+vehicle_model,toyota_rush,toyota,22,Rush,Rush,Rush,
+vehicle_model,toyota_townace,toyota,23,Townace,Townace,Townace,
+vehicle_model,toyota_vitz,toyota,24,Vitz,Vitz,Vitz,
+vehicle_model,toyota_voxy,toyota,25,Voxy,Voxy,Voxy,
+vehicle_model,toyota_yaris,toyota,26,Yaris,Yaris,Yaris,
+vehicle_model,toyota_coaster,toyota,27,Coaster,Coaster,Coaster,
+vehicle_model,toyota_other,toyota,28,Other model,වෙනත් මාදිලියක්,பிற மாடல்,Y
+vehicle_model,nissan_atlas,nissan,29,Atlas,Atlas,Atlas,
+vehicle_model,nissan_bluebird_sylphy,nissan,30,Bluebird Sylphy,Bluebird Sylphy,Bluebird Sylphy,
+vehicle_model,nissan_caravan,nissan,31,Caravan,Caravan,Caravan,
+vehicle_model,nissan_clipper,nissan,32,Clipper,Clipper,Clipper,
+vehicle_model,nissan_dayz,nissan,33,Dayz,Dayz,Dayz,
+vehicle_model,nissan_kicks,nissan,34,Kicks,Kicks,Kicks,
+vehicle_model,nissan_leaf,nissan,35,Leaf,Leaf,Leaf,
+vehicle_model,nissan_march,nissan,36,March,March,March,
+vehicle_model,nissan_navara,nissan,37,Navara,Navara,Navara,
+vehicle_model,nissan_note,nissan,38,Note,Note,Note,
+vehicle_model,nissan_sunny,nissan,39,Sunny,Sunny,Sunny,
+vehicle_model,nissan_tiida,nissan,40,Tiida,Tiida,Tiida,
+vehicle_model,nissan_vanette,nissan,41,Vanette,Vanette,Vanette,
+vehicle_model,nissan_x_trail,nissan,42,X-Trail,X-Trail,X-Trail,
+vehicle_model,nissan_other,nissan,43,Other model,වෙනත් මාදිලියක්,பிற மாடல்,Y
+vehicle_model,honda_city,honda,44,City,City,City,
+vehicle_model,honda_civic,honda,45,Civic,Civic,Civic,
+vehicle_model,honda_cr_v,honda,46,CR-V,CR-V,CR-V,
+vehicle_model,honda_fit,honda,47,Fit,Fit,Fit,
+vehicle_model,honda_freed,honda,48,Freed,Freed,Freed,
+vehicle_model,honda_grace,honda,49,Grace,Grace,Grace,
+vehicle_model,honda_insight,honda,50,Insight,Insight,Insight,
+vehicle_model,honda_n_box,honda,51,N-Box,N-Box,N-Box,
+vehicle_model,honda_n_wgn,honda,52,N-WGN,N-WGN,N-WGN,
+vehicle_model,honda_shuttle,honda,53,Shuttle,Shuttle,Shuttle,
+vehicle_model,honda_vezel,honda,54,Vezel,Vezel,Vezel,
+vehicle_model,honda_wr_v,honda,55,WR-V,WR-V,WR-V,
+vehicle_model,honda_other,honda,56,Other model,වෙනත් මාදිලියක්,பிற மாடல்,Y
+vehicle_model,suzuki_a_star,suzuki,57,A-Star,A-Star,A-Star,
+vehicle_model,suzuki_alto,suzuki,58,Alto,Alto,Alto,
+vehicle_model,suzuki_baleno,suzuki,59,Baleno,Baleno,Baleno,
+vehicle_model,suzuki_celerio,suzuki,60,Celerio,Celerio,Celerio,
+vehicle_model,suzuki_dzire,suzuki,61,Dzire,Dzire,Dzire,
+vehicle_model,suzuki_ertiga,suzuki,62,Ertiga,Ertiga,Ertiga,
+vehicle_model,suzuki_estilo,suzuki,63,Estilo,Estilo,Estilo,
+vehicle_model,suzuki_every,suzuki,64,Every,Every,Every,
+vehicle_model,suzuki_hustler,suzuki,65,Hustler,Hustler,Hustler,
+vehicle_model,suzuki_jimny,suzuki,66,Jimny,Jimny,Jimny,
+vehicle_model,suzuki_maruti_800,suzuki,67,Maruti 800,Maruti 800,Maruti 800,
+vehicle_model,suzuki_spacia,suzuki,68,Spacia,Spacia,Spacia,
+vehicle_model,suzuki_swift,suzuki,69,Swift,Swift,Swift,
+vehicle_model,suzuki_vitara,suzuki,70,Vitara,Vitara,Vitara,
+vehicle_model,suzuki_wagon_r,suzuki,71,Wagon R,Wagon R,Wagon R,
+vehicle_model,suzuki_other,suzuki,72,Other model,වෙනත් මාදිලියක්,பிற மாடல்,Y
+vehicle_model,mitsubishi_asx,mitsubishi,73,ASX,ASX,ASX,
+vehicle_model,mitsubishi_attrage,mitsubishi,74,Attrage,Attrage,Attrage,
+vehicle_model,mitsubishi_canter,mitsubishi,75,Canter,Canter,Canter,
+vehicle_model,mitsubishi_ek_wagon,mitsubishi,76,eK Wagon,eK Wagon,eK Wagon,
+vehicle_model,mitsubishi_l200,mitsubishi,77,L200,L200,L200,
+vehicle_model,mitsubishi_lancer,mitsubishi,78,Lancer,Lancer,Lancer,
+vehicle_model,mitsubishi_montero,mitsubishi,79,Montero,Montero,Montero,
+vehicle_model,mitsubishi_outlander,mitsubishi,80,Outlander,Outlander,Outlander,
+vehicle_model,mitsubishi_pajero,mitsubishi,81,Pajero,Pajero,Pajero,
+vehicle_model,mitsubishi_rosa,mitsubishi,82,Rosa,Rosa,Rosa,
+vehicle_model,mitsubishi_other,mitsubishi,83,Other model,වෙනත් මාදිලියක්,பிற மாடல்,Y
+vehicle_model,mazda_axela,mazda,84,Axela,Axela,Axela,
+vehicle_model,mazda_bongo,mazda,85,Bongo,Bongo,Bongo,
+vehicle_model,mazda_cx_3,mazda,86,CX-3,CX-3,CX-3,
+vehicle_model,mazda_cx_5,mazda,87,CX-5,CX-5,CX-5,
+vehicle_model,mazda_demio,mazda,88,Demio,Demio,Demio,
+vehicle_model,mazda_familia,mazda,89,Familia,Familia,Familia,
+vehicle_model,mazda_other,mazda,90,Other model,වෙනත් මාදිලියක්,பிற மாடல்,Y
+vehicle_model,daihatsu_hijet,daihatsu,91,Hijet,Hijet,Hijet,
+vehicle_model,daihatsu_mira,daihatsu,92,Mira,Mira,Mira,
+vehicle_model,daihatsu_move,daihatsu,93,Move,Move,Move,
+vehicle_model,daihatsu_rocky,daihatsu,94,Rocky,Rocky,Rocky,
+vehicle_model,daihatsu_tanto,daihatsu,95,Tanto,Tanto,Tanto,
+vehicle_model,daihatsu_terios,daihatsu,96,Terios,Terios,Terios,
+vehicle_model,daihatsu_other,daihatsu,97,Other model,වෙනත් මාදිලියක්,பிற மாடல்,Y
+vehicle_model,subaru_forester,subaru,98,Forester,Forester,Forester,
+vehicle_model,subaru_impreza,subaru,99,Impreza,Impreza,Impreza,
+vehicle_model,subaru_legacy,subaru,100,Legacy,Legacy,Legacy,
+vehicle_model,subaru_xv,subaru,101,XV,XV,XV,
+vehicle_model,subaru_other,subaru,102,Other model,වෙනත් මාදිලියක්,பிற மாடல்,Y
+vehicle_model,isuzu_d_max,isuzu,103,D-Max,D-Max,D-Max,
+vehicle_model,isuzu_elf,isuzu,104,Elf,Elf,Elf,
+vehicle_model,isuzu_mu_x,isuzu,105,MU-X,MU-X,MU-X,
+vehicle_model,isuzu_other,isuzu,106,Other model,වෙනත් මාදිලියක්,பிற மாடல்,Y
+vehicle_model,micro_actyon,micro,107,Actyon,Actyon,Actyon,
+vehicle_model,micro_mx7,micro,108,MX7,MX7,MX7,
+vehicle_model,micro_panda,micro,109,Panda,Panda,Panda,
+vehicle_model,micro_trend,micro,110,Trend,Trend,Trend,
+vehicle_model,micro_other,micro,111,Other model,වෙනත් මාදිලියක්,பிற மாடல்,Y
+vehicle_model,perodua_axia,perodua,112,Axia,Axia,Axia,
+vehicle_model,perodua_bezza,perodua,113,Bezza,Bezza,Bezza,
+vehicle_model,perodua_kelisa,perodua,114,Kelisa,Kelisa,Kelisa,
+vehicle_model,perodua_myvi,perodua,115,Myvi,Myvi,Myvi,
+vehicle_model,perodua_viva,perodua,116,Viva,Viva,Viva,
+vehicle_model,perodua_other,perodua,117,Other model,වෙනත් මාදිලියක්,பிற மாடல்,Y
+vehicle_model,proton_exora,proton,118,Exora,Exora,Exora,
+vehicle_model,proton_persona,proton,119,Persona,Persona,Persona,
+vehicle_model,proton_saga,proton,120,Saga,Saga,Saga,
+vehicle_model,proton_other,proton,121,Other model,වෙනත් මාදිලියක්,பிற மாடல்,Y
+vehicle_model,tata_ace,tata,122,Ace,Ace,Ace,
+vehicle_model,tata_indica,tata,123,Indica,Indica,Indica,
+vehicle_model,tata_nano,tata,124,Nano,Nano,Nano,
+vehicle_model,tata_super_ace,tata,125,Super Ace,Super Ace,Super Ace,
+vehicle_model,tata_xenon,tata,126,Xenon,Xenon,Xenon,
+vehicle_model,tata_other,tata,127,Other model,වෙනත් මාදිලියක්,பிற மாடல்,Y
+vehicle_model,mahindra_bolero,mahindra,128,Bolero,Bolero,Bolero,
+vehicle_model,mahindra_kuv100,mahindra,129,KUV100,KUV100,KUV100,
+vehicle_model,mahindra_maxximo,mahindra,130,Maxximo,Maxximo,Maxximo,
+vehicle_model,mahindra_scorpio,mahindra,131,Scorpio,Scorpio,Scorpio,
+vehicle_model,mahindra_other,mahindra,132,Other model,වෙනත් මාදිලියක්,பிற மாடல்,Y
+vehicle_model,hyundai_accent,hyundai,133,Accent,Accent,Accent,
+vehicle_model,hyundai_elantra,hyundai,134,Elantra,Elantra,Elantra,
+vehicle_model,hyundai_eon,hyundai,135,Eon,Eon,Eon,
+vehicle_model,hyundai_grand_i10,hyundai,136,Grand i10,Grand i10,Grand i10,
+vehicle_model,hyundai_santa_fe,hyundai,137,Santa Fe,Santa Fe,Santa Fe,
+vehicle_model,hyundai_tucson,hyundai,138,Tucson,Tucson,Tucson,
+vehicle_model,hyundai_other,hyundai,139,Other model,වෙනත් මාදිලියක්,பிற மாடல்,Y
+vehicle_model,kia_cerato,kia,140,Cerato,Cerato,Cerato,
+vehicle_model,kia_picanto,kia,141,Picanto,Picanto,Picanto,
+vehicle_model,kia_rio,kia,142,Rio,Rio,Rio,
+vehicle_model,kia_sorento,kia,143,Sorento,Sorento,Sorento,
+vehicle_model,kia_sportage,kia,144,Sportage,Sportage,Sportage,
+vehicle_model,kia_other,kia,145,Other model,වෙනත් මාදිලියක්,பிற மாடல்,Y
+vehicle_model,mercedes_a_class,mercedes,146,A-Class,A-Class,A-Class,
+vehicle_model,mercedes_c_class,mercedes,147,C-Class,C-Class,C-Class,
+vehicle_model,mercedes_e_class,mercedes,148,E-Class,E-Class,E-Class,
+vehicle_model,mercedes_gla,mercedes,149,GLA,GLA,GLA,
+vehicle_model,mercedes_glc,mercedes,150,GLC,GLC,GLC,
+vehicle_model,mercedes_s_class,mercedes,151,S-Class,S-Class,S-Class,
+vehicle_model,mercedes_other,mercedes,152,Other model,වෙනත් මාදිලියක්,பிற மாடல்,Y
+vehicle_model,bmw_1_series,bmw,153,1 Series,1 Series,1 Series,
+vehicle_model,bmw_3_series,bmw,154,3 Series,3 Series,3 Series,
+vehicle_model,bmw_5_series,bmw,155,5 Series,5 Series,5 Series,
+vehicle_model,bmw_i3,bmw,156,i3,i3,i3,
+vehicle_model,bmw_x1,bmw,157,X1,X1,X1,
+vehicle_model,bmw_x3,bmw,158,X3,X3,X3,
+vehicle_model,bmw_x5,bmw,159,X5,X5,X5,
+vehicle_model,bmw_other,bmw,160,Other model,වෙනත් මාදිලියක්,பிற மாடல்,Y
+vehicle_model,audi_a3,audi,161,A3,A3,A3,
+vehicle_model,audi_a4,audi,162,A4,A4,A4,
+vehicle_model,audi_a6,audi,163,A6,A6,A6,
+vehicle_model,audi_q3,audi,164,Q3,Q3,Q3,
+vehicle_model,audi_q5,audi,165,Q5,Q5,Q5,
+vehicle_model,audi_q7,audi,166,Q7,Q7,Q7,
+vehicle_model,audi_other,audi,167,Other model,වෙනත් මාදිලියක්,பிற மாடல்,Y
+vehicle_model,lexus_ct_200h,lexus,168,CT 200h,CT 200h,CT 200h,
+vehicle_model,lexus_nx,lexus,169,NX,NX,NX,
+vehicle_model,lexus_rx,lexus,170,RX,RX,RX,
+vehicle_model,lexus_other,lexus,171,Other model,වෙනත් මාදිලියක්,பிற மாடல்,Y
+vehicle_model,land_rover_defender,land_rover,172,Defender,Defender,Defender,
+vehicle_model,land_rover_discovery,land_rover,173,Discovery,Discovery,Discovery,
+vehicle_model,land_rover_range_rover,land_rover,174,Range Rover,Range Rover,Range Rover,
+vehicle_model,land_rover_range_rover_evoque,land_rover,175,Range Rover Evoque,Range Rover Evoque,Range Rover Evoque,
+vehicle_model,land_rover_range_rover_sport,land_rover,176,Range Rover Sport,Range Rover Sport,Range Rover Sport,
+vehicle_model,land_rover_other,land_rover,177,Other model,වෙනත් මාදිලියක්,பிற மாடல்,Y
+vehicle_model,ford_everest,ford,178,Everest,Everest,Everest,
+vehicle_model,ford_ranger,ford,179,Ranger,Ranger,Ranger,
+vehicle_model,ford_other,ford,180,Other model,වෙනත් මාදිලියක්,பிற மாடல்,Y
+vehicle_model,volkswagen_beetle,volkswagen,181,Beetle,Beetle,Beetle,
+vehicle_model,volkswagen_golf,volkswagen,182,Golf,Golf,Golf,
+vehicle_model,volkswagen_polo,volkswagen,183,Polo,Polo,Polo,
+vehicle_model,volkswagen_other,volkswagen,184,Other model,වෙනත් මාදිලියක්,பிற மாடல்,Y
+vehicle_model,peugeot_2008,peugeot,185,2008,2008,2008,
+vehicle_model,peugeot_3008,peugeot,186,3008,3008,3008,
+vehicle_model,peugeot_406,peugeot,187,406,406,406,
+vehicle_model,peugeot_other,peugeot,188,Other model,වෙනත් මාදිලියක්,பிற மாடல்,Y
+vehicle_model,renault_kwid,renault,189,Kwid,Kwid,Kwid,
+vehicle_model,renault_other,renault,190,Other model,වෙනත් මාදිලියක්,பிற மாடல்,Y
+vehicle_model,mg_mg3,mg,191,MG3,MG3,MG3,
+vehicle_model,mg_zs,mg,192,ZS,ZS,ZS,
+vehicle_model,mg_zs_ev,mg,193,ZS EV,ZS EV,ZS EV,
+vehicle_model,mg_other,mg,194,Other model,වෙනත් මාදිලියක්,பிற மாடல்,Y
+vehicle_model,byd_atto_3,byd,195,Atto 3,Atto 3,Atto 3,
+vehicle_model,byd_dolphin,byd,196,Dolphin,Dolphin,Dolphin,
+vehicle_model,byd_seal,byd,197,Seal,Seal,Seal,
+vehicle_model,byd_other,byd,198,Other model,වෙනත් මාදිලියක්,பிற மாடல்,Y
+vehicle_model,chery_qq,chery,199,QQ,QQ,QQ,
+vehicle_model,chery_tiggo,chery,200,Tiggo,Tiggo,Tiggo,
+vehicle_model,chery_other,chery,201,Other model,වෙනත් මාදිලියක්,பிற மாடல்,Y
+vehicle_model,dfsk_glory,dfsk,202,Glory,Glory,Glory,
+vehicle_model,dfsk_other,dfsk,203,Other model,වෙනත් මාදිලියක්,பிற மாடல்,Y
+vehicle_model,ashok_leyland_dost,ashok_leyland,204,Dost,Dost,Dost,
+vehicle_model,ashok_leyland_viking,ashok_leyland,205,Viking,Viking,Viking,
+vehicle_model,ashok_leyland_other,ashok_leyland,206,Other model,වෙනත් මාදිලියක්,பிற மாடல்,Y
+vehicle_model,hino_300_series,hino,207,300 Series,300 Series,300 Series,
+vehicle_model,hino_500_series,hino,208,500 Series,500 Series,500 Series,
+vehicle_model,hino_other,hino,209,Other model,වෙනත් මාදිලියක්,பிற மாடல்,Y
+motorbike_brand,bajaj,,1,Bajaj,Bajaj,Bajaj,
+motorbike_brand,honda,,2,Honda,Honda,Honda,
+motorbike_brand,tvs,,3,TVS,TVS,TVS,
+motorbike_brand,yamaha,,4,Yamaha,Yamaha,Yamaha,
+motorbike_brand,hero,,5,Hero,Hero,Hero,
+motorbike_brand,suzuki,,6,Suzuki,Suzuki,Suzuki,
+motorbike_brand,royal_enfield,,7,Royal Enfield,Royal Enfield,Royal Enfield,
+motorbike_brand,kawasaki,,8,Kawasaki,Kawasaki,Kawasaki,
+motorbike_brand,ktm,,9,KTM,KTM,KTM,
+motorbike_brand,demak,,10,Demak,Demak,Demak,
+motorbike_brand,other,,11,Other,වෙනත්,பிற,Y
+motorbike_model,bajaj_avenger,bajaj,1,Avenger,Avenger,Avenger,
+motorbike_model,bajaj_ct100,bajaj,2,CT100,CT100,CT100,
+motorbike_model,bajaj_discover_125,bajaj,3,Discover 125,Discover 125,Discover 125,
+motorbike_model,bajaj_platina,bajaj,4,Platina,Platina,Platina,
+motorbike_model,bajaj_pulsar_150,bajaj,5,Pulsar 150,Pulsar 150,Pulsar 150,
+motorbike_model,bajaj_pulsar_n160,bajaj,6,Pulsar N160,Pulsar N160,Pulsar N160,
+motorbike_model,bajaj_pulsar_ns200,bajaj,7,Pulsar NS200,Pulsar NS200,Pulsar NS200,
+motorbike_model,bajaj_other,bajaj,8,Other model,වෙනත් මාදිලියක්,பிற மாடல்,Y
+motorbike_model,honda_cb_shine,honda,9,CB Shine,CB Shine,CB Shine,
+motorbike_model,honda_cd_125,honda,10,CD 125,CD 125,CD 125,
+motorbike_model,honda_dio,honda,11,Dio,Dio,Dio,
+motorbike_model,honda_grazia,honda,12,Grazia,Grazia,Grazia,
+motorbike_model,honda_hornet,honda,13,Hornet,Hornet,Hornet,
+motorbike_model,honda_unicorn,honda,14,Unicorn,Unicorn,Unicorn,
+motorbike_model,honda_x_blade,honda,15,X-Blade,X-Blade,X-Blade,
+motorbike_model,honda_other,honda,16,Other model,වෙනත් මාදිලියක්,பிற மாடல்,Y
+motorbike_model,tvs_apache_rtr_160,tvs,17,Apache RTR 160,Apache RTR 160,Apache RTR 160,
+motorbike_model,tvs_jupiter,tvs,18,Jupiter,Jupiter,Jupiter,
+motorbike_model,tvs_metro,tvs,19,Metro,Metro,Metro,
+motorbike_model,tvs_ntorq,tvs,20,Ntorq,Ntorq,Ntorq,
+motorbike_model,tvs_scooty_pep,tvs,21,Scooty Pep+,Scooty Pep+,Scooty Pep+,
+motorbike_model,tvs_wego,tvs,22,Wego,Wego,Wego,
+motorbike_model,tvs_other,tvs,23,Other model,වෙනත් මාදිලියක්,பிற மாடல்,Y
+motorbike_model,yamaha_fascino,yamaha,24,Fascino,Fascino,Fascino,
+motorbike_model,yamaha_fz,yamaha,25,FZ,FZ,FZ,
+motorbike_model,yamaha_fz_s,yamaha,26,FZ-S,FZ-S,FZ-S,
+motorbike_model,yamaha_mt_15,yamaha,27,MT-15,MT-15,MT-15,
+motorbike_model,yamaha_r15,yamaha,28,R15,R15,R15,
+motorbike_model,yamaha_ray_zr,yamaha,29,Ray ZR,Ray ZR,Ray ZR,
+motorbike_model,yamaha_other,yamaha,30,Other model,වෙනත් මාදිලියක්,பிற மாடல்,Y
+motorbike_model,hero_dash,hero,31,Dash,Dash,Dash,
+motorbike_model,hero_hunk,hero,32,Hunk,Hunk,Hunk,
+motorbike_model,hero_maestro,hero,33,Maestro,Maestro,Maestro,
+motorbike_model,hero_pleasure,hero,34,Pleasure,Pleasure,Pleasure,
+motorbike_model,hero_splendor,hero,35,Splendor,Splendor,Splendor,
+motorbike_model,hero_xpulse,hero,36,Xpulse,Xpulse,Xpulse,
+motorbike_model,hero_other,hero,37,Other model,වෙනත් මාදිලියක්,பிற மாடல்,Y
+motorbike_model,suzuki_access,suzuki,38,Access,Access,Access,
+motorbike_model,suzuki_burgman,suzuki,39,Burgman,Burgman,Burgman,
+motorbike_model,suzuki_gixxer,suzuki,40,Gixxer,Gixxer,Gixxer,
+motorbike_model,suzuki_other,suzuki,41,Other model,වෙනත් මාදිලියක්,பிற மாடல்,Y
+motorbike_model,royal_enfield_bullet,royal_enfield,42,Bullet,Bullet,Bullet,
+motorbike_model,royal_enfield_classic_350,royal_enfield,43,Classic 350,Classic 350,Classic 350,
+motorbike_model,royal_enfield_himalayan,royal_enfield,44,Himalayan,Himalayan,Himalayan,
+motorbike_model,royal_enfield_meteor_350,royal_enfield,45,Meteor 350,Meteor 350,Meteor 350,
+motorbike_model,royal_enfield_other,royal_enfield,46,Other model,වෙනත් මාදිලියක්,பிற மாடல்,Y
+motorbike_model,kawasaki_ninja,kawasaki,47,Ninja,Ninja,Ninja,
+motorbike_model,kawasaki_other,kawasaki,48,Other model,වෙනත් මාදිලියක්,பிற மாடல்,Y
+motorbike_model,ktm_duke_200,ktm,49,Duke 200,Duke 200,Duke 200,
+motorbike_model,ktm_duke_390,ktm,50,Duke 390,Duke 390,Duke 390,
+motorbike_model,ktm_rc_200,ktm,51,RC 200,RC 200,RC 200,
+motorbike_model,ktm_other,ktm,52,Other model,වෙනත් මාදිලියක්,பிற மாடல்,Y
+motorbike_model,demak_other,demak,53,Other model,වෙනත් මාදිලියක්,பிற மாடல்,Y
+three_wheeler_brand,bajaj,,1,Bajaj,Bajaj,Bajaj,
+three_wheeler_brand,tvs,,2,TVS,TVS,TVS,
+three_wheeler_brand,piaggio,,3,Piaggio,Piaggio,Piaggio,
+three_wheeler_brand,mahindra,,4,Mahindra,Mahindra,Mahindra,
+three_wheeler_brand,other,,5,Other,වෙනත්,பிற,Y
+three_wheeler_model,bajaj_re_2_stroke,bajaj,1,RE 2-stroke,RE 2-stroke,RE 2-stroke,
+three_wheeler_model,bajaj_re_4_stroke,bajaj,2,RE 4-stroke,RE 4-stroke,RE 4-stroke,
+three_wheeler_model,bajaj_maxima,bajaj,3,Maxima,Maxima,Maxima,
+three_wheeler_model,bajaj_other,bajaj,4,Other model,වෙනත් මාදිලියක්,பிற மாடல்,Y
+three_wheeler_model,tvs_king,tvs,5,King,King,King,
+three_wheeler_model,tvs_other,tvs,6,Other model,වෙනත් මාදිලියක්,பிற மாடல்,Y
+three_wheeler_model,piaggio_ape,piaggio,7,Ape,Ape,Ape,
+three_wheeler_model,piaggio_other,piaggio,8,Other model,වෙනත් මාදිලියක්,பிற மாடல்,Y
+three_wheeler_model,mahindra_alfa,mahindra,9,Alfa,Alfa,Alfa,
+three_wheeler_model,mahindra_other,mahindra,10,Other model,වෙනත් මාදිලියක්,பிற மாடல்,Y
+mobile_brand,apple,,1,Apple,Apple,Apple,
+mobile_brand,samsung,,2,Samsung,Samsung,Samsung,
+mobile_brand,xiaomi,,3,Xiaomi / Redmi / POCO,Xiaomi / Redmi / POCO,Xiaomi / Redmi / POCO,
+mobile_brand,huawei,,4,Huawei,Huawei,Huawei,
+mobile_brand,oppo,,5,Oppo,Oppo,Oppo,
+mobile_brand,vivo,,6,Vivo,Vivo,Vivo,
+mobile_brand,realme,,7,Realme,Realme,Realme,
+mobile_brand,honor,,8,Honor,Honor,Honor,
+mobile_brand,google,,9,Google,Google,Google,
+mobile_brand,oneplus,,10,OnePlus,OnePlus,OnePlus,
+mobile_brand,nokia,,11,Nokia,Nokia,Nokia,
+mobile_brand,infinix,,12,Infinix,Infinix,Infinix,
+mobile_brand,tecno,,13,Tecno,Tecno,Tecno,
+mobile_brand,other,,14,Other,වෙනත්,பிற,Y
+mobile_model,apple_iphone_se,apple,1,iPhone SE,iPhone SE,iPhone SE,
+mobile_model,apple_iphone_x,apple,2,iPhone X,iPhone X,iPhone X,
+mobile_model,apple_iphone_xr,apple,3,iPhone XR,iPhone XR,iPhone XR,
+mobile_model,apple_iphone_11,apple,4,iPhone 11,iPhone 11,iPhone 11,
+mobile_model,apple_iphone_11_pro,apple,5,iPhone 11 Pro,iPhone 11 Pro,iPhone 11 Pro,
+mobile_model,apple_iphone_11_pro_max,apple,6,iPhone 11 Pro Max,iPhone 11 Pro Max,iPhone 11 Pro Max,
+mobile_model,apple_iphone_12,apple,7,iPhone 12,iPhone 12,iPhone 12,
+mobile_model,apple_iphone_12_pro,apple,8,iPhone 12 Pro,iPhone 12 Pro,iPhone 12 Pro,
+mobile_model,apple_iphone_12_pro_max,apple,9,iPhone 12 Pro Max,iPhone 12 Pro Max,iPhone 12 Pro Max,
+mobile_model,apple_iphone_13,apple,10,iPhone 13,iPhone 13,iPhone 13,
+mobile_model,apple_iphone_13_pro,apple,11,iPhone 13 Pro,iPhone 13 Pro,iPhone 13 Pro,
+mobile_model,apple_iphone_13_pro_max,apple,12,iPhone 13 Pro Max,iPhone 13 Pro Max,iPhone 13 Pro Max,
+mobile_model,apple_iphone_14,apple,13,iPhone 14,iPhone 14,iPhone 14,
+mobile_model,apple_iphone_14_plus,apple,14,iPhone 14 Plus,iPhone 14 Plus,iPhone 14 Plus,
+mobile_model,apple_iphone_14_pro,apple,15,iPhone 14 Pro,iPhone 14 Pro,iPhone 14 Pro,
+mobile_model,apple_iphone_14_pro_max,apple,16,iPhone 14 Pro Max,iPhone 14 Pro Max,iPhone 14 Pro Max,
+mobile_model,apple_iphone_15,apple,17,iPhone 15,iPhone 15,iPhone 15,
+mobile_model,apple_iphone_15_plus,apple,18,iPhone 15 Plus,iPhone 15 Plus,iPhone 15 Plus,
+mobile_model,apple_iphone_15_pro,apple,19,iPhone 15 Pro,iPhone 15 Pro,iPhone 15 Pro,
+mobile_model,apple_iphone_15_pro_max,apple,20,iPhone 15 Pro Max,iPhone 15 Pro Max,iPhone 15 Pro Max,
+mobile_model,apple_iphone_16,apple,21,iPhone 16,iPhone 16,iPhone 16,
+mobile_model,apple_iphone_16_plus,apple,22,iPhone 16 Plus,iPhone 16 Plus,iPhone 16 Plus,
+mobile_model,apple_iphone_16_pro,apple,23,iPhone 16 Pro,iPhone 16 Pro,iPhone 16 Pro,
+mobile_model,apple_iphone_16_pro_max,apple,24,iPhone 16 Pro Max,iPhone 16 Pro Max,iPhone 16 Pro Max,
+mobile_model,apple_iphone_16e,apple,25,iPhone 16e,iPhone 16e,iPhone 16e,
+mobile_model,apple_iphone_17,apple,26,iPhone 17,iPhone 17,iPhone 17,
+mobile_model,apple_iphone_air,apple,27,iPhone Air,iPhone Air,iPhone Air,
+mobile_model,apple_iphone_17_pro,apple,28,iPhone 17 Pro,iPhone 17 Pro,iPhone 17 Pro,
+mobile_model,apple_iphone_17_pro_max,apple,29,iPhone 17 Pro Max,iPhone 17 Pro Max,iPhone 17 Pro Max,
+mobile_model,apple_ipad,apple,30,iPad,iPad,iPad,
+mobile_model,apple_ipad_air,apple,31,iPad Air,iPad Air,iPad Air,
+mobile_model,apple_ipad_mini,apple,32,iPad mini,iPad mini,iPad mini,
+mobile_model,apple_ipad_pro,apple,33,iPad Pro,iPad Pro,iPad Pro,
+mobile_model,apple_apple_watch,apple,34,Apple Watch,Apple Watch,Apple Watch,
+mobile_model,apple_other,apple,35,Other model,වෙනත් මාදිලියක්,பிற மாடல்,Y
+mobile_model,samsung_galaxy_a05,samsung,36,Galaxy A05,Galaxy A05,Galaxy A05,
+mobile_model,samsung_galaxy_a06,samsung,37,Galaxy A06,Galaxy A06,Galaxy A06,
+mobile_model,samsung_galaxy_a15,samsung,38,Galaxy A15,Galaxy A15,Galaxy A15,
+mobile_model,samsung_galaxy_a16,samsung,39,Galaxy A16,Galaxy A16,Galaxy A16,
+mobile_model,samsung_galaxy_a25,samsung,40,Galaxy A25,Galaxy A25,Galaxy A25,
+mobile_model,samsung_galaxy_a26,samsung,41,Galaxy A26,Galaxy A26,Galaxy A26,
+mobile_model,samsung_galaxy_a35,samsung,42,Galaxy A35,Galaxy A35,Galaxy A35,
+mobile_model,samsung_galaxy_a36,samsung,43,Galaxy A36,Galaxy A36,Galaxy A36,
+mobile_model,samsung_galaxy_a55,samsung,44,Galaxy A55,Galaxy A55,Galaxy A55,
+mobile_model,samsung_galaxy_a56,samsung,45,Galaxy A56,Galaxy A56,Galaxy A56,
+mobile_model,samsung_galaxy_s23,samsung,46,Galaxy S23,Galaxy S23,Galaxy S23,
+mobile_model,samsung_galaxy_s23_fe,samsung,47,Galaxy S23 FE,Galaxy S23 FE,Galaxy S23 FE,
+mobile_model,samsung_galaxy_s23_ultra,samsung,48,Galaxy S23 Ultra,Galaxy S23 Ultra,Galaxy S23 Ultra,
+mobile_model,samsung_galaxy_s24,samsung,49,Galaxy S24,Galaxy S24,Galaxy S24,
+mobile_model,samsung_galaxy_s24_fe,samsung,50,Galaxy S24 FE,Galaxy S24 FE,Galaxy S24 FE,
+mobile_model,samsung_galaxy_s24_ultra,samsung,51,Galaxy S24 Ultra,Galaxy S24 Ultra,Galaxy S24 Ultra,
+mobile_model,samsung_galaxy_s25,samsung,52,Galaxy S25,Galaxy S25,Galaxy S25,
+mobile_model,samsung_galaxy_s25_edge,samsung,53,Galaxy S25 Edge,Galaxy S25 Edge,Galaxy S25 Edge,
+mobile_model,samsung_galaxy_s25_ultra,samsung,54,Galaxy S25 Ultra,Galaxy S25 Ultra,Galaxy S25 Ultra,
+mobile_model,samsung_galaxy_z_flip,samsung,55,Galaxy Z Flip,Galaxy Z Flip,Galaxy Z Flip,
+mobile_model,samsung_galaxy_z_fold,samsung,56,Galaxy Z Fold,Galaxy Z Fold,Galaxy Z Fold,
+mobile_model,samsung_galaxy_tab_a,samsung,57,Galaxy Tab A,Galaxy Tab A,Galaxy Tab A,
+mobile_model,samsung_galaxy_tab_s,samsung,58,Galaxy Tab S,Galaxy Tab S,Galaxy Tab S,
+mobile_model,samsung_galaxy_watch,samsung,59,Galaxy Watch,Galaxy Watch,Galaxy Watch,
+mobile_model,samsung_other,samsung,60,Other model,වෙනත් මාදිලියක්,பிற மாடல்,Y
+mobile_model,xiaomi_redmi_13c,xiaomi,61,Redmi 13C,Redmi 13C,Redmi 13C,
+mobile_model,xiaomi_redmi_14c,xiaomi,62,Redmi 14C,Redmi 14C,Redmi 14C,
+mobile_model,xiaomi_redmi_a3,xiaomi,63,Redmi A3,Redmi A3,Redmi A3,
+mobile_model,xiaomi_redmi_note_12,xiaomi,64,Redmi Note 12,Redmi Note 12,Redmi Note 12,
+mobile_model,xiaomi_redmi_note_13,xiaomi,65,Redmi Note 13,Redmi Note 13,Redmi Note 13,
+mobile_model,xiaomi_redmi_note_14,xiaomi,66,Redmi Note 14,Redmi Note 14,Redmi Note 14,
+mobile_model,xiaomi_poco_x6,xiaomi,67,POCO X6,POCO X6,POCO X6,
+mobile_model,xiaomi_xiaomi_14,xiaomi,68,Xiaomi 14,Xiaomi 14,Xiaomi 14,
+mobile_model,xiaomi_xiaomi_15,xiaomi,69,Xiaomi 15,Xiaomi 15,Xiaomi 15,
+mobile_model,xiaomi_redmi_pad,xiaomi,70,Redmi Pad,Redmi Pad,Redmi Pad,
+mobile_model,xiaomi_other,xiaomi,71,Other model,වෙනත් මාදිලියක්,பிற மாடல்,Y
+mobile_model,huawei_nova_9,huawei,72,Nova 9,Nova 9,Nova 9,
+mobile_model,huawei_nova_10,huawei,73,Nova 10,Nova 10,Nova 10,
+mobile_model,huawei_nova_11,huawei,74,Nova 11,Nova 11,Nova 11,
+mobile_model,huawei_nova_12,huawei,75,Nova 12,Nova 12,Nova 12,
+mobile_model,huawei_p30_lite,huawei,76,P30 Lite,P30 Lite,P30 Lite,
+mobile_model,huawei_y9_prime,huawei,77,Y9 Prime,Y9 Prime,Y9 Prime,
+mobile_model,huawei_matepad,huawei,78,MatePad,MatePad,MatePad,
+mobile_model,huawei_other,huawei,79,Other model,වෙනත් මාදිලියක්,பிற மாடல்,Y
+mobile_model,oppo_a18,oppo,80,A18,A18,A18,
+mobile_model,oppo_a38,oppo,81,A38,A38,A38,
+mobile_model,oppo_a58,oppo,82,A58,A58,A58,
+mobile_model,oppo_a78,oppo,83,A78,A78,A78,
+mobile_model,oppo_reno_10,oppo,84,Reno 10,Reno 10,Reno 10,
+mobile_model,oppo_reno_11,oppo,85,Reno 11,Reno 11,Reno 11,
+mobile_model,oppo_reno_12,oppo,86,Reno 12,Reno 12,Reno 12,
+mobile_model,oppo_other,oppo,87,Other model,වෙනත් මාදිලියක්,பிற மாடல்,Y
+mobile_model,vivo_v29,vivo,88,V29,V29,V29,
+mobile_model,vivo_v30,vivo,89,V30,V30,V30,
+mobile_model,vivo_y17s,vivo,90,Y17s,Y17s,Y17s,
+mobile_model,vivo_y27,vivo,91,Y27,Y27,Y27,
+mobile_model,vivo_y36,vivo,92,Y36,Y36,Y36,
+mobile_model,vivo_other,vivo,93,Other model,වෙනත් මාදිලියක්,பிற மாடல்,Y
+mobile_model,realme_c53,realme,94,C53,C53,C53,
+mobile_model,realme_c55,realme,95,C55,C55,C55,
+mobile_model,realme_11,realme,96,11,11,11,
+mobile_model,realme_12,realme,97,12,12,12,
+mobile_model,realme_other,realme,98,Other model,වෙනත් මාදිලියක්,பிற மாடல்,Y
+mobile_model,honor_90,honor,99,90,90,90,
+mobile_model,honor_x8a,honor,100,X8a,X8a,X8a,
+mobile_model,honor_x9b,honor,101,X9b,X9b,X9b,
+mobile_model,honor_other,honor,102,Other model,වෙනත් මාදිලියක්,பிற மாடல்,Y
+mobile_model,google_pixel_7,google,103,Pixel 7,Pixel 7,Pixel 7,
+mobile_model,google_pixel_7a,google,104,Pixel 7a,Pixel 7a,Pixel 7a,
+mobile_model,google_pixel_8,google,105,Pixel 8,Pixel 8,Pixel 8,
+mobile_model,google_pixel_8a,google,106,Pixel 8a,Pixel 8a,Pixel 8a,
+mobile_model,google_pixel_8_pro,google,107,Pixel 8 Pro,Pixel 8 Pro,Pixel 8 Pro,
+mobile_model,google_pixel_9,google,108,Pixel 9,Pixel 9,Pixel 9,
+mobile_model,google_pixel_9_pro,google,109,Pixel 9 Pro,Pixel 9 Pro,Pixel 9 Pro,
+mobile_model,google_other,google,110,Other model,වෙනත් මාදිලියක්,பிற மாடல்,Y
+mobile_model,oneplus_nord_ce_3,oneplus,111,Nord CE 3,Nord CE 3,Nord CE 3,
+mobile_model,oneplus_nord_ce_4,oneplus,112,Nord CE 4,Nord CE 4,Nord CE 4,
+mobile_model,oneplus_12,oneplus,113,12,12,12,
+mobile_model,oneplus_other,oneplus,114,Other model,වෙනත් මාදිලියක්,பிற மாடல்,Y
+mobile_model,nokia_c32,nokia,115,C32,C32,C32,
+mobile_model,nokia_g21,nokia,116,G21,G21,G21,
+mobile_model,nokia_other,nokia,117,Other model,වෙනත් මාදිලියක්,பிற மாடல்,Y
+mobile_model,infinix_hot_30,infinix,118,Hot 30,Hot 30,Hot 30,
+mobile_model,infinix_hot_40,infinix,119,Hot 40,Hot 40,Hot 40,
+mobile_model,infinix_smart_8,infinix,120,Smart 8,Smart 8,Smart 8,
+mobile_model,infinix_other,infinix,121,Other model,වෙනත් මාදිලියක්,பிற மாடல்,Y
+mobile_model,tecno_camon_20,tecno,122,Camon 20,Camon 20,Camon 20,
+mobile_model,tecno_spark_10,tecno,123,Spark 10,Spark 10,Spark 10,
+mobile_model,tecno_spark_20,tecno,124,Spark 20,Spark 20,Spark 20,
+mobile_model,tecno_other,tecno,125,Other model,වෙනත් මාදිලියක්,பிற மாடல்,Y
+computer_brand,hp,,1,HP,HP,HP,
+computer_brand,dell,,2,Dell,Dell,Dell,
+computer_brand,lenovo,,3,Lenovo,Lenovo,Lenovo,
+computer_brand,asus,,4,Asus,Asus,Asus,
+computer_brand,acer,,5,Acer,Acer,Acer,
+computer_brand,apple,,6,Apple,Apple,Apple,
+computer_brand,msi,,7,MSI,MSI,MSI,
+computer_brand,microsoft,,8,Microsoft,Microsoft,Microsoft,
+computer_brand,samsung,,9,Samsung,Samsung,Samsung,
+computer_brand,huawei,,10,Huawei,Huawei,Huawei,
+computer_brand,toshiba,,11,Toshiba,Toshiba,Toshiba,
+computer_brand,other,,12,Other,වෙනත්,பிற,Y
+tv_brand,samsung,,1,Samsung,Samsung,Samsung,
+tv_brand,lg,,2,LG,LG,LG,
+tv_brand,sony,,3,Sony,Sony,Sony,
+tv_brand,singer,,4,Singer,Singer,Singer,
+tv_brand,abans,,5,Abans,Abans,Abans,
+tv_brand,tcl,,6,TCL,TCL,TCL,
+tv_brand,hisense,,7,Hisense,Hisense,Hisense,
+tv_brand,panasonic,,8,Panasonic,Panasonic,Panasonic,
+tv_brand,sharp,,9,Sharp,Sharp,Sharp,
+tv_brand,xiaomi,,10,Xiaomi,Xiaomi,Xiaomi,
+tv_brand,philips,,11,Philips,Philips,Philips,
+tv_brand,other,,12,Other,වෙනත්,பிற,Y
+appliance_brand,singer,,1,Singer,Singer,Singer,
+appliance_brand,abans,,2,Abans,Abans,Abans,
+appliance_brand,lg,,3,LG,LG,LG,
+appliance_brand,samsung,,4,Samsung,Samsung,Samsung,
+appliance_brand,panasonic,,5,Panasonic,Panasonic,Panasonic,
+appliance_brand,sharp,,6,Sharp,Sharp,Sharp,
+appliance_brand,hitachi,,7,Hitachi,Hitachi,Hitachi,
+appliance_brand,toshiba,,8,Toshiba,Toshiba,Toshiba,
+appliance_brand,whirlpool,,9,Whirlpool,Whirlpool,Whirlpool,
+appliance_brand,haier,,10,Haier,Haier,Haier,
+appliance_brand,midea,,11,Midea,Midea,Midea,
+appliance_brand,philips,,12,Philips,Philips,Philips,
+appliance_brand,other,,13,Other,වෙනත්,பிற,Y
+ac_brand,samsung,,1,Samsung,Samsung,Samsung,
+ac_brand,lg,,2,LG,LG,LG,
+ac_brand,panasonic,,3,Panasonic,Panasonic,Panasonic,
+ac_brand,daikin,,4,Daikin,Daikin,Daikin,
+ac_brand,mitsubishi,,5,Mitsubishi Electric,Mitsubishi Electric,Mitsubishi Electric,
+ac_brand,midea,,6,Midea,Midea,Midea,
+ac_brand,gree,,7,Gree,Gree,Gree,
+ac_brand,haier,,8,Haier,Haier,Haier,
+ac_brand,hitachi,,9,Hitachi,Hitachi,Hitachi,
+ac_brand,singer,,10,Singer,Singer,Singer,
+ac_brand,abans,,11,Abans,Abans,Abans,
+ac_brand,carrier,,12,Carrier,Carrier,Carrier,
+ac_brand,other,,13,Other,වෙනත්,பிற,Y

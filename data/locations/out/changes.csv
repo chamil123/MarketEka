@@ -1,0 +1,70 @@
+source_id,district,name,action,detail
+579,,Veyangoda,text fixed,name_ta: 'வேயங்கொடை' -> 'வேயங்கொடை'
+1016,,Warakapola,text fixed,name_ta: 'வரகாபொல' -> 'வரகாபொல'
+1420,,Thihagoda,text fixed,name_ta: 'திஹகொட' -> 'திஹகொட'
+1850,,Gem & Jewelry,text fixed,name_ta: 'ரத்தினம் &amp; நகைகள்' -> 'ரத்தினம் & நகைகள்'
+518,Gampaha,Katunayake Air Force Camp,excluded,"postal delivery point (building, street or institution), not a place"
+1847,Colombo,Colombo Secretariant,excluded,"postal delivery point (building, street or institution), not a place"
+1848,Colombo,Melle Street,excluded,"postal delivery point (building, street or institution), not a place"
+1849,Colombo,Rifel Street,excluded,"postal delivery point (building, street or institution), not a place"
+1850,Colombo,Gem & Jewelry,excluded,"postal delivery point (building, street or institution), not a place"
+1851,Colombo,Torington Square,excluded,"postal delivery point (building, street or institution), not a place"
+1852,Colombo,National Museum of Colombo,excluded,"postal delivery point (building, street or institution), not a place"
+1853,Colombo,Colombo Labour Sec,excluded,"postal delivery point (building, street or institution), not a place"
+1855,Colombo,Anderson Plats,excluded,"postal delivery point (building, street or institution), not a place"
+1856,Colombo,Keppetipola Mawatha,excluded,"postal delivery point (building, street or institution), not a place"
+1859,Colombo,University of Colombo,excluded,"postal delivery point (building, street or institution), not a place"
+1860,Colombo,Colombo General Hospital,excluded,"postal delivery point (building, street or institution), not a place"
+1861,Colombo,Gothami Road,excluded,"postal delivery point (building, street or institution), not a place"
+1863,Colombo,Baseline Road,excluded,"postal delivery point (building, street or institution), not a place"
+1869,Colombo,Wolfendal Street,excluded,"postal delivery point (building, street or institution), not a place"
+1870,Colombo,Pettah Bus Stand,excluded,"postal delivery point (building, street or institution), not a place"
+1871,Colombo,Colombo Kachcheri,excluded,"postal delivery point (building, street or institution), not a place"
+1872,Colombo,Armour Street,excluded,"postal delivery point (building, street or institution), not a place"
+1874,Colombo,Miraniya Street,excluded,"postal delivery point (building, street or institution), not a place"
+1875,Colombo,Wasala Road,excluded,"postal delivery point (building, street or institution), not a place"
+1876,Colombo,Nagalagam Street,excluded,"postal delivery point (building, street or institution), not a place"
+1877,Colombo,Aluth Mawatha Road,excluded,"postal delivery point (building, street or institution), not a place"
+1886,Colombo,Parliament of Sri Lanka,excluded,"postal delivery point (building, street or institution), not a place"
+1896,Colombo,Panagoda Army Camp,excluded,"postal delivery point (building, street or institution), not a place"
+1915,Colombo,Vidyodaya University,excluded,"postal delivery point (building, street or institution), not a place"
+1898,Colombo,Homagama Town,merged,same place as Homagama (id 346); kept as an alias
+1953,Anuradhapura,Kebithigollewa,merged,duplicate of id 88 within 5 km; other spellings kept for review
+1977,Badulla,Idalgashinna,merged,duplicate of id 221 within 5 km; other spellings kept for review
+1894,Colombo,Malabe,merged,duplicate of id 357 within 5 km; other spellings kept for review
+1951,Gampaha,Wattala,merged,duplicate of id 585 within 5 km; other spellings kept for review
+1976,Hambantota,Gangulandeniya,merged,duplicate of id 601 within 5 km; other spellings kept for review
+1974,Matale,Madipola,merged,duplicate of id 1330 within 5 km; other spellings kept for review
+1975,Matara,Karatota,merged,duplicate of id 1391 within 5 km; other spellings kept for review
+1837,Colombo,Colombo 1,coordinates corrected,"(6.87587, 79.8606739) -> (6.9344, 79.8428): Dataset point (6.876, 79.861) is in Wellawatte, about 6.5 km south of Fort."
+162,Anuradhapura,Udunuwara Colony,coordinates removed,"(7.2319726, 80.5660657) is 120 km from Anuradhapura's centre"
+187,Badulla,Beramada,coordinates removed,"(6.9212506, 79.8477852) is 133 km from Badulla's centre"
+300,Batticaloa,Kathiraveli,coordinates removed,"(8.222881, 81.4038577) is 64 km from Batticaloa's centre"
+381,Galle,Alawatugoda,moved district,Galle -> Kandy: postcode 20140 and coordinates (142 km from Galle's centre) both point to Kandy
+330,Galle,Ambalangoda,coordinates removed,"(6.7750847, 79.9654324) is 72 km from Galle's centre"
+417,Galle,Kottegoda,coordinates removed,"(6.9615244, 80.9361023) is 116 km from Galle's centre"
+420,Galle,Mahawela Sinhapura,coordinates removed,"(6.6819241, 80.4058741) is 58 km from Galle's centre"
+460,Galle,Welikanda,moved district,Galle -> Polonnaruwa: postcode 51070 and coordinates (225 km from Galle's centre) both point to Polonnaruwa
+500,Gampaha,Hapugastenna,coordinates removed,"(6.740544, 80.1888173) is 47 km from Gampaha's centre"
+506,Gampaha,Hunupola,moved district,Gampaha -> Kurunegala: postcode 60582 and coordinates (69 km from Gampaha's centre) both point to Kurunegala
+516,Gampaha,Katudeniya,moved district,Gampaha -> Matale: postcode 21016 and coordinates (78 km from Gampaha's centre) both point to Matale
+549,Gampaha,Nikadalupotha,moved district,Gampaha -> Kurunegala: postcode 60580 and coordinates (71 km from Gampaha's centre) both point to Kurunegala
+680,Kalutara,Gurulubadda,coordinates removed,"(6.0482692, 80.1960396) is 61 km from Kalutara's centre"
+701,Kalutara,Labbala,coordinates removed,"(7.3396077, 80.0784613) is 84 km from Kalutara's centre"
+733,Kalutara,Pitagaldeniya,coordinates removed,"(7.1926678, 80.3001581) is 72 km from Kalutara's centre"
+772,Kandy,Divulankadawala,moved district,Kandy -> Polonnaruwa: postcode 51428 and coordinates (98 km from Kandy's centre) both point to Polonnaruwa
+824,Kandy,Madawalalanda,moved district,Kandy -> Ampara: postcode 32016 and coordinates (116 km from Kandy's centre) both point to Ampara
+829,Kandy,Mahanagapura,coordinates removed,"(6.3252079, 81.2105713) is 124 km from Kandy's centre"
+858,Kandy,Pallekotuwa,coordinates removed,"(6.0250143, 80.2180408) is 147 km from Kandy's centre"
+871,Kandy,Rambukpitiya,coordinates removed,"(8.5661111, 80.2263889) is 149 km from Kandy's centre"
+953,Kegalle,Hingurana,moved district,Kegalle -> Ampara: postcode 32010 and coordinates (147 km from Kegalle's centre) both point to Ampara
+997,Kegalle,Rilpola,moved district,Kegalle -> Badulla: postcode 90026 and coordinates (83 km from Kegalle's centre) both point to Badulla
+1000,Kegalle,Samanalawewa,coordinates removed,"(6.675005, 80.7865558) is 74 km from Kegalle's centre"
+1222,Kurunegala,Rakwana,moved district,Kurunegala -> Ratnapura: postcode 70300 and coordinates (119 km from Kurunegala's centre) both point to Ratnapura
+1415,Matara,Radawela,coordinates removed,"(7.672758, 80.709373) is 174 km from Matara's centre"
+1456,Monaragala,Kudawewa,coordinates removed,"(8.5622222, 80.6938889) is 197 km from Monaragala's centre"
+1707,Ratnapura,Gurubewilagama,coordinates removed,"(7.873054, 80.771797) is 139 km from Ratnapura's centre"
+1831,Trincomalee,Thuraineelavanai,coordinates removed,"(7.4473064, 81.7992057) is 140 km from Trincomalee's centre"
+1832,Trincomalee,Tiriyayi,coordinates removed,"(6.9406468, 79.8613286) is 234 km from Trincomalee's centre"
+1881,Colombo,Sri Perakumpura,coordinates removed,"(8.1528551, 80.1456496) is 145 km from Colombo's centre"
+1943,Colombo,Meepe Junction,coordinates removed,"(6.7674949, 80.8471749) is 103 km from Colombo's centre"

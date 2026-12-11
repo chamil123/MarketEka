@@ -1,0 +1,38 @@
+# The front door on the server: the Cloudflare tunnel sends every request here (http://caddy:80),
+# and Caddy hands it to the right container by host name. TLS ends at Cloudflare; the tunnel itself
+# is encrypted, so plain HTTP inside the server's private network is enough.
+{
+	auto_https off
+	admin off
+	servers {
+		# Keep the visitor's address that Cloudflare put in X-Forwarded-For: requests reach Caddy
+		# only from the tunnel, on the private network. Laravel trusts the same network
+		# (TRUSTED_PROXIES in compose.yaml).
+		trusted_proxies static private_ranges
+	}
+}
+
+# The bare domain goes to www.
+http://{$DOMAIN} {
+	redir https://www.{$DOMAIN}{uri} permanent
+}
+
+# The public website.
+http://www.{$DOMAIN} {
+	reverse_proxy web:3000
+}
+
+# The API and the back office (/staff).
+http://api.{$DOMAIN} {
+	reverse_proxy api:8080
+}
+
+# Live chat (Reverb WebSockets).
+http://ws.{$DOMAIN} {
+	reverse_proxy reverb:8080
+}
+
+# Any other name: nothing here.
+:80 {
+	respond "Not found" 404
+}

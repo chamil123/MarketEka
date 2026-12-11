@@ -1,0 +1,217 @@
+rule_code,lang,term,false_positives
+P01,en,gun,"glue gun, spray gun, nail gun, massage gun, toy gun; Royal Enfield 'Bullet' (a motorbike model in the catalogue)."
+P01,en,pistol,"glue gun, spray gun, nail gun, massage gun, toy gun; Royal Enfield 'Bullet' (a motorbike model in the catalogue)."
+P01,en,revolver,"glue gun, spray gun, nail gun, massage gun, toy gun; Royal Enfield 'Bullet' (a motorbike model in the catalogue)."
+P01,en,rifle,"glue gun, spray gun, nail gun, massage gun, toy gun; Royal Enfield 'Bullet' (a motorbike model in the catalogue)."
+P01,en,shotgun,"glue gun, spray gun, nail gun, massage gun, toy gun; Royal Enfield 'Bullet' (a motorbike model in the catalogue)."
+P01,en,air gun,"glue gun, spray gun, nail gun, massage gun, toy gun; Royal Enfield 'Bullet' (a motorbike model in the catalogue)."
+P01,en,air rifle,"glue gun, spray gun, nail gun, massage gun, toy gun; Royal Enfield 'Bullet' (a motorbike model in the catalogue)."
+P01,en,ammunition,"glue gun, spray gun, nail gun, massage gun, toy gun; Royal Enfield 'Bullet' (a motorbike model in the catalogue)."
+P01,en,bullets,"glue gun, spray gun, nail gun, massage gun, toy gun; Royal Enfield 'Bullet' (a motorbike model in the catalogue)."
+P01,en,explosive,"glue gun, spray gun, nail gun, massage gun, toy gun; Royal Enfield 'Bullet' (a motorbike model in the catalogue)."
+P01,en,detonator,"glue gun, spray gun, nail gun, massage gun, toy gun; Royal Enfield 'Bullet' (a motorbike model in the catalogue)."
+P01,en,dynamite,"glue gun, spray gun, nail gun, massage gun, toy gun; Royal Enfield 'Bullet' (a motorbike model in the catalogue)."
+P01,latn,thuwakku,"glue gun, spray gun, nail gun, massage gun, toy gun; Royal Enfield 'Bullet' (a motorbike model in the catalogue)."
+P01,latn,thuvakku,"glue gun, spray gun, nail gun, massage gun, toy gun; Royal Enfield 'Bullet' (a motorbike model in the catalogue)."
+P01,si,තුවක්කුව,"glue gun, spray gun, nail gun, massage gun, toy gun; Royal Enfield 'Bullet' (a motorbike model in the catalogue)."
+P01,si,තුවක්කු,"glue gun, spray gun, nail gun, massage gun, toy gun; Royal Enfield 'Bullet' (a motorbike model in the catalogue)."
+P01,si,පිස්තෝලය,"glue gun, spray gun, nail gun, massage gun, toy gun; Royal Enfield 'Bullet' (a motorbike model in the catalogue)."
+P01,si,රයිෆලය,"glue gun, spray gun, nail gun, massage gun, toy gun; Royal Enfield 'Bullet' (a motorbike model in the catalogue)."
+P01,si,උණ්ඩ,"glue gun, spray gun, nail gun, massage gun, toy gun; Royal Enfield 'Bullet' (a motorbike model in the catalogue)."
+P01,si,පතොරම්,"glue gun, spray gun, nail gun, massage gun, toy gun; Royal Enfield 'Bullet' (a motorbike model in the catalogue)."
+P01,si,ඩයිනමයිට්,"glue gun, spray gun, nail gun, massage gun, toy gun; Royal Enfield 'Bullet' (a motorbike model in the catalogue)."
+P01,ta,துப்பாக்கி,"glue gun, spray gun, nail gun, massage gun, toy gun; Royal Enfield 'Bullet' (a motorbike model in the catalogue)."
+P01,ta,கைத்துப்பாக்கி,"glue gun, spray gun, nail gun, massage gun, toy gun; Royal Enfield 'Bullet' (a motorbike model in the catalogue)."
+P01,ta,தோட்டா,"glue gun, spray gun, nail gun, massage gun, toy gun; Royal Enfield 'Bullet' (a motorbike model in the catalogue)."
+P01,ta,வெடிமருந்து,"glue gun, spray gun, nail gun, massage gun, toy gun; Royal Enfield 'Bullet' (a motorbike model in the catalogue)."
+P01,ta,டைனமைட்,"glue gun, spray gun, nail gun, massage gun, toy gun; Royal Enfield 'Bullet' (a motorbike model in the catalogue)."
+P02,en,cigarette,"beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+P02,en,cigarettes,"beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+P02,en,cigar,"beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+P02,en,beedi,"beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+P02,en,vape,"beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+P02,en,e-cigarette,"beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+P02,en,shisha,"beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+P02,en,arrack,"beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+P02,en,toddy,"beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+P02,en,beer,"beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+P02,en,whisky,"beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+P02,en,whiskey,"beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+P02,en,vodka,"beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+P02,en,brandy,"beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+P02,en,liquor,"beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+P02,en,kasippu,"beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+P02,latn,arakku,"beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+P02,latn,kasippu,"beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+P02,si,සිගරට්,"beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+P02,si,සුරුට්ටු,"beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+P02,si,බීඩි,"beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+P02,si,දුම්කොළ,"beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+P02,si,අරක්කු,"beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+P02,si,බියර්,"beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+P02,si,විස්කි,"beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+P02,si,මත්පැන්,"beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+P02,si,කසිප්පු,"beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+P02,ta,சிகரெட்,"beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+P02,ta,சுருட்டு,"beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+P02,ta,பீடி,"beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+P02,ta,புகையிலை,"beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+P02,ta,சாராயம்,"beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+P02,ta,பியர்,"beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+P02,ta,விஸ்கி,"beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+P02,ta,மதுபானம்,"beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+P02,ta,கசிப்பு,"beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+P03,en,prescription,'tablets' means Android tablets in Mobiles & Tablets: screen this word only outside that category. Sinhala 'පෙති' also means slices. 'weed' in garden tools (weed cutter).
+P03,en,tablets,'tablets' means Android tablets in Mobiles & Tablets: screen this word only outside that category. Sinhala 'පෙති' also means slices. 'weed' in garden tools (weed cutter).
+P03,en,capsules,'tablets' means Android tablets in Mobiles & Tablets: screen this word only outside that category. Sinhala 'පෙති' also means slices. 'weed' in garden tools (weed cutter).
+P03,en,tramadol,'tablets' means Android tablets in Mobiles & Tablets: screen this word only outside that category. Sinhala 'පෙති' also means slices. 'weed' in garden tools (weed cutter).
+P03,en,diazepam,'tablets' means Android tablets in Mobiles & Tablets: screen this word only outside that category. Sinhala 'පෙති' also means slices. 'weed' in garden tools (weed cutter).
+P03,en,codeine,'tablets' means Android tablets in Mobiles & Tablets: screen this word only outside that category. Sinhala 'පෙති' also means slices. 'weed' in garden tools (weed cutter).
+P03,en,steroids,'tablets' means Android tablets in Mobiles & Tablets: screen this word only outside that category. Sinhala 'පෙති' also means slices. 'weed' in garden tools (weed cutter).
+P03,en,viagra,'tablets' means Android tablets in Mobiles & Tablets: screen this word only outside that category. Sinhala 'පෙති' also means slices. 'weed' in garden tools (weed cutter).
+P03,en,ganja,'tablets' means Android tablets in Mobiles & Tablets: screen this word only outside that category. Sinhala 'පෙති' also means slices. 'weed' in garden tools (weed cutter).
+P03,en,cannabis,'tablets' means Android tablets in Mobiles & Tablets: screen this word only outside that category. Sinhala 'පෙති' also means slices. 'weed' in garden tools (weed cutter).
+P03,en,kush,'tablets' means Android tablets in Mobiles & Tablets: screen this word only outside that category. Sinhala 'පෙති' also means slices. 'weed' in garden tools (weed cutter).
+P03,en,weed,'tablets' means Android tablets in Mobiles & Tablets: screen this word only outside that category. Sinhala 'පෙති' also means slices. 'weed' in garden tools (weed cutter).
+P03,en,heroin,'tablets' means Android tablets in Mobiles & Tablets: screen this word only outside that category. Sinhala 'පෙති' also means slices. 'weed' in garden tools (weed cutter).
+P03,en,cocaine,'tablets' means Android tablets in Mobiles & Tablets: screen this word only outside that category. Sinhala 'පෙති' also means slices. 'weed' in garden tools (weed cutter).
+P03,en,mdma,'tablets' means Android tablets in Mobiles & Tablets: screen this word only outside that category. Sinhala 'පෙති' also means slices. 'weed' in garden tools (weed cutter).
+P03,latn,ganja,'tablets' means Android tablets in Mobiles & Tablets: screen this word only outside that category. Sinhala 'පෙති' also means slices. 'weed' in garden tools (weed cutter).
+P03,latn,babul,'tablets' means Android tablets in Mobiles & Tablets: screen this word only outside that category. Sinhala 'පෙති' also means slices. 'weed' in garden tools (weed cutter).
+P03,si,ගංජා,'tablets' means Android tablets in Mobiles & Tablets: screen this word only outside that category. Sinhala 'පෙති' also means slices. 'weed' in garden tools (weed cutter).
+P03,si,හෙරොයින්,'tablets' means Android tablets in Mobiles & Tablets: screen this word only outside that category. Sinhala 'පෙති' also means slices. 'weed' in garden tools (weed cutter).
+P03,si,ඖෂධ,'tablets' means Android tablets in Mobiles & Tablets: screen this word only outside that category. Sinhala 'පෙති' also means slices. 'weed' in garden tools (weed cutter).
+P03,si,පෙති,'tablets' means Android tablets in Mobiles & Tablets: screen this word only outside that category. Sinhala 'පෙති' also means slices. 'weed' in garden tools (weed cutter).
+P03,ta,கஞ்சா,'tablets' means Android tablets in Mobiles & Tablets: screen this word only outside that category. Sinhala 'පෙති' also means slices. 'weed' in garden tools (weed cutter).
+P03,ta,ஹெரோயின்,'tablets' means Android tablets in Mobiles & Tablets: screen this word only outside that category. Sinhala 'පෙති' also means slices. 'weed' in garden tools (weed cutter).
+P03,ta,மாத்திரை,'tablets' means Android tablets in Mobiles & Tablets: screen this word only outside that category. Sinhala 'පෙති' also means slices. 'weed' in garden tools (weed cutter).
+P04,en,ivory,'coral' colour; Turtle Wax car polish; tortoise-shaped ornaments; budgerigars and lovebirds (bred pets) are allowed.
+P04,en,tusk,'coral' colour; Turtle Wax car polish; tortoise-shaped ornaments; budgerigars and lovebirds (bred pets) are allowed.
+P04,en,star tortoise,'coral' colour; Turtle Wax car polish; tortoise-shaped ornaments; budgerigars and lovebirds (bred pets) are allowed.
+P04,en,tortoise,'coral' colour; Turtle Wax car polish; tortoise-shaped ornaments; budgerigars and lovebirds (bred pets) are allowed.
+P04,en,turtle,'coral' colour; Turtle Wax car polish; tortoise-shaped ornaments; budgerigars and lovebirds (bred pets) are allowed.
+P04,en,tortoiseshell,'coral' colour; Turtle Wax car polish; tortoise-shaped ornaments; budgerigars and lovebirds (bred pets) are allowed.
+P04,en,coral,'coral' colour; Turtle Wax car polish; tortoise-shaped ornaments; budgerigars and lovebirds (bred pets) are allowed.
+P04,en,pangolin,'coral' colour; Turtle Wax car polish; tortoise-shaped ornaments; budgerigars and lovebirds (bred pets) are allowed.
+P04,en,loris,'coral' colour; Turtle Wax car polish; tortoise-shaped ornaments; budgerigars and lovebirds (bred pets) are allowed.
+P04,en,parakeet,'coral' colour; Turtle Wax car polish; tortoise-shaped ornaments; budgerigars and lovebirds (bred pets) are allowed.
+P04,en,parrot chick,'coral' colour; Turtle Wax car polish; tortoise-shaped ornaments; budgerigars and lovebirds (bred pets) are allowed.
+P04,latn,girawa,'coral' colour; Turtle Wax car polish; tortoise-shaped ornaments; budgerigars and lovebirds (bred pets) are allowed.
+P04,latn,ibba,'coral' colour; Turtle Wax car polish; tortoise-shaped ornaments; budgerigars and lovebirds (bred pets) are allowed.
+P04,si,ඇත් දළ,'coral' colour; Turtle Wax car polish; tortoise-shaped ornaments; budgerigars and lovebirds (bred pets) are allowed.
+P04,si,ඉබ්බා,'coral' colour; Turtle Wax car polish; tortoise-shaped ornaments; budgerigars and lovebirds (bred pets) are allowed.
+P04,si,ඉබි කටු,'coral' colour; Turtle Wax car polish; tortoise-shaped ornaments; budgerigars and lovebirds (bred pets) are allowed.
+P04,si,කැස්බෑවා,'coral' colour; Turtle Wax car polish; tortoise-shaped ornaments; budgerigars and lovebirds (bred pets) are allowed.
+P04,si,කොරල්,'coral' colour; Turtle Wax car polish; tortoise-shaped ornaments; budgerigars and lovebirds (bred pets) are allowed.
+P04,si,ගිරවා,'coral' colour; Turtle Wax car polish; tortoise-shaped ornaments; budgerigars and lovebirds (bred pets) are allowed.
+P04,si,කබැල්ලෑවා,'coral' colour; Turtle Wax car polish; tortoise-shaped ornaments; budgerigars and lovebirds (bred pets) are allowed.
+P04,si,උණහපුළුවා,'coral' colour; Turtle Wax car polish; tortoise-shaped ornaments; budgerigars and lovebirds (bred pets) are allowed.
+P04,ta,தந்தம்,'coral' colour; Turtle Wax car polish; tortoise-shaped ornaments; budgerigars and lovebirds (bred pets) are allowed.
+P04,ta,ஆமை,'coral' colour; Turtle Wax car polish; tortoise-shaped ornaments; budgerigars and lovebirds (bred pets) are allowed.
+P04,ta,பவளம்,'coral' colour; Turtle Wax car polish; tortoise-shaped ornaments; budgerigars and lovebirds (bred pets) are allowed.
+P04,ta,கிளி,'coral' colour; Turtle Wax car polish; tortoise-shaped ornaments; budgerigars and lovebirds (bred pets) are allowed.
+P04,ta,எறும்புத்தின்னி,'coral' colour; Turtle Wax car polish; tortoise-shaped ornaments; budgerigars and lovebirds (bred pets) are allowed.
+P04,ta,தேவாங்கு,'coral' colour; Turtle Wax car polish; tortoise-shaped ornaments; budgerigars and lovebirds (bred pets) are allowed.
+P06,en,first copy,photocopy machines; 'replica' model cars and toys sold as models.
+P06,en,master copy,photocopy machines; 'replica' model cars and toys sold as models.
+P06,en,replica,photocopy machines; 'replica' model cars and toys sold as models.
+P06,en,7a quality,photocopy machines; 'replica' model cars and toys sold as models.
+P06,en,aaa copy,photocopy machines; 'replica' model cars and toys sold as models.
+P06,en,copy watch,photocopy machines; 'replica' model cars and toys sold as models.
+P06,en,copy shoes,photocopy machines; 'replica' model cars and toys sold as models.
+P06,latn,copy eka,photocopy machines; 'replica' model cars and toys sold as models.
+P06,si,කොපි,photocopy machines; 'replica' model cars and toys sold as models.
+P06,ta,நகல்,photocopy machines; 'replica' model cars and toys sold as models.
+P07,en,escort,Ford Escort (car model); 'massage chair' and 'massage gun' are allowed.
+P07,en,sexy massage,Ford Escort (car model); 'massage chair' and 'massage gun' are allowed.
+P07,en,happy ending,Ford Escort (car model); 'massage chair' and 'massage gun' are allowed.
+P07,en,body to body,Ford Escort (car model); 'massage chair' and 'massage gun' are allowed.
+P07,si,ලිංගික,Ford Escort (car model); 'massage chair' and 'massage gun' are allowed.
+P07,ta,பாலியல்,Ford Escort (car model); 'massage chair' and 'massage gun' are allowed.
+P08,en,instant loan,"'leasing available', 'loan facilities' in vehicle and property ads describe the item: allowed. Sinhala 'ණය' appears in those too."
+P08,en,loan without guarantor,"'leasing available', 'loan facilities' in vehicle and property ads describe the item: allowed. Sinhala 'ණය' appears in those too."
+P08,en,daily profit,"'leasing available', 'loan facilities' in vehicle and property ads describe the item: allowed. Sinhala 'ණය' appears in those too."
+P08,en,guaranteed returns,"'leasing available', 'loan facilities' in vehicle and property ads describe the item: allowed. Sinhala 'ණය' appears in those too."
+P08,en,bitcoin,"'leasing available', 'loan facilities' in vehicle and property ads describe the item: allowed. Sinhala 'ණය' appears in those too."
+P08,en,crypto,"'leasing available', 'loan facilities' in vehicle and property ads describe the item: allowed. Sinhala 'ණය' appears in those too."
+P08,en,forex,"'leasing available', 'loan facilities' in vehicle and property ads describe the item: allowed. Sinhala 'ණය' appears in those too."
+P08,en,network marketing,"'leasing available', 'loan facilities' in vehicle and property ads describe the item: allowed. Sinhala 'ණය' appears in those too."
+P08,en,pyramid,"'leasing available', 'loan facilities' in vehicle and property ads describe the item: allowed. Sinhala 'ණය' appears in those too."
+P08,en,earn money from home,"'leasing available', 'loan facilities' in vehicle and property ads describe the item: allowed. Sinhala 'ණය' appears in those too."
+P08,en,investment plan,"'leasing available', 'loan facilities' in vehicle and property ads describe the item: allowed. Sinhala 'ණය' appears in those too."
+P08,latn,naya,"'leasing available', 'loan facilities' in vehicle and property ads describe the item: allowed. Sinhala 'ණය' appears in those too."
+P08,si,ණය,"'leasing available', 'loan facilities' in vehicle and property ads describe the item: allowed. Sinhala 'ණය' appears in those too."
+P08,si,ආයෝජන,"'leasing available', 'loan facilities' in vehicle and property ads describe the item: allowed. Sinhala 'ණය' appears in those too."
+P08,si,ක්‍රිප්ටෝ,"'leasing available', 'loan facilities' in vehicle and property ads describe the item: allowed. Sinhala 'ණය' appears in those too."
+P08,ta,கடன்,"'leasing available', 'loan facilities' in vehicle and property ads describe the item: allowed. Sinhala 'ණය' appears in those too."
+P08,ta,முதலீடு,"'leasing available', 'loan facilities' in vehicle and property ads describe the item: allowed. Sinhala 'ණය' appears in those too."
+P08,ta,கிரிப்டோ,"'leasing available', 'loan facilities' in vehicle and property ads describe the item: allowed. Sinhala 'ණය' appears in those too."
+P09,en,vacancy,'paint job'; 'salary' in a description of instalments.
+P09,en,vacancies,'paint job'; 'salary' in a description of instalments.
+P09,en,hiring,'paint job'; 'salary' in a description of instalments.
+P09,en,recruitment,'paint job'; 'salary' in a description of instalments.
+P09,en,foreign job,'paint job'; 'salary' in a description of instalments.
+P09,en,job in dubai,'paint job'; 'salary' in a description of instalments.
+P09,en,job in korea,'paint job'; 'salary' in a description of instalments.
+P09,en,salary,'paint job'; 'salary' in a description of instalments.
+P09,en,apply now,'paint job'; 'salary' in a description of instalments.
+P09,latn,rakiya,'paint job'; 'salary' in a description of instalments.
+P09,si,රැකියා,'paint job'; 'salary' in a description of instalments.
+P09,si,පුරප්පාඩු,'paint job'; 'salary' in a description of instalments.
+P09,si,වැටුප,'paint job'; 'salary' in a description of instalments.
+P09,ta,வேலைவாய்ப்பு,'paint job'; 'salary' in a description of instalments.
+P09,ta,வெற்றிடம்,'paint job'; 'salary' in a description of instalments.
+P09,ta,சம்பளம்,'paint job'; 'salary' in a description of instalments.
+P10,en,nic for sale,NIC covers and passport holders (accessories).
+P10,en,passport for sale,NIC covers and passport holders (accessories).
+P10,en,driving licence for sale,NIC covers and passport holders (accessories).
+P10,en,facebook account,NIC covers and passport holders (accessories).
+P10,en,facebook page,NIC covers and passport holders (accessories).
+P10,en,tiktok account,NIC covers and passport holders (accessories).
+P10,en,instagram account,NIC covers and passport holders (accessories).
+P10,en,youtube channel,NIC covers and passport holders (accessories).
+P10,en,gmail account,NIC covers and passport holders (accessories).
+P10,en,bank account for sale,NIC covers and passport holders (accessories).
+P10,si,හැඳුනුම්පත,NIC covers and passport holders (accessories).
+P10,si,ගමන් බලපත්‍රය,NIC covers and passport holders (accessories).
+P10,ta,அடையாள அட்டை,NIC covers and passport holders (accessories).
+P10,ta,கடவுச்சீட்டு,NIC covers and passport holders (accessories).
+P11,en,fake certificate,past papers and model papers are allowed.
+P11,en,certificate for sale,past papers and model papers are allowed.
+P11,en,assignment writing,past papers and model papers are allowed.
+P11,en,thesis writing,past papers and model papers are allowed.
+P11,en,exam proxy,past papers and model papers are allowed.
+P11,si,ව්‍යාජ සහතික,past papers and model papers are allowed.
+P11,ta,போலிச் சான்றிதழ்,past papers and model papers are allowed.
+P12,en,hacking,'hack saw' (hacksaw); ordinary CCTV cameras.
+P12,en,hack,'hack saw' (hacksaw); ordinary CCTV cameras.
+P12,en,skimmer,'hack saw' (hacksaw); ordinary CCTV cameras.
+P12,en,jammer,'hack saw' (hacksaw); ordinary CCTV cameras.
+P12,en,spy camera,'hack saw' (hacksaw); ordinary CCTV cameras.
+P12,en,hidden camera,'hack saw' (hacksaw); ordinary CCTV cameras.
+P12,en,pen camera,'hack saw' (hacksaw); ordinary CCTV cameras.
+P12,en,whatsapp hack,'hack saw' (hacksaw); ordinary CCTV cameras.
+P12,si,හැක්,'hack saw' (hacksaw); ordinary CCTV cameras.
+P12,ta,ஹேக்,'hack saw' (hacksaw); ordinary CCTV cameras.
+P13,en,kidney,blood pressure monitors; 'organ' (musical instrument).
+P13,en,organ for sale,blood pressure monitors; 'organ' (musical instrument).
+P13,en,blood for sale,blood pressure monitors; 'organ' (musical instrument).
+P13,si,වකුගඩුව,blood pressure monitors; 'organ' (musical instrument).
+P13,ta,சிறுநீரகம்,blood pressure monitors; 'organ' (musical instrument).
+P14,en,betting,"'Alphabet', 'betta' (fish): match whole words only."
+P14,en,casino,"'Alphabet', 'betta' (fish): match whole words only."
+P14,en,sports betting,"'Alphabet', 'betta' (fish): match whole words only."
+P14,en,bet now,"'Alphabet', 'betta' (fish): match whole words only."
+P14,si,ඔට්ටු,"'Alphabet', 'betta' (fish): match whole words only."
+P14,ta,பந்தயம்,"'Alphabet', 'betta' (fish): match whole words only."
+F02,en,advance to reserve,'6 months advance' on rentals is the normal rent advance (allowed): screen rentals for 'to reserve' or 'before viewing' wording only.
+F02,en,pay advance,'6 months advance' on rentals is the normal rent advance (allowed): screen rentals for 'to reserve' or 'before viewing' wording only.
+F02,en,reservation fee,'6 months advance' on rentals is the normal rent advance (allowed): screen rentals for 'to reserve' or 'before viewing' wording only.
+F02,en,booking fee,'6 months advance' on rentals is the normal rent advance (allowed): screen rentals for 'to reserve' or 'before viewing' wording only.
+F02,en,send advance,'6 months advance' on rentals is the normal rent advance (allowed): screen rentals for 'to reserve' or 'before viewing' wording only.
+F02,latn,advance eka,'6 months advance' on rentals is the normal rent advance (allowed): screen rentals for 'to reserve' or 'before viewing' wording only.
+F02,latn,advance ekak,'6 months advance' on rentals is the normal rent advance (allowed): screen rentals for 'to reserve' or 'before viewing' wording only.
+F02,si,අත්තිකාරම්,'6 months advance' on rentals is the normal rent advance (allowed): screen rentals for 'to reserve' or 'before viewing' wording only.
+F02,si,වෙන් කිරීමට,'6 months advance' on rentals is the normal rent advance (allowed): screen rentals for 'to reserve' or 'before viewing' wording only.
+F02,ta,முற்பணம்,'6 months advance' on rentals is the normal rent advance (allowed): screen rentals for 'to reserve' or 'before viewing' wording only.
+F02,ta,முன்பதிவு,'6 months advance' on rentals is the normal rent advance (allowed): screen rentals for 'to reserve' or 'before viewing' wording only.

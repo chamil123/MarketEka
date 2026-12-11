@@ -1,0 +1,22 @@
+# What the API image may read from the repository root (BuildKit uses this file for api.Dockerfile).
+# Everything is excluded, then only what the image needs is let back in.
+*
+!apps/api/
+!data/
+!deploy/api/
+
+# Never in an image: secrets, local state, dependencies installed on another machine.
+**/.env
+**/.env.*
+!**/.env.example
+apps/api/vendor/
+apps/api/node_modules/
+apps/api/public/build/
+apps/api/public/hot
+apps/api/storage/
+apps/api/bootstrap/cache/*.php
+apps/api/database/*.sqlite*
+apps/api/tests/
+apps/api/.phpunit*
+data/**/__pycache__/
+data/**/*.xlsx

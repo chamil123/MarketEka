@@ -1,0 +1,6 @@
+# The MySQL client tools in the API image (mysql, mysqldump: first-run.sh, backup:run, backup:drill).
+# MySQL 8.4's default sign-in method needs an encrypted connection the first time a user signs in,
+# so the tools always use TLS. The server's certificate is not checked: the database is reachable
+# only inside the private network.
+[client]
+ssl

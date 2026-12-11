@@ -1,0 +1,51 @@
+<?php
+
+declare(strict_types=1);
+
+// Refusals of the rate limits (config/limits.php): the limit's reason, then when to try again.
+return [
+    'default' => 'Too many attempts.',
+    'api' => 'Too many requests from your connection.',
+    'form_check' => 'Too many checks of this form.',
+    'search' => 'Too many searches from your connection.',
+    'search_suggest' => 'Too many suggestions asked for from your connection. Type a little slower, or press Search.',
+    'phone_reveal_guest' => 'You have seen as many phone numbers as you can without signing in. Sign in to see more.',
+    'phone_reveal' => 'You have seen as many phone numbers as you can for now.',
+    'chat_messages' => 'You have sent many messages in a short time. Wait a little, then try again.',
+    'first_messages_new' => 'New accounts can start only a few conversations at a time. Continue the ones you have started.',
+    'first_messages' => 'You have started many conversations today. Continue the ones you have started.',
+    'ad_posting' => 'New accounts can post only a few ads a day.',
+    'posting_drafts' => 'You have started many ads today. Continue one of your drafts, or try again tomorrow.',
+    'posting_autosave' => 'Your ad is being saved very often. It will be saved again in a moment; nothing you typed is lost.',
+    'photo_uploads' => 'You have added many photos in a short time. Wait a few minutes, then try again.',
+    'reports' => 'You have sent as many reports as you can for today.',
+    'favourites' => 'You have saved and removed ads many times in a short while. Please try again later.',
+    'saved_searches' => 'You have changed your saved searches many times in a short while. Please try again later.',
+    'push_devices' => 'You have turned alerts on this device on and off many times in a short while. Please try again later.',
+    'data_export' => 'You have asked for a copy of your data several times today. Please try again tomorrow.',
+    'ad_views' => 'Too many ad pages opened from your connection. Please try again later.',
+    'events' => 'Too many usage reports from your connection. Please try again later.',
+    'recently_viewed' => 'You have opened many ads in a short while. Please try again later.',
+    'notification_settings' => 'You have changed your notification settings many times in a short while. Please try again later.',
+    'profile_update' => 'You have changed your profile many times today. Try again tomorrow.',
+    'business_apply' => 'You have sent your business papers many times today. Try again tomorrow.',
+    'shop_update' => 'You have changed your shop page many times in the last hour. Try again later.',
+    'shop_contact' => 'You have opened WhatsApp chats with many shops in the last hour. Try again later.',
+    'checkout' => 'You have started many payments in the last hour. Try again later.',
+    'promo_check' => 'You have tried many promo codes in the last hour. Try again later.',
+    'invoice_pdf' => 'You have downloaded many invoices in the last hour. Try again later.',
+    'gateway_notify' => 'Too many requests. Try again later.',
+    'otp_send' => 'Too many codes have been sent to this number or address.',
+    'otp_verify' => 'Too many wrong codes for this number or address.',
+    'google_sign_in' => 'Too many tries to sign in with Google from here. Please wait an hour, or sign in with your mobile number or email.',
+    'otp_resend' => 'A new code can be sent soon.',
+    'staff_sign_in' => 'Too many sign-in attempts.',
+    'staff_code' => 'Too many wrong codes.',
+
+    'wait' => [
+        'seconds' => 'Try again in one second.|Try again in :count seconds.',
+        'minutes' => 'Try again in one minute.|Try again in :count minutes.',
+        'hours' => 'Try again in one hour.|Try again in :count hours.',
+        'days' => 'Try again in one day.|Try again in :count days.',
+    ],
+];

@@ -1,0 +1,12 @@
+# What the website image may read from the repository root (BuildKit uses this file for web.Dockerfile).
+*
+!apps/web/
+
+# Never in an image: secrets (.env.local holds local settings), local builds and dependencies.
+**/.env
+**/.env.*
+!**/.env.example
+apps/web/node_modules/
+apps/web/.next/
+apps/web/perf/
+apps/web/coverage/

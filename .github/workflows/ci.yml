@@ -1,0 +1,128 @@
+# Marketeka's checks on every push and pull request (K-1-02): the same checks CLAUDE.md asks for
+# before finishing a change, plus dependency and secret scanning.
+#
+#   data     each pack's build.py, and its out/ files must match its src/ (never edited by hand)
+#   api      pint, phpstan, pest (with Meilisearch and Valkey, so no test is skipped for lack of
+#            them), and composer audit; then the back office's TypeScript, Vitest and build
+#   web      API contract, TypeScript, Vitest, production build; npm audit
+#   secrets  gitleaks over the whole history
+#
+# Performance budgets (`npm run perf:weigh`) need a running site and API with sample ads: they
+# stay a manual step (apps/web/perf/RESULTS.md).
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  data:
+    name: Data packs
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install openpyxl==3.1.5
+      - name: Build every pack
+        run: |
+          for pack in catalogue locations policy; do
+            (cd "data/$pack" && python -X utf8 build.py)
+          done
+      - name: Built files match their sources
+        # The workbooks and the build date change on every build; anything else must not.
+        run: git diff --exit-code --ignore-cr-at-eol -I '"generated":' -- data ':(exclude)*.xlsx'
+
+  api:
+    name: API and back office
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: apps/api
+    services:
+      meilisearch:
+        image: getmeili/meilisearch:v1.58.0
+        env:
+          MEILI_MASTER_KEY: ci-master-key
+          MEILI_ENV: development
+          MEILI_NO_ANALYTICS: "true"
+        ports: ["7700:7700"]
+      valkey:
+        image: valkey/valkey:8-alpine
+        ports: ["6379:6379"]
+    env:
+      # The search engine tests and the relevance test set (K-3-05, `composer relevance`) run
+      # against this service: without the key they would be refused by it.
+      MEILISEARCH_TEST_HOST: http://127.0.0.1:7700
+      MEILISEARCH_TEST_KEY: ci-master-key
+      MEILISEARCH_HOST: http://127.0.0.1:7700
+      MEILISEARCH_KEY: ci-master-key
+      REDIS_HOST: 127.0.0.1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+          extensions: bcmath, exif, gd, intl, mbstring, pdo_sqlite, redis, sodium, sqlite3, zip
+          coverage: none
+          tools: composer:v2
+      - uses: actions/cache@v4
+        with:
+          path: ~/.composer/cache
+          key: composer-${{ hashFiles('apps/api/composer.lock') }}
+      - run: composer install --no-interaction --prefer-dist --no-progress
+      - name: Environment for the tests
+        run: cp .env.example .env && php artisan key:generate --ansi
+      - name: Pint, PHPStan, Pest (with the relevance test set)
+        run: composer check
+      - name: Dependencies with known vulnerabilities
+        run: composer audit --no-dev
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: apps/api/package-lock.json
+      - run: npm ci
+      - name: Back office (TypeScript, Vitest, build)
+        run: npm run check
+
+  web:
+    name: Website
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+      - name: API contract, TypeScript, Vitest, production build
+        # The build runs without an API: pages it cannot fetch say so and are built anyway.
+        run: npm run check
+      - name: Dependencies with known vulnerabilities
+        run: npm audit --omit=dev --audit-level=high
+
+  secrets:
+    name: Secret scan
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

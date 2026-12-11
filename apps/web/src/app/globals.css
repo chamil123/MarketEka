@@ -1,0 +1,393 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens (09 §2), light and dark. The palette is taken from a design the owner chose
+ * (9 Dec 2026, D24): warm cream and pale yellow panels, deep navy buttons and text.
+ * - Semantic colours: green for a verified fact, amber for caution, red for danger or removal.
+ *   Never colour alone: badges and banners always carry an icon and words (src/components/ui).
+ * - Amber "paid" is for paid labels only ("Top ad", "Urgent"), so paid placements stand out (BR8).
+ * - Each "-soft" colour is a background for text in its strong colour (at least 4.5:1).
+ */
+:root {
+  --bg: #ffffff;
+  --surface: #f7f3eb;
+  --fg: #121130;
+  --muted: #5e5c70;
+  --line: #ebe5d9;
+  /* A form field's edge: 3:1 against the page, as WCAG 1.4.11 asks of what shows a control (K-4-26). */
+  --field: #8a8679;
+  /* The design's deep navy buttons, with white words. */
+  --primary: #111032;
+  --primary-hover: #2b2a55;
+  --primary-soft: #fbeed0;
+  --on-primary: #ffffff;
+  --success: #166534;
+  --success-soft: #dcfce7;
+  --warning: #92400e;
+  --warning-soft: #fef3c7;
+  --danger: #b91c1c;
+  --danger-soft: #fee2e2;
+  --on-danger: #ffffff;
+  --paid: #fbbf24;
+  --on-paid: #3b1d02;
+  /* The site's foot: deep navy ink, with its own text colours. */
+  --ink: #111032;
+  --on-ink: #ecebf6;
+  --on-ink-muted: #a9a7c6;
+  /* The home page's band (D23, D24): pale yellow fading through very light cream to almost white,
+     navy words; the top bar wears its colour until the page scrolls. */
+  --hero: #fbeed0;
+  --hero-mid: #fcf5e6;
+  --hero-deep: #fffdf8;
+  --on-hero: #121130;
+  /* The pale yellow panel behind an ad's photos, and the line above the home page's title. */
+  --panel: #fbeed0;
+  --on-panel: #6e5416;
+  /* Elevation (09 §2: almost no shadow): a hairline lift for cards, a softer one for what floats. */
+  --elev-card: 0 1px 2px rgb(17 16 50 / 0.05);
+  --elev-raised: 0 2px 4px -1px rgb(17 16 50 / 0.06), 0 8px 20px -6px rgb(17 16 50 / 0.12);
+  --elev-overlay: 0 16px 40px -12px rgb(17 16 50 / 0.28);
+  /* Above what is fixed to the foot of a phone's screen: the bottom bar, an ad's contact bar. */
+  --elev-bar: 0 -4px 16px -8px rgb(17 16 50 / 0.14);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e0e1b;
+    --surface: #17172a;
+    --fg: #eeecf7;
+    --muted: #a7a5bd;
+    --line: #2a2941;
+    --field: #6e6c89;
+    --primary: #f4d58a;
+    --primary-hover: #f8e3ae;
+    --primary-soft: #2a2638;
+    --on-primary: #111032;
+    --success: #86efac;
+    --success-soft: #0f2a1a;
+    --warning: #fcd34d;
+    --warning-soft: #2d2208;
+    --danger: #fca5a5;
+    --danger-soft: #351616;
+    --on-danger: #2a0a0a;
+    --paid: #fbbf24;
+    --on-paid: #2a1600;
+    --ink: #08081a;
+    --on-ink: #eeecf7;
+    --on-ink-muted: #a7a5bd;
+    --hero: #211c2c;
+    --hero-mid: #191726;
+    --hero-deep: #0e0e1b;
+    --on-hero: #f6ead0;
+    --panel: #252031;
+    --on-panel: #f1d38e;
+    --elev-card: 0 1px 2px rgb(0 0 0 / 0.4);
+    --elev-raised: 0 2px 4px -1px rgb(0 0 0 / 0.5), 0 8px 20px -6px rgb(0 0 0 / 0.6);
+    --elev-overlay: 0 16px 40px -12px rgb(0 0 0 / 0.75);
+    --elev-bar: 0 -4px 16px -8px rgb(0 0 0 / 0.6);
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-field: var(--field);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --color-on-primary: var(--on-primary);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-on-danger: var(--on-danger);
+  --color-paid: var(--paid);
+  --color-on-paid: var(--on-paid);
+  --color-ink: var(--ink);
+  --color-on-ink: var(--on-ink);
+  --color-on-ink-muted: var(--on-ink-muted);
+  --color-hero: var(--hero);
+  --color-hero-mid: var(--hero-mid);
+  --color-hero-deep: var(--hero-deep);
+  --color-on-hero: var(--on-hero);
+  --color-panel: var(--panel);
+  --color-on-panel: var(--on-panel);
+  --shadow-card: var(--elev-card);
+  --shadow-raised: var(--elev-raised);
+  --shadow-overlay: var(--elev-overlay);
+  --shadow-bar: var(--elev-bar);
+}
+
+/* Base styles sit in Tailwind's base layer, so a utility class on an element (text-sm) always wins. */
+@layer base {
+  html {
+    font-size: 16px;
+    line-height: 1.5;
+    color-scheme: light dark;
+    /* The phone's own fonts for all text (spikes/ad-page/RESULTS.md); the one exception is English
+       headings (D22, below). Do NOT name "Noto Sans ..." here: a next/font declaration under that
+       name would be downloaded anyway. */
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Iskoola Pota", "Nirmala UI", "Latha", sans-serif;
+  }
+
+  /*
+   * Sinhala and Tamil need more size and leading (09 §2): body 17 px, line-height 1.7. A Sinhala or
+   * Tamil page scales as a whole (sizes are in rem), and Tailwind's text sizes get taller lines.
+   */
+  html:lang(si),
+  html:lang(ta) {
+    font-size: 17px;
+    line-height: 1.7;
+    --text-xs--line-height: 1.6;
+    --text-sm--line-height: 1.6;
+    --text-base--line-height: 1.7;
+    --text-lg--line-height: 1.65;
+    --text-xl--line-height: 1.55;
+    --text-2xl--line-height: 1.45;
+    --text-3xl--line-height: 1.4;
+  }
+
+  /* A seller's own text in another language than the page, tagged with lang. */
+  html:lang(en) [lang="si"],
+  html:lang(en) [lang="ta"] {
+    font-size: 1.0625em;
+    line-height: 1.7;
+  }
+  html:lang(si) [lang="en"],
+  html:lang(ta) [lang="en"] {
+    font-size: 0.94em;
+    line-height: 1.5;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Headings set a little tighter in English letters only: spacing would pull Sinhala and Tamil
+     letters apart. A tracking utility on the element still wins. */
+  html:lang(en) :is(h1, h2, h3) {
+    letter-spacing: -0.015em;
+  }
+
+  /* English page titles (and what a component marks .font-heading) in Plus Jakarta Sans ExtraBold
+     (D22, layout.tsx). On Sinhala and Tamil pages nothing changes and the font is never fetched. */
+  html:lang(en) :is(h1, .font-heading) {
+    font-family: var(--font-jakarta), system-ui, -apple-system, "Segoe UI", Roboto, "Iskoola Pota", "Nirmala UI", "Latha", sans-serif;
+    font-weight: 800;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 2px;
+  }
+  /* On the dark ink of the foot, the navy ring would not show: the focus ring takes the ink's text colour. */
+  [data-ink] :focus-visible {
+    outline-color: var(--on-ink);
+  }
+}
+
+/* Sheets and dialogs (native <dialog>): a dimmed page behind, and a short slide that shows cause and effect. */
+dialog::backdrop {
+  background: rgb(0 0 0 / 0.45);
+}
+dialog[open] {
+  animation: rise 160ms ease-out;
+}
+@keyframes rise {
+  from {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+}
+
+/* Motion under 200 ms, and none at all when the phone asks for less (09 §2). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/*
+ * Data saver (K-4-23, src/lib/pwa/saver.ts): <html data-saver="on"> is set before the page draws.
+ * What is marked data-saver-defer is not drawn, so a lazy photo inside it is never fetched; what is
+ * marked data-saver-only shows instead (a placeholder, a "Show all photos" button). A part marked
+ * data-saver-shown shows everything again, on the visitor's tap.
+ * "Shows again" is the browser's own display (revert), not the element's classes: put
+ * data-saver-defer on a plain wrapper, never on a flex or grid box, or that box loses its layout
+ * once shown (a row of small photos stood one above the other, 10 Dec 2026).
+ */
+[data-saver-only] {
+  display: none;
+}
+html[data-saver="on"] [data-saver-defer] {
+  display: none;
+}
+html[data-saver="on"] [data-saver-only] {
+  display: flex;
+}
+html[data-saver="on"] [data-saver-shown] [data-saver-defer] {
+  display: revert;
+}
+html[data-saver="on"] [data-saver-shown] [data-saver-only] {
+  display: none;
+}
+
+/* The data saver switch says its state; the offline note shows only offline (K-4-23). */
+[data-saver-state="on"],
+html[data-saver="on"] [data-saver-state="off"],
+[data-offline-only] {
+  display: none;
+}
+html[data-saver="on"] [data-saver-state="on"] {
+  display: inline;
+}
+html[data-offline] [data-offline-only] {
+  display: block;
+}
+
+/*
+ * WCAG 2.2 "Focus not obscured" (2.4.11, K-4-26): on phones and tablets the bottom bar is fixed
+ * over the page, so a control reached with the keyboard is scrolled clear of it, never left behind it.
+ */
+@media (max-width: 63.999rem) {
+  html {
+    scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+  }
+}
+/* From tablets up the top bar sticks to the top: clear it the same way. */
+@media (min-width: 48rem) {
+  html {
+    scroll-padding-top: 5rem;
+  }
+}
+/*
+ * An ad's contact bar sits over the foot of the screen below wide screens, above the bottom bar:
+ * the page's foot gets room for both, so its last links are never under them, and a focused
+ * control is scrolled clear of them.
+ */
+@media (max-width: 63.999rem) {
+  body:has([data-contact-bar]) > footer {
+    padding-bottom: calc(11rem + env(safe-area-inset-bottom));
+  }
+  html:has([data-contact-bar]) {
+    scroll-padding-bottom: calc(11rem + env(safe-area-inset-bottom));
+  }
+}
+/* A conversation's message box sticks to the bottom too (above the bottom bar): clear it as well. */
+html:has([data-sticky-composer]) {
+  scroll-padding-bottom: calc(13rem + env(safe-area-inset-bottom));
+}
+@media (min-width: 64rem) {
+  html:has([data-sticky-composer]) {
+    scroll-padding-bottom: 9rem;
+  }
+}
+
+/*
+ * The home page's band (D23, D24): edge to edge under the top bar, pale yellow fading to cream, with
+ * a few coloured dots as in the design it is taken from, then the white page. Its top is the top
+ * bar's colour, so the two read as one until the page scrolls. A band wider than the page's column
+ * (w-screen) must not make the page scroll sideways.
+ */
+html {
+  overflow-x: clip;
+}
+.hero-band {
+  background:
+    radial-gradient(45% 70% at 90% 55%, rgb(255 255 255 / 0.55), transparent 70%),
+    radial-gradient(40% 60% at 8% 85%, rgb(255 255 255 / 0.5), transparent 70%),
+    linear-gradient(180deg, var(--hero) 0%, var(--hero) 18%, var(--hero-mid) 60%, var(--hero-deep) 100%);
+}
+/* Tall soft stripes of white and very light cream, as light through blinds (never dark), faded in
+   from the top so the seam with the top bar never shows; on wide screens, the design's confetti too. */
+.hero-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(90deg, transparent 0 140px, rgb(255 255 255 / 0.5) 140px 230px, transparent 230px 300px, rgb(255 250 238 / 0.7) 300px 380px);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 35%);
+}
+@media (min-width: 64rem) {
+  .hero-band::before {
+    background:
+      radial-gradient(circle at 22% 24%, #de6a57 0 5px, transparent 6px),
+      radial-gradient(circle at 17% 55%, #78ac56 0 3.5px, transparent 4.5px),
+      radial-gradient(circle at 76% 30%, #fcd35a 0 5px, transparent 6px),
+      radial-gradient(circle at 84% 64%, #de6a57 0 4px, transparent 5px),
+      radial-gradient(circle at 81% 86%, #78ac56 0 3.5px, transparent 4.5px),
+      repeating-linear-gradient(90deg, transparent 0 140px, rgb(255 255 255 / 0.5) 140px 230px, transparent 230px 300px, rgb(255 250 238 / 0.7) 300px 380px);
+  }
+}
+@media (prefers-color-scheme: dark) {
+  .hero-band {
+    background: linear-gradient(180deg, var(--hero) 0%, var(--hero) 18%, var(--hero-mid) 60%, var(--hero-deep) 100%);
+  }
+  .hero-band::before {
+    opacity: 0.08;
+  }
+}
+/* The line above the title: spaced capitals in English only (spacing would pull Sinhala and Tamil apart). */
+html:lang(en) .hero-eyebrow {
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+@keyframes hero-float {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-10px);
+  }
+}
+.hero-float {
+  animation: hero-float 6s ease-in-out infinite alternate;
+}
+
+/*
+ * The top bar over the band (home page, until the page scrolls: data-scrolled, set by the app
+ * script) wears the band's colour, without its line or frosted glass. Its words keep their colours.
+ * Unlayered, so it wins over the bar's utility classes.
+ */
+html:has([data-hero]):not([data-scrolled]) [data-topbar] {
+  background: var(--hero);
+  border-color: transparent;
+  backdrop-filter: none;
+}
+
+/* Once scrolled, the home page's top bar is plain white with a soft shadow, not frosted glass over the band. */
+html:has([data-hero])[data-scrolled] [data-topbar] {
+  background: var(--bg);
+  box-shadow: var(--elev-raised);
+  backdrop-filter: none;
+}
+
+/*
+ * The name in Tamil (மார்க்கெட்டேகா) is nearly twice as wide as "Marketeka": on a phone it is a
+ * size smaller, so that it fits whole beside the language button and the bell on a 360 px screen
+ * (TopBar; checked by `npm run perf:fit`). It loses its end ("…") only on a narrower screen.
+ */
+@media (width < 40rem) {
+  html:lang(ta) [data-topbar-brand] {
+    font-size: 1rem;
+  }
+}
+
+/* Sinhala and Tamil titles run longer: a smaller size keeps them to two or three lines on the band. */
+html:is(:lang(si), :lang(ta)) .hero-title {
+  font-size: clamp(1.5rem, 1.1rem + 1.3vw, 2.125rem);
+  line-height: 1.35;
+}

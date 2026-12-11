@@ -1,0 +1,199 @@
+# Marketeka on one server (docs/marketplace-research/HOSTING-ORACLE-CLOUD.md, stage 0).
+#
+#   cd deploy && docker compose up -d        (deploy/scripts/deploy.sh does it, with the build)
+#
+# Settings come from deploy/.env (made by deploy/scripts/init-env.sh from .env.example). Nothing is
+# published on the server's own ports: visitors arrive only through the Cloudflare tunnel
+# (cloudflared), which reaches Caddy on the internal network. The database is Oracle's MySQL
+# HeatWave (DB_HOST); for a server without it, `--profile localdb` adds MySQL here (README.md).
+
+name: marketeka
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "5"
+
+# The API image runs five ways; these are the parts they share.
+x-api: &api
+  image: marketeka-api:latest
+  env_file: .env
+  environment: &api-environment
+    APP_ENV: production
+    APP_DEBUG: "false"
+    LOG_CHANNEL: stderr
+    LOG_LEVEL: info
+    # The internal network: the front Caddy, the tunnel and the website. "*" is never taken.
+    TRUSTED_PROXIES: 172.30.0.0/24
+    REDIS_HOST: valkey
+    CACHE_STORE: redis
+    CACHE_LIMITER: redis
+    STATS_BUFFER: redis
+    SESSION_DRIVER: database
+    QUEUE_CONNECTION: database
+    SEARCH_ENGINE: meilisearch
+    MEILISEARCH_HOST: http://meilisearch:7700
+    BROADCAST_CONNECTION: reverb
+    REVERB_HOST: reverb
+    REVERB_PORT: "8080"
+    REVERB_SCHEME: http
+    REVERB_SERVER_HOST: 0.0.0.0
+    REVERB_SERVER_PORT: "8080"
+    REVERB_PUBLIC_HOST: ws.${DOMAIN:?set DOMAIN in deploy/.env}
+    REVERB_PUBLIC_PORT: "443"
+    REVERB_PUBLIC_SCHEME: https
+    APP_URL: https://api.${DOMAIN}
+    FRONTEND_URL: https://www.${DOMAIN}
+    SANCTUM_STATEFUL_DOMAINS: www.${DOMAIN}
+    SESSION_DOMAIN: .${DOMAIN}
+    WEBSITE_HOOK_URLS: http://web:3000/hooks/cache
+    BOT_CHECK: turnstile
+  volumes:
+    # Photos (MEDIA_DISK=media), members' data copies, verification papers and the backup work folder.
+    - storage:/app/storage
+  networks: [internal]
+  restart: unless-stopped
+  logging: *logging
+  depends_on:
+    valkey:
+      condition: service_started
+    meilisearch:
+      condition: service_started
+
+services:
+  api:
+    <<: *api
+    build:
+      context: ..
+      dockerfile: deploy/api.Dockerfile
+    mem_limit: 1g
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/up"]
+      interval: 30s
+      timeout: 5s
+      start_period: 40s
+      retries: 3
+
+  queue:
+    <<: *api
+    command: ["php", "artisan", "queue:work", "--sleep=3", "--tries=3", "--max-time=3600", "--memory=200"]
+    # Two workers, given a quarter of the CPU weight of the web containers when the CPU is busy,
+    # so photo processing and PDFs never slow pages down.
+    deploy:
+      replicas: 2
+    cpu_shares: 256
+    mem_limit: 320m
+    stop_grace_period: 60s
+
+  scheduler:
+    <<: *api
+    # Exactly one scheduler, also when there are several servers (backups, retention, reminders).
+    command: ["php", "artisan", "schedule:work"]
+    cpu_shares: 256
+    mem_limit: 256m
+
+  reverb:
+    <<: *api
+    command: ["php", "artisan", "reverb:start", "--host=0.0.0.0", "--port=8080"]
+    mem_limit: 256m
+
+  web:
+    image: marketeka-web:latest
+    build:
+      context: ..
+      dockerfile: deploy/web.Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: https://api.${DOMAIN}
+        NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${TURNSTILE_SITE_KEY:-}
+        SITE_URL: https://www.${DOMAIN}
+    environment:
+      # Server-side calls go straight to the API container, never out to the internet and back.
+      API_URL: http://api:8080
+      SITE_URL: https://www.${DOMAIN}
+      WEBSITE_HOOK_SECRET: ${WEBSITE_HOOK_SECRET}
+      API_WEBSITE_KEY: ${LIMITS_WEBSITE_KEY}
+    networks: [internal]
+    restart: unless-stopped
+    logging: *logging
+    mem_limit: 768m
+    depends_on:
+      api:
+        condition: service_healthy
+
+  caddy:
+    image: caddy:2
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    networks: [internal]
+    restart: unless-stopped
+    logging: *logging
+    mem_limit: 128m
+    depends_on: [web, api, reverb]
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    command: ["tunnel", "--no-autoupdate", "run"]
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:?set TUNNEL_TOKEN in deploy/.env}
+    networks: [internal]
+    restart: unless-stopped
+    logging: *logging
+    mem_limit: 128m
+    depends_on: [caddy]
+
+  meilisearch:
+    image: getmeili/meilisearch:v1.58.0
+    environment:
+      MEILI_MASTER_KEY: ${MEILISEARCH_KEY:?set MEILISEARCH_KEY in deploy/.env}
+      MEILI_ENV: production
+      MEILI_NO_ANALYTICS: "true"
+      # Two cores serve everything: indexing gets one thread and a bounded amount of memory.
+      MEILI_MAX_INDEXING_THREADS: "1"
+      MEILI_MAX_INDEXING_MEMORY: 1Gb
+    volumes:
+      - meilisearch:/meili_data
+    networks: [internal]
+    restart: unless-stopped
+    logging: *logging
+    mem_limit: 2g
+
+  valkey:
+    image: valkey/valkey:8-alpine
+    # Cache, rate limits and ad-figure buffers only: nothing here must survive a restart, so no
+    # saving to disk, and the oldest keys go first when it is full.
+    command: ["valkey-server", "--save", "", "--appendonly", "no", "--maxmemory", "384mb", "--maxmemory-policy", "allkeys-lru"]
+    networks: [internal]
+    restart: unless-stopped
+    logging: *logging
+    mem_limit: 512m
+
+  # Only with `--profile localdb`, when the region offers no Always Free MySQL HeatWave.
+  # Then DB_HOST=mysql in deploy/.env.
+  mysql:
+    image: mysql:8.4
+    profiles: [localdb]
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-}
+    command: ["--innodb-buffer-pool-size=2G", "--default-time-zone=+00:00"]
+    volumes:
+      - mysql:/var/lib/mysql
+    networks: [internal]
+    restart: unless-stopped
+    logging: *logging
+    mem_limit: 3g
+
+networks:
+  internal:
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
+
+volumes:
+  storage:
+  meilisearch:
+  caddy-data:
+  mysql:

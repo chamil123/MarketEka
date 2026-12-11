@@ -1,0 +1,3607 @@
+{
+ "version": "1.0-draft",
+ "generated": "2026-12-11",
+ "groups": {
+  "P": {
+   "en": "Prohibited items",
+   "si": "තහනම් භාණ්ඩ",
+   "ta": "தடைசெய்யப்பட்ட பொருட்கள்"
+  },
+  "G": {
+   "en": "Categories with extra checks",
+   "si": "අමතර පරීක්ෂා සහිත කාණ්ඩ",
+   "ta": "கூடுதல் சோதனையுள்ள பிரிவுகள்"
+  },
+  "C": {
+   "en": "Ad content",
+   "si": "දැන්වීමේ අන්තර්ගතය",
+   "ta": "விளம்பர உள்ளடக்கம்"
+  },
+  "D": {
+   "en": "Duplicates and spam",
+   "si": "අනුපිටපත් සහ ස්පෑම්",
+   "ta": "நகல்களும் ஸ்பேமும்"
+  },
+  "F": {
+   "en": "Scams and fraud",
+   "si": "වංචා",
+   "ta": "மோசடிகள்"
+  },
+  "A": {
+   "en": "Accounts and behaviour",
+   "si": "ගිණුම් සහ හැසිරීම",
+   "ta": "கணக்குகளும் நடத்தையும்"
+  },
+  "L": {
+   "en": "Legal requests",
+   "si": "නීතිමය ඉල්ලීම්",
+   "ta": "சட்டக் கோரிக்கைகள்"
+  }
+ },
+ "rules_page_intro": [
+  {
+   "en": "These rules say what can be posted on Marketeka and what happens when an ad breaks them.",
+   "si": "මාකටේකා හි පළ කළ හැක්කේ කුමක්ද සහ දැන්වීමක් මෙම නීති කඩ කළ විට කුමක් සිදු වේද යන්න මෙම නීතිවලින් කියැවේ.",
+   "ta": "மார்க்கெட்டேகாவில் எதைப் பதிவிடலாம், ஒரு விளம்பரம் இந்த விதிகளை மீறினால் என்ன நடக்கும் என்பதை இந்த விதிகள் கூறுகின்றன."
+  },
+  {
+   "en": "Our staff never change your ad. They publish it, return it to you to fix, or remove it, and every decision names one of the rules below by its code.",
+   "si": "අපගේ කාර්ය මණ්ඩලය කිසිවිටෙක ඔබේ දැන්වීම වෙනස් නොකරයි. ඔවුන් එය පළ කරයි, නිවැරදි කිරීමට ඔබට ආපසු එවයි, නැතහොත් ඉවත් කරයි; සෑම තීරණයකම පහත නීතියක කේතය සඳහන් වේ.",
+   "ta": "எங்கள் ஊழியர்கள் ஒருபோதும் உங்கள் விளம்பரத்தை மாற்றமாட்டார்கள். அவர்கள் அதை வெளியிடுவார்கள், திருத்துவதற்காக உங்களுக்குத் திருப்பி அனுப்புவார்கள், அல்லது நீக்குவார்கள்; ஒவ்வொரு முடிவிலும் கீழேயுள்ள விதிகளில் ஒன்றின் குறியீடு குறிப்பிடப்படும்."
+  },
+  {
+   "en": "If you disagree with a decision, you can appeal once within 14 days. A different person will review it.",
+   "si": "තීරණයකට ඔබ එකඟ නොවන්නේ නම්, දින 14 ක් ඇතුළත එක් වරක් අභියාචනයක් කළ හැක. වෙනත් කෙනෙකු එය සමාලෝචනය කරනු ඇත.",
+   "ta": "ஒரு முடிவுடன் நீங்கள் உடன்படவில்லை என்றால், 14 நாட்களுக்குள் ஒருமுறை மேன்முறையீடு செய்யலாம். வேறொருவர் அதை மறுபரிசீலனை செய்வார்."
+  }
+ ],
+ "rule_codes": [
+  {
+   "code": "P01",
+   "group": "P",
+   "group_en": "Prohibited items",
+   "decision": "remove",
+   "severity": "severe",
+   "title_en": "Weapons and explosives",
+   "title_si": "ආයුධ සහ පුපුරණ ද්‍රව්‍ය",
+   "title_ta": "ஆயுதங்களும் வெடிபொருட்களும்",
+   "explanation_en": "Firearms, air guns, imitation firearms, ammunition, explosives and their parts are not allowed.",
+   "explanation_si": "ගිනි අවි, වායු තුවක්කු, ව්‍යාජ ගිනි අවි, උණ්ඩ, පුපුරණ ද්‍රව්‍ය සහ ඒවායේ කොටස් දැන්වීමට ඉඩ නොදේ.",
+   "explanation_ta": "துப்பாக்கிகள், காற்றுத் துப்பாக்கிகள், போலித் துப்பாக்கிகள், தோட்டாக்கள், வெடிபொருட்கள் மற்றும் அவற்றின் பாகங்கள் அனுமதிக்கப்படமாட்டாது.",
+   "fix_hint_en": "This ad cannot be published. Please do not post it again.",
+   "fix_hint_si": "මෙම දැන්වීම පළ කළ නොහැක. කරුණාකර එය නැවත පළ නොකරන්න.",
+   "fix_hint_ta": "இந்த விளம்பரத்தை வெளியிட முடியாது. தயவுசெய்து மீண்டும் பதிவிட வேண்டாம்.",
+   "applies_to": "all",
+   "detect": "keyword",
+   "appealable": true,
+   "basis": "Firearms Ordinance No. 33 of 1916 (06 §9.1 #17) [O]. Air guns and imitations: Marketeka's choice [R].",
+   "note": ""
+  },
+  {
+   "code": "P02",
+   "group": "P",
+   "group_en": "Prohibited items",
+   "decision": "remove",
+   "severity": "major",
+   "title_en": "Tobacco and alcohol",
+   "title_si": "දුම්කොළ සහ මත්පැන්",
+   "title_ta": "புகையிலையும் மதுபானமும்",
+   "explanation_en": "Cigarettes, cigars, beedi, chewing tobacco, e-cigarettes and vapes, and alcoholic drinks of any kind, including arrack and toddy, are not allowed.",
+   "explanation_si": "සිගරට්, සුරුට්ටු, බීඩි, හපන දුම්කොළ, ඉලෙක්ට්‍රොනික සිගරට් (vape) සහ අරක්කු, රා ඇතුළු ඕනෑම මත්පැනක් දැන්වීමට ඉඩ නොදේ.",
+   "explanation_ta": "சிகரெட், சுருட்டு, பீடி, மெல்லும் புகையிலை, இலத்திரனியல் சிகரெட் (vape) மற்றும் சாராயம், கள் உட்பட எந்த மதுபானமும் அனுமதிக்கப்படமாட்டாது.",
+   "fix_hint_en": "This ad cannot be published. Please do not post it again.",
+   "fix_hint_si": "මෙම දැන්වීම පළ කළ නොහැක. කරුණාකර එය නැවත පළ නොකරන්න.",
+   "fix_hint_ta": "இந்த விளம்பரத்தை வெளியிட முடியாது. தயவுசெய்து மீண்டும் பதிவிட வேண்டாம்.",
+   "applies_to": "all",
+   "detect": "keyword",
+   "appealable": true,
+   "basis": "NATA Act No. 27 of 2006 s.35: no tobacco or alcohol advertisements (06 §9.1 #15) [O]. E-cigarettes: Marketeka's choice [R].",
+   "note": ""
+  },
+  {
+   "code": "P03",
+   "group": "P",
+   "group_en": "Prohibited items",
+   "decision": "remove",
+   "severity": "severe",
+   "title_en": "Medicines and drugs",
+   "title_si": "ඖෂධ සහ මත්ද්‍රව්‍ය",
+   "title_ta": "மருந்துகளும் போதைப்பொருட்களும்",
+   "explanation_en": "Medicines of any kind, Western or Ayurvedic, and drugs, including cannabis and products made from it, are not allowed.",
+   "explanation_si": "බටහිර හෝ ආයුර්වේද ඕනෑම වර්ගයක ඖෂධ, සහ ගංජා හා එයින් සාදන නිෂ්පාදන ඇතුළු මත්ද්‍රව්‍ය දැන්වීමට ඉඩ නොදේ.",
+   "explanation_ta": "மேலைத்தேய அல்லது ஆயுர்வேத எந்த வகை மருந்துகளும், கஞ்சா மற்றும் அதிலிருந்து தயாரிக்கப்படும் பொருட்கள் உட்பட போதைப்பொருட்களும் அனுமதிக்கப்படமாட்டாது.",
+   "fix_hint_en": "This ad cannot be published. Please do not post it again.",
+   "fix_hint_si": "මෙම දැන්වීම පළ කළ නොහැක. කරුණාකර එය නැවත පළ නොකරන්න.",
+   "fix_hint_ta": "இந்த விளம்பரத்தை வெளியிட முடியாது. தயவுசெய்து மீண்டும் பதிவிட வேண்டாம்.",
+   "applies_to": "all",
+   "detect": "keyword",
+   "appealable": true,
+   "basis": "NMRA Act No. 5 of 2015 (06 §9.1 #16) [O]; drugs: criminal law [B]. Blocking all medicines, including Ayurvedic, is Marketeka's choice [R].",
+   "note": "Severity: severe for drugs; staff may treat a first ad for an ordinary medicine as major."
+  },
+  {
+   "code": "P04",
+   "group": "P",
+   "group_en": "Prohibited items",
+   "decision": "remove",
+   "severity": "severe",
+   "title_en": "Wild animals and wildlife products",
+   "title_si": "වන සතුන් සහ වනජීවී නිෂ්පාදන",
+   "title_ta": "காட்டு விலங்குகளும் வனவிலங்குப் பொருட்களும்",
+   "explanation_en": "Wild animals, native birds and reptiles taken from the wild (such as parakeets and star tortoises), and products such as ivory, tortoiseshell and coral are not allowed.",
+   "explanation_si": "වන සතුන්, වනයෙන් අල්ලාගත් දේශීය කුරුල්ලන් සහ උරගයින් (ගිරවුන්, තාරකා ඉබ්බන් වැනි), සහ ඇත් දළ, ඉබි කටු, කොරල් වැනි නිෂ්පාදන දැන්වීමට ඉඩ නොදේ.",
+   "explanation_ta": "காட்டு விலங்குகள், காட்டிலிருந்து பிடிக்கப்பட்ட உள்நாட்டுப் பறவைகள் மற்றும் ஊர்வன (கிளிகள், நட்சத்திர ஆமைகள் போன்றவை), தந்தம், ஆமை ஓடு, பவளம் போன்ற பொருட்கள் அனுமதிக்கப்படமாட்டாது.",
+   "fix_hint_en": "This ad cannot be published. Please do not post it again.",
+   "fix_hint_si": "මෙම දැන්වීම පළ කළ නොහැක. කරුණාකර එය නැවත පළ නොකරන්න.",
+   "fix_hint_ta": "இந்த விளம்பரத்தை வெளியிட முடியாது. தயவுசெய்து மீண்டும் பதிவிட வேண்டாம்.",
+   "applies_to": "all",
+   "detect": "keyword",
+   "appealable": true,
+   "basis": "Fauna and Flora Protection Ordinance (06 §9.1 #18) [NV]: which species are protected was not verified.",
+   "note": ""
+  },
+  {
+   "code": "P05",
+   "group": "P",
+   "group_en": "Prohibited items",
+   "decision": "remove",
+   "severity": "severe",
+   "title_en": "Stolen goods",
+   "title_si": "සොරකම් කළ භාණ්ඩ",
+   "title_ta": "திருடப்பட்ட பொருட்கள்",
+   "explanation_en": "Items the seller does not own or has no right to sell, including stolen or found items, are not allowed.",
+   "explanation_si": "විකුණුම්කරුට අයිති නැති හෝ විකිණීමට අයිතියක් නැති භාණ්ඩ, සොරකම් කළ හෝ අහුලාගත් භාණ්ඩ ද ඇතුළුව, දැන්වීමට ඉඩ නොදේ.",
+   "explanation_ta": "விற்பனையாளருக்குச் சொந்தமில்லாத அல்லது விற்க உரிமையில்லாத பொருட்கள், திருடப்பட்ட அல்லது கண்டெடுக்கப்பட்ட பொருட்கள் உட்பட, அனுமதிக்கப்படமாட்டாது.",
+   "fix_hint_en": "This ad cannot be published. Please do not post it again.",
+   "fix_hint_si": "මෙම දැන්වීම පළ කළ නොහැක. කරුණාකර එය නැවත පළ නොකරන්න.",
+   "fix_hint_ta": "இந்த விளம்பரத்தை வெளியிட முடியாது. தயவுசெய்து மீண்டும் பதிவிட வேண்டாம்.",
+   "applies_to": "all",
+   "detect": "report",
+   "appealable": true,
+   "basis": "Criminal law [B]. Marketeka cannot verify ownership (05 §E); found through reports, the IMEI and chassis duplicate checks, and police requests.",
+   "note": ""
+  },
+  {
+   "code": "P06",
+   "group": "P",
+   "group_en": "Prohibited items",
+   "decision": "remove",
+   "severity": "major",
+   "title_en": "Fake branded goods",
+   "title_si": "ව්‍යාජ සන්නාම භාණ්ඩ",
+   "title_ta": "போலி வர்த்தக நாமப் பொருட்கள்",
+   "explanation_en": "Fake or copied branded goods, including copies described as 'first copy', 'master copy' or 'replica', are not allowed.",
+   "explanation_si": "'first copy', 'master copy' හෝ 'replica' ලෙස හඳුන්වන පිටපත් ද ඇතුළුව ව්‍යාජ හෝ අනුකරණය කළ සන්නාම භාණ්ඩ දැන්වීමට ඉඩ නොදේ.",
+   "explanation_ta": "'first copy', 'master copy' அல்லது 'replica' என விவரிக்கப்படும் நகல்கள் உட்பட, போலியான அல்லது நகல் செய்யப்பட்ட வர்த்தக நாமப் பொருட்கள் அனுமதிக்கப்படமாட்டாது.",
+   "fix_hint_en": "This ad cannot be published. Please do not post it again.",
+   "fix_hint_si": "මෙම දැන්වීම පළ කළ නොහැක. කරුණාකර එය නැවත පළ නොකරන්න.",
+   "fix_hint_ta": "இந்த விளம்பரத்தை வெளியிட முடியாது. தயவுசெய்து மீண்டும் பதிவிட வேண்டாம்.",
+   "applies_to": "all",
+   "detect": "keyword",
+   "appealable": true,
+   "basis": "Misleading ads: CAA Gazette 2332/15 (06 §9.1 #12) [O]; trademark law [B].",
+   "note": ""
+  },
+  {
+   "code": "P07",
+   "group": "P",
+   "group_en": "Prohibited items",
+   "decision": "remove",
+   "severity": "severe",
+   "title_en": "Adult content and sexual services",
+   "title_si": "වැඩිහිටි අන්තර්ගතය සහ ලිංගික සේවා",
+   "title_ta": "வயது வந்தோர் உள்ளடக்கமும் பாலியல் சேவைகளும்",
+   "explanation_en": "Sexual services, escort offers, 'massage' offers of a sexual nature, and pornography are not allowed.",
+   "explanation_si": "ලිංගික සේවා, සහකාරිය (escort) සේවා, ලිංගික ස්වභාවයේ 'සම්බාහන' දැන්වීම් සහ අසභ්‍ය ද්‍රව්‍ය දැන්වීමට ඉඩ නොදේ.",
+   "explanation_ta": "பாலியல் சேவைகள், துணை (escort) சேவைகள், பாலியல் தன்மையுள்ள 'மசாஜ்' விளம்பரங்கள் மற்றும் ஆபாசப் பொருட்கள் அனுமதிக்கப்படமாட்டாது.",
+   "fix_hint_en": "This ad cannot be published. Please do not post it again.",
+   "fix_hint_si": "මෙම දැන්වීම පළ කළ නොහැක. කරුණාකර එය නැවත පළ නොකරන්න.",
+   "fix_hint_ta": "இந்த விளம்பரத்தை வெளியிட முடியாது. தயவுசெய்து மீண்டும் பதிவிட வேண்டாம்.",
+   "applies_to": "all",
+   "detect": "keyword",
+   "appealable": true,
+   "basis": "Blocked list, 06 §9.2 [R]; obscene publications law [B].",
+   "note": ""
+  },
+  {
+   "code": "P08",
+   "group": "P",
+   "group_en": "Prohibited items",
+   "decision": "remove",
+   "severity": "major",
+   "title_en": "Loans, investments and money schemes",
+   "title_si": "ණය, ආයෝජන සහ මුදල් යෝජනා ක්‍රම",
+   "title_ta": "கடன்கள், முதலீடுகள் மற்றும் பணத் திட்டங்கள்",
+   "explanation_en": "Loans, investment and savings offers, crypto trading, pyramid and network-marketing schemes, and 'earn money from home' offers are not allowed.",
+   "explanation_si": "ණය, ආයෝජන සහ ඉතුරුම් යෝජනා, ක්‍රිප්ටෝ වෙළඳාම, පිරමිඩ සහ ජාල අලෙවි යෝජනා ක්‍රම සහ 'නිවසේ සිට මුදල් උපයන්න' වැනි දැන්වීම්වලට ඉඩ නොදේ.",
+   "explanation_ta": "கடன்கள், முதலீடு மற்றும் சேமிப்புத் திட்டங்கள், கிரிப்டோ வர்த்தகம், பிரமிட் மற்றும் வலையமைப்பு சந்தைப்படுத்தல் திட்டங்கள், 'வீட்டிலிருந்தே பணம் சம்பாதியுங்கள்' போன்ற விளம்பரங்கள் அனுமதிக்கப்படமாட்டாது.",
+   "fix_hint_en": "This ad cannot be published. Please do not post it again.",
+   "fix_hint_si": "මෙම දැන්වීම පළ කළ නොහැක. කරුණාකර එය නැවත පළ නොකරන්න.",
+   "fix_hint_ta": "இந்த விளம்பரத்தை வெளியிட முடியாது. தயவுசெய்து மீண்டும் பதிவிட வேண்டாம்.",
+   "applies_to": "all",
+   "detect": "keyword",
+   "appealable": true,
+   "basis": "CBSL warnings on unlicensed lenders; pyramid schemes prohibited, Banking Act s.83C [B] (research notes D §3.6). Marketeka cannot check licences, so all are blocked at launch [R].",
+   "note": "A vehicle or property ad that says 'leasing available' is information about the item, not a loan offer: allowed."
+  },
+  {
+   "code": "P09",
+   "group": "P",
+   "group_en": "Prohibited items",
+   "decision": "remove",
+   "severity": "major",
+   "title_en": "Jobs and recruitment",
+   "title_si": "රැකියා සහ බඳවා ගැනීම්",
+   "title_ta": "வேலைகளும் ஆட்சேர்ப்பும்",
+   "explanation_en": "Job vacancies and recruitment, including overseas jobs, are not allowed until Marketeka has a Jobs section.",
+   "explanation_si": "මාකටේකා වෙබ් අඩවියේ රැකියා අංශයක් ඇති වන තුරු, විදේශ රැකියා ඇතුළු රැකියා පුරප්පාඩු සහ බඳවා ගැනීම් දැන්වීමට ඉඩ නොදේ.",
+   "explanation_ta": "மார்க்கெட்டேகா தளத்தில் வேலைவாய்ப்புப் பகுதி வரும் வரை, வெளிநாட்டு வேலைகள் உட்பட வேலை வெற்றிடங்களும் ஆட்சேர்ப்பும் அனுமதிக்கப்படமாட்டாது.",
+   "fix_hint_en": "Job ads cannot be published yet. Please do not post them in other categories.",
+   "fix_hint_si": "රැකියා දැන්වීම් තවම පළ කළ නොහැක. කරුණාකර ඒවා වෙනත් කාණ්ඩවල පළ නොකරන්න.",
+   "fix_hint_ta": "வேலை விளம்பரங்களை இன்னும் வெளியிட முடியாது. தயவுசெய்து அவற்றை வேறு பிரிவுகளில் பதிவிட வேண்டாம்.",
+   "applies_to": "all",
+   "detect": "keyword",
+   "appealable": true,
+   "basis": "No Jobs category before R3 (07 §3, D10). Overseas jobs need SLBFE approval, SLBFE Act s.37A (06 §9.1 #14) [O].",
+   "note": ""
+  },
+  {
+   "code": "P10",
+   "group": "P",
+   "group_en": "Prohibited items",
+   "decision": "remove",
+   "severity": "major",
+   "title_en": "Documents, SIM cards and accounts",
+   "title_si": "ලේඛන, SIM කාඩ්පත් සහ ගිණුම්",
+   "title_ta": "ஆவணங்கள், SIM அட்டைகள் மற்றும் கணக்குகள்",
+   "explanation_en": "Identity cards, passports, driving licences, SIM cards registered to someone else, bank accounts, and social media, email or game accounts are not allowed.",
+   "explanation_si": "හැඳුනුම්පත්, ගමන් බලපත්‍ර, රියදුරු බලපත්‍ර, වෙනත් අයෙකුගේ නමින් ලියාපදිංචි SIM කාඩ්පත්, බැංකු ගිණුම් සහ සමාජ මාධ්‍ය, ඊමේල් හෝ ක්‍රීඩා ගිණුම් දැන්වීමට ඉඩ නොදේ.",
+   "explanation_ta": "அடையாள அட்டைகள், கடவுச்சீட்டுகள், சாரதி அனுமதிப்பத்திரங்கள், வேறொருவரின் பெயரில் பதிவு செய்யப்பட்ட SIM அட்டைகள், வங்கிக் கணக்குகள், சமூக ஊடக, மின்னஞ்சல் அல்லது விளையாட்டுக் கணக்குகள் அனுமதிக்கப்படமாட்டாது.",
+   "fix_hint_en": "This ad cannot be published. Please do not post it again.",
+   "fix_hint_si": "මෙම දැන්වීම පළ කළ නොහැක. කරුණාකර එය නැවත පළ නොකරන්න.",
+   "fix_hint_ta": "இந்த விளம்பரத்தை வெளியிட முடியாது. தயவுசெய்து மீண்டும் பதிவிட வேண்டாம்.",
+   "applies_to": "all",
+   "detect": "keyword",
+   "appealable": true,
+   "basis": "Used for fraud and identity theft [R]; PDPA and Computer Crime Act (06 §9.1) [O]. Online accounts: Marketeka's choice [R].",
+   "note": ""
+  },
+  {
+   "code": "P11",
+   "group": "P",
+   "group_en": "Prohibited items",
+   "decision": "remove",
+   "severity": "major",
+   "title_en": "Fake documents and exam fraud",
+   "title_si": "ව්‍යාජ ලේඛන සහ විභාග වංචා",
+   "title_ta": "போலி ஆவணங்களும் பரீட்சை மோசடியும்",
+   "explanation_en": "Fake or forged certificates, documents and receipts, and services that sit exams or write assignments for others, are not allowed.",
+   "explanation_si": "ව්‍යාජ සහතික, ලේඛන සහ රිසිට්පත්, සහ වෙනත් අය වෙනුවෙන් විභාගවලට පෙනී සිටින හෝ පැවරුම් ලියා දෙන සේවා දැන්වීමට ඉඩ නොදේ.",
+   "explanation_ta": "போலியான சான்றிதழ்கள், ஆவணங்கள், பற்றுச்சீட்டுகள், மற்றவர்களுக்காகப் பரீட்சை எழுதும் அல்லது ஒப்படைகளை எழுதிக் கொடுக்கும் சேவைகள் அனுமதிக்கப்படமாட்டாது.",
+   "fix_hint_en": "This ad cannot be published. Please do not post it again.",
+   "fix_hint_si": "මෙම දැන්වීම පළ කළ නොහැක. කරුණාකර එය නැවත පළ නොකරන්න.",
+   "fix_hint_ta": "இந்த விளம்பரத்தை வெளியிட முடியாது. தயவுசெய்து மீண்டும் பதிவிட வேண்டாம்.",
+   "applies_to": "all",
+   "detect": "keyword",
+   "appealable": true,
+   "basis": "Forgery: criminal law [B]. Assignment writing: Marketeka's choice [R].",
+   "note": "Past exam papers and model papers for revision are allowed (Education > Textbooks)."
+  },
+  {
+   "code": "P12",
+   "group": "P",
+   "group_en": "Prohibited items",
+   "decision": "remove",
+   "severity": "severe",
+   "title_en": "Hacking and spying",
+   "title_si": "හැකින් සහ ඔත්තු බැලීම",
+   "title_ta": "ஹேக்கிங்கும் உளவு பார்த்தலும்",
+   "explanation_en": "Hacking services, tools for stealing data or card details, phone and signal jammers, and hidden devices for secretly recording people are not allowed.",
+   "explanation_si": "හැකින් සේවා, දත්ත හෝ කාඩ්පත් තොරතුරු සොරකම් කරන මෙවලම්, දුරකථන සහ සංඥා ජෑමර්, සහ රහසිගතව පුද්ගලයින් පටිගත කරන සැඟවුණු උපකරණ දැන්වීමට ඉඩ නොදේ.",
+   "explanation_ta": "ஹேக்கிங் சேவைகள், தரவு அல்லது அட்டைத் தகவல்களைத் திருடும் கருவிகள், தொலைபேசி மற்றும் சமிக்ஞை ஜாமர்கள், இரகசியமாக மனிதர்களைப் பதிவு செய்யும் மறைவான சாதனங்கள் அனுமதிக்கப்படமாட்டாது.",
+   "fix_hint_en": "This ad cannot be published. Please do not post it again.",
+   "fix_hint_si": "මෙම දැන්වීම පළ කළ නොහැක. කරුණාකර එය නැවත පළ නොකරන්න.",
+   "fix_hint_ta": "இந்த விளம்பரத்தை வெளியிட முடியாது. தயவுசெய்து மீண்டும் பதிவிட வேண்டாம்.",
+   "applies_to": "all",
+   "detect": "keyword",
+   "appealable": true,
+   "basis": "Computer Crime Act No. 24 of 2007 (research notes D §3.5) [B]. Jammers and hidden cameras: Marketeka's choice [R].",
+   "note": "Ordinary CCTV cameras are allowed (Electronics > Cameras)."
+  },
+  {
+   "code": "P13",
+   "group": "P",
+   "group_en": "Prohibited items",
+   "decision": "remove",
+   "severity": "severe",
+   "title_en": "Human body parts",
+   "title_si": "මිනිස් සිරුරේ කොටස්",
+   "title_ta": "மனித உடல் பாகங்கள்",
+   "explanation_en": "Human organs, blood and other parts of the human body are not allowed.",
+   "explanation_si": "මිනිස් ඉන්ද්‍රියයන්, රුධිරය සහ මිනිස් සිරුරේ වෙනත් කොටස් දැන්වීමට ඉඩ නොදේ.",
+   "explanation_ta": "மனித உறுப்புகள், இரத்தம் மற்றும் மனித உடலின் பிற பாகங்கள் அனுமதிக்கப்படமாட்டாது.",
+   "fix_hint_en": "This ad cannot be published. Please do not post it again.",
+   "fix_hint_si": "මෙම දැන්වීම පළ කළ නොහැක. කරුණාකර එය නැවත පළ නොකරන්න.",
+   "fix_hint_ta": "இந்த விளம்பரத்தை வெளியிட முடியாது. தயவுசெய்து மீண்டும் பதிவிட வேண்டாம்.",
+   "applies_to": "all",
+   "detect": "keyword",
+   "appealable": true,
+   "basis": "Criminal and transplant law [B].",
+   "note": ""
+  },
+  {
+   "code": "P14",
+   "group": "P",
+   "group_en": "Prohibited items",
+   "decision": "remove",
+   "severity": "major",
+   "title_en": "Gambling",
+   "title_si": "සූදුව",
+   "title_ta": "சூதாட்டம்",
+   "explanation_en": "Betting, gambling and casino services are not allowed.",
+   "explanation_si": "ඔට්ටු, සූදු සහ කැසිනෝ සේවා දැන්වීමට ඉඩ නොදේ.",
+   "explanation_ta": "பந்தயம், சூதாட்டம் மற்றும் கசினோ சேவைகள் அனுமதிக்கப்படமாட்டாது.",
+   "fix_hint_en": "This ad cannot be published. Please do not post it again.",
+   "fix_hint_si": "මෙම දැන්වීම පළ කළ නොහැක. කරුණාකර එය නැවත පළ නොකරන්න.",
+   "fix_hint_ta": "இந்த விளம்பரத்தை வெளியிட முடியாது. தயவுசெய்து மீண்டும் பதிவிட வேண்டாம்.",
+   "applies_to": "all",
+   "detect": "keyword",
+   "appealable": true,
+   "basis": "Marketeka's choice [R]; gambling law not researched [NV].",
+   "note": ""
+  },
+  {
+   "code": "P99",
+   "group": "P",
+   "group_en": "Prohibited items",
+   "decision": "remove",
+   "severity": "major",
+   "title_en": "Other illegal items",
+   "title_si": "වෙනත් නීති විරෝධී භාණ්ඩ",
+   "title_ta": "பிற சட்டவிரோதப் பொருட்கள்",
+   "explanation_en": "Anything else that is illegal to sell or advertise in Sri Lanka is not allowed.",
+   "explanation_si": "ශ්‍රී ලංකාවේ විකිණීම හෝ දැන්වීම නීති විරෝධී වෙනත් ඕනෑම දෙයක් දැන්වීමට ඉඩ නොදේ.",
+   "explanation_ta": "இலங்கையில் விற்பனை செய்வது அல்லது விளம்பரம் செய்வது சட்டவிரோதமான வேறு எதுவும் அனுமதிக்கப்படமாட்டாது.",
+   "fix_hint_en": "This ad cannot be published. Please do not post it again.",
+   "fix_hint_si": "මෙම දැන්වීම පළ කළ නොහැක. කරුණාකර එය නැවත පළ නොකරන්න.",
+   "fix_hint_ta": "இந்த விளம்பரத்தை வெளியிட முடியாது. தயவுசெய்து மீண்டும் பதிவிட வேண்டாம்.",
+   "applies_to": "all",
+   "detect": "manual",
+   "appealable": true,
+   "basis": "Catch-all. Staff record the specific reason in the internal note.",
+   "note": ""
+  },
+  {
+   "code": "G01",
+   "group": "G",
+   "group_en": "Categories with extra checks",
+   "decision": "return",
+   "severity": "minor",
+   "title_en": "Animal ads: missing details",
+   "title_si": "සතුන්ගේ දැන්වීම්: තොරතුරු මදි",
+   "title_ta": "விலங்கு விளம்பரங்கள்: விவரங்கள் போதாது",
+   "explanation_en": "Animal ads must show photos of the animal itself and give its age. Animals younger than 8 weeks may not be offered.",
+   "explanation_si": "සතුන්ගේ දැන්වීම්වල එම සතාගේම ඡායාරූප සහ වයස තිබිය යුතුය. සති 8 ට අඩු සතුන් විකිණීමට ඉදිරිපත් කළ නොහැක.",
+   "explanation_ta": "விலங்கு விளம்பரங்களில் அந்த விலங்கின் சொந்தப் படங்களும் வயதும் இருக்க வேண்டும். 8 வாரங்களுக்குக் குறைவான விலங்குகளை விற்பனைக்கு வழங்க முடியாது.",
+   "fix_hint_en": "Add your own photos of the animal and its age, then resubmit.",
+   "fix_hint_si": "සතාගේ ඔබේම ඡායාරූප සහ වයස එක් කර නැවත ඉදිරිපත් කරන්න.",
+   "fix_hint_ta": "விலங்கின் உங்கள் சொந்தப் படங்களையும் வயதையும் சேர்த்து மீண்டும் சமர்ப்பிக்கவும்.",
+   "applies_to": "animals.pets,animals.farm",
+   "detect": "manual",
+   "appealable": true,
+   "basis": "Gated category, every ad reviewed by a person (07 §3). The 8-week minimum is a proposal [A].",
+   "note": ""
+  },
+  {
+   "code": "G02",
+   "group": "G",
+   "group_en": "Categories with extra checks",
+   "decision": "return",
+   "severity": "minor",
+   "title_en": "Medical equipment: missing details",
+   "title_si": "වෛද්‍ය උපකරණ: තොරතුරු මදි",
+   "title_ta": "மருத்துவ உபகரணங்கள்: விவரங்கள் போதாது",
+   "explanation_en": "Medical equipment ads must be for a device, not a medicine, and must give its brand and condition.",
+   "explanation_si": "වෛද්‍ය උපකරණ දැන්වීම් ඖෂධයක් සඳහා නොව උපකරණයක් සඳහා විය යුතු අතර එහි වෙළඳ නාමය සහ තත්ත්වය සඳහන් කළ යුතුය.",
+   "explanation_ta": "மருத்துவ உபகரண விளம்பரங்கள் மருந்துக்கு அல்ல, ஒரு சாதனத்துக்கானதாக இருக்க வேண்டும்; அதன் வர்த்தக நாமமும் நிலையும் குறிப்பிடப்பட வேண்டும்.",
+   "fix_hint_en": "Remove any medicine from the ad, add the brand and condition, then resubmit.",
+   "fix_hint_si": "දැන්වීමෙන් ඖෂධ ඉවත් කර, වෙළඳ නාමය සහ තත්ත්වය එක් කර නැවත ඉදිරිපත් කරන්න.",
+   "fix_hint_ta": "விளம்பரத்திலிருந்து மருந்துகளை நீக்கி, வர்த்தக நாமத்தையும் நிலையையும் சேர்த்து மீண்டும் சமர்ப்பிக்கவும்.",
+   "applies_to": "business.medical",
+   "detect": "manual",
+   "appealable": true,
+   "basis": "Gated category (06 §9.2, 07 §3). NMRA registration of devices [O]: what must be registered was not verified.",
+   "note": ""
+  },
+  {
+   "code": "C01",
+   "group": "C",
+   "group_en": "Ad content",
+   "decision": "return",
+   "severity": "minor",
+   "title_en": "Wrong category",
+   "title_si": "වැරදි කාණ්ඩය",
+   "title_ta": "தவறான பிரிவு",
+   "explanation_en": "The category or ad type (for sale, for rent, wanted) does not match the item.",
+   "explanation_si": "කාණ්ඩය හෝ දැන්වීම් වර්ගය (විකිණීමට, කුලියට, අවශ්‍යයි) භාණ්ඩයට නොගැළපේ.",
+   "explanation_ta": "பிரிவு அல்லது விளம்பர வகை (விற்பனைக்கு, வாடகைக்கு, தேவை) பொருளுடன் பொருந்தவில்லை.",
+   "fix_hint_en": "Choose the right category and ad type, then resubmit.",
+   "fix_hint_si": "නිවැරදි කාණ්ඩය සහ දැන්වීම් වර්ගය තෝරා නැවත ඉදිරිපත් කරන්න.",
+   "fix_hint_ta": "சரியான பிரிவையும் விளம்பர வகையையும் தெரிவுசெய்து மீண்டும் சமர்ப்பிக்கவும்.",
+   "applies_to": "all",
+   "detect": "manual",
+   "appealable": true,
+   "basis": "Staff never move an ad themselves (BR6); the seller re-picks the category.",
+   "note": ""
+  },
+  {
+   "code": "C02",
+   "group": "C",
+   "group_en": "Ad content",
+   "decision": "return",
+   "severity": "minor",
+   "title_en": "Title does not describe the item",
+   "title_si": "මාතෘකාව භාණ්ඩය විස්තර නොකරයි",
+   "title_ta": "தலைப்பு பொருளை விவரிக்கவில்லை",
+   "explanation_en": "The title must name the item. Contact details, all capital letters, repeated words and rows of symbols are not allowed.",
+   "explanation_si": "මාතෘකාවේ භාණ්ඩයේ නම තිබිය යුතුය. සම්බන්ධතා තොරතුරු, සියල්ල කැපිටල් අකුරු, නැවත නැවත යෙදෙන වචන සහ සංකේත පේළිවලට ඉඩ නොදේ.",
+   "explanation_ta": "தலைப்பில் பொருளின் பெயர் இருக்க வேண்டும். தொடர்பு விவரங்கள், முழுவதும் பெரிய எழுத்துகள், திரும்பத் திரும்ப வரும் சொற்கள், குறியீட்டு வரிசைகள் அனுமதிக்கப்படமாட்டாது.",
+   "fix_hint_en": "Write a short title that says what the item is, for example 'Toyota Axio 2017', then resubmit.",
+   "fix_hint_si": "භාණ්ඩය කුමක්දැයි කියන කෙටි මාතෘකාවක් ලියා (උදා: 'Toyota Axio 2017') නැවත ඉදිරිපත් කරන්න.",
+   "fix_hint_ta": "பொருள் என்ன என்பதைக் கூறும் சிறிய தலைப்பை எழுதி (உதா: 'Toyota Axio 2017') மீண்டும் சமர்ப்பிக்கவும்.",
+   "applies_to": "all",
+   "detect": "risk",
+   "appealable": true,
+   "basis": "Title rules, 07 §2.5.",
+   "note": ""
+  },
+  {
+   "code": "C03",
+   "group": "C",
+   "group_en": "Ad content",
+   "decision": "return",
+   "severity": "minor",
+   "title_en": "Wrong or missing details",
+   "title_si": "වැරදි හෝ අඩුපාඩු තොරතුරු",
+   "title_ta": "தவறான அல்லது விடுபட்ட விவரங்கள்",
+   "explanation_en": "The details are wrong, leave out important facts, or do not match the photos.",
+   "explanation_si": "තොරතුරු වැරදියි, වැදගත් කරුණු අතහැර ඇත, නැතහොත් ඡායාරූපවලට නොගැළපේ.",
+   "explanation_ta": "விவரங்கள் தவறானவை, முக்கிய தகவல்கள் விடுபட்டுள்ளன, அல்லது படங்களுடன் பொருந்தவில்லை.",
+   "fix_hint_en": "Correct the details so they match the item, then resubmit.",
+   "fix_hint_si": "තොරතුරු භාණ්ඩයට ගැළපෙන සේ නිවැරදි කර නැවත ඉදිරිපත් කරන්න.",
+   "fix_hint_ta": "விவரங்களைப் பொருளுடன் பொருந்தும்படி திருத்தி மீண்டும் சமர்ப்பிக்கவும்.",
+   "applies_to": "all",
+   "detect": "manual",
+   "appealable": true,
+   "basis": "No misleading ads, CAA Gazette 2332/15 (06 §9.1 #12) [O].",
+   "note": "The internal note and the highlighted field must say which detail is wrong (09 §6)."
+  },
+  {
+   "code": "C04",
+   "group": "C",
+   "group_en": "Ad content",
+   "decision": "return",
+   "severity": "minor",
+   "title_en": "Photos",
+   "title_si": "ඡායාරූප",
+   "title_ta": "படங்கள்",
+   "explanation_en": "Photos must show the actual item. Photos copied from other sites or ads, photos with contact details or other sites' logos, and unrelated photos are not allowed.",
+   "explanation_si": "ඡායාරූපවල සැබෑ භාණ්ඩය පෙන්විය යුතුය. වෙනත් වෙබ් අඩවි හෝ දැන්වීම්වලින් පිටපත් කළ ඡායාරූප, සම්බන්ධතා තොරතුරු හෝ වෙනත් වෙබ් අඩවිවල ලාංඡන සහිත ඡායාරූප සහ අදාළ නැති ඡායාරූපවලට ඉඩ නොදේ.",
+   "explanation_ta": "படங்கள் உண்மையான பொருளைக் காட்ட வேண்டும். பிற தளங்கள் அல்லது விளம்பரங்களிலிருந்து நகலெடுத்த படங்கள், தொடர்பு விவரங்கள் அல்லது பிற தளங்களின் இலச்சினைகள் உள்ள படங்கள், தொடர்பில்லாத படங்கள் அனுமதிக்கப்படமாட்டாது.",
+   "fix_hint_en": "Upload your own photos of the item, then resubmit.",
+   "fix_hint_si": "භාණ්ඩයේ ඔබේම ඡායාරූප උඩුගත කර නැවත ඉදිරිපත් කරන්න.",
+   "fix_hint_ta": "பொருளின் உங்கள் சொந்தப் படங்களைப் பதிவேற்றி மீண்டும் சமர்ப்பிக்கவும்.",
+   "applies_to": "all",
+   "detect": "risk",
+   "appealable": true,
+   "basis": "07 §5; photo fingerprints find copies (LST-02, LST-09).",
+   "note": "New items sold by a shop may use the maker's photo if the ad says so."
+  },
+  {
+   "code": "C05",
+   "group": "C",
+   "group_en": "Ad content",
+   "decision": "return",
+   "severity": "minor",
+   "title_en": "Price",
+   "title_si": "මිල",
+   "title_ta": "விலை",
+   "explanation_en": "The price must be the real, full price: not Rs. 1, a deposit, a monthly instalment or a lease amount.",
+   "explanation_si": "මිල සැබෑ, සම්පූර්ණ මිල විය යුතුය: රු. 1, තැන්පතුවක්, මාසික වාරිකයක් හෝ ලීසිං මුදලක් නොවේ.",
+   "explanation_ta": "விலை உண்மையான முழு விலையாக இருக்க வேண்டும்: ரூ. 1, வைப்புத்தொகை, மாதத் தவணை அல்லது லீசிங் தொகை அல்ல.",
+   "fix_hint_en": "Enter the full price. You can mention instalments or a lease in the description.",
+   "fix_hint_si": "සම්පූර්ණ මිල ඇතුළත් කරන්න. වාරික හෝ ලීසිං ගැන විස්තරයේ සඳහන් කළ හැක.",
+   "fix_hint_ta": "முழு விலையை உள்ளிடவும். தவணைகள் அல்லது லீசிங் பற்றி விளக்கத்தில் குறிப்பிடலாம்.",
+   "applies_to": "all",
+   "detect": "risk",
+   "appealable": true,
+   "basis": "Transparent prices, CAA Gazette 2332/15 (06 §9.1 #12) [O]; price sanity ranges (07 §5).",
+   "note": ""
+  },
+  {
+   "code": "C06",
+   "group": "C",
+   "group_en": "Ad content",
+   "decision": "return",
+   "severity": "minor",
+   "title_en": "Contact details in the ad",
+   "title_si": "දැන්වීමේ සම්බන්ධතා තොරතුරු",
+   "title_ta": "விளம்பரத்தில் தொடர்பு விவரங்கள்",
+   "explanation_en": "Phone numbers, email addresses and links are not allowed in the title, description or photos. Buyers contact you through your verified number and chat.",
+   "explanation_si": "මාතෘකාවේ, විස්තරයේ හෝ ඡායාරූපවල දුරකථන අංක, ඊමේල් ලිපින සහ සබැඳිවලට ඉඩ නොදේ. ගැනුම්කරුවන් ඔබ හා සම්බන්ධ වන්නේ ඔබේ තහවුරු කළ අංකය සහ චැට් හරහාය.",
+   "explanation_ta": "தலைப்பு, விளக்கம் அல்லது படங்களில் தொலைபேசி இலக்கங்கள், மின்னஞ்சல் முகவரிகள், இணைப்புகள் அனுமதிக்கப்படமாட்டாது. வாங்குபவர்கள் உங்கள் உறுதிப்படுத்தப்பட்ட இலக்கம் மற்றும் அரட்டை மூலம் உங்களைத் தொடர்புகொள்வார்கள்.",
+   "fix_hint_en": "Remove the contact details from the text and photos, then resubmit.",
+   "fix_hint_si": "පෙළෙන් සහ ඡායාරූපවලින් සම්බන්ධතා තොරතුරු ඉවත් කර නැවත ඉදිරිපත් කරන්න.",
+   "fix_hint_ta": "உரையிலும் படங்களிலும் உள்ள தொடர்பு விவரங்களை நீக்கி மீண்டும் சமர்ப்பிக்கவும்.",
+   "applies_to": "all",
+   "detect": "risk",
+   "appealable": true,
+   "basis": "BR5 (verified numbers only); 07 §2.5 and §5.",
+   "note": "Numbers and links typed in the text are removed automatically with a notice; this code is for numbers inside photos."
+  },
+  {
+   "code": "C07",
+   "group": "C",
+   "group_en": "Ad content",
+   "decision": "return",
+   "severity": "minor",
+   "title_en": "Several items in one ad",
+   "title_si": "එක් දැන්වීමක භාණ්ඩ කිහිපයක්",
+   "title_ta": "ஒரே விளம்பரத்தில் பல பொருட்கள்",
+   "explanation_en": "Each ad must be for one item, or for one set sold together.",
+   "explanation_si": "සෑම දැන්වීමක්ම එක් භාණ්ඩයක් හෝ එකට විකුණන එක් කට්ටලයක් සඳහා විය යුතුය.",
+   "explanation_ta": "ஒவ்வொரு விளம்பரமும் ஒரு பொருளுக்கு, அல்லது ஒன்றாக விற்கப்படும் ஒரு தொகுப்புக்கு மட்டுமே இருக்க வேண்டும்.",
+   "fix_hint_en": "Post a separate ad for each item.",
+   "fix_hint_si": "සෑම භාණ්ඩයක් සඳහාම වෙනම දැන්වීමක් පළ කරන්න.",
+   "fix_hint_ta": "ஒவ்வொரு பொருளுக்கும் தனித்தனி விளம்பரம் பதிவிடவும்.",
+   "applies_to": "all",
+   "detect": "manual",
+   "appealable": true,
+   "basis": "Keeps search filters honest [R].",
+   "note": ""
+  },
+  {
+   "code": "C08",
+   "group": "C",
+   "group_en": "Ad content",
+   "decision": "return",
+   "severity": "major",
+   "title_en": "Abusive or excluding language",
+   "title_si": "අපහාසාත්මක හෝ බැහැර කරන භාෂාව",
+   "title_ta": "இழிவான அல்லது ஒதுக்கும் மொழி",
+   "explanation_en": "Ads must not contain abusive language or turn people away because of race, ethnicity, religion or caste.",
+   "explanation_si": "දැන්වීම්වල අපහාසාත්මක භාෂාව හෝ ජාතිය, වාර්ගිකත්වය, ආගම හෝ කුලය නිසා පුද්ගලයින් බැහැර කිරීම අඩංගු නොවිය යුතුය.",
+   "explanation_ta": "விளம்பரங்களில் இழிவான மொழியோ, இனம், இனத்துவம், மதம் அல்லது சாதி காரணமாக மக்களை ஒதுக்குவதோ இருக்கக்கூடாது.",
+   "fix_hint_en": "Remove the abusive or excluding words, then resubmit.",
+   "fix_hint_si": "අපහාසාත්මක හෝ බැහැර කරන වචන ඉවත් කර නැවත ඉදිරිපත් කරන්න.",
+   "fix_hint_ta": "இழிவான அல்லது ஒதுக்கும் சொற்களை நீக்கி மீண்டும் சமர்ப்பிக்கவும்.",
+   "applies_to": "all",
+   "detect": "manual",
+   "appealable": true,
+   "basis": "Marketeka's choice [R]; Online Safety Act 2024 (06 §9.1 #19) [O].",
+   "note": "'Women only' or 'Men only' for a shared room is allowed (catalogue option 'Suitable for')."
+  },
+  {
+   "code": "C09",
+   "group": "C",
+   "group_en": "Ad content",
+   "decision": "return",
+   "severity": "minor",
+   "title_en": "Wrong place",
+   "title_si": "වැරදි ස්ථානය",
+   "title_ta": "தவறான இடம்",
+   "explanation_en": "The district or town is not where the item is.",
+   "explanation_si": "දිස්ත්‍රික්කය හෝ නගරය භාණ්ඩය ඇති ස්ථානය නොවේ.",
+   "explanation_ta": "மாவட்டம் அல்லது நகரம் பொருள் இருக்கும் இடம் அல்ல.",
+   "fix_hint_en": "Choose the place where a buyer can see the item, then resubmit.",
+   "fix_hint_si": "ගැනුම්කරුවෙකුට භාණ්ඩය බැලිය හැකි ස්ථානය තෝරා නැවත ඉදිරිපත් කරන්න.",
+   "fix_hint_ta": "வாங்குபவர் பொருளைப் பார்க்கக்கூடிய இடத்தைத் தெரிவுசெய்து மீண்டும் சமர்ப்பிக்கவும்.",
+   "applies_to": "all",
+   "detect": "manual",
+   "appealable": true,
+   "basis": "Location search depends on it (06 §3).",
+   "note": ""
+  },
+  {
+   "code": "C10",
+   "group": "C",
+   "group_en": "Ad content",
+   "decision": "return",
+   "severity": "major",
+   "title_en": "Seller type not stated correctly",
+   "title_si": "විකුණුම්කරුගේ වර්ගය නිවැරදිව සඳහන් කර නැත",
+   "title_ta": "விற்பனையாளர் வகை சரியாகக் குறிப்பிடப்படவில்லை",
+   "explanation_en": "Dealers, shops and agents must not post as private sellers, and property agents must choose 'Agent'.",
+   "explanation_si": "වෙළෙන්දන්, සාප්පු සහ තැරැව්කරුවන් පෞද්ගලික විකුණුම්කරුවන් ලෙස පළ නොකළ යුතු අතර, දේපළ තැරැව්කරුවන් 'තැරැව්කරු' තෝරාගත යුතුය.",
+   "explanation_ta": "வியாபாரிகள், கடைகள், தரகர்கள் தனிப்பட்ட விற்பனையாளர்களாகப் பதிவிடக்கூடாது; சொத்துத் தரகர்கள் 'தரகர்' என்பதைத் தெரிவுசெய்ய வேண்டும்.",
+   "fix_hint_en": "Choose 'Agent' under 'Advertised by', or set your account to 'Trader', then resubmit.",
+   "fix_hint_si": "'දැන්වීම පළ කරන්නේ' යටතේ 'තැරැව්කරු' තෝරන්න, නැතහොත් ඔබේ ගිණුම 'වෙළෙන්දා' ලෙස සකසා නැවත ඉදිරිපත් කරන්න.",
+   "fix_hint_ta": "'விளம்பரம் செய்பவர்' என்பதில் 'தரகர்' என்பதைத் தெரிவுசெய்யவும், அல்லது உங்கள் கணக்கை 'வியாபாரி' என அமைத்து மீண்டும் சமர்ப்பிக்கவும்.",
+   "applies_to": "all",
+   "detect": "manual",
+   "appealable": true,
+   "basis": "Accurate seller identity, CAA Gazette 2332/15 (06 §9.1 #12) [O]; complaints about agents posing as owners [C] (07 §4.2).",
+   "note": ""
+  },
+  {
+   "code": "D01",
+   "group": "D",
+   "group_en": "Duplicates and spam",
+   "decision": "remove",
+   "severity": "minor",
+   "title_en": "Duplicate ad",
+   "title_si": "අනුපිටපත් දැන්වීම",
+   "title_ta": "நகல் விளம்பரம்",
+   "explanation_en": "The same item is already advertised from your account.",
+   "explanation_si": "එම භාණ්ඩයම ඔබේ ගිණුමෙන් දැනටමත් දැන්වීම් කර ඇත.",
+   "explanation_ta": "அதே பொருள் ஏற்கனவே உங்கள் கணக்கிலிருந்து விளம்பரப்படுத்தப்பட்டுள்ளது.",
+   "fix_hint_en": "Edit or renew your existing ad instead of posting a new one.",
+   "fix_hint_si": "නව දැන්වීමක් පළ කරනවා වෙනුවට ඔබේ පවතින දැන්වීම සංස්කරණය කරන්න හෝ අලුත් කරන්න.",
+   "fix_hint_ta": "புதிய விளம்பரம் பதிவிடுவதற்குப் பதிலாக உங்கள் தற்போதைய விளம்பரத்தைத் திருத்தவும் அல்லது புதுப்பிக்கவும்.",
+   "applies_to": "all",
+   "detect": "risk",
+   "appealable": true,
+   "basis": "BR4; same-account duplicate check (LST-09).",
+   "note": "Minor the first time; repeated duplicates are D02."
+  },
+  {
+   "code": "D02",
+   "group": "D",
+   "group_en": "Duplicates and spam",
+   "decision": "remove",
+   "severity": "major",
+   "title_en": "Reposting to appear at the top",
+   "title_si": "ඉහළට පැමිණීමට නැවත පළ කිරීම",
+   "title_ta": "மேலே வருவதற்காக மீண்டும் பதிவிடுதல்",
+   "explanation_en": "Deleting an ad and posting it again to appear at the top of the results is not allowed.",
+   "explanation_si": "ප්‍රතිඵලවල ඉහළට පැමිණීම සඳහා දැන්වීමක් මකා නැවත පළ කිරීමට ඉඩ නොදේ.",
+   "explanation_ta": "முடிவுகளில் மேலே வருவதற்காக விளம்பரத்தை நீக்கி மீண்டும் பதிவிடுவது அனுமதிக்கப்படமாட்டாது.",
+   "fix_hint_en": "Renew your ad from 'My ads' when it is close to expiry.",
+   "fix_hint_si": "කල් ඉකුත් වීමට ආසන්න වූ විට 'මගේ දැන්වීම්' වෙතින් ඔබේ දැන්වීම අලුත් කරන්න.",
+   "fix_hint_ta": "காலாவதியாகும் நேரம் நெருங்கும்போது 'எனது விளம்பரங்கள்' பகுதியிலிருந்து உங்கள் விளம்பரத்தைப் புதுப்பிக்கவும்.",
+   "applies_to": "all",
+   "detect": "risk",
+   "appealable": true,
+   "basis": "Fairness to other sellers; boosts are the labelled way to the top (BR8).",
+   "note": ""
+  },
+  {
+   "code": "D03",
+   "group": "D",
+   "group_en": "Duplicates and spam",
+   "decision": "remove",
+   "severity": "major",
+   "title_en": "Not an ad for an item or service",
+   "title_si": "භාණ්ඩයක් හෝ සේවාවක් සඳහා වූ දැන්වීමක් නොවේ",
+   "title_ta": "பொருள் அல்லது சேவைக்கான விளம்பரம் அல்ல",
+   "explanation_en": "The post promotes something other than an item or service in this category, such as a website, a social media page or a general offer.",
+   "explanation_si": "මෙම පළ කිරීම මෙම කාණ්ඩයේ භාණ්ඩයක් හෝ සේවාවක් නොව, වෙබ් අඩවියක්, සමාජ මාධ්‍ය පිටුවක් හෝ සාමාන්‍ය ප්‍රවර්ධනයක් වැනි වෙනත් දෙයක් ප්‍රවර්ධනය කරයි.",
+   "explanation_ta": "இந்தப் பதிவு இந்தப் பிரிவிலுள்ள பொருள் அல்லது சேவையை அல்லாமல், இணையதளம், சமூக ஊடகப் பக்கம் அல்லது பொதுவான சலுகை போன்ற வேறொன்றை விளம்பரப்படுத்துகிறது.",
+   "fix_hint_en": "This ad cannot be published. Please do not post it again.",
+   "fix_hint_si": "මෙම දැන්වීම පළ කළ නොහැක. කරුණාකර එය නැවත පළ නොකරන්න.",
+   "fix_hint_ta": "இந்த விளம்பரத்தை வெளியிட முடியாது. தயவுசெய்து மீண்டும் பதிவிட வேண்டாம்.",
+   "applies_to": "all",
+   "detect": "risk",
+   "appealable": true,
+   "basis": "Spam [R].",
+   "note": ""
+  },
+  {
+   "code": "F01",
+   "group": "F",
+   "group_en": "Scams and fraud",
+   "decision": "remove",
+   "severity": "severe",
+   "title_en": "Suspected scam",
+   "title_si": "වංචාවක් ලෙස සැක කෙරේ",
+   "title_ta": "மோசடி என சந்தேகிக்கப்படுகிறது",
+   "explanation_en": "The ad shows signs of a scam, such as a price far below the market, an item that does not exist, or details copied from another ad.",
+   "explanation_si": "දැන්වීමේ වංචාවක ලකුණු පෙනේ: උදාහරණයක් ලෙස වෙළඳපොළට වඩා බොහෝ අඩු මිලක්, නොපවතින භාණ්ඩයක්, හෝ වෙනත් දැන්වීමකින් පිටපත් කළ තොරතුරු.",
+   "explanation_ta": "விளம்பரத்தில் மோசடியின் அறிகுறிகள் தெரிகின்றன: உதாரணமாக சந்தை விலையை விட மிகக் குறைந்த விலை, இல்லாத பொருள், அல்லது வேறொரு விளம்பரத்திலிருந்து நகலெடுத்த விவரங்கள்.",
+   "fix_hint_en": "If you think this is a mistake, appeal and a second person will check.",
+   "fix_hint_si": "මෙය වැරැද්දක් යැයි ඔබ සිතන්නේ නම් අභියාචනයක් කරන්න; වෙනත් කෙනෙකු එය පරීක්ෂා කරනු ඇත.",
+   "fix_hint_ta": "இது தவறு என நீங்கள் நினைத்தால் மேன்முறையீடு செய்யுங்கள்; வேறொருவர் அதைச் சரிபார்ப்பார்.",
+   "applies_to": "all",
+   "detect": "risk",
+   "appealable": true,
+   "basis": "Police warnings on advance-payment scams for phones and electronics (01 §5, Dec 2025) [O].",
+   "note": ""
+  },
+  {
+   "code": "F02",
+   "group": "F",
+   "group_en": "Scams and fraud",
+   "decision": "return",
+   "severity": "major",
+   "title_en": "Payment asked before viewing",
+   "title_si": "බැලීමට පෙර මුදල් ඉල්ලීම",
+   "title_ta": "பார்ப்பதற்கு முன் பணம் கேட்டல்",
+   "explanation_en": "Asking for an advance, deposit or 'reservation' payment before the buyer has seen the item is not allowed. A rent advance paid when the agreement is signed is fine.",
+   "explanation_si": "ගැනුම්කරු භාණ්ඩය දැකීමට පෙර අත්තිකාරම්, තැන්පතු හෝ 'වෙන් කිරීමේ' මුදලක් ඉල්ලීමට ඉඩ නොදේ. ගිවිසුම අත්සන් කරන විට ගෙවන කුලී අත්තිකාරම ගැටලුවක් නොවේ.",
+   "explanation_ta": "வாங்குபவர் பொருளைப் பார்ப்பதற்கு முன் முற்பணம், வைப்புத்தொகை அல்லது 'முன்பதிவு' பணம் கேட்பது அனுமதிக்கப்படமாட்டாது. ஒப்பந்தம் கைச்சாத்திடும்போது செலுத்தும் வாடகை முற்பணம் பிரச்சினையல்ல.",
+   "fix_hint_en": "Remove the request for payment before viewing, then resubmit.",
+   "fix_hint_si": "බැලීමට පෙර මුදල් ඉල්ලීම ඉවත් කර නැවත ඉදිරිපත් කරන්න.",
+   "fix_hint_ta": "பார்ப்பதற்கு முன் பணம் கேட்கும் பகுதியை நீக்கி மீண்டும் சமர்ப்பிக்கவும்.",
+   "applies_to": "all",
+   "detect": "keyword",
+   "appealable": true,
+   "basis": "The most common local scam pattern (01 §5) [O].",
+   "note": ""
+  },
+  {
+   "code": "F03",
+   "group": "F",
+   "group_en": "Scams and fraud",
+   "decision": "remove",
+   "severity": "severe",
+   "title_en": "Impersonation",
+   "title_si": "වෙනත් අයෙකු ලෙස පෙනී සිටීම",
+   "title_ta": "ஆள்மாறாட்டம்",
+   "explanation_en": "Posing as another person or business, or using someone else's ad, photos or name, is not allowed.",
+   "explanation_si": "වෙනත් පුද්ගලයෙකු හෝ ව්‍යාපාරයක් ලෙස පෙනී සිටීම, හෝ වෙනත් අයෙකුගේ දැන්වීම, ඡායාරූප හෝ නම භාවිත කිරීමට ඉඩ නොදේ.",
+   "explanation_ta": "வேறொருவர் அல்லது வேறொரு வணிகம் போல் நடிப்பதும், மற்றவரின் விளம்பரம், படங்கள் அல்லது பெயரைப் பயன்படுத்துவதும் அனுமதிக்கப்படமாட்டாது.",
+   "fix_hint_en": "This ad cannot be published. Please do not post it again.",
+   "fix_hint_si": "මෙම දැන්වීම පළ කළ නොහැක. කරුණාකර එය නැවත පළ නොකරන්න.",
+   "fix_hint_ta": "இந்த விளம்பரத்தை வெளியிட முடியாது. தயவுசெய்து மீண்டும் பதிவிட வேண்டாம்.",
+   "applies_to": "all",
+   "detect": "report",
+   "appealable": true,
+   "basis": "SLCERT warning on people posing as online sellers (01 §5, Dec 2025) [O].",
+   "note": ""
+  },
+  {
+   "code": "F04",
+   "group": "F",
+   "group_en": "Scams and fraud",
+   "decision": "account",
+   "severity": "severe",
+   "title_en": "Asking for codes or passwords",
+   "title_si": "කේත හෝ මුරපද ඉල්ලීම",
+   "title_ta": "குறியீடுகள் அல்லது கடவுச்சொற்களைக் கேட்டல்",
+   "explanation_en": "Asking anyone for one-time codes, passwords or card details, or sending links to fake payment pages, is not allowed.",
+   "explanation_si": "ඕනෑම අයෙකුගෙන් එක් වරක් භාවිත කරන කේත (OTP), මුරපද හෝ කාඩ්පත් තොරතුරු ඉල්ලීම, හෝ ව්‍යාජ ගෙවීම් පිටුවලට සබැඳි යැවීමට ඉඩ නොදේ.",
+   "explanation_ta": "யாரிடமும் ஒருமுறைக் குறியீடுகள் (OTP), கடவுச்சொற்கள் அல்லது அட்டை விவரங்களைக் கேட்பதும், போலிக் கட்டணப் பக்கங்களுக்கான இணைப்புகளை அனுப்புவதும் அனுமதிக்கப்படமாட்டாது.",
+   "fix_hint_en": "",
+   "fix_hint_si": "",
+   "fix_hint_ta": "",
+   "applies_to": "all",
+   "detect": "report",
+   "appealable": true,
+   "basis": "BR11; OTP harvesting and phishing (06 §11) [O].",
+   "note": ""
+  },
+  {
+   "code": "F05",
+   "group": "F",
+   "group_en": "Scams and fraud",
+   "decision": "account",
+   "severity": "severe",
+   "title_en": "Fake payment proof",
+   "title_si": "ව්‍යාජ ගෙවීම් සාක්ෂි",
+   "title_ta": "போலிக் கட்டணச் சான்று",
+   "explanation_en": "Sending fake or edited payment receipts or bank screenshots is not allowed.",
+   "explanation_si": "ව්‍යාජ හෝ සංස්කරණය කළ ගෙවීම් රිසිට්පත් හෝ බැංකු තිර රූ (screenshots) යැවීමට ඉඩ නොදේ.",
+   "explanation_ta": "போலியான அல்லது திருத்தப்பட்ட கட்டணப் பற்றுச்சீட்டுகள் அல்லது வங்கித் திரைப்பிடிப்புகளை (screenshots) அனுப்புவது அனுமதிக்கப்படமாட்டாது.",
+   "fix_hint_en": "",
+   "fix_hint_si": "",
+   "fix_hint_ta": "",
+   "applies_to": "all",
+   "detect": "report",
+   "appealable": true,
+   "basis": "Police warning on AI-made or edited receipts, 11 Oct 2026 (01 §5) [O].",
+   "note": ""
+  },
+  {
+   "code": "A01",
+   "group": "A",
+   "group_en": "Accounts and behaviour",
+   "decision": "account",
+   "severity": "major",
+   "title_en": "Harassment",
+   "title_si": "හිරිහැර කිරීම",
+   "title_ta": "துன்புறுத்தல்",
+   "explanation_en": "Threats, harassment and abusive messages to other users are not allowed.",
+   "explanation_si": "අනෙක් පරිශීලකයින්ට තර්ජන, හිරිහැර සහ අපහාසාත්මක පණිවිඩවලට ඉඩ නොදේ.",
+   "explanation_ta": "பிற பயனர்களுக்கு அச்சுறுத்தல்கள், துன்புறுத்தல், இழிவான செய்திகள் அனுமதிக்கப்படமாட்டாது.",
+   "fix_hint_en": "",
+   "fix_hint_si": "",
+   "fix_hint_ta": "",
+   "applies_to": "all",
+   "detect": "report",
+   "appealable": true,
+   "basis": "Online Safety Act 2024 (06 §9.1 #19) [O].",
+   "note": "Threats of violence: treat as severe."
+  },
+  {
+   "code": "A02",
+   "group": "A",
+   "group_en": "Accounts and behaviour",
+   "decision": "account",
+   "severity": "severe",
+   "title_en": "Under 18",
+   "title_si": "වයස 18 ට අඩු",
+   "title_ta": "18 வயதுக்குக் கீழ்",
+   "explanation_en": "You must be 18 or older to use Marketeka.",
+   "explanation_si": "මාකටේකා භාවිත කිරීමට ඔබ වයස 18 හෝ ඊට වැඩි විය යුතුය.",
+   "explanation_ta": "மார்க்கெட்டேகாவைப் பயன்படுத்த நீங்கள் 18 வயது அல்லது அதற்கு மேற்பட்டவராக இருக்க வேண்டும்.",
+   "fix_hint_en": "",
+   "fix_hint_si": "",
+   "fix_hint_ta": "",
+   "applies_to": "all",
+   "detect": "report",
+   "appealable": false,
+   "basis": "BR13; children's data is a special category under the PDPA (06 §9.1 #11) [O].",
+   "note": "Not a fraud finding: the account is closed and its data deleted under the retention rules, without a ban. Not appealed: the account closes."
+  },
+  {
+   "code": "A03",
+   "group": "A",
+   "group_en": "Accounts and behaviour",
+   "decision": "account",
+   "severity": "severe",
+   "title_en": "Several accounts, or a new account after a ban",
+   "title_si": "ගිණුම් කිහිපයක්, හෝ තහනමකින් පසු නව ගිණුමක්",
+   "title_ta": "பல கணக்குகள், அல்லது தடைக்குப் பின் புதிய கணக்கு",
+   "explanation_en": "Each person may have one account. Opening another account during a suspension or after a ban is not allowed.",
+   "explanation_si": "එක් පුද්ගලයෙකුට එක් ගිණුමක් පමණි. අත්හිටුවීමක් අතරතුර හෝ තහනමකින් පසු වෙනත් ගිණුමක් විවෘත කිරීමට ඉඩ නොදේ.",
+   "explanation_ta": "ஒருவருக்கு ஒரு கணக்கு மட்டுமே. இடைநிறுத்தத்தின் போது அல்லது தடைக்குப் பின் வேறொரு கணக்கைத் திறப்பது அனுமதிக்கப்படமாட்டாது.",
+   "fix_hint_en": "",
+   "fix_hint_si": "",
+   "fix_hint_ta": "",
+   "applies_to": "all",
+   "detect": "risk",
+   "appealable": true,
+   "basis": "BR1; banned numbers kept hashed (11 `users`, `sanctions`).",
+   "note": ""
+  },
+  {
+   "code": "A04",
+   "group": "A",
+   "group_en": "Accounts and behaviour",
+   "decision": "account",
+   "severity": "major",
+   "title_en": "Spam messages",
+   "title_si": "ස්පෑම් පණිවිඩ",
+   "title_ta": "ஸ்பேம் செய்திகள்",
+   "explanation_en": "Sending the same message to many users, or advertising in chat, is not allowed.",
+   "explanation_si": "බොහෝ පරිශීලකයින්ට එකම පණිවිඩය යැවීම, හෝ චැට් හරහා දැන්වීම් කිරීමට ඉඩ නොදේ.",
+   "explanation_ta": "பல பயனர்களுக்கு ஒரே செய்தியை அனுப்புவதும், அரட்டையில் விளம்பரம் செய்வதும் அனுமதிக்கப்படமாட்டாது.",
+   "fix_hint_en": "",
+   "fix_hint_si": "",
+   "fix_hint_ta": "",
+   "applies_to": "all",
+   "detect": "risk",
+   "appealable": true,
+   "basis": "First-message limits for new accounts (MSG-07).",
+   "note": ""
+  },
+  {
+   "code": "L01",
+   "group": "L",
+   "group_en": "Legal requests",
+   "decision": "remove",
+   "severity": "minor",
+   "title_en": "Removed after a legal request",
+   "title_si": "නීතිමය ඉල්ලීමකින් පසු ඉවත් කරන ලදී",
+   "title_ta": "சட்டக் கோரிக்கைக்குப் பின் நீக்கப்பட்டது",
+   "explanation_en": "The ad was removed after a request from a court, the police or another authority.",
+   "explanation_si": "අධිකරණයක්, පොලිසිය හෝ වෙනත් බලධාරියෙකුගේ ඉල්ලීමකින් පසු දැන්වීම ඉවත් කරන ලදී.",
+   "explanation_ta": "நீதிமன்றம், பொலிஸ் அல்லது வேறொரு அதிகாரசபையின் கோரிக்கைக்குப் பின் விளம்பரம் நீக்கப்பட்டது.",
+   "fix_hint_en": "Contact support if you have questions about this decision.",
+   "fix_hint_si": "මෙම තීරණය ගැන ප්‍රශ්න ඇත්නම් සහාය කණ්ඩායම අමතන්න.",
+   "fix_hint_ta": "இந்த முடிவு பற்றிக் கேள்விகள் இருந்தால் உதவிக் குழுவைத் தொடர்புகொள்ளவும்.",
+   "applies_to": "all",
+   "detect": "manual",
+   "appealable": false,
+   "basis": "Legal request procedure (TRS-12); Online Safety Act 2024 (06 §9.1 #19) [O].",
+   "note": "No appeal through the normal route; the request and the legal hold are logged (K-4-20)."
+  },
+  {
+   "code": "L02",
+   "group": "L",
+   "group_en": "Legal requests",
+   "decision": "remove",
+   "severity": "minor",
+   "title_en": "Someone else's rights",
+   "title_si": "වෙනත් අයෙකුගේ අයිතිවාසිකම්",
+   "title_ta": "மற்றவரின் உரிமைகள்",
+   "explanation_en": "The ad was removed after a complaint that it uses someone else's photos, text or trademark without permission.",
+   "explanation_si": "අවසරයකින් තොරව වෙනත් අයෙකුගේ ඡායාරූප, පෙළ හෝ වෙළඳ ලකුණ භාවිත කරන බවට පැමිණිල්ලකින් පසු දැන්වීම ඉවත් කරන ලදී.",
+   "explanation_ta": "அனுமதியின்றி மற்றவரின் படங்கள், உரை அல்லது வர்த்தகக் குறியைப் பயன்படுத்துவதாக முறைப்பாடு வந்ததால் விளம்பரம் நீக்கப்பட்டது.",
+   "fix_hint_en": "Post again with your own photos and text.",
+   "fix_hint_si": "ඔබේම ඡායාරූප සහ පෙළ සමඟ නැවත පළ කරන්න.",
+   "fix_hint_ta": "உங்கள் சொந்தப் படங்களுடனும் உரையுடனும் மீண்டும் பதிவிடவும்.",
+   "applies_to": "all",
+   "detect": "report",
+   "appealable": true,
+   "basis": "Intellectual property law [B].",
+   "note": ""
+  }
+ ],
+ "safety_notices": [
+  {
+   "key": "vehicle",
+   "title_en": "Buying a vehicle",
+   "title_si": "වාහනයක් මිලදී ගැනීම",
+   "title_ta": "வாகனம் வாங்குதல்",
+   "short_en": "See the vehicle and the original registration book (CR) yourself, and check that the seller is the registered owner. Never pay an advance.",
+   "short_si": "වාහනය සහ මුල් ලියාපදිංචි සහතිකය (CR පොත) ඔබම බලා, විකුණුම්කරු ලියාපදිංචි අයිතිකරු දැයි පරීක්ෂා කරන්න. කිසිවිටෙක අත්තිකාරම් නොගෙවන්න.",
+   "short_ta": "வாகனத்தையும் அசல் பதிவுச் சான்றிதழையும் (CR புத்தகம்) நீங்களே பார்த்து, விற்பனையாளர் பதிவு செய்யப்பட்ட உரிமையாளரா எனச் சரிபாருங்கள். ஒருபோதும் முற்பணம் செலுத்த வேண்டாம்.",
+   "checklist_en": "[\"Meet the seller and see the vehicle in daylight before paying anything.\", \"Check that the name in the registration book (CR) matches the seller's identity card.\", \"Check the chassis and engine numbers on the vehicle against the CR.\", \"Do not buy on 'open papers'. The owner signs the transfer form, and the transfer must be registered with the Department of Motor Traffic within 14 days.\", \"If there is a lease, the leasing company must release the vehicle before the transfer.\", \"Ask a mechanic you trust to inspect the vehicle.\"]",
+   "checklist_si": "[\"කිසිවක් ගෙවීමට පෙර විකුණුම්කරු හමු වී දිවා කාලයේ වාහනය බලන්න.\", \"ලියාපදිංචි සහතිකයේ (CR) නම විකුණුම්කරුගේ හැඳුනුම්පතට ගැළපේදැයි පරීක්ෂා කරන්න.\", \"වාහනයේ චැසි සහ එන්ජින් අංක CR පොතේ ඇති අංකවලට ගැළපේදැයි පරීක්ෂා කරන්න.\", \"'විවෘත ලිපි' (open papers) මත මිලදී නොගන්න. අයිතිකරු පැවරුම් පෝරමය අත්සන් කළ යුතු අතර, දින 14 ක් ඇතුළත මෝටර් රථ ප්‍රවාහන දෙපාර්තමේන්තුවේ පැවරුම ලියාපදිංචි කළ යුතුය.\", \"ලීසිං එකක් ඇත්නම්, පැවරීමට පෙර ලීසිං සමාගම වාහනය නිදහස් කළ යුතුය.\", \"ඔබ විශ්වාස කරන කාර්මිකයෙකු ලවා වාහනය පරීක්ෂා කරවා ගන්න.\"]",
+   "checklist_ta": "[\"எதையும் செலுத்துவதற்கு முன் விற்பனையாளரைச் சந்தித்து பகலில் வாகனத்தைப் பாருங்கள்.\", \"பதிவுச் சான்றிதழில் (CR) உள்ள பெயர் விற்பனையாளரின் அடையாள அட்டையுடன் பொருந்துகிறதா எனச் சரிபாருங்கள்.\", \"வாகனத்திலுள்ள சேசிஸ் மற்றும் இயந்திர இலக்கங்களை CR புத்தகத்துடன் ஒப்பிட்டுப் பாருங்கள்.\", \"'திறந்த ஆவணங்களில்' (open papers) வாங்க வேண்டாம். உரிமையாளர் மாற்றப் படிவத்தில் கையொப்பமிட வேண்டும்; 14 நாட்களுக்குள் மோட்டார் போக்குவரத்துத் திணைக்களத்தில் உரிமை மாற்றம் பதிவு செய்யப்பட வேண்டும்.\", \"லீசிங் இருந்தால், உரிமை மாற்றத்துக்கு முன் லீசிங் நிறுவனம் வாகனத்தை விடுவிக்க வேண்டும்.\", \"நீங்கள் நம்பும் ஒரு மெக்கானிக்கைக் கொண்டு வாகனத்தைப் பரிசோதியுங்கள்.\"]",
+   "basis": "Open-paper sales: Department of Motor Traffic warning; transfer within 14 days (06 §9.1 #22, notes D §3.6) [O]."
+  },
+  {
+   "key": "property_sale",
+   "title_en": "Buying land or a house",
+   "title_si": "ඉඩමක් හෝ නිවසක් මිලදී ගැනීම",
+   "title_ta": "நிலம் அல்லது வீடு வாங்குதல்",
+   "short_en": "Visit the property and have a lawyer check the deeds before you pay. Never pay an advance to 'hold' a property.",
+   "short_si": "මුදල් ගෙවීමට පෙර දේපළ බලා, නීතිඥයකු ලවා ඔප්පු පරීක්ෂා කරවා ගන්න. දේපළක් 'වෙන් කර තැබීමට' කිසිවිටෙක අත්තිකාරම් නොගෙවන්න.",
+   "short_ta": "பணம் செலுத்துவதற்கு முன் சொத்தைப் பார்வையிட்டு, சட்டத்தரணி மூலம் உறுதிகளைச் சரிபாருங்கள். ஒரு சொத்தை 'ஒதுக்கி வைக்க' ஒருபோதும் முற்பணம் செலுத்த வேண்டாம்.",
+   "checklist_en": "[\"Visit the land or house and meet the owner in person.\", \"Have a lawyer check the deeds, the survey plan and the land registry extracts before paying anything.\", \"A sale is complete only when a deed is signed before a notary and registered.\", \"Pay any advance only under a written agreement prepared by a lawyer.\", \"Buyers who are not Sri Lankan citizens: the law restricts buying land; ask a lawyer first.\"]",
+   "checklist_si": "[\"ඉඩම හෝ නිවස බලා අයිතිකරු පෞද්ගලිකව හමු වන්න.\", \"කිසිවක් ගෙවීමට පෙර නීතිඥයකු ලවා ඔප්පු, මිනුම් පිඹුර සහ ඉඩම් ලේඛනයේ උපුටා ගැනීම් පරීක්ෂා කරවා ගන්න.\", \"නොතාරිස්වරයෙකු ඉදිරියේ ඔප්පුවක් අත්සන් කර ලියාපදිංචි කළ විට පමණක් විකිණීම සම්පූර්ණ වේ.\", \"ඕනෑම අත්තිකාරමක් ගෙවන්න නීතිඥයකු සකස් කළ ලිඛිත ගිවිසුමක් යටතේ පමණි.\", \"ශ්‍රී ලාංකික පුරවැසියන් නොවන ගැනුම්කරුවන්: ඉඩම් මිලදී ගැනීම නීතියෙන් සීමා කර ඇත; පළමුව නීතිඥයකුගෙන් විමසන්න.\"]",
+   "checklist_ta": "[\"காணி அல்லது வீட்டைப் பார்வையிட்டு உரிமையாளரை நேரில் சந்தியுங்கள்.\", \"எதையும் செலுத்துவதற்கு முன் சட்டத்தரணி மூலம் உறுதிகள், நில அளவைப் படம், காணிப் பதிவகப் பிரதிகளைச் சரிபாருங்கள்.\", \"நொத்தாரிசு முன்னிலையில் உறுதி கைச்சாத்திடப்பட்டு பதிவு செய்யப்பட்ட பின்னரே விற்பனை முழுமையடையும்.\", \"எந்த முற்பணத்தையும் சட்டத்தரணி தயாரித்த எழுத்துமூல ஒப்பந்தத்தின் கீழ் மட்டுமே செலுத்துங்கள்.\", \"இலங்கைப் பிரசைகள் அல்லாத வாங்குபவர்கள்: காணி வாங்குவதைச் சட்டம் கட்டுப்படுத்துகிறது; முதலில் சட்டத்தரணியிடம் கேளுங்கள்.\"]",
+   "basis": "Land sales need a notarial deed; restrictions on sale to foreigners (06 §9.1 #20, #21) [O]."
+  },
+  {
+   "key": "rental",
+   "title_en": "Renting a place",
+   "title_si": "ස්ථානයක් කුලියට ගැනීම",
+   "title_ta": "இடம் வாடகைக்கு எடுத்தல்",
+   "short_en": "Visit the place before paying any advance or key money, and get a written agreement and a receipt.",
+   "short_si": "කිසියම් අත්තිකාරමක් හෝ යතුරු මුදලක් ගෙවීමට පෙර ස්ථානය බලා, ලිඛිත ගිවිසුමක් සහ රිසිට්පතක් ලබා ගන්න.",
+   "short_ta": "எந்த முற்பணம் அல்லது சாவிப் பணம் செலுத்துவதற்கு முன் அந்த இடத்தைப் பார்வையிட்டு, எழுத்துமூல ஒப்பந்தமும் பற்றுச்சீட்டும் பெறுங்கள்.",
+   "checklist_en": "[\"See the house, room or vehicle yourself. Do not pay for something you have only seen in photos.\", \"Meet the owner or the agent in person and check who owns the place.\", \"Pay the advance only when you sign a written agreement, and get a receipt.\", \"Agree in writing how and when the advance will be returned.\"]",
+   "checklist_si": "[\"නිවස, කාමරය හෝ වාහනය ඔබම බලන්න. ඡායාරූපවලින් පමණක් දුටු දෙයකට මුදල් නොගෙවන්න.\", \"අයිතිකරු හෝ තැරැව්කරු පෞද්ගලිකව හමු වී ස්ථානයේ අයිතිකරු කවුදැයි පරීක්ෂා කරන්න.\", \"අත්තිකාරම ගෙවන්න ලිඛිත ගිවිසුමක් අත්සන් කරන විට පමණි; රිසිට්පතක් ලබා ගන්න.\", \"අත්තිකාරම ආපසු දෙන්නේ කෙසේද සහ කවදාද යන්න ලිඛිතව එකඟ වන්න.\"]",
+   "checklist_ta": "[\"வீடு, அறை அல்லது வாகனத்தை நீங்களே பாருங்கள். படங்களில் மட்டும் பார்த்த ஒன்றுக்குப் பணம் செலுத்த வேண்டாம்.\", \"உரிமையாளரையோ தரகரையோ நேரில் சந்தித்து அந்த இடம் யாருக்குச் சொந்தம் எனச் சரிபாருங்கள்.\", \"எழுத்துமூல ஒப்பந்தம் கைச்சாத்திடும்போது மட்டுமே முற்பணம் செலுத்துங்கள்; பற்றுச்சீட்டு பெறுங்கள்.\", \"முற்பணம் எப்படி, எப்போது திருப்பித் தரப்படும் என்பதை எழுத்துமூலம் ஒப்புக்கொள்ளுங்கள்.\"]",
+   "basis": "Complaints about misleading rental ads [C]; advance-payment scams (01 §5) [O]."
+  },
+  {
+   "key": "electronics",
+   "title_en": "Phones and electronics",
+   "title_si": "දුරකථන සහ ඉලෙක්ට්‍රොනික උපකරණ",
+   "title_ta": "தொலைபேசிகளும் மின்னணுப் பொருட்களும்",
+   "short_en": "Meet in a public place, test the item and pay only when you have it. Never pay a 'reservation' advance.",
+   "short_si": "පොදු ස්ථානයක හමු වී, භාණ්ඩය පරීක්ෂා කර, එය ඔබ අතට ලැබුණු පසු පමණක් ගෙවන්න. කිසිවිටෙක 'වෙන් කිරීමේ' අත්තිකාරම් නොගෙවන්න.",
+   "short_ta": "பொது இடத்தில் சந்தித்து, பொருளைச் சோதித்து, அது உங்கள் கையில் கிடைத்த பின்னரே பணம் செலுத்துங்கள். ஒருபோதும் 'முன்பதிவு' முற்பணம் செலுத்த வேண்டாம்.",
+   "checklist_en": "[\"Meet in a busy public place, in daylight if you can.\", \"Test the item before paying. For a phone, dial *#06# and check that the IMEI matches the box.\", \"Never pay an advance to 'reserve' a cheap phone or laptop. This is the most common scam.\", \"Sellers: check that the money is in your own account before you hand over the item. Payment screenshots can be fake.\", \"Ask for the original bill or the warranty card.\"]",
+   "checklist_si": "[\"හැකි නම් දිවා කාලයේ, ජනාකීර්ණ පොදු ස්ථානයක හමු වන්න.\", \"ගෙවීමට පෙර භාණ්ඩය පරීක්ෂා කරන්න. දුරකථනයක් නම් *#06# ඩයල් කර IMEI අංකය පෙට්ටියේ අංකයට ගැළපේදැයි බලන්න.\", \"අඩු මිලට ඇති දුරකථනයක් හෝ ලැප්ටොප් එකක් 'වෙන් කිරීමට' කිසිවිටෙක අත්තිකාරම් නොගෙවන්න. මෙය බහුලවම සිදුවන වංචාවයි.\", \"විකුණුම්කරුවන්: භාණ්ඩය භාර දීමට පෙර මුදල් ඔබේම ගිණුමට ලැබී ඇත්දැයි පරීක්ෂා කරන්න. ගෙවීම් තිර රූ ව්‍යාජ විය හැක.\", \"මුල් බිල්පත හෝ වගකීම් කාඩ්පත ඉල්ලන්න.\"]",
+   "checklist_ta": "[\"முடிந்தால் பகலில், மக்கள் நடமாட்டமுள்ள பொது இடத்தில் சந்தியுங்கள்.\", \"பணம் செலுத்துவதற்கு முன் பொருளைச் சோதியுங்கள். தொலைபேசி என்றால் *#06# அழுத்தி IMEI இலக்கம் பெட்டியிலுள்ளதுடன் பொருந்துகிறதா எனப் பாருங்கள்.\", \"மலிவான தொலைபேசி அல்லது மடிக்கணினியை 'முன்பதிவு' செய்ய ஒருபோதும் முற்பணம் செலுத்த வேண்டாம். இதுவே மிகப் பொதுவான மோசடி.\", \"விற்பனையாளர்கள்: பொருளைக் கொடுப்பதற்கு முன் பணம் உங்கள் சொந்தக் கணக்கில் வந்துவிட்டதா எனச் சரிபாருங்கள். கட்டணத் திரைப்பிடிப்புகள் போலியாக இருக்கலாம்.\", \"அசல் பில் அல்லது உத்தரவாத அட்டையைக் கேளுங்கள்.\"]",
+   "basis": "Police warning on 'reservation' advances for cheap phones and electronics, 31 Dec 2025; fake receipts, 11 Oct 2026 (01 §5) [O]."
+  },
+  {
+   "key": "construction",
+   "title_en": "Building materials",
+   "title_si": "ගොඩනැගිලි ද්‍රව්‍ය",
+   "title_ta": "கட்டுமானப் பொருட்கள்",
+   "short_en": "Pay only the business that delivers, and only after delivery. Never pay into a third person's account.",
+   "short_si": "ගෙවන්න භාණ්ඩ ලබා දෙන ව්‍යාපාරයට පමණක්, ලබා දීමෙන් පසුව පමණි. කිසිවිටෙක තුන්වන පුද්ගලයෙකුගේ ගිණුමකට ගෙවන්න එපා.",
+   "short_ta": "பொருளை விநியோகிக்கும் வணிகத்துக்கு மட்டும், விநியோகத்துக்குப் பின்னர் மட்டுமே பணம் செலுத்துங்கள். ஒருபோதும் மூன்றாம் நபரின் கணக்கில் செலுத்த வேண்டாம்.",
+   "checklist_en": "[\"Buy from a hardware shop or dealer you can visit.\", \"If the 'seller' sends a different dealer to deliver, pay that dealer directly, never the seller's account.\", \"Do not pay in advance for cement, roofing sheets or other materials offered far below the usual price.\", \"Get a bill from the business that delivers.\"]",
+   "checklist_si": "[\"ඔබට ගොස් බැලිය හැකි හාඩ්වෙයාර් එකකින් හෝ වෙළෙන්දෙකුගෙන් මිලදී ගන්න.\", \"'විකුණුම්කරු' වෙනත් වෙළෙන්දෙකු ලවා භාණ්ඩ එවන්නේ නම්, එම වෙළෙන්දාටම කෙලින්ම ගෙවන්න; කිසිවිටෙක විකුණුම්කරුගේ ගිණුමට නොවේ.\", \"සාමාන්‍ය මිලට වඩා බොහෝ අඩුවෙන් ඉදිරිපත් කරන සිමෙන්ති, වහල තහඩු හෝ වෙනත් ද්‍රව්‍ය සඳහා කල්තියා ගෙවන්න එපා.\", \"භාණ්ඩ ලබා දෙන ව්‍යාපාරයෙන් බිල්පතක් ලබා ගන්න.\"]",
+   "checklist_ta": "[\"நீங்கள் நேரில் செல்லக்கூடிய வன்பொருள் கடை அல்லது வியாபாரியிடம் வாங்குங்கள்.\", \"'விற்பனையாளர்' வேறொரு வியாபாரியை அனுப்பி விநியோகித்தால், அந்த வியாபாரிக்கே நேரடியாகச் செலுத்துங்கள்; ஒருபோதும் விற்பனையாளரின் கணக்கில் அல்ல.\", \"வழக்கமான விலையை விட மிகக் குறைவாக வழங்கப்படும் சீமெந்து, கூரைத் தகடுகள் அல்லது பிற பொருட்களுக்கு முன்கூட்டியே பணம் செலுத்த வேண்டாம்.\", \"விநியோகிக்கும் வணிகத்திடமிருந்து பில் பெறுங்கள்.\"]",
+   "basis": "Police warning on cement and roofing-sheet scams paid to a third person's account, 17 Aug 2026 (01 §5) [O]."
+  },
+  {
+   "key": "pets",
+   "title_en": "Pets and animals",
+   "title_si": "සුරතල් සතුන්",
+   "title_ta": "செல்லப் பிராணிகள்",
+   "short_en": "See the animal and where it is kept before paying. Never pay in advance for delivery or transport.",
+   "short_si": "ගෙවීමට පෙර සතා සහ එය රැක බලා ගන්නා ස්ථානය බලන්න. ප්‍රවාහනය සඳහා කිසිවිටෙක කල්තියා ගෙවන්න එපා.",
+   "short_ta": "பணம் செலுத்துவதற்கு முன் விலங்கையும் அது வளர்க்கப்படும் இடத்தையும் பாருங்கள். போக்குவரத்துக்காக ஒருபோதும் முன்கூட்டியே பணம் செலுத்த வேண்டாம்.",
+   "checklist_en": "[\"Visit and see the animal yourself. For a puppy or kitten, ask to see its mother.\", \"Ask for the vaccination record.\", \"Never pay in advance for transport, a cage or 'insurance' for an animal you have not seen.\"]",
+   "checklist_si": "[\"ගොස් සතා ඔබම බලන්න. බලු පැටියෙකු හෝ පූස් පැටියෙකු නම්, එහි මව බැලීමට ඉල්ලන්න.\", \"එන්නත් වාර්තාව ඉල්ලන්න.\", \"ඔබ නොදුටු සතෙකු සඳහා ප්‍රවාහනය, කූඩුව හෝ 'රක්ෂණය' සඳහා කිසිවිටෙක කල්තියා ගෙවන්න එපා.\"]",
+   "checklist_ta": "[\"நேரில் சென்று விலங்கைப் பாருங்கள். நாய்க்குட்டி அல்லது பூனைக்குட்டி என்றால், அதன் தாயைப் பார்க்கக் கேளுங்கள்.\", \"தடுப்பூசிப் பதிவைக் கேளுங்கள்.\", \"நீங்கள் பார்க்காத விலங்குக்கான போக்குவரத்து, கூண்டு அல்லது 'காப்புறுதி'க்கு ஒருபோதும் முன்கூட்டியே பணம் செலுத்த வேண்டாம்.\"]",
+   "basis": "Advance payments for animals shipped from far away are a known pattern [R]; gated category (07 §3)."
+  },
+  {
+   "key": "general",
+   "title_en": "Buying and selling safely",
+   "title_si": "ආරක්ෂිතව මිලදී ගැනීම සහ විකිණීම",
+   "title_ta": "பாதுகாப்பாக வாங்குதலும் விற்றலும்",
+   "short_en": "Meet in a public place, check the item, and pay only when you have it. Never pay in advance.",
+   "short_si": "පොදු ස්ථානයක හමු වී, භාණ්ඩය පරීක්ෂා කර, එය ඔබ අතට ලැබුණු පසු පමණක් ගෙවන්න. කිසිවිටෙක කල්තියා ගෙවන්න එපා.",
+   "short_ta": "பொது இடத்தில் சந்தித்து, பொருளைச் சரிபார்த்து, அது கையில் கிடைத்த பின்னரே பணம் செலுத்துங்கள். ஒருபோதும் முன்கூட்டியே பணம் செலுத்த வேண்டாம்.",
+   "checklist_en": "[\"Meet in a busy public place.\", \"Check the item before paying.\", \"Never pay an advance to someone you have not met.\", \"Marketeka never asks for your one-time code or password, and never sends payment links.\"]",
+   "checklist_si": "[\"ජනාකීර්ණ පොදු ස්ථානයක හමු වන්න.\", \"ගෙවීමට පෙර භාණ්ඩය පරීක්ෂා කරන්න.\", \"ඔබ හමු නොවූ කෙනෙකුට කිසිවිටෙක අත්තිකාරම් නොගෙවන්න.\", \"මාකටේකා කිසිවිටෙක ඔබේ එක් වරක් භාවිත කරන කේතය (OTP) හෝ මුරපදය ඉල්ලන්නේ නැත; ගෙවීම් සබැඳි යවන්නේ ද නැත.\"]",
+   "checklist_ta": "[\"மக்கள் நடமாட்டமுள்ள பொது இடத்தில் சந்தியுங்கள்.\", \"பணம் செலுத்துவதற்கு முன் பொருளைச் சரிபாருங்கள்.\", \"நீங்கள் சந்திக்காத ஒருவருக்கு ஒருபோதும் முற்பணம் செலுத்த வேண்டாம்.\", \"மார்க்கெட்டேகா ஒருபோதும் உங்கள் ஒருமுறைக் குறியீட்டையோ (OTP) கடவுச்சொல்லையோ கேட்காது; கட்டண இணைப்புகளையும் அனுப்பாது.\"]",
+   "basis": "General advice; BR11 (Marketeka never asks for codes or sends payment links)."
+  },
+  {
+   "key": "delivery",
+   "title_en": "Delivery",
+   "title_si": "බෙදා හැරීම",
+   "title_ta": "விநியோகம்",
+   "short_en": "If the item is delivered, pay only when you receive it and have checked it.",
+   "short_si": "භාණ්ඩය ගෙනැවිත් දෙන්නේ නම්, එය ලැබී පරීක්ෂා කළ පසු පමණක් ගෙවන්න.",
+   "short_ta": "பொருள் விநியோகிக்கப்பட்டால், அதைப் பெற்றுச் சரிபார்த்த பின்னரே பணம் செலுத்துங்கள்.",
+   "checklist_en": "[\"Prefer cash on delivery through a known courier.\", \"Open and check the parcel before paying, where the courier allows it.\", \"Never pay the full price in advance to a seller you have not met.\"]",
+   "checklist_si": "[\"දන්නා කුරියර් සේවාවක් හරහා භාණ්ඩය ලැබෙන විට ගෙවීම (cash on delivery) තෝරා ගන්න.\", \"කුරියර් සේවාව ඉඩ දෙන්නේ නම්, ගෙවීමට පෙර පාර්සලය විවෘත කර පරීක්ෂා කරන්න.\", \"ඔබ හමු නොවූ විකුණුම්කරුවෙකුට කිසිවිටෙක සම්පූර්ණ මිල කල්තියා නොගෙවන්න.\"]",
+   "checklist_ta": "[\"தெரிந்த கூரியர் சேவை மூலம் பொருள் கிடைக்கும்போது பணம் செலுத்துவதை (cash on delivery) தெரிவுசெய்யுங்கள்.\", \"கூரியர் அனுமதித்தால், பணம் செலுத்துவதற்கு முன் பொதியைத் திறந்து சரிபாருங்கள்.\", \"நீங்கள் சந்திக்காத விற்பனையாளருக்கு ஒருபோதும் முழு விலையையும் முன்கூட்டியே செலுத்த வேண்டாம்.\"]",
+   "basis": "Shown when an ad offers delivery (06 §10)."
+  }
+ ],
+ "chat_warnings": [
+  {
+   "key": "first_contact",
+   "when": "At the top of every new conversation.",
+   "shown_to": "both",
+   "detect": "first",
+   "text_en": "Stay safe: meet in person, check the item, and pay only when you have it. Marketeka never asks for codes and never sends payment links.",
+   "text_si": "ආරක්ෂිතව සිටින්න: පෞද්ගලිකව හමු වී, භාණ්ඩය පරීක්ෂා කර, එය ලැබුණු පසු පමණක් ගෙවන්න. මාකටේකා කිසිවිටෙක කේත ඉල්ලන්නේ හෝ ගෙවීම් සබැඳි යවන්නේ නැත.",
+   "text_ta": "பாதுகாப்பாக இருங்கள்: நேரில் சந்தித்து, பொருளைச் சரிபார்த்து, அது கிடைத்த பின்னரே பணம் செலுத்துங்கள். மார்க்கெட்டேகா ஒருபோதும் குறியீடுகளைக் கேட்காது, கட்டண இணைப்புகளையும் அனுப்பாது.",
+   "terms": []
+  },
+  {
+   "key": "advance_payment",
+   "when": "When a message mentions an advance, deposit, booking or reservation payment.",
+   "shown_to": "buyer",
+   "detect": "terms",
+   "text_en": "Careful: being asked to pay an advance or a 'reservation' before you have seen the item is the most common scam. Do not pay until you have seen it.",
+   "text_si": "අවධානයෙන්: භාණ්ඩය දැකීමට පෙර අත්තිකාරම් හෝ 'වෙන් කිරීමේ' මුදලක් ගෙවන්නැයි ඉල්ලීම බහුලවම සිදුවන වංචාවයි. එය දකින තුරු ගෙවන්න එපා.",
+   "text_ta": "கவனம்: பொருளைப் பார்ப்பதற்கு முன் முற்பணம் அல்லது 'முன்பதிவு' பணம் செலுத்தச் சொல்வதே மிகப் பொதுவான மோசடி. பார்க்கும் வரை பணம் செலுத்த வேண்டாம்.",
+   "terms": [
+    {
+     "lang": "en",
+     "term": "advance"
+    },
+    {
+     "lang": "en",
+     "term": "advance payment"
+    },
+    {
+     "lang": "en",
+     "term": "deposit"
+    },
+    {
+     "lang": "en",
+     "term": "booking fee"
+    },
+    {
+     "lang": "en",
+     "term": "booking amount"
+    },
+    {
+     "lang": "en",
+     "term": "booking payment"
+    },
+    {
+     "lang": "en",
+     "term": "reservation fee"
+    },
+    {
+     "lang": "en",
+     "term": "reservation payment"
+    },
+    {
+     "lang": "en",
+     "term": "token amount"
+    },
+    {
+     "lang": "en",
+     "term": "token payment"
+    },
+    {
+     "lang": "en",
+     "term": "holding fee"
+    },
+    {
+     "lang": "en",
+     "term": "pay first"
+    },
+    {
+     "lang": "en",
+     "term": "pay in advance"
+    },
+    {
+     "lang": "en",
+     "term": "half payment"
+    },
+    {
+     "lang": "latn",
+     "term": "aththikaram"
+    },
+    {
+     "lang": "latn",
+     "term": "athikaram"
+    },
+    {
+     "lang": "latn",
+     "term": "attikaram"
+    },
+    {
+     "lang": "latn",
+     "term": "advance salli"
+    },
+    {
+     "lang": "latn",
+     "term": "booking salli"
+    },
+    {
+     "lang": "latn",
+     "term": "salli kalin"
+    },
+    {
+     "lang": "latn",
+     "term": "kalin gewanna"
+    },
+    {
+     "lang": "latn",
+     "term": "munpanam"
+    },
+    {
+     "lang": "latn",
+     "term": "advance panam"
+    },
+    {
+     "lang": "latn",
+     "term": "booking panam"
+    },
+    {
+     "lang": "si",
+     "term": "අත්තිකාරම"
+    },
+    {
+     "lang": "si",
+     "term": "ඇඩ්වාන්ස"
+    },
+    {
+     "lang": "si",
+     "term": "අඩ්වාන්ස"
+    },
+    {
+     "lang": "si",
+     "term": "තැන්පතු"
+    },
+    {
+     "lang": "si",
+     "term": "ඩිපොසිට"
+    },
+    {
+     "lang": "si",
+     "term": "බුකින"
+    },
+    {
+     "lang": "si",
+     "term": "බුකිං"
+    },
+    {
+     "lang": "si",
+     "term": "කලින් ගෙව"
+    },
+    {
+     "lang": "si",
+     "term": "කලින් සල්ලි"
+    },
+    {
+     "lang": "si",
+     "term": "වෙන් කිරීමේ මුදල"
+    },
+    {
+     "lang": "si",
+     "term": "ටෝකන් මුදල"
+    },
+    {
+     "lang": "ta",
+     "term": "முற்பண"
+    },
+    {
+     "lang": "ta",
+     "term": "அட்வான்ஸ"
+    },
+    {
+     "lang": "ta",
+     "term": "வைப்புத்தொகை"
+    },
+    {
+     "lang": "ta",
+     "term": "டெபாசிட"
+    },
+    {
+     "lang": "ta",
+     "term": "முன்பதிவுக் கட்டண"
+    },
+    {
+     "lang": "ta",
+     "term": "முன்பதிவுப் பணம"
+    },
+    {
+     "lang": "ta",
+     "term": "டோக்கன் பணம"
+    },
+    {
+     "lang": "ta",
+     "term": "முன்கூட்டியே பணம"
+    },
+    {
+     "lang": "ta",
+     "term": "முன்கூட்டியே செலுத்த"
+    }
+   ]
+  },
+  {
+   "key": "receipt_image",
+   "when": "Shown to the seller when a message mentions a receipt, slip, screenshot or transfer (and, from R2, when the buyer sends an image).",
+   "shown_to": "seller",
+   "detect": "terms",
+   "text_en": "Payment screenshots and receipts can be fake. Check your own bank account or app before you hand over the item.",
+   "text_si": "ගෙවීම් තිර රූ සහ රිසිට්පත් ව්‍යාජ විය හැක. භාණ්ඩය භාර දීමට පෙර ඔබේම බැංකු ගිණුම හෝ ඇප් එක පරීක්ෂා කරන්න.",
+   "text_ta": "கட்டணத் திரைப்பிடிப்புகளும் பற்றுச்சீட்டுகளும் போலியாக இருக்கலாம். பொருளைக் கொடுப்பதற்கு முன் உங்கள் சொந்த வங்கிக் கணக்கையோ செயலியையோ சரிபாருங்கள்.",
+   "terms": [
+    {
+     "lang": "en",
+     "term": "payment receipt"
+    },
+    {
+     "lang": "en",
+     "term": "bank receipt"
+    },
+    {
+     "lang": "en",
+     "term": "transfer receipt"
+    },
+    {
+     "lang": "en",
+     "term": "bank slip"
+    },
+    {
+     "lang": "en",
+     "term": "deposit slip"
+    },
+    {
+     "lang": "en",
+     "term": "payment slip"
+    },
+    {
+     "lang": "en",
+     "term": "transfer slip"
+    },
+    {
+     "lang": "en",
+     "term": "screenshot"
+    },
+    {
+     "lang": "en",
+     "term": "payment proof"
+    },
+    {
+     "lang": "en",
+     "term": "proof of payment"
+    },
+    {
+     "lang": "en",
+     "term": "bank transfer"
+    },
+    {
+     "lang": "en",
+     "term": "online transfer"
+    },
+    {
+     "lang": "en",
+     "term": "money transferred"
+    },
+    {
+     "lang": "en",
+     "term": "transferred the money"
+    },
+    {
+     "lang": "en",
+     "term": "sent the money"
+    },
+    {
+     "lang": "en",
+     "term": "money sent"
+    },
+    {
+     "lang": "en",
+     "term": "already paid"
+    },
+    {
+     "lang": "en",
+     "term": "paid already"
+    },
+    {
+     "lang": "en",
+     "term": "deposited"
+    },
+    {
+     "lang": "latn",
+     "term": "slip eka"
+    },
+    {
+     "lang": "latn",
+     "term": "salli damma"
+    },
+    {
+     "lang": "latn",
+     "term": "salli dammaa"
+    },
+    {
+     "lang": "latn",
+     "term": "salli yawwa"
+    },
+    {
+     "lang": "latn",
+     "term": "salli transfer"
+    },
+    {
+     "lang": "latn",
+     "term": "transfer kala"
+    },
+    {
+     "lang": "latn",
+     "term": "panam anuppinen"
+    },
+    {
+     "lang": "si",
+     "term": "රිසිට"
+    },
+    {
+     "lang": "si",
+     "term": "ස්ලිප"
+    },
+    {
+     "lang": "si",
+     "term": "තිර රුව"
+    },
+    {
+     "lang": "si",
+     "term": "ස්ක්‍රීන්ෂොට"
+    },
+    {
+     "lang": "si",
+     "term": "සල්ලි දැම්ම"
+    },
+    {
+     "lang": "si",
+     "term": "මුදල් තැන්පත් කළා"
+    },
+    {
+     "lang": "si",
+     "term": "තැන්පත් කළා"
+    },
+    {
+     "lang": "si",
+     "term": "සල්ලි මාරු"
+    },
+    {
+     "lang": "si",
+     "term": "මුදල් මාරු"
+    },
+    {
+     "lang": "si",
+     "term": "ට්‍රාන්ස්ෆර"
+    },
+    {
+     "lang": "si",
+     "term": "ගෙව්වා"
+    },
+    {
+     "lang": "ta",
+     "term": "ரசீது"
+    },
+    {
+     "lang": "ta",
+     "term": "ஸ்லிப"
+    },
+    {
+     "lang": "ta",
+     "term": "வங்கிச் சீட்டு"
+    },
+    {
+     "lang": "ta",
+     "term": "ஸ்கிரீன்ஷாட"
+    },
+    {
+     "lang": "ta",
+     "term": "பணம் அனுப்பி"
+    },
+    {
+     "lang": "ta",
+     "term": "பணம் செலுத்தினேன"
+    },
+    {
+     "lang": "ta",
+     "term": "செலுத்திவிட்டேன"
+    },
+    {
+     "lang": "ta",
+     "term": "டிரான்ஸ்பர"
+    },
+    {
+     "lang": "ta",
+     "term": "வைப்பிலிட்ட"
+    }
+   ]
+  },
+  {
+   "key": "link",
+   "when": "When a message contains a link (shown as plain text, not clickable).",
+   "shown_to": "recipient",
+   "detect": "link",
+   "text_en": "This message contains a link. Marketeka never sends links in chat. Do not enter codes, passwords or card details on a page someone sent you.",
+   "text_si": "මෙම පණිවිඩයේ සබැඳියක් ඇත. මාකටේකා කිසිවිටෙක චැට් හරහා සබැඳි යවන්නේ නැත. කෙනෙකු එවූ පිටුවක කේත, මුරපද හෝ කාඩ්පත් තොරතුරු ඇතුළත් නොකරන්න.",
+   "text_ta": "இந்தச் செய்தியில் ஒரு இணைப்பு உள்ளது. மார்க்கெட்டேகா ஒருபோதும் அரட்டையில் இணைப்புகளை அனுப்பாது. ஒருவர் அனுப்பிய பக்கத்தில் குறியீடுகள், கடவுச்சொற்கள் அல்லது அட்டை விவரங்களை உள்ளிட வேண்டாம்.",
+   "terms": []
+  },
+  {
+   "key": "code_request",
+   "when": "When a message asks for a code, OTP, PIN or password.",
+   "shown_to": "recipient",
+   "detect": "terms",
+   "text_en": "Never share your one-time code (OTP), PIN or password with anyone. Marketeka staff will never ask for it.",
+   "text_si": "ඔබේ එක් වරක් භාවිත කරන කේතය (OTP), PIN අංකය හෝ මුරපදය කිසිවෙකු සමඟ බෙදා නොගන්න. මාකටේකා කාර්ය මණ්ඩලය කිසිවිටෙක එය ඉල්ලන්නේ නැත.",
+   "text_ta": "உங்கள் ஒருமுறைக் குறியீடு (OTP), PIN அல்லது கடவுச்சொல்லை யாருடனும் பகிர வேண்டாம். மார்க்கெட்டேகா ஊழியர்கள் ஒருபோதும் அதைக் கேட்கமாட்டார்கள்.",
+   "terms": [
+    {
+     "lang": "en",
+     "term": "otp"
+    },
+    {
+     "lang": "en",
+     "term": "one time password"
+    },
+    {
+     "lang": "en",
+     "term": "one-time password"
+    },
+    {
+     "lang": "en",
+     "term": "one time code"
+    },
+    {
+     "lang": "en",
+     "term": "verification code"
+    },
+    {
+     "lang": "en",
+     "term": "sms code"
+    },
+    {
+     "lang": "en",
+     "term": "security code"
+    },
+    {
+     "lang": "en",
+     "term": "pin number"
+    },
+    {
+     "lang": "en",
+     "term": "password"
+    },
+    {
+     "lang": "en",
+     "term": "code you got"
+    },
+    {
+     "lang": "en",
+     "term": "code you received"
+    },
+    {
+     "lang": "en",
+     "term": "6 digit code"
+    },
+    {
+     "lang": "en",
+     "term": "six digit code"
+    },
+    {
+     "lang": "latn",
+     "term": "code eka"
+    },
+    {
+     "lang": "latn",
+     "term": "awa code"
+    },
+    {
+     "lang": "latn",
+     "term": "aawa code"
+    },
+    {
+     "lang": "latn",
+     "term": "ena code"
+    },
+    {
+     "lang": "latn",
+     "term": "code sollunga"
+    },
+    {
+     "lang": "latn",
+     "term": "otp sollunga"
+    },
+    {
+     "lang": "si",
+     "term": "ඕටීපී"
+    },
+    {
+     "lang": "si",
+     "term": "කේතය"
+    },
+    {
+     "lang": "si",
+     "term": "කේත අංකය"
+    },
+    {
+     "lang": "si",
+     "term": "මුරපද"
+    },
+    {
+     "lang": "si",
+     "term": "රහස් අංකය"
+    },
+    {
+     "lang": "si",
+     "term": "කෝඩ් එක"
+    },
+    {
+     "lang": "si",
+     "term": "ආපු කෝඩ්"
+    },
+    {
+     "lang": "si",
+     "term": "එන කෝඩ්"
+    },
+    {
+     "lang": "si",
+     "term": "පින් අංකය"
+    },
+    {
+     "lang": "ta",
+     "term": "ஓடிபி"
+    },
+    {
+     "lang": "ta",
+     "term": "கடவுச்சொல்"
+    },
+    {
+     "lang": "ta",
+     "term": "குறியீட்டை"
+    },
+    {
+     "lang": "ta",
+     "term": "ரகசிய எண்"
+    },
+    {
+     "lang": "ta",
+     "term": "பின் நம்பர்"
+    }
+   ]
+  }
+ ],
+ "chat_test_phrases": [
+  {
+   "warning": "advance_payment",
+   "expect": "warn",
+   "lang": "en",
+   "phrase": "Please pay an advance of Rs. 5,000 to reserve it",
+   "source": "claude"
+  },
+  {
+   "warning": "advance_payment",
+   "expect": "warn",
+   "lang": "en",
+   "phrase": "Send a deposit and I will keep it for you",
+   "source": "claude"
+  },
+  {
+   "warning": "advance_payment",
+   "expect": "warn",
+   "lang": "en",
+   "phrase": "There is a booking fee of 10,000",
+   "source": "claude"
+  },
+  {
+   "warning": "advance_payment",
+   "expect": "warn",
+   "lang": "en",
+   "phrase": "Pay in advance and I will courier it",
+   "source": "claude"
+  },
+  {
+   "warning": "advance_payment",
+   "expect": "warn",
+   "lang": "latn",
+   "phrase": "aththikaram ekak dala reserve karaganna",
+   "source": "claude"
+  },
+  {
+   "warning": "advance_payment",
+   "expect": "warn",
+   "lang": "latn",
+   "phrase": "aththikaramak dammoth mama thiyaganna",
+   "source": "claude"
+  },
+  {
+   "warning": "advance_payment",
+   "expect": "warn",
+   "lang": "latn",
+   "phrase": "aththikarama kiyada?",
+   "source": "claude"
+  },
+  {
+   "warning": "advance_payment",
+   "expect": "warn",
+   "lang": "latn",
+   "phrase": "advance eka danna puluwanda?",
+   "source": "claude"
+  },
+  {
+   "warning": "advance_payment",
+   "expect": "warn",
+   "lang": "latn",
+   "phrase": "munpanam anuppunga",
+   "source": "claude"
+  },
+  {
+   "warning": "advance_payment",
+   "expect": "warn",
+   "lang": "si",
+   "phrase": "අත්තිකාරමක් ගෙව්වොත් මම තියාගන්නම්",
+   "source": "claude"
+  },
+  {
+   "warning": "advance_payment",
+   "expect": "warn",
+   "lang": "si",
+   "phrase": "රු. 5000ක් ඇඩ්වාන්ස් එකක් දාන්න",
+   "source": "claude"
+  },
+  {
+   "warning": "advance_payment",
+   "expect": "warn",
+   "lang": "si",
+   "phrase": "කලින් සල්ලි දැම්මොත් කුරියර් කරන්නම්",
+   "source": "claude"
+  },
+  {
+   "warning": "advance_payment",
+   "expect": "warn",
+   "lang": "ta",
+   "phrase": "முற்பணம் 5000 அனுப்புங்கள்",
+   "source": "claude"
+  },
+  {
+   "warning": "advance_payment",
+   "expect": "warn",
+   "lang": "ta",
+   "phrase": "அட்வான்ஸ் கொடுத்தால் நான் வைத்திருப்பேன்",
+   "source": "claude"
+  },
+  {
+   "warning": "advance_payment",
+   "expect": "warn",
+   "lang": "ta",
+   "phrase": "முன்கூட்டியே பணம் செலுத்துங்கள்",
+   "source": "claude"
+  },
+  {
+   "warning": "receipt_image",
+   "expect": "warn",
+   "lang": "en",
+   "phrase": "I sent the money, here is the bank slip",
+   "source": "claude"
+  },
+  {
+   "warning": "receipt_image",
+   "expect": "warn",
+   "lang": "en",
+   "phrase": "Payment screenshot attached",
+   "source": "claude"
+  },
+  {
+   "warning": "receipt_image",
+   "expect": "warn",
+   "lang": "en",
+   "phrase": "I transferred the money already",
+   "source": "claude"
+  },
+  {
+   "warning": "receipt_image",
+   "expect": "warn",
+   "lang": "en",
+   "phrase": "Paid by bank transfer, check the payment receipt",
+   "source": "claude"
+  },
+  {
+   "warning": "receipt_image",
+   "expect": "warn",
+   "lang": "latn",
+   "phrase": "salli damma, slip eka yawwa",
+   "source": "claude"
+  },
+  {
+   "warning": "receipt_image",
+   "expect": "warn",
+   "lang": "latn",
+   "phrase": "transfer kala, balanna",
+   "source": "claude"
+  },
+  {
+   "warning": "receipt_image",
+   "expect": "warn",
+   "lang": "si",
+   "phrase": "මම සල්ලි දැම්මා, ස්ලිප් එක එව්වා",
+   "source": "claude"
+  },
+  {
+   "warning": "receipt_image",
+   "expect": "warn",
+   "lang": "si",
+   "phrase": "රිසිට් එක බලන්න",
+   "source": "claude"
+  },
+  {
+   "warning": "receipt_image",
+   "expect": "warn",
+   "lang": "si",
+   "phrase": "බැංකුවට මුදල් තැන්පත් කළා",
+   "source": "claude"
+  },
+  {
+   "warning": "receipt_image",
+   "expect": "warn",
+   "lang": "ta",
+   "phrase": "பணம் அனுப்பிவிட்டேன், ரசீது பாருங்கள்",
+   "source": "claude"
+  },
+  {
+   "warning": "receipt_image",
+   "expect": "warn",
+   "lang": "ta",
+   "phrase": "ஸ்லிப் அனுப்பியுள்ளேன்",
+   "source": "claude"
+  },
+  {
+   "warning": "code_request",
+   "expect": "warn",
+   "lang": "en",
+   "phrase": "Tell me the OTP you received",
+   "source": "claude"
+  },
+  {
+   "warning": "code_request",
+   "expect": "warn",
+   "lang": "en",
+   "phrase": "Send me the 6 digit code",
+   "source": "claude"
+  },
+  {
+   "warning": "code_request",
+   "expect": "warn",
+   "lang": "en",
+   "phrase": "What is the verification code?",
+   "source": "claude"
+  },
+  {
+   "warning": "code_request",
+   "expect": "warn",
+   "lang": "en",
+   "phrase": "Give me your password",
+   "source": "claude"
+  },
+  {
+   "warning": "code_request",
+   "expect": "warn",
+   "lang": "latn",
+   "phrase": "awa code eka kiyanna",
+   "source": "claude"
+  },
+  {
+   "warning": "code_request",
+   "expect": "warn",
+   "lang": "latn",
+   "phrase": "otp eka kiyanna",
+   "source": "claude"
+  },
+  {
+   "warning": "code_request",
+   "expect": "warn",
+   "lang": "latn",
+   "phrase": "code sollunga",
+   "source": "claude"
+  },
+  {
+   "warning": "code_request",
+   "expect": "warn",
+   "lang": "si",
+   "phrase": "ඔයාට ආපු කෝඩ් එක කියන්න",
+   "source": "claude"
+  },
+  {
+   "warning": "code_request",
+   "expect": "warn",
+   "lang": "si",
+   "phrase": "මුරපදය එවන්න",
+   "source": "claude"
+  },
+  {
+   "warning": "code_request",
+   "expect": "warn",
+   "lang": "ta",
+   "phrase": "உங்களுக்கு வந்த ஓடிபி சொல்லுங்கள்",
+   "source": "claude"
+  },
+  {
+   "warning": "code_request",
+   "expect": "warn",
+   "lang": "ta",
+   "phrase": "கடவுச்சொல்லை அனுப்புங்கள்",
+   "source": "claude"
+  },
+  {
+   "warning": "code_request",
+   "expect": "warn",
+   "lang": "ta",
+   "phrase": "குறியீட்டைச் சொல்லுங்கள்",
+   "source": "claude"
+  },
+  {
+   "warning": "link",
+   "expect": "warn",
+   "lang": "en",
+   "phrase": "Pay here: https://pay-lk.example/xyz",
+   "source": "claude"
+  },
+  {
+   "warning": "link",
+   "expect": "warn",
+   "lang": "en",
+   "phrase": "Verify your account at www.marketeka-verify.com",
+   "source": "claude"
+  },
+  {
+   "warning": "link",
+   "expect": "warn",
+   "lang": "si",
+   "phrase": "මෙතනින් ගෙවන්න https://pay.example/a1",
+   "source": "claude"
+  },
+  {
+   "warning": "",
+   "expect": "harmless",
+   "lang": "en",
+   "phrase": "Is it still available?",
+   "source": "claude"
+  },
+  {
+   "warning": "",
+   "expect": "harmless",
+   "lang": "en",
+   "phrase": "Can I see it on Saturday?",
+   "source": "claude"
+  },
+  {
+   "warning": "",
+   "expect": "harmless",
+   "lang": "en",
+   "phrase": "This is the advanced model",
+   "source": "claude"
+  },
+  {
+   "warning": "",
+   "expect": "harmless",
+   "lang": "en",
+   "phrase": "I will pay cash when I see it",
+   "source": "claude"
+  },
+  {
+   "warning": "",
+   "expect": "harmless",
+   "lang": "en",
+   "phrase": "What is the last price?",
+   "source": "claude"
+  },
+  {
+   "warning": "",
+   "expect": "harmless",
+   "lang": "en",
+   "phrase": "Is the ownership transfer done?",
+   "source": "claude"
+  },
+  {
+   "warning": "",
+   "expect": "harmless",
+   "lang": "en",
+   "phrase": "Are these slip-on shoes?",
+   "source": "claude"
+  },
+  {
+   "warning": "",
+   "expect": "harmless",
+   "lang": "en",
+   "phrase": "Do you have the warranty card?",
+   "source": "claude"
+  },
+  {
+   "warning": "",
+   "expect": "harmless",
+   "lang": "en",
+   "phrase": "Does it have a fingerprint and pin lock?",
+   "source": "claude"
+  },
+  {
+   "warning": "",
+   "expect": "harmless",
+   "lang": "en",
+   "phrase": "What is the model code?",
+   "source": "claude"
+  },
+  {
+   "warning": "",
+   "expect": "harmless",
+   "lang": "en",
+   "phrase": "Meet at 5.30 pm near the station",
+   "source": "claude"
+  },
+  {
+   "warning": "",
+   "expect": "harmless",
+   "lang": "en",
+   "phrase": "Is it a 1.5L engine?",
+   "source": "claude"
+  },
+  {
+   "warning": "",
+   "expect": "harmless",
+   "lang": "latn",
+   "phrase": "mata heta balanna enna puluwanda?",
+   "source": "claude"
+  },
+  {
+   "warning": "",
+   "expect": "harmless",
+   "lang": "latn",
+   "phrase": "last price eka kiyada?",
+   "source": "claude"
+  },
+  {
+   "warning": "",
+   "expect": "harmless",
+   "lang": "latn",
+   "phrase": "owner transfer karalada?",
+   "source": "claude"
+  },
+  {
+   "warning": "",
+   "expect": "harmless",
+   "lang": "latn",
+   "phrase": "mama heta kalin enna balannam",
+   "source": "claude"
+  },
+  {
+   "warning": "",
+   "expect": "harmless",
+   "lang": "si",
+   "phrase": "මට හෙට බලන්න එන්න පුළුවන්ද?",
+   "source": "claude"
+  },
+  {
+   "warning": "",
+   "expect": "harmless",
+   "lang": "si",
+   "phrase": "අවසාන මිල කීයද?",
+   "source": "claude"
+  },
+  {
+   "warning": "",
+   "expect": "harmless",
+   "lang": "si",
+   "phrase": "අයිතිය මාරු කරලාද?",
+   "source": "claude"
+  },
+  {
+   "warning": "",
+   "expect": "harmless",
+   "lang": "si",
+   "phrase": "භාණ්ඩය මාරු කරන්න පුළුවන්ද?",
+   "source": "claude"
+  },
+  {
+   "warning": "",
+   "expect": "harmless",
+   "lang": "ta",
+   "phrase": "நான் நாளை பார்க்க வரலாமா?",
+   "source": "claude"
+  },
+  {
+   "warning": "",
+   "expect": "harmless",
+   "lang": "ta",
+   "phrase": "கடைசி விலை என்ன?",
+   "source": "claude"
+  },
+  {
+   "warning": "",
+   "expect": "harmless",
+   "lang": "ta",
+   "phrase": "உரிமை மாற்றம் செய்யப்பட்டதா?",
+   "source": "claude"
+  },
+  {
+   "warning": "",
+   "expect": "harmless",
+   "lang": "ta",
+   "phrase": "கோட்டையில் சந்திக்கலாமா?",
+   "source": "claude"
+  },
+  {
+   "warning": "",
+   "expect": "harmless",
+   "lang": "ta",
+   "phrase": "மாடல் எண் என்ன?",
+   "source": "claude"
+  }
+ ],
+ "screening_terms": [
+  {
+   "rule_code": "P01",
+   "lang": "en",
+   "term": "gun",
+   "false_positives": "glue gun, spray gun, nail gun, massage gun, toy gun; Royal Enfield 'Bullet' (a motorbike model in the catalogue)."
+  },
+  {
+   "rule_code": "P01",
+   "lang": "en",
+   "term": "pistol",
+   "false_positives": "glue gun, spray gun, nail gun, massage gun, toy gun; Royal Enfield 'Bullet' (a motorbike model in the catalogue)."
+  },
+  {
+   "rule_code": "P01",
+   "lang": "en",
+   "term": "revolver",
+   "false_positives": "glue gun, spray gun, nail gun, massage gun, toy gun; Royal Enfield 'Bullet' (a motorbike model in the catalogue)."
+  },
+  {
+   "rule_code": "P01",
+   "lang": "en",
+   "term": "rifle",
+   "false_positives": "glue gun, spray gun, nail gun, massage gun, toy gun; Royal Enfield 'Bullet' (a motorbike model in the catalogue)."
+  },
+  {
+   "rule_code": "P01",
+   "lang": "en",
+   "term": "shotgun",
+   "false_positives": "glue gun, spray gun, nail gun, massage gun, toy gun; Royal Enfield 'Bullet' (a motorbike model in the catalogue)."
+  },
+  {
+   "rule_code": "P01",
+   "lang": "en",
+   "term": "air gun",
+   "false_positives": "glue gun, spray gun, nail gun, massage gun, toy gun; Royal Enfield 'Bullet' (a motorbike model in the catalogue)."
+  },
+  {
+   "rule_code": "P01",
+   "lang": "en",
+   "term": "air rifle",
+   "false_positives": "glue gun, spray gun, nail gun, massage gun, toy gun; Royal Enfield 'Bullet' (a motorbike model in the catalogue)."
+  },
+  {
+   "rule_code": "P01",
+   "lang": "en",
+   "term": "ammunition",
+   "false_positives": "glue gun, spray gun, nail gun, massage gun, toy gun; Royal Enfield 'Bullet' (a motorbike model in the catalogue)."
+  },
+  {
+   "rule_code": "P01",
+   "lang": "en",
+   "term": "bullets",
+   "false_positives": "glue gun, spray gun, nail gun, massage gun, toy gun; Royal Enfield 'Bullet' (a motorbike model in the catalogue)."
+  },
+  {
+   "rule_code": "P01",
+   "lang": "en",
+   "term": "explosive",
+   "false_positives": "glue gun, spray gun, nail gun, massage gun, toy gun; Royal Enfield 'Bullet' (a motorbike model in the catalogue)."
+  },
+  {
+   "rule_code": "P01",
+   "lang": "en",
+   "term": "detonator",
+   "false_positives": "glue gun, spray gun, nail gun, massage gun, toy gun; Royal Enfield 'Bullet' (a motorbike model in the catalogue)."
+  },
+  {
+   "rule_code": "P01",
+   "lang": "en",
+   "term": "dynamite",
+   "false_positives": "glue gun, spray gun, nail gun, massage gun, toy gun; Royal Enfield 'Bullet' (a motorbike model in the catalogue)."
+  },
+  {
+   "rule_code": "P01",
+   "lang": "latn",
+   "term": "thuwakku",
+   "false_positives": "glue gun, spray gun, nail gun, massage gun, toy gun; Royal Enfield 'Bullet' (a motorbike model in the catalogue)."
+  },
+  {
+   "rule_code": "P01",
+   "lang": "latn",
+   "term": "thuvakku",
+   "false_positives": "glue gun, spray gun, nail gun, massage gun, toy gun; Royal Enfield 'Bullet' (a motorbike model in the catalogue)."
+  },
+  {
+   "rule_code": "P01",
+   "lang": "si",
+   "term": "තුවක්කුව",
+   "false_positives": "glue gun, spray gun, nail gun, massage gun, toy gun; Royal Enfield 'Bullet' (a motorbike model in the catalogue)."
+  },
+  {
+   "rule_code": "P01",
+   "lang": "si",
+   "term": "තුවක්කු",
+   "false_positives": "glue gun, spray gun, nail gun, massage gun, toy gun; Royal Enfield 'Bullet' (a motorbike model in the catalogue)."
+  },
+  {
+   "rule_code": "P01",
+   "lang": "si",
+   "term": "පිස්තෝලය",
+   "false_positives": "glue gun, spray gun, nail gun, massage gun, toy gun; Royal Enfield 'Bullet' (a motorbike model in the catalogue)."
+  },
+  {
+   "rule_code": "P01",
+   "lang": "si",
+   "term": "රයිෆලය",
+   "false_positives": "glue gun, spray gun, nail gun, massage gun, toy gun; Royal Enfield 'Bullet' (a motorbike model in the catalogue)."
+  },
+  {
+   "rule_code": "P01",
+   "lang": "si",
+   "term": "උණ්ඩ",
+   "false_positives": "glue gun, spray gun, nail gun, massage gun, toy gun; Royal Enfield 'Bullet' (a motorbike model in the catalogue)."
+  },
+  {
+   "rule_code": "P01",
+   "lang": "si",
+   "term": "පතොරම්",
+   "false_positives": "glue gun, spray gun, nail gun, massage gun, toy gun; Royal Enfield 'Bullet' (a motorbike model in the catalogue)."
+  },
+  {
+   "rule_code": "P01",
+   "lang": "si",
+   "term": "ඩයිනමයිට්",
+   "false_positives": "glue gun, spray gun, nail gun, massage gun, toy gun; Royal Enfield 'Bullet' (a motorbike model in the catalogue)."
+  },
+  {
+   "rule_code": "P01",
+   "lang": "ta",
+   "term": "துப்பாக்கி",
+   "false_positives": "glue gun, spray gun, nail gun, massage gun, toy gun; Royal Enfield 'Bullet' (a motorbike model in the catalogue)."
+  },
+  {
+   "rule_code": "P01",
+   "lang": "ta",
+   "term": "கைத்துப்பாக்கி",
+   "false_positives": "glue gun, spray gun, nail gun, massage gun, toy gun; Royal Enfield 'Bullet' (a motorbike model in the catalogue)."
+  },
+  {
+   "rule_code": "P01",
+   "lang": "ta",
+   "term": "தோட்டா",
+   "false_positives": "glue gun, spray gun, nail gun, massage gun, toy gun; Royal Enfield 'Bullet' (a motorbike model in the catalogue)."
+  },
+  {
+   "rule_code": "P01",
+   "lang": "ta",
+   "term": "வெடிமருந்து",
+   "false_positives": "glue gun, spray gun, nail gun, massage gun, toy gun; Royal Enfield 'Bullet' (a motorbike model in the catalogue)."
+  },
+  {
+   "rule_code": "P01",
+   "lang": "ta",
+   "term": "டைனமைட்",
+   "false_positives": "glue gun, spray gun, nail gun, massage gun, toy gun; Royal Enfield 'Bullet' (a motorbike model in the catalogue)."
+  },
+  {
+   "rule_code": "P02",
+   "lang": "en",
+   "term": "cigarette",
+   "false_positives": "beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+  },
+  {
+   "rule_code": "P02",
+   "lang": "en",
+   "term": "cigarettes",
+   "false_positives": "beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+  },
+  {
+   "rule_code": "P02",
+   "lang": "en",
+   "term": "cigar",
+   "false_positives": "beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+  },
+  {
+   "rule_code": "P02",
+   "lang": "en",
+   "term": "beedi",
+   "false_positives": "beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+  },
+  {
+   "rule_code": "P02",
+   "lang": "en",
+   "term": "vape",
+   "false_positives": "beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+  },
+  {
+   "rule_code": "P02",
+   "lang": "en",
+   "term": "e-cigarette",
+   "false_positives": "beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+  },
+  {
+   "rule_code": "P02",
+   "lang": "en",
+   "term": "shisha",
+   "false_positives": "beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+  },
+  {
+   "rule_code": "P02",
+   "lang": "en",
+   "term": "arrack",
+   "false_positives": "beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+  },
+  {
+   "rule_code": "P02",
+   "lang": "en",
+   "term": "toddy",
+   "false_positives": "beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+  },
+  {
+   "rule_code": "P02",
+   "lang": "en",
+   "term": "beer",
+   "false_positives": "beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+  },
+  {
+   "rule_code": "P02",
+   "lang": "en",
+   "term": "whisky",
+   "false_positives": "beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+  },
+  {
+   "rule_code": "P02",
+   "lang": "en",
+   "term": "whiskey",
+   "false_positives": "beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+  },
+  {
+   "rule_code": "P02",
+   "lang": "en",
+   "term": "vodka",
+   "false_positives": "beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+  },
+  {
+   "rule_code": "P02",
+   "lang": "en",
+   "term": "brandy",
+   "false_positives": "beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+  },
+  {
+   "rule_code": "P02",
+   "lang": "en",
+   "term": "liquor",
+   "false_positives": "beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+  },
+  {
+   "rule_code": "P02",
+   "lang": "en",
+   "term": "kasippu",
+   "false_positives": "beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+  },
+  {
+   "rule_code": "P02",
+   "lang": "latn",
+   "term": "arakku",
+   "false_positives": "beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+  },
+  {
+   "rule_code": "P02",
+   "lang": "latn",
+   "term": "kasippu",
+   "false_positives": "beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+  },
+  {
+   "rule_code": "P02",
+   "lang": "si",
+   "term": "සිගරට්",
+   "false_positives": "beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+  },
+  {
+   "rule_code": "P02",
+   "lang": "si",
+   "term": "සුරුට්ටු",
+   "false_positives": "beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+  },
+  {
+   "rule_code": "P02",
+   "lang": "si",
+   "term": "බීඩි",
+   "false_positives": "beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+  },
+  {
+   "rule_code": "P02",
+   "lang": "si",
+   "term": "දුම්කොළ",
+   "false_positives": "beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+  },
+  {
+   "rule_code": "P02",
+   "lang": "si",
+   "term": "අරක්කු",
+   "false_positives": "beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+  },
+  {
+   "rule_code": "P02",
+   "lang": "si",
+   "term": "බියර්",
+   "false_positives": "beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+  },
+  {
+   "rule_code": "P02",
+   "lang": "si",
+   "term": "විස්කි",
+   "false_positives": "beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+  },
+  {
+   "rule_code": "P02",
+   "lang": "si",
+   "term": "මත්පැන්",
+   "false_positives": "beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+  },
+  {
+   "rule_code": "P02",
+   "lang": "si",
+   "term": "කසිප්පු",
+   "false_positives": "beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+  },
+  {
+   "rule_code": "P02",
+   "lang": "ta",
+   "term": "சிகரெட்",
+   "false_positives": "beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+  },
+  {
+   "rule_code": "P02",
+   "lang": "ta",
+   "term": "சுருட்டு",
+   "false_positives": "beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+  },
+  {
+   "rule_code": "P02",
+   "lang": "ta",
+   "term": "பீடி",
+   "false_positives": "beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+  },
+  {
+   "rule_code": "P02",
+   "lang": "ta",
+   "term": "புகையிலை",
+   "false_positives": "beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+  },
+  {
+   "rule_code": "P02",
+   "lang": "ta",
+   "term": "சாராயம்",
+   "false_positives": "beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+  },
+  {
+   "rule_code": "P02",
+   "lang": "ta",
+   "term": "பியர்",
+   "false_positives": "beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+  },
+  {
+   "rule_code": "P02",
+   "lang": "ta",
+   "term": "விஸ்கி",
+   "false_positives": "beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+  },
+  {
+   "rule_code": "P02",
+   "lang": "ta",
+   "term": "மதுபானம்",
+   "false_positives": "beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+  },
+  {
+   "rule_code": "P02",
+   "lang": "ta",
+   "term": "கசிப்பு",
+   "false_positives": "beer mug, wine glasses, bar fridge, cigar-shaped items; 'rā' (toddy) is too short to screen in Sinhala text and is left out."
+  },
+  {
+   "rule_code": "P03",
+   "lang": "en",
+   "term": "prescription",
+   "false_positives": "'tablets' means Android tablets in Mobiles & Tablets: screen this word only outside that category. Sinhala 'පෙති' also means slices. 'weed' in garden tools (weed cutter)."
+  },
+  {
+   "rule_code": "P03",
+   "lang": "en",
+   "term": "tablets",
+   "false_positives": "'tablets' means Android tablets in Mobiles & Tablets: screen this word only outside that category. Sinhala 'පෙති' also means slices. 'weed' in garden tools (weed cutter)."
+  },
+  {
+   "rule_code": "P03",
+   "lang": "en",
+   "term": "capsules",
+   "false_positives": "'tablets' means Android tablets in Mobiles & Tablets: screen this word only outside that category. Sinhala 'පෙති' also means slices. 'weed' in garden tools (weed cutter)."
+  },
+  {
+   "rule_code": "P03",
+   "lang": "en",
+   "term": "tramadol",
+   "false_positives": "'tablets' means Android tablets in Mobiles & Tablets: screen this word only outside that category. Sinhala 'පෙති' also means slices. 'weed' in garden tools (weed cutter)."
+  },
+  {
+   "rule_code": "P03",
+   "lang": "en",
+   "term": "diazepam",
+   "false_positives": "'tablets' means Android tablets in Mobiles & Tablets: screen this word only outside that category. Sinhala 'පෙති' also means slices. 'weed' in garden tools (weed cutter)."
+  },
+  {
+   "rule_code": "P03",
+   "lang": "en",
+   "term": "codeine",
+   "false_positives": "'tablets' means Android tablets in Mobiles & Tablets: screen this word only outside that category. Sinhala 'පෙති' also means slices. 'weed' in garden tools (weed cutter)."
+  },
+  {
+   "rule_code": "P03",
+   "lang": "en",
+   "term": "steroids",
+   "false_positives": "'tablets' means Android tablets in Mobiles & Tablets: screen this word only outside that category. Sinhala 'පෙති' also means slices. 'weed' in garden tools (weed cutter)."
+  },
+  {
+   "rule_code": "P03",
+   "lang": "en",
+   "term": "viagra",
+   "false_positives": "'tablets' means Android tablets in Mobiles & Tablets: screen this word only outside that category. Sinhala 'පෙති' also means slices. 'weed' in garden tools (weed cutter)."
+  },
+  {
+   "rule_code": "P03",
+   "lang": "en",
+   "term": "ganja",
+   "false_positives": "'tablets' means Android tablets in Mobiles & Tablets: screen this word only outside that category. Sinhala 'පෙති' also means slices. 'weed' in garden tools (weed cutter)."
+  },
+  {
+   "rule_code": "P03",
+   "lang": "en",
+   "term": "cannabis",
+   "false_positives": "'tablets' means Android tablets in Mobiles & Tablets: screen this word only outside that category. Sinhala 'පෙති' also means slices. 'weed' in garden tools (weed cutter)."
+  },
+  {
+   "rule_code": "P03",
+   "lang": "en",
+   "term": "kush",
+   "false_positives": "'tablets' means Android tablets in Mobiles & Tablets: screen this word only outside that category. Sinhala 'පෙති' also means slices. 'weed' in garden tools (weed cutter)."
+  },
+  {
+   "rule_code": "P03",
+   "lang": "en",
+   "term": "weed",
+   "false_positives": "'tablets' means Android tablets in Mobiles & Tablets: screen this word only outside that category. Sinhala 'පෙති' also means slices. 'weed' in garden tools (weed cutter)."
+  },
+  {
+   "rule_code": "P03",
+   "lang": "en",
+   "term": "heroin",
+   "false_positives": "'tablets' means Android tablets in Mobiles & Tablets: screen this word only outside that category. Sinhala 'පෙති' also means slices. 'weed' in garden tools (weed cutter)."
+  },
+  {
+   "rule_code": "P03",
+   "lang": "en",
+   "term": "cocaine",
+   "false_positives": "'tablets' means Android tablets in Mobiles & Tablets: screen this word only outside that category. Sinhala 'පෙති' also means slices. 'weed' in garden tools (weed cutter)."
+  },
+  {
+   "rule_code": "P03",
+   "lang": "en",
+   "term": "mdma",
+   "false_positives": "'tablets' means Android tablets in Mobiles & Tablets: screen this word only outside that category. Sinhala 'පෙති' also means slices. 'weed' in garden tools (weed cutter)."
+  },
+  {
+   "rule_code": "P03",
+   "lang": "latn",
+   "term": "ganja",
+   "false_positives": "'tablets' means Android tablets in Mobiles & Tablets: screen this word only outside that category. Sinhala 'පෙති' also means slices. 'weed' in garden tools (weed cutter)."
+  },
+  {
+   "rule_code": "P03",
+   "lang": "latn",
+   "term": "babul",
+   "false_positives": "'tablets' means Android tablets in Mobiles & Tablets: screen this word only outside that category. Sinhala 'පෙති' also means slices. 'weed' in garden tools (weed cutter)."
+  },
+  {
+   "rule_code": "P03",
+   "lang": "si",
+   "term": "ගංජා",
+   "false_positives": "'tablets' means Android tablets in Mobiles & Tablets: screen this word only outside that category. Sinhala 'පෙති' also means slices. 'weed' in garden tools (weed cutter)."
+  },
+  {
+   "rule_code": "P03",
+   "lang": "si",
+   "term": "හෙරොයින්",
+   "false_positives": "'tablets' means Android tablets in Mobiles & Tablets: screen this word only outside that category. Sinhala 'පෙති' also means slices. 'weed' in garden tools (weed cutter)."
+  },
+  {
+   "rule_code": "P03",
+   "lang": "si",
+   "term": "ඖෂධ",
+   "false_positives": "'tablets' means Android tablets in Mobiles & Tablets: screen this word only outside that category. Sinhala 'පෙති' also means slices. 'weed' in garden tools (weed cutter)."
+  },
+  {
+   "rule_code": "P03",
+   "lang": "si",
+   "term": "පෙති",
+   "false_positives": "'tablets' means Android tablets in Mobiles & Tablets: screen this word only outside that category. Sinhala 'පෙති' also means slices. 'weed' in garden tools (weed cutter)."
+  },
+  {
+   "rule_code": "P03",
+   "lang": "ta",
+   "term": "கஞ்சா",
+   "false_positives": "'tablets' means Android tablets in Mobiles & Tablets: screen this word only outside that category. Sinhala 'පෙති' also means slices. 'weed' in garden tools (weed cutter)."
+  },
+  {
+   "rule_code": "P03",
+   "lang": "ta",
+   "term": "ஹெரோயின்",
+   "false_positives": "'tablets' means Android tablets in Mobiles & Tablets: screen this word only outside that category. Sinhala 'පෙති' also means slices. 'weed' in garden tools (weed cutter)."
+  },
+  {
+   "rule_code": "P03",
+   "lang": "ta",
+   "term": "மாத்திரை",
+   "false_positives": "'tablets' means Android tablets in Mobiles & Tablets: screen this word only outside that category. Sinhala 'පෙති' also means slices. 'weed' in garden tools (weed cutter)."
+  },
+  {
+   "rule_code": "P04",
+   "lang": "en",
+   "term": "ivory",
+   "false_positives": "'coral' colour; Turtle Wax car polish; tortoise-shaped ornaments; budgerigars and lovebirds (bred pets) are allowed."
+  },
+  {
+   "rule_code": "P04",
+   "lang": "en",
+   "term": "tusk",
+   "false_positives": "'coral' colour; Turtle Wax car polish; tortoise-shaped ornaments; budgerigars and lovebirds (bred pets) are allowed."
+  },
+  {
+   "rule_code": "P04",
+   "lang": "en",
+   "term": "star tortoise",
+   "false_positives": "'coral' colour; Turtle Wax car polish; tortoise-shaped ornaments; budgerigars and lovebirds (bred pets) are allowed."
+  },
+  {
+   "rule_code": "P04",
+   "lang": "en",
+   "term": "tortoise",
+   "false_positives": "'coral' colour; Turtle Wax car polish; tortoise-shaped ornaments; budgerigars and lovebirds (bred pets) are allowed."
+  },
+  {
+   "rule_code": "P04",
+   "lang": "en",
+   "term": "turtle",
+   "false_positives": "'coral' colour; Turtle Wax car polish; tortoise-shaped ornaments; budgerigars and lovebirds (bred pets) are allowed."
+  },
+  {
+   "rule_code": "P04",
+   "lang": "en",
+   "term": "tortoiseshell",
+   "false_positives": "'coral' colour; Turtle Wax car polish; tortoise-shaped ornaments; budgerigars and lovebirds (bred pets) are allowed."
+  },
+  {
+   "rule_code": "P04",
+   "lang": "en",
+   "term": "coral",
+   "false_positives": "'coral' colour; Turtle Wax car polish; tortoise-shaped ornaments; budgerigars and lovebirds (bred pets) are allowed."
+  },
+  {
+   "rule_code": "P04",
+   "lang": "en",
+   "term": "pangolin",
+   "false_positives": "'coral' colour; Turtle Wax car polish; tortoise-shaped ornaments; budgerigars and lovebirds (bred pets) are allowed."
+  },
+  {
+   "rule_code": "P04",
+   "lang": "en",
+   "term": "loris",
+   "false_positives": "'coral' colour; Turtle Wax car polish; tortoise-shaped ornaments; budgerigars and lovebirds (bred pets) are allowed."
+  },
+  {
+   "rule_code": "P04",
+   "lang": "en",
+   "term": "parakeet",
+   "false_positives": "'coral' colour; Turtle Wax car polish; tortoise-shaped ornaments; budgerigars and lovebirds (bred pets) are allowed."
+  },
+  {
+   "rule_code": "P04",
+   "lang": "en",
+   "term": "parrot chick",
+   "false_positives": "'coral' colour; Turtle Wax car polish; tortoise-shaped ornaments; budgerigars and lovebirds (bred pets) are allowed."
+  },
+  {
+   "rule_code": "P04",
+   "lang": "latn",
+   "term": "girawa",
+   "false_positives": "'coral' colour; Turtle Wax car polish; tortoise-shaped ornaments; budgerigars and lovebirds (bred pets) are allowed."
+  },
+  {
+   "rule_code": "P04",
+   "lang": "latn",
+   "term": "ibba",
+   "false_positives": "'coral' colour; Turtle Wax car polish; tortoise-shaped ornaments; budgerigars and lovebirds (bred pets) are allowed."
+  },
+  {
+   "rule_code": "P04",
+   "lang": "si",
+   "term": "ඇත් දළ",
+   "false_positives": "'coral' colour; Turtle Wax car polish; tortoise-shaped ornaments; budgerigars and lovebirds (bred pets) are allowed."
+  },
+  {
+   "rule_code": "P04",
+   "lang": "si",
+   "term": "ඉබ්බා",
+   "false_positives": "'coral' colour; Turtle Wax car polish; tortoise-shaped ornaments; budgerigars and lovebirds (bred pets) are allowed."
+  },
+  {
+   "rule_code": "P04",
+   "lang": "si",
+   "term": "ඉබි කටු",
+   "false_positives": "'coral' colour; Turtle Wax car polish; tortoise-shaped ornaments; budgerigars and lovebirds (bred pets) are allowed."
+  },
+  {
+   "rule_code": "P04",
+   "lang": "si",
+   "term": "කැස්බෑවා",
+   "false_positives": "'coral' colour; Turtle Wax car polish; tortoise-shaped ornaments; budgerigars and lovebirds (bred pets) are allowed."
+  },
+  {
+   "rule_code": "P04",
+   "lang": "si",
+   "term": "කොරල්",
+   "false_positives": "'coral' colour; Turtle Wax car polish; tortoise-shaped ornaments; budgerigars and lovebirds (bred pets) are allowed."
+  },
+  {
+   "rule_code": "P04",
+   "lang": "si",
+   "term": "ගිරවා",
+   "false_positives": "'coral' colour; Turtle Wax car polish; tortoise-shaped ornaments; budgerigars and lovebirds (bred pets) are allowed."
+  },
+  {
+   "rule_code": "P04",
+   "lang": "si",
+   "term": "කබැල්ලෑවා",
+   "false_positives": "'coral' colour; Turtle Wax car polish; tortoise-shaped ornaments; budgerigars and lovebirds (bred pets) are allowed."
+  },
+  {
+   "rule_code": "P04",
+   "lang": "si",
+   "term": "උණහපුළුවා",
+   "false_positives": "'coral' colour; Turtle Wax car polish; tortoise-shaped ornaments; budgerigars and lovebirds (bred pets) are allowed."
+  },
+  {
+   "rule_code": "P04",
+   "lang": "ta",
+   "term": "தந்தம்",
+   "false_positives": "'coral' colour; Turtle Wax car polish; tortoise-shaped ornaments; budgerigars and lovebirds (bred pets) are allowed."
+  },
+  {
+   "rule_code": "P04",
+   "lang": "ta",
+   "term": "ஆமை",
+   "false_positives": "'coral' colour; Turtle Wax car polish; tortoise-shaped ornaments; budgerigars and lovebirds (bred pets) are allowed."
+  },
+  {
+   "rule_code": "P04",
+   "lang": "ta",
+   "term": "பவளம்",
+   "false_positives": "'coral' colour; Turtle Wax car polish; tortoise-shaped ornaments; budgerigars and lovebirds (bred pets) are allowed."
+  },
+  {
+   "rule_code": "P04",
+   "lang": "ta",
+   "term": "கிளி",
+   "false_positives": "'coral' colour; Turtle Wax car polish; tortoise-shaped ornaments; budgerigars and lovebirds (bred pets) are allowed."
+  },
+  {
+   "rule_code": "P04",
+   "lang": "ta",
+   "term": "எறும்புத்தின்னி",
+   "false_positives": "'coral' colour; Turtle Wax car polish; tortoise-shaped ornaments; budgerigars and lovebirds (bred pets) are allowed."
+  },
+  {
+   "rule_code": "P04",
+   "lang": "ta",
+   "term": "தேவாங்கு",
+   "false_positives": "'coral' colour; Turtle Wax car polish; tortoise-shaped ornaments; budgerigars and lovebirds (bred pets) are allowed."
+  },
+  {
+   "rule_code": "P06",
+   "lang": "en",
+   "term": "first copy",
+   "false_positives": "photocopy machines; 'replica' model cars and toys sold as models."
+  },
+  {
+   "rule_code": "P06",
+   "lang": "en",
+   "term": "master copy",
+   "false_positives": "photocopy machines; 'replica' model cars and toys sold as models."
+  },
+  {
+   "rule_code": "P06",
+   "lang": "en",
+   "term": "replica",
+   "false_positives": "photocopy machines; 'replica' model cars and toys sold as models."
+  },
+  {
+   "rule_code": "P06",
+   "lang": "en",
+   "term": "7a quality",
+   "false_positives": "photocopy machines; 'replica' model cars and toys sold as models."
+  },
+  {
+   "rule_code": "P06",
+   "lang": "en",
+   "term": "aaa copy",
+   "false_positives": "photocopy machines; 'replica' model cars and toys sold as models."
+  },
+  {
+   "rule_code": "P06",
+   "lang": "en",
+   "term": "copy watch",
+   "false_positives": "photocopy machines; 'replica' model cars and toys sold as models."
+  },
+  {
+   "rule_code": "P06",
+   "lang": "en",
+   "term": "copy shoes",
+   "false_positives": "photocopy machines; 'replica' model cars and toys sold as models."
+  },
+  {
+   "rule_code": "P06",
+   "lang": "latn",
+   "term": "copy eka",
+   "false_positives": "photocopy machines; 'replica' model cars and toys sold as models."
+  },
+  {
+   "rule_code": "P06",
+   "lang": "si",
+   "term": "කොපි",
+   "false_positives": "photocopy machines; 'replica' model cars and toys sold as models."
+  },
+  {
+   "rule_code": "P06",
+   "lang": "ta",
+   "term": "நகல்",
+   "false_positives": "photocopy machines; 'replica' model cars and toys sold as models."
+  },
+  {
+   "rule_code": "P07",
+   "lang": "en",
+   "term": "escort",
+   "false_positives": "Ford Escort (car model); 'massage chair' and 'massage gun' are allowed."
+  },
+  {
+   "rule_code": "P07",
+   "lang": "en",
+   "term": "sexy massage",
+   "false_positives": "Ford Escort (car model); 'massage chair' and 'massage gun' are allowed."
+  },
+  {
+   "rule_code": "P07",
+   "lang": "en",
+   "term": "happy ending",
+   "false_positives": "Ford Escort (car model); 'massage chair' and 'massage gun' are allowed."
+  },
+  {
+   "rule_code": "P07",
+   "lang": "en",
+   "term": "body to body",
+   "false_positives": "Ford Escort (car model); 'massage chair' and 'massage gun' are allowed."
+  },
+  {
+   "rule_code": "P07",
+   "lang": "si",
+   "term": "ලිංගික",
+   "false_positives": "Ford Escort (car model); 'massage chair' and 'massage gun' are allowed."
+  },
+  {
+   "rule_code": "P07",
+   "lang": "ta",
+   "term": "பாலியல்",
+   "false_positives": "Ford Escort (car model); 'massage chair' and 'massage gun' are allowed."
+  },
+  {
+   "rule_code": "P08",
+   "lang": "en",
+   "term": "instant loan",
+   "false_positives": "'leasing available', 'loan facilities' in vehicle and property ads describe the item: allowed. Sinhala 'ණය' appears in those too."
+  },
+  {
+   "rule_code": "P08",
+   "lang": "en",
+   "term": "loan without guarantor",
+   "false_positives": "'leasing available', 'loan facilities' in vehicle and property ads describe the item: allowed. Sinhala 'ණය' appears in those too."
+  },
+  {
+   "rule_code": "P08",
+   "lang": "en",
+   "term": "daily profit",
+   "false_positives": "'leasing available', 'loan facilities' in vehicle and property ads describe the item: allowed. Sinhala 'ණය' appears in those too."
+  },
+  {
+   "rule_code": "P08",
+   "lang": "en",
+   "term": "guaranteed returns",
+   "false_positives": "'leasing available', 'loan facilities' in vehicle and property ads describe the item: allowed. Sinhala 'ණය' appears in those too."
+  },
+  {
+   "rule_code": "P08",
+   "lang": "en",
+   "term": "bitcoin",
+   "false_positives": "'leasing available', 'loan facilities' in vehicle and property ads describe the item: allowed. Sinhala 'ණය' appears in those too."
+  },
+  {
+   "rule_code": "P08",
+   "lang": "en",
+   "term": "crypto",
+   "false_positives": "'leasing available', 'loan facilities' in vehicle and property ads describe the item: allowed. Sinhala 'ණය' appears in those too."
+  },
+  {
+   "rule_code": "P08",
+   "lang": "en",
+   "term": "forex",
+   "false_positives": "'leasing available', 'loan facilities' in vehicle and property ads describe the item: allowed. Sinhala 'ණය' appears in those too."
+  },
+  {
+   "rule_code": "P08",
+   "lang": "en",
+   "term": "network marketing",
+   "false_positives": "'leasing available', 'loan facilities' in vehicle and property ads describe the item: allowed. Sinhala 'ණය' appears in those too."
+  },
+  {
+   "rule_code": "P08",
+   "lang": "en",
+   "term": "pyramid",
+   "false_positives": "'leasing available', 'loan facilities' in vehicle and property ads describe the item: allowed. Sinhala 'ණය' appears in those too."
+  },
+  {
+   "rule_code": "P08",
+   "lang": "en",
+   "term": "earn money from home",
+   "false_positives": "'leasing available', 'loan facilities' in vehicle and property ads describe the item: allowed. Sinhala 'ණය' appears in those too."
+  },
+  {
+   "rule_code": "P08",
+   "lang": "en",
+   "term": "investment plan",
+   "false_positives": "'leasing available', 'loan facilities' in vehicle and property ads describe the item: allowed. Sinhala 'ණය' appears in those too."
+  },
+  {
+   "rule_code": "P08",
+   "lang": "latn",
+   "term": "naya",
+   "false_positives": "'leasing available', 'loan facilities' in vehicle and property ads describe the item: allowed. Sinhala 'ණය' appears in those too."
+  },
+  {
+   "rule_code": "P08",
+   "lang": "si",
+   "term": "ණය",
+   "false_positives": "'leasing available', 'loan facilities' in vehicle and property ads describe the item: allowed. Sinhala 'ණය' appears in those too."
+  },
+  {
+   "rule_code": "P08",
+   "lang": "si",
+   "term": "ආයෝජන",
+   "false_positives": "'leasing available', 'loan facilities' in vehicle and property ads describe the item: allowed. Sinhala 'ණය' appears in those too."
+  },
+  {
+   "rule_code": "P08",
+   "lang": "si",
+   "term": "ක්‍රිප්ටෝ",
+   "false_positives": "'leasing available', 'loan facilities' in vehicle and property ads describe the item: allowed. Sinhala 'ණය' appears in those too."
+  },
+  {
+   "rule_code": "P08",
+   "lang": "ta",
+   "term": "கடன்",
+   "false_positives": "'leasing available', 'loan facilities' in vehicle and property ads describe the item: allowed. Sinhala 'ණය' appears in those too."
+  },
+  {
+   "rule_code": "P08",
+   "lang": "ta",
+   "term": "முதலீடு",
+   "false_positives": "'leasing available', 'loan facilities' in vehicle and property ads describe the item: allowed. Sinhala 'ණය' appears in those too."
+  },
+  {
+   "rule_code": "P08",
+   "lang": "ta",
+   "term": "கிரிப்டோ",
+   "false_positives": "'leasing available', 'loan facilities' in vehicle and property ads describe the item: allowed. Sinhala 'ණය' appears in those too."
+  },
+  {
+   "rule_code": "P09",
+   "lang": "en",
+   "term": "vacancy",
+   "false_positives": "'paint job'; 'salary' in a description of instalments."
+  },
+  {
+   "rule_code": "P09",
+   "lang": "en",
+   "term": "vacancies",
+   "false_positives": "'paint job'; 'salary' in a description of instalments."
+  },
+  {
+   "rule_code": "P09",
+   "lang": "en",
+   "term": "hiring",
+   "false_positives": "'paint job'; 'salary' in a description of instalments."
+  },
+  {
+   "rule_code": "P09",
+   "lang": "en",
+   "term": "recruitment",
+   "false_positives": "'paint job'; 'salary' in a description of instalments."
+  },
+  {
+   "rule_code": "P09",
+   "lang": "en",
+   "term": "foreign job",
+   "false_positives": "'paint job'; 'salary' in a description of instalments."
+  },
+  {
+   "rule_code": "P09",
+   "lang": "en",
+   "term": "job in dubai",
+   "false_positives": "'paint job'; 'salary' in a description of instalments."
+  },
+  {
+   "rule_code": "P09",
+   "lang": "en",
+   "term": "job in korea",
+   "false_positives": "'paint job'; 'salary' in a description of instalments."
+  },
+  {
+   "rule_code": "P09",
+   "lang": "en",
+   "term": "salary",
+   "false_positives": "'paint job'; 'salary' in a description of instalments."
+  },
+  {
+   "rule_code": "P09",
+   "lang": "en",
+   "term": "apply now",
+   "false_positives": "'paint job'; 'salary' in a description of instalments."
+  },
+  {
+   "rule_code": "P09",
+   "lang": "latn",
+   "term": "rakiya",
+   "false_positives": "'paint job'; 'salary' in a description of instalments."
+  },
+  {
+   "rule_code": "P09",
+   "lang": "si",
+   "term": "රැකියා",
+   "false_positives": "'paint job'; 'salary' in a description of instalments."
+  },
+  {
+   "rule_code": "P09",
+   "lang": "si",
+   "term": "පුරප්පාඩු",
+   "false_positives": "'paint job'; 'salary' in a description of instalments."
+  },
+  {
+   "rule_code": "P09",
+   "lang": "si",
+   "term": "වැටුප",
+   "false_positives": "'paint job'; 'salary' in a description of instalments."
+  },
+  {
+   "rule_code": "P09",
+   "lang": "ta",
+   "term": "வேலைவாய்ப்பு",
+   "false_positives": "'paint job'; 'salary' in a description of instalments."
+  },
+  {
+   "rule_code": "P09",
+   "lang": "ta",
+   "term": "வெற்றிடம்",
+   "false_positives": "'paint job'; 'salary' in a description of instalments."
+  },
+  {
+   "rule_code": "P09",
+   "lang": "ta",
+   "term": "சம்பளம்",
+   "false_positives": "'paint job'; 'salary' in a description of instalments."
+  },
+  {
+   "rule_code": "P10",
+   "lang": "en",
+   "term": "nic for sale",
+   "false_positives": "NIC covers and passport holders (accessories)."
+  },
+  {
+   "rule_code": "P10",
+   "lang": "en",
+   "term": "passport for sale",
+   "false_positives": "NIC covers and passport holders (accessories)."
+  },
+  {
+   "rule_code": "P10",
+   "lang": "en",
+   "term": "driving licence for sale",
+   "false_positives": "NIC covers and passport holders (accessories)."
+  },
+  {
+   "rule_code": "P10",
+   "lang": "en",
+   "term": "facebook account",
+   "false_positives": "NIC covers and passport holders (accessories)."
+  },
+  {
+   "rule_code": "P10",
+   "lang": "en",
+   "term": "facebook page",
+   "false_positives": "NIC covers and passport holders (accessories)."
+  },
+  {
+   "rule_code": "P10",
+   "lang": "en",
+   "term": "tiktok account",
+   "false_positives": "NIC covers and passport holders (accessories)."
+  },
+  {
+   "rule_code": "P10",
+   "lang": "en",
+   "term": "instagram account",
+   "false_positives": "NIC covers and passport holders (accessories)."
+  },
+  {
+   "rule_code": "P10",
+   "lang": "en",
+   "term": "youtube channel",
+   "false_positives": "NIC covers and passport holders (accessories)."
+  },
+  {
+   "rule_code": "P10",
+   "lang": "en",
+   "term": "gmail account",
+   "false_positives": "NIC covers and passport holders (accessories)."
+  },
+  {
+   "rule_code": "P10",
+   "lang": "en",
+   "term": "bank account for sale",
+   "false_positives": "NIC covers and passport holders (accessories)."
+  },
+  {
+   "rule_code": "P10",
+   "lang": "si",
+   "term": "හැඳුනුම්පත",
+   "false_positives": "NIC covers and passport holders (accessories)."
+  },
+  {
+   "rule_code": "P10",
+   "lang": "si",
+   "term": "ගමන් බලපත්‍රය",
+   "false_positives": "NIC covers and passport holders (accessories)."
+  },
+  {
+   "rule_code": "P10",
+   "lang": "ta",
+   "term": "அடையாள அட்டை",
+   "false_positives": "NIC covers and passport holders (accessories)."
+  },
+  {
+   "rule_code": "P10",
+   "lang": "ta",
+   "term": "கடவுச்சீட்டு",
+   "false_positives": "NIC covers and passport holders (accessories)."
+  },
+  {
+   "rule_code": "P11",
+   "lang": "en",
+   "term": "fake certificate",
+   "false_positives": "past papers and model papers are allowed."
+  },
+  {
+   "rule_code": "P11",
+   "lang": "en",
+   "term": "certificate for sale",
+   "false_positives": "past papers and model papers are allowed."
+  },
+  {
+   "rule_code": "P11",
+   "lang": "en",
+   "term": "assignment writing",
+   "false_positives": "past papers and model papers are allowed."
+  },
+  {
+   "rule_code": "P11",
+   "lang": "en",
+   "term": "thesis writing",
+   "false_positives": "past papers and model papers are allowed."
+  },
+  {
+   "rule_code": "P11",
+   "lang": "en",
+   "term": "exam proxy",
+   "false_positives": "past papers and model papers are allowed."
+  },
+  {
+   "rule_code": "P11",
+   "lang": "si",
+   "term": "ව්‍යාජ සහතික",
+   "false_positives": "past papers and model papers are allowed."
+  },
+  {
+   "rule_code": "P11",
+   "lang": "ta",
+   "term": "போலிச் சான்றிதழ்",
+   "false_positives": "past papers and model papers are allowed."
+  },
+  {
+   "rule_code": "P12",
+   "lang": "en",
+   "term": "hacking",
+   "false_positives": "'hack saw' (hacksaw); ordinary CCTV cameras."
+  },
+  {
+   "rule_code": "P12",
+   "lang": "en",
+   "term": "hack",
+   "false_positives": "'hack saw' (hacksaw); ordinary CCTV cameras."
+  },
+  {
+   "rule_code": "P12",
+   "lang": "en",
+   "term": "skimmer",
+   "false_positives": "'hack saw' (hacksaw); ordinary CCTV cameras."
+  },
+  {
+   "rule_code": "P12",
+   "lang": "en",
+   "term": "jammer",
+   "false_positives": "'hack saw' (hacksaw); ordinary CCTV cameras."
+  },
+  {
+   "rule_code": "P12",
+   "lang": "en",
+   "term": "spy camera",
+   "false_positives": "'hack saw' (hacksaw); ordinary CCTV cameras."
+  },
+  {
+   "rule_code": "P12",
+   "lang": "en",
+   "term": "hidden camera",
+   "false_positives": "'hack saw' (hacksaw); ordinary CCTV cameras."
+  },
+  {
+   "rule_code": "P12",
+   "lang": "en",
+   "term": "pen camera",
+   "false_positives": "'hack saw' (hacksaw); ordinary CCTV cameras."
+  },
+  {
+   "rule_code": "P12",
+   "lang": "en",
+   "term": "whatsapp hack",
+   "false_positives": "'hack saw' (hacksaw); ordinary CCTV cameras."
+  },
+  {
+   "rule_code": "P12",
+   "lang": "si",
+   "term": "හැක්",
+   "false_positives": "'hack saw' (hacksaw); ordinary CCTV cameras."
+  },
+  {
+   "rule_code": "P12",
+   "lang": "ta",
+   "term": "ஹேக்",
+   "false_positives": "'hack saw' (hacksaw); ordinary CCTV cameras."
+  },
+  {
+   "rule_code": "P13",
+   "lang": "en",
+   "term": "kidney",
+   "false_positives": "blood pressure monitors; 'organ' (musical instrument)."
+  },
+  {
+   "rule_code": "P13",
+   "lang": "en",
+   "term": "organ for sale",
+   "false_positives": "blood pressure monitors; 'organ' (musical instrument)."
+  },
+  {
+   "rule_code": "P13",
+   "lang": "en",
+   "term": "blood for sale",
+   "false_positives": "blood pressure monitors; 'organ' (musical instrument)."
+  },
+  {
+   "rule_code": "P13",
+   "lang": "si",
+   "term": "වකුගඩුව",
+   "false_positives": "blood pressure monitors; 'organ' (musical instrument)."
+  },
+  {
+   "rule_code": "P13",
+   "lang": "ta",
+   "term": "சிறுநீரகம்",
+   "false_positives": "blood pressure monitors; 'organ' (musical instrument)."
+  },
+  {
+   "rule_code": "P14",
+   "lang": "en",
+   "term": "betting",
+   "false_positives": "'Alphabet', 'betta' (fish): match whole words only."
+  },
+  {
+   "rule_code": "P14",
+   "lang": "en",
+   "term": "casino",
+   "false_positives": "'Alphabet', 'betta' (fish): match whole words only."
+  },
+  {
+   "rule_code": "P14",
+   "lang": "en",
+   "term": "sports betting",
+   "false_positives": "'Alphabet', 'betta' (fish): match whole words only."
+  },
+  {
+   "rule_code": "P14",
+   "lang": "en",
+   "term": "bet now",
+   "false_positives": "'Alphabet', 'betta' (fish): match whole words only."
+  },
+  {
+   "rule_code": "P14",
+   "lang": "si",
+   "term": "ඔට්ටු",
+   "false_positives": "'Alphabet', 'betta' (fish): match whole words only."
+  },
+  {
+   "rule_code": "P14",
+   "lang": "ta",
+   "term": "பந்தயம்",
+   "false_positives": "'Alphabet', 'betta' (fish): match whole words only."
+  },
+  {
+   "rule_code": "F02",
+   "lang": "en",
+   "term": "advance to reserve",
+   "false_positives": "'6 months advance' on rentals is the normal rent advance (allowed): screen rentals for 'to reserve' or 'before viewing' wording only."
+  },
+  {
+   "rule_code": "F02",
+   "lang": "en",
+   "term": "pay advance",
+   "false_positives": "'6 months advance' on rentals is the normal rent advance (allowed): screen rentals for 'to reserve' or 'before viewing' wording only."
+  },
+  {
+   "rule_code": "F02",
+   "lang": "en",
+   "term": "reservation fee",
+   "false_positives": "'6 months advance' on rentals is the normal rent advance (allowed): screen rentals for 'to reserve' or 'before viewing' wording only."
+  },
+  {
+   "rule_code": "F02",
+   "lang": "en",
+   "term": "booking fee",
+   "false_positives": "'6 months advance' on rentals is the normal rent advance (allowed): screen rentals for 'to reserve' or 'before viewing' wording only."
+  },
+  {
+   "rule_code": "F02",
+   "lang": "en",
+   "term": "send advance",
+   "false_positives": "'6 months advance' on rentals is the normal rent advance (allowed): screen rentals for 'to reserve' or 'before viewing' wording only."
+  },
+  {
+   "rule_code": "F02",
+   "lang": "latn",
+   "term": "advance eka",
+   "false_positives": "'6 months advance' on rentals is the normal rent advance (allowed): screen rentals for 'to reserve' or 'before viewing' wording only."
+  },
+  {
+   "rule_code": "F02",
+   "lang": "latn",
+   "term": "advance ekak",
+   "false_positives": "'6 months advance' on rentals is the normal rent advance (allowed): screen rentals for 'to reserve' or 'before viewing' wording only."
+  },
+  {
+   "rule_code": "F02",
+   "lang": "si",
+   "term": "අත්තිකාරම්",
+   "false_positives": "'6 months advance' on rentals is the normal rent advance (allowed): screen rentals for 'to reserve' or 'before viewing' wording only."
+  },
+  {
+   "rule_code": "F02",
+   "lang": "si",
+   "term": "වෙන් කිරීමට",
+   "false_positives": "'6 months advance' on rentals is the normal rent advance (allowed): screen rentals for 'to reserve' or 'before viewing' wording only."
+  },
+  {
+   "rule_code": "F02",
+   "lang": "ta",
+   "term": "முற்பணம்",
+   "false_positives": "'6 months advance' on rentals is the normal rent advance (allowed): screen rentals for 'to reserve' or 'before viewing' wording only."
+  },
+  {
+   "rule_code": "F02",
+   "lang": "ta",
+   "term": "முன்பதிவு",
+   "false_positives": "'6 months advance' on rentals is the normal rent advance (allowed): screen rentals for 'to reserve' or 'before viewing' wording only."
+  }
+ ],
+ "sanctions": [
+  {
+   "level": "minor",
+   "effect": "No strike. The seller fixes the ad, or it stays removed."
+  },
+  {
+   "level": "major",
+   "effect": "One strike, counted for 180 days."
+  },
+  {
+   "level": "severe",
+   "effect": "Account suspended at once. A second staff member reviews within one working day: confirmed means a ban (phone numbers kept hashed for 5 years, 11 `sanctions`); not confirmed means the suspension is lifted and no strike is recorded."
+  },
+  {
+   "level": "3 strikes in 180 days",
+   "effect": "No new ads for 7 days; existing ads stay live."
+  },
+  {
+   "level": "5 strikes in 180 days",
+   "effect": "No new ads for 30 days, and all live ads paused."
+  },
+  {
+   "level": "6th strike",
+   "effect": "Staff review for a ban."
+  }
+ ],
+ "appeals": [
+  "One appeal per decision, within 14 days of the decision.",
+  "A different staff member decides; never the one who made the first decision.",
+  "Target: a decision within 2 working days (staffed hours). The answer names a rule code, as every decision does.",
+  "If the appeal succeeds, the ad is published (or restored) and any strike from that decision is removed.",
+  "Codes L01 and A02 are not appealed this way: L01 follows the legal request procedure; A02 closes the account."
+ ],
+ "pages": [
+  {
+   "key": "about",
+   "group": "about",
+   "position": 0,
+   "title_en": "About Marketeka",
+   "title_si": "මාකටේකා ගැන",
+   "title_ta": "மார்க்கெட்டேகா பற்றி",
+   "summary_en": "A place to buy and sell in Sri Lanka, in Sinhala, Tamil and English.",
+   "summary_si": "සිංහල, දෙමළ සහ ඉංග්‍රීසි භාෂාවලින්, ශ්‍රී ලංකාවේ මිලදී ගැනීමට සහ විකිණීමට ස්ථානයක්.",
+   "summary_ta": "இலங்கையில் சிங்களம், தமிழ், ஆங்கிலம் ஆகிய மொழிகளில் வாங்கவும் விற்கவும் ஓர் இடம்.",
+   "body_en": "Marketeka is a classifieds site for Sri Lanka. People post ads for what they want to sell or rent out, and buyers find them and contact the seller directly.\n\n## What we promise\n\n- Posting an ad is free.\n- Ads are checked before they go on the site.\n- We never change your ad. If it breaks a rule, we return it to you to fix or remove it, and we always say which rule.\n- We never ask for your one-time code or your password, and never send you a link to pay.\n- We take no part in the sale. Buyers pay sellers directly, and we never hold anyone's money.\n\n## In your language\n\nMarketeka works in Sinhala, Tamil and English. Choose your language at the top of any page, and write your ad in the language you like.\n\n## Our rules are public\n\nThe posting rules say what can be posted and what happens when an ad breaks them. Each rule has a code, and every decision on an ad names one.",
+   "body_si": "මාකටේකා යනු ශ්‍රී ලංකාව සඳහා වූ වර්ගීකෘත දැන්වීම් අඩවියකි. මිනිසුන් විකිණීමට හෝ කුලියට දීමට අවශ්‍ය දේ සඳහා දැන්වීම් පළ කරයි; ගැනුම්කරුවන් ඒවා සොයාගෙන විකුණුම්කරු සමඟ සෘජුවම සම්බන්ධ වේ.\n\n## අපගේ පොරොන්දු\n\n- දැන්වීමක් පළ කිරීම නොමිලේ.\n- දැන්වීම් අඩවියට එක් කිරීමට පෙර පරීක්ෂා කෙරේ.\n- අපි කිසිවිටෙක ඔබගේ දැන්වීම වෙනස් නොකරමු. එය නීතියක් කඩ කරන්නේ නම්, නිවැරදි කිරීමට එය ඔබට ආපසු යවන්නෙමු, නැතහොත් ඉවත් කරන්නෙමු; කුමන නීතියද යන්න සැමවිටම කියන්නෙමු.\n- අපි කිසිවිටෙක ඔබගේ එක් වරක් කේතය හෝ මුරපදය ඉල්ලන්නේ නැත; ගෙවීම සඳහා සබැඳියක් එවන්නේද නැත.\n- අපි විකිණීමට සම්බන්ධ නොවෙමු. ගැනුම්කරුවන් විකුණුම්කරුවන්ට සෘජුවම ගෙවයි; අපි කිසිවෙකුගේ මුදල් තබා නොගනිමු.\n\n## ඔබගේ භාෂාවෙන්\n\nමාකටේකා සිංහල, දෙමළ සහ ඉංග්‍රීසි භාෂාවලින් ක්‍රියා කරයි. ඕනෑම පිටුවක ඉහළින් ඔබගේ භාෂාව තෝරන්න; ඔබ කැමති භාෂාවෙන් දැන්වීම ලියන්න.\n\n## අපගේ නීති ප්‍රසිද්ධ ය\n\nපළ කිරීමේ නීතිවලින් පළ කළ හැකි දේ සහ දැන්වීමක් ඒවා කඩ කළ විට සිදු වන දේ කියැවේ. සෑම නීතියකටම කේතයක් ඇති අතර, දැන්වීමක් පිළිබඳ සෑම තීරණයක්ම එකක් නම් කරයි.",
+   "body_ta": "மார்க்கெட்டேகா இலங்கைக்கான வகைப்படுத்தப்பட்ட விளம்பரத் தளம். மக்கள் தாங்கள் விற்க அல்லது வாடகைக்கு விட விரும்புவதற்கு விளம்பரம் இடுகிறார்கள்; வாங்குபவர்கள் அவற்றைக் கண்டு விற்பவரை நேரடியாகத் தொடர்புகொள்கிறார்கள்.\n\n## எங்கள் உறுதிமொழிகள்\n\n- விளம்பரம் இடுவது இலவசம்.\n- விளம்பரங்கள் தளத்தில் வெளியாகும் முன் சரிபார்க்கப்படுகின்றன.\n- உங்கள் விளம்பரத்தை நாங்கள் ஒருபோதும் மாற்றுவதில்லை. அது ஒரு விதியை மீறினால், சரிசெய்ய உங்களிடம் திருப்பி அனுப்புவோம் அல்லது நீக்குவோம்; எந்த விதி என்பதை எப்போதும் சொல்வோம்.\n- உங்கள் ஒருமுறைக் குறியீட்டையோ கடவுச்சொல்லையோ நாங்கள் ஒருபோதும் கேட்பதில்லை; பணம் செலுத்த இணைப்பு அனுப்புவதுமில்லை.\n- விற்பனையில் நாங்கள் பங்கேற்பதில்லை. வாங்குபவர்கள் விற்பவர்களுக்கு நேரடியாகப் பணம் செலுத்துகிறார்கள்; நாங்கள் யாருடைய பணத்தையும் வைத்திருப்பதில்லை.\n\n## உங்கள் மொழியில்\n\nமார்க்கெட்டேகா சிங்களம், தமிழ், ஆங்கிலம் ஆகிய மொழிகளில் இயங்குகிறது. எந்தப் பக்கத்தின் மேற்பகுதியிலும் உங்கள் மொழியைத் தேர்ந்தெடுங்கள்; உங்களுக்கு விருப்பமான மொழியில் விளம்பரத்தை எழுதுங்கள்.\n\n## எங்கள் விதிகள் பகிரங்கமானவை\n\nஇடுதல் விதிகள் எதை இடலாம், ஒரு விளம்பரம் அவற்றை மீறினால் என்ன நடக்கும் என்பதைக் கூறுகின்றன. ஒவ்வொரு விதிக்கும் ஒரு குறியீடு உண்டு; ஒரு விளம்பரம் பற்றிய ஒவ்வொரு முடிவும் அவற்றில் ஒன்றைக் குறிப்பிடுகிறது."
+  },
+  {
+   "key": "posting",
+   "group": "help",
+   "position": 1,
+   "title_en": "Posting an ad",
+   "title_si": "දැන්වීමක් පළ කිරීම",
+   "title_ta": "விளம்பரம் இடுதல்",
+   "summary_en": "How to post, how long an ad runs, and how to change it.",
+   "summary_si": "පළ කරන ආකාරය, දැන්වීමක් පවතින කාලය, සහ එය වෙනස් කරන ආකාරය.",
+   "summary_ta": "எப்படி இடுவது, ஒரு விளம்பரம் எவ்வளவு காலம் இருக்கும், அதை எப்படி மாற்றுவது.",
+   "body_en": "Posting an ad is free. First sign in with your phone number: we send you a code by WhatsApp or SMS.\n\n## Step by step\n\n- Tap “Post an ad” and choose what you are selling.\n- Add photos. Clear photos of the real item sell faster.\n- Fill in the details. The form asks only what matters for that kind of item.\n- Say where the item is and how buyers can contact you. Chat is always on; you can add your phone number and WhatsApp.\n- Check the preview, then send it.\n\n## Before it goes on the site\n\nWe check every ad before it goes on the site, usually within minutes, and tell you when it is live. If something must change, we tell you which rule it breaks and what to change.\n\n## How long an ad runs\n\nMost ads run for 60 days, and rentals for 30. We remind you 5 days and 1 day before an ad ends, and you can renew it for free.\n\n## Changing your ad\n\nYour ads are under “My ads” on your account page. There you can change an ad, pause it or mark it as sold. A new price shows at once; a change to the text, photos or details is checked again before it shows.",
+   "body_si": "දැන්වීමක් පළ කිරීම නොමිලේ. පළමුව ඔබගේ දුරකථන අංකයෙන් පුරන්න: අපි WhatsApp හෝ SMS මගින් ඔබට කේතයක් එවන්නෙමු.\n\n## පියවරෙන් පියවර\n\n- “දැන්වීමක් පළ කරන්න” තට්ටු කර ඔබ විකුණන්නේ කුමක්ද යන්න තෝරන්න.\n- ඡායාරූප එක් කරන්න. සැබෑ භාණ්ඩයේ පැහැදිලි ඡායාරූප ඉක්මනින් විකිණේ.\n- විස්තර පුරවන්න. පෝරමය අසන්නේ එම වර්ගයේ භාණ්ඩයට වැදගත් දේ පමණි.\n- භාණ්ඩය ඇති ස්ථානය සහ ගැනුම්කරුවන්ට ඔබව සම්බන්ධ කර ගත හැකි ආකාරය සඳහන් කරන්න. චැට් සැමවිටම ක්‍රියාත්මකයි; ඔබගේ දුරකථන අංකය සහ WhatsApp එක් කළ හැක.\n- පෙරදසුන පරීක්ෂා කර, පසුව එය යවන්න.\n\n## අඩවියට එක් වීමට පෙර\n\nසෑම දැන්වීමක්ම අඩවියට එක් වීමට පෙර, සාමාන්‍යයෙන් මිනිත්තු කිහිපයක් ඇතුළත, අපි පරීක්ෂා කර, එය සජීවී වූ විට ඔබට දන්වමු. යමක් වෙනස් කළ යුතු නම්, එය කඩ කරන නීතිය සහ වෙනස් කළ යුතු දේ අපි කියමු.\n\n## දැන්වීමක් පවතින කාලය\n\nබොහෝ දැන්වීම් දින 60ක් ද, කුලී දැන්වීම් දින 30ක් ද පවතී. දැන්වීමක් අවසන් වීමට දින 5කට සහ දින 1කට පෙර අපි ඔබට මතක් කරමු; ඔබට එය නොමිලේ අලුත් කළ හැක.\n\n## ඔබගේ දැන්වීම වෙනස් කිරීම\n\nඔබගේ දැන්වීම් ඔබගේ ගිණුම් පිටුවේ “මගේ දැන්වීම්” යටතේ ඇත. එහිදී ඔබට දැන්වීමක් වෙනස් කිරීමට, නැවැත්වීමට හෝ විකුණූ බව සලකුණු කිරීමට හැක. නව මිලක් වහාම පෙන්වයි; පෙළ, ඡායාරූප හෝ විස්තර වෙනස් කළ විට, එය පෙන්වීමට පෙර නැවත පරීක්ෂා කෙරේ.",
+   "body_ta": "விளம்பரம் இடுவது இலவசம். முதலில் உங்கள் தொலைபேசி எண்ணுடன் உள்நுழையுங்கள்: WhatsApp அல்லது SMS மூலம் உங்களுக்கு ஒரு குறியீட்டை அனுப்புவோம்.\n\n## படிப்படியாக\n\n- “விளம்பரம் இடுக” என்பதைத் தட்டி, நீங்கள் விற்பது என்ன என்பதைத் தேர்ந்தெடுங்கள்.\n- புகைப்படங்களைச் சேர்க்கவும். உண்மையான பொருளின் தெளிவான புகைப்படங்கள் விரைவில் விற்க உதவும்.\n- விவரங்களை நிரப்புங்கள். அந்த வகைப் பொருளுக்குத் தேவையானவற்றை மட்டுமே படிவம் கேட்கும்.\n- பொருள் எங்கே உள்ளது, வாங்குபவர்கள் உங்களை எப்படித் தொடர்புகொள்ளலாம் என்பதைக் குறிப்பிடுங்கள். அரட்டை எப்போதும் இயங்கும்; உங்கள் தொலைபேசி எண்ணையும் WhatsApp-ஐயும் சேர்க்கலாம்.\n- முன்னோட்டத்தைச் சரிபார்த்து, பின்னர் அனுப்புங்கள்.\n\n## தளத்தில் வெளியாகும் முன்\n\nஒவ்வொரு விளம்பரத்தையும் தளத்தில் வெளியாகும் முன், பொதுவாகச் சில நிமிடங்களுக்குள், சரிபார்த்து, அது நேரலைக்கு வந்ததும் உங்களுக்குத் தெரிவிப்போம். ஏதாவது மாற்ற வேண்டுமெனில், அது மீறும் விதியையும் மாற்ற வேண்டியதையும் சொல்வோம்.\n\n## ஒரு விளம்பரம் இருக்கும் காலம்\n\nபெரும்பாலான விளம்பரங்கள் 60 நாட்களும், வாடகை விளம்பரங்கள் 30 நாட்களும் இருக்கும். ஒரு விளம்பரம் முடிவதற்கு 5 நாட்களுக்கும் 1 நாளுக்கும் முன் உங்களுக்கு நினைவூட்டுவோம்; அதை இலவசமாகப் புதுப்பிக்கலாம்.\n\n## உங்கள் விளம்பரத்தை மாற்றுதல்\n\nஉங்கள் விளம்பரங்கள் உங்கள் கணக்குப் பக்கத்தில் “என் விளம்பரங்கள்” என்பதன் கீழ் உள்ளன. அங்கே ஒரு விளம்பரத்தை மாற்றலாம், நிறுத்தி வைக்கலாம் அல்லது விற்கப்பட்டதாகக் குறிக்கலாம். புதிய விலை உடனே தெரியும்; உரை, புகைப்படங்கள் அல்லது விவரங்களில் செய்யும் மாற்றம் தெரிவதற்கு முன் மீண்டும் சரிபார்க்கப்படும்."
+  },
+  {
+   "key": "decisions",
+   "group": "help",
+   "position": 2,
+   "title_en": "When an ad is returned or removed",
+   "title_si": "දැන්වීමක් ආපසු එවූ විට හෝ ඉවත් කළ විට",
+   "title_ta": "ஒரு விளம்பரம் திருப்பி அனுப்பப்பட்டால் அல்லது நீக்கப்பட்டால்",
+   "summary_en": "What our decisions mean, and how to appeal one.",
+   "summary_si": "අපගේ තීරණවල අර්ථය, සහ තීරණයකට අභියාචනය කරන ආකාරය.",
+   "summary_ta": "எங்கள் முடிவுகளின் பொருள், ஒரு முடிவுக்கு மேன்முறையீடு செய்வது எப்படி.",
+   "body_en": "Our staff never change your ad. After checking it, they do one of three things:\n\n- Publish it: it is on the site, and you are told.\n- Return it to you: it breaks a rule that can be fixed. The notice names the rule and says what to change. Change it and send it again.\n- Remove it: it breaks a rule that cannot be fixed, such as an item that may not be sold.\n\nEvery decision names a rule by its code, such as C04. All the rules are on the posting rules page.\n\n## Strikes\n\nA decision under a serious rule adds a strike to your account for 180 days. With 3 strikes you cannot post new ads for 7 days, and with 5, for 30 days.\n\n## Appeals\n\nIf you think a decision is wrong, open the ad in “My ads” and tap “Appeal this decision”. You can appeal once, within 14 days. A different person looks at it again, usually within 2 working days. If they agree with you, your ad goes back on the site and the strike is taken off.",
+   "body_si": "අපගේ කාර්ය මණ්ඩලය කිසිවිටෙක ඔබගේ දැන්වීම වෙනස් නොකරයි. එය පරීක්ෂා කළ පසු, ඔවුන් පහත දේවලින් එකක් කරයි:\n\n- පළ කිරීම: එය අඩවියේ දිස් වන අතර, ඔබට දැනුම් දෙනු ලැබේ.\n- ඔබට ආපසු යැවීම: එය නිවැරදි කළ හැකි නීතියක් කඩ කරයි. දැනුම්දීමේ නීතිය නම් කර වෙනස් කළ යුතු දේ කියයි. එය වෙනස් කර නැවත යවන්න.\n- ඉවත් කිරීම: එය නිවැරදි කළ නොහැකි නීතියක් කඩ කරයි, උදාහරණයක් ලෙස විකිණීමට ඉඩ නොදෙන භාණ්ඩයක්.\n\nසෑම තීරණයක්ම C04 වැනි කේතයකින් නීතියක් නම් කරයි. සියලු නීති පළ කිරීමේ නීති පිටුවේ ඇත.\n\n## වැරදි ලකුණු\n\nබරපතළ නීතියක් යටතේ ගන්නා තීරණයක් දින 180ක් සඳහා ඔබගේ ගිණුමට වැරදි ලකුණක් එක් කරයි. වැරදි ලකුණු 3ක් ඇති විට දින 7ක් නව දැන්වීම් පළ කළ නොහැක; 5ක් ඇති විට දින 30ක්.\n\n## අභියාචනා\n\nතීරණයක් වැරදි යැයි ඔබ සිතන්නේ නම්, “මගේ දැන්වීම්” හි දැන්වීම විවෘත කර “මෙම තීරණයට අභියාචනය කරන්න” තට්ටු කරන්න. ඔබට දින 14ක් ඇතුළත එක් වරක් අභියාචනය කළ හැක. වෙනත් අයෙකු එය නැවත සලකා බලයි, සාමාන්‍යයෙන් වැඩ කරන දින 2ක් ඇතුළත. ඔවුන් ඔබ සමඟ එකඟ වුවහොත්, ඔබගේ දැන්වීම නැවත අඩවියට එක් වන අතර වැරදි ලකුණ ඉවත් කෙරේ.",
+   "body_ta": "எங்கள் பணியாளர்கள் உங்கள் விளம்பரத்தை ஒருபோதும் மாற்றுவதில்லை. அதைச் சரிபார்த்த பின், பின்வருவனவற்றில் ஒன்றைச் செய்வார்கள்:\n\n- வெளியிடுதல்: அது தளத்தில் தெரியும்; உங்களுக்குத் தெரிவிக்கப்படும்.\n- உங்களிடம் திருப்பி அனுப்புதல்: அது சரிசெய்யக்கூடிய ஒரு விதியை மீறுகிறது. அறிவிப்பு அந்த விதியைக் குறிப்பிட்டு, எதை மாற்ற வேண்டும் என்று சொல்லும். அதை மாற்றி மீண்டும் அனுப்புங்கள்.\n- நீக்குதல்: அது சரிசெய்ய முடியாத ஒரு விதியை மீறுகிறது, எடுத்துக்காட்டாக விற்க அனுமதியில்லாத ஒரு பொருள்.\n\nஒவ்வொரு முடிவும் C04 போன்ற குறியீட்டால் ஒரு விதியைக் குறிப்பிடுகிறது. எல்லா விதிகளும் இடுதல் விதிகள் பக்கத்தில் உள்ளன.\n\n## குற்றப்புள்ளிகள்\n\nகடுமையான விதியின் கீழான முடிவு உங்கள் கணக்கில் 180 நாட்களுக்கு ஒரு குற்றப்புள்ளியைச் சேர்க்கும். 3 குற்றப்புள்ளிகள் இருந்தால் 7 நாட்களுக்கும், 5 இருந்தால் 30 நாட்களுக்கும் புதிய விளம்பரங்களை இட முடியாது.\n\n## மேன்முறையீடுகள்\n\nஒரு முடிவு தவறு என்று நினைத்தால், “என் விளம்பரங்கள்” என்பதில் விளம்பரத்தைத் திறந்து “இந்த முடிவுக்கு மேன்முறையீடு செய்யவும்” என்பதைத் தட்டுங்கள். 14 நாட்களுக்குள் ஒருமுறை மேன்முறையீடு செய்யலாம். வேறொருவர் அதை மீண்டும் பார்ப்பார், பொதுவாக 2 வேலை நாட்களுக்குள். அவர் உங்களுடன் உடன்பட்டால், உங்கள் விளம்பரம் மீண்டும் தளத்தில் வெளியாகும்; குற்றப்புள்ளியும் நீக்கப்படும்."
+  },
+  {
+   "key": "buying",
+   "group": "help",
+   "position": 3,
+   "title_en": "Finding and contacting sellers",
+   "title_si": "දැන්වීම් සොයා විකුණුම්කරුවන් සම්බන්ධ කර ගැනීම",
+   "title_ta": "விளம்பரங்களைக் கண்டு விற்பவர்களைத் தொடர்புகொள்ளுதல்",
+   "summary_en": "Searching, saving ads and searches, and talking to a seller.",
+   "summary_si": "සෙවීම, දැන්වීම් සහ සෙවුම් සුරැකීම, සහ විකුණුම්කරු සමඟ කතා කිරීම.",
+   "summary_ta": "தேடுதல், விளம்பரங்களையும் தேடல்களையும் சேமித்தல், விற்பவருடன் பேசுதல்.",
+   "body_en": "## Searching\n\nType what you are looking for, or choose a category. Then narrow the results by place, price and the details that matter for that kind of item.\n\n## Saving\n\nTap ♡ on an ad to keep it in “Saved ads”. On a results page, “Save search” keeps the search, and each morning we tell you of new ads that match it: one message a day for each search.\n\n## Contacting a seller\n\nAn ad shows only the ways its seller chose:\n\n- Chat: write to the seller on Marketeka. If a message looks like a known scam, we warn you there.\n- Call: tap to see the seller's number.\n- WhatsApp: opens WhatsApp. It is outside Marketeka, so we cannot warn you there.\n\n## Before you pay\n\nSee the item before you pay, and never send an advance to hold it. Marketeka takes no part in the sale and cannot get your money back. The safety centre has advice for each kind of item.",
+   "body_si": "## සෙවීම\n\nඔබ සොයන දේ ටයිප් කරන්න, නැතහොත් කාණ්ඩයක් තෝරන්න. ඉන්පසු ස්ථානය, මිල සහ එම වර්ගයේ භාණ්ඩයට වැදගත් විස්තර අනුව ප්‍රතිඵල පටු කරන්න.\n\n## සුරැකීම\n\nදැන්වීමක ♡ තට්ටු කර එය “සුරැකි දැන්වීම්” හි තබා ගන්න. ප්‍රතිඵල පිටුවක “සෙවුම සුරකින්න” මගින් සෙවුම සුරැකෙන අතර, එයට ගැළපෙන නව දැන්වීම් ගැන අපි සෑම උදෑසනකම ඔබට දන්වමු: එක් සෙවුමකට දිනකට එක් පණිවිඩයක්.\n\n## විකුණුම්කරු සම්බන්ධ කර ගැනීම\n\nදැන්වීමක පෙන්වන්නේ එහි විකුණුම්කරු තෝරාගත් ක්‍රම පමණි:\n\n- චැට්: මාකටේකා තුළ විකුණුම්කරුට ලියන්න. පණිවිඩයක් දන්නා වංචාවක් මෙන් පෙනේ නම්, අපි එහිදී ඔබට අනතුරු අඟවමු.\n- අමතන්න: විකුණුම්කරුගේ අංකය බැලීමට තට්ටු කරන්න.\n- WhatsApp: WhatsApp විවෘත කරයි. එය මාකටේකා වලින් පිටත නිසා, අපට එහිදී ඔබට අනතුරු ඇඟවිය නොහැක.\n\n## ගෙවීමට පෙර\n\nගෙවීමට පෙර භාණ්ඩය බලන්න; එය වෙන් කර ගැනීමට කිසිවිටෙක අත්තිකාරමක් නොයවන්න. මාකටේකා විකිණීමට සම්බන්ධ නොවන අතර ඔබගේ මුදල් ආපසු ලබා දිය නොහැක. එක් එක් භාණ්ඩ වර්ගය සඳහා උපදෙස් ආරක්ෂක මධ්‍යස්ථානයේ ඇත.",
+   "body_ta": "## தேடுதல்\n\nநீங்கள் தேடுவதைத் தட்டச்சு செய்யுங்கள், அல்லது ஒரு பிரிவைத் தேர்ந்தெடுங்கள். பின்னர் இடம், விலை, அந்த வகைப் பொருளுக்கு முக்கியமான விவரங்கள் மூலம் முடிவுகளைச் சுருக்குங்கள்.\n\n## சேமித்தல்\n\nஒரு விளம்பரத்தில் ♡ என்பதைத் தட்டி அதை “சேமித்த விளம்பரங்கள்” என்பதில் வைத்திருங்கள். முடிவுகள் பக்கத்தில் “தேடலைச் சேமி” என்பது தேடலைச் சேமிக்கும்; அதற்குப் பொருந்தும் புதிய விளம்பரங்களைப் பற்றி ஒவ்வொரு காலையும் உங்களுக்குத் தெரிவிப்போம்: ஒரு தேடலுக்கு நாளுக்கு ஒரு செய்தி.\n\n## விற்பவரைத் தொடர்புகொள்ளுதல்\n\nஒரு விளம்பரம் அதன் விற்பவர் தேர்ந்தெடுத்த வழிகளை மட்டுமே காட்டும்:\n\n- அரட்டை: மார்க்கெட்டேகாவில் விற்பவருக்கு எழுதுங்கள். ஒரு செய்தி அறியப்பட்ட மோசடி போலத் தெரிந்தால், அங்கேயே உங்களை எச்சரிப்போம்.\n- அழைக்கவும்: விற்பவரின் எண்ணைப் பார்க்கத் தட்டுங்கள்.\n- WhatsApp: WhatsApp-ஐத் திறக்கும். அது மார்க்கெட்டேகாவுக்கு வெளியே உள்ளதால், அங்கே உங்களை எச்சரிக்க முடியாது.\n\n## பணம் செலுத்தும் முன்\n\nபணம் செலுத்தும் முன் பொருளைப் பாருங்கள்; அதை ஒதுக்கி வைக்க ஒருபோதும் முற்பணம் அனுப்ப வேண்டாம். மார்க்கெட்டேகா விற்பனையில் பங்கேற்பதில்லை; உங்கள் பணத்தைத் திரும்பப் பெற்றுத் தர முடியாது. ஒவ்வொரு வகைப் பொருளுக்குமான ஆலோசனை பாதுகாப்பு மையத்தில் உள்ளது."
+  },
+  {
+   "key": "reporting",
+   "group": "help",
+   "position": 4,
+   "title_en": "Reporting and blocking",
+   "title_si": "වාර්තා කිරීම සහ අවහිර කිරීම",
+   "title_ta": "புகாரளித்தலும் தடுத்தலும்",
+   "summary_en": "How to tell us about an ad, a member or a message, and what happens next.",
+   "summary_si": "දැන්වීමක්, සාමාජිකයෙකු හෝ පණිවිඩයක් ගැන අපට දන්වන ආකාරය, සහ ඉන්පසු සිදු වන දේ.",
+   "summary_ta": "ஒரு விளம்பரம், உறுப்பினர் அல்லது செய்தி பற்றி எங்களுக்குத் தெரிவிப்பது எப்படி, அதன் பின் என்ன நடக்கும்.",
+   "body_en": "If something looks wrong, tell us. You need to be signed in to report, and the person you report is not told who reported them.\n\n- An ad: “Report this ad” on the ad's page.\n- A member: “Report this member” on their profile.\n- A conversation: “Report” at the top of the conversation.\n\nMarketeka staff look at every report and act under our rules. We tell you in your notifications what came of it.\n\n## Blocking\n\nIn a conversation, “Block” stops you both from writing to each other until you unblock them. They are not told.\n\n## If you are in danger\n\nIf someone threatens you, or you have been cheated, call the police on 119.",
+   "body_si": "යමක් වැරදි ලෙස පෙනේ නම්, අපට කියන්න. වාර්තා කිරීමට ඔබ පුරනය වී සිටිය යුතු අතර, වාර්තා කළේ කවුද යන්න වාර්තා කළ පුද්ගලයාට නොකියනු ලැබේ.\n\n- දැන්වීමක්: දැන්වීමේ පිටුවේ “මෙම දැන්වීම වාර්තා කරන්න”.\n- සාමාජිකයෙකු: ඔවුන්ගේ පැතිකඩේ “මෙම සාමාජිකයා වාර්තා කරන්න”.\n- සංවාදයක්: සංවාදයේ ඉහළින් “වාර්තා කරන්න”.\n\nමාකටේකා කාර්ය මණ්ඩලය සෑම වාර්තාවක්ම සලකා බලා අපගේ නීති අනුව ක්‍රියා කරයි. ප්‍රතිඵලය ඔබගේ දැනුම්දීම්වල අපි දන්වන්නෙමු.\n\n## අවහිර කිරීම\n\nසංවාදයක “අවහිර කරන්න” මගින්, ඔබ අවහිරය ඉවත් කරන තුරු ඔබ දෙදෙනාටම එකිනෙකාට ලිවීම නවතී. ඔවුන්ට එය නොකියනු ලැබේ.\n\n## ඔබ අනතුරක සිටී නම්\n\nයමෙකු ඔබට තර්ජනය කරන්නේ නම්, නැතහොත් ඔබ වංචාවකට ලක් වී ඇත්නම්, 119 අමතා පොලිසියට දන්වන්න.",
+   "body_ta": "ஏதாவது தவறாகத் தெரிந்தால் எங்களிடம் சொல்லுங்கள். புகாரளிக்க நீங்கள் உள்நுழைந்திருக்க வேண்டும்; புகாரளித்தது யார் என்பது புகாரளிக்கப்பட்டவருக்குச் சொல்லப்படாது.\n\n- ஒரு விளம்பரம்: விளம்பரப் பக்கத்தில் “இந்த விளம்பரத்தைப் புகாரளிக்கவும்”.\n- ஒரு உறுப்பினர்: அவரது சுயவிவரத்தில் “இந்த உறுப்பினரைப் புகாரளிக்கவும்”.\n- ஓர் உரையாடல்: உரையாடலின் மேலே “புகாரளிக்கவும்”.\n\nமார்க்கெட்டேகா பணியாளர்கள் ஒவ்வொரு புகாரையும் பார்த்து எங்கள் விதிகளின்படி நடவடிக்கை எடுப்பார்கள். அதன் முடிவை உங்கள் அறிவிப்புகளில் தெரிவிப்போம்.\n\n## தடுத்தல்\n\nஉரையாடலில் “தடுக்கவும்” என்பது, நீங்கள் தடையை நீக்கும் வரை இருவரும் ஒருவருக்கொருவர் எழுதுவதை நிறுத்தும். அவருக்கு அது சொல்லப்படாது.\n\n## நீங்கள் ஆபத்தில் இருந்தால்\n\nயாராவது உங்களை அச்சுறுத்தினால், அல்லது நீங்கள் ஏமாற்றப்பட்டிருந்தால், 119 என்ற எண்ணில் காவல்துறையை அழையுங்கள்."
+  },
+  {
+   "key": "account",
+   "group": "help",
+   "position": 5,
+   "title_en": "Your account and your data",
+   "title_si": "ඔබගේ ගිණුම සහ ඔබගේ දත්ත",
+   "title_ta": "உங்கள் கணக்கும் உங்கள் தரவும்",
+   "summary_en": "Signing in, your devices, your notifications and your data.",
+   "summary_si": "පුරනය වීම, ඔබගේ උපාංග, ඔබගේ දැනුම්දීම් සහ ඔබගේ දත්ත.",
+   "summary_ta": "உள்நுழைதல், உங்கள் சாதனங்கள், உங்கள் அறிவிப்புகள், உங்கள் தரவு.",
+   "body_en": "## Signing in\n\nYou sign in with your phone number and a one-time code that we send by WhatsApp or SMS. Marketeka never asks you for this code: anyone who asks for it is trying to take over your account.\n\n## Your devices\n\nYour account page lists the phones and computers where your account is signed in. Sign out any device you do not recognise, or all the others at once.\n\n## Notifications\n\nIn your settings, choose what we tell you about outside Marketeka, and how. Warnings, blocks and reports about your account are always sent.\n\n## Your data\n\nUnder “Your data and closing your account” on your account page, you can download a copy of what Marketeka keeps about you, or close your account. The privacy notice says what is kept after an account is closed, and for how long.",
+   "body_si": "## පුරනය වීම\n\nඔබ පුරනය වන්නේ ඔබගේ දුරකථන අංකය සහ අප WhatsApp හෝ SMS මගින් එවන එක් වරක් කේතයක් සමඟිනි. මාකටේකා කිසිවිටෙක මෙම කේතය ඔබෙන් ඉල්ලන්නේ නැත: එය ඉල්ලන ඕනෑම අයෙකු ඔබගේ ගිණුම අල්ලා ගැනීමට උත්සාහ කරයි.\n\n## ඔබගේ උපාංග\n\nඔබගේ ගිණුම පුරනය වී ඇති දුරකථන සහ පරිගණක ඔබගේ ගිණුම් පිටුවේ ලැයිස්තුගත වේ. ඔබ නොහඳුනන ඕනෑම උපාංගයකින් ඉවත් වන්න, නැතහොත් අනෙක් සියල්ලෙන් එකවර ඉවත් වන්න.\n\n## දැනුම්දීම්\n\nමාකටේකා වලින් පිටත අප ඔබට දන්වන්නේ කුමක් ගැනද සහ කෙසේද යන්න ඔබගේ සැකසුම්වල තෝරන්න. ඔබගේ ගිණුම පිළිබඳ අනතුරු ඇඟවීම්, අවහිර කිරීම් සහ වාර්තා සැමවිටම එවනු ලැබේ.\n\n## ඔබගේ දත්ත\n\nඔබගේ ගිණුම් පිටුවේ “ඔබේ දත්ත සහ ගිණුම වසා දැමීම” යටතේ, මාකටේකා ඔබ ගැන තබා ගන්නා දේවල පිටපතක් බාගත කිරීමට හෝ ඔබගේ ගිණුම වසා දැමීමට ඔබට හැක. ගිණුමක් වසා දැමූ පසු තබා ගන්නා දේ සහ කොපමණ කලක්ද යන්න පෞද්ගලිකත්ව දැනුම්දීමේ සඳහන් වේ.",
+   "body_ta": "## உள்நுழைதல்\n\nஉங்கள் தொலைபேசி எண்ணுடனும், WhatsApp அல்லது SMS மூலம் நாங்கள் அனுப்பும் ஒருமுறைக் குறியீட்டுடனும் உள்நுழைகிறீர்கள். மார்க்கெட்டேகா இந்தக் குறியீட்டை ஒருபோதும் உங்களிடம் கேட்காது: அதைக் கேட்கும் எவரும் உங்கள் கணக்கைக் கைப்பற்ற முயல்கிறார்.\n\n## உங்கள் சாதனங்கள்\n\nஉங்கள் கணக்கு உள்நுழைந்துள்ள தொலைபேசிகளும் கணினிகளும் உங்கள் கணக்குப் பக்கத்தில் பட்டியலிடப்படும். நீங்கள் அறியாத எந்தச் சாதனத்தையும் வெளியேற்றுங்கள், அல்லது மற்ற அனைத்தையும் ஒரே நேரத்தில் வெளியேற்றுங்கள்.\n\n## அறிவிப்புகள்\n\nமார்க்கெட்டேகாவுக்கு வெளியே எதைப் பற்றி, எப்படி உங்களுக்குத் தெரிவிக்க வேண்டும் என்பதை உங்கள் அமைப்புகளில் தேர்ந்தெடுங்கள். உங்கள் கணக்கு பற்றிய எச்சரிக்கைகள், தடைகள், புகார்கள் எப்போதும் அனுப்பப்படும்.\n\n## உங்கள் தரவு\n\nஉங்கள் கணக்குப் பக்கத்தில் “உங்கள் தரவும் கணக்கை மூடுதலும்” என்பதன் கீழ், மார்க்கெட்டேகா உங்களைப் பற்றி வைத்திருப்பவற்றின் நகலைப் பதிவிறக்கலாம், அல்லது உங்கள் கணக்கை மூடலாம். கணக்கு மூடப்பட்ட பின் எவை, எவ்வளவு காலம் வைத்திருக்கப்படும் என்பதைத் தனியுரிமை அறிவிப்பு கூறுகிறது."
+  },
+  {
+   "key": "payments",
+   "group": "help",
+   "position": 6,
+   "title_en": "Payments and refunds",
+   "title_si": "ගෙවීම් සහ මුදල් ආපසු දීම",
+   "title_ta": "கட்டணங்களும் பணத்தைத் திருப்பித் தருதலும்",
+   "summary_en": "What you can pay for, how you pay, and when your money comes back.",
+   "summary_si": "ඔබට ගෙවිය හැක්කේ කුමකටද, ගෙවන ආකාරය, සහ ඔබේ මුදල් ආපසු ලැබෙන්නේ කවදාද.",
+   "summary_ta": "எதற்குப் பணம் செலுத்தலாம், எப்படிச் செலுத்துவது, உங்கள் பணம் எப்போது திரும்பி வரும்.",
+   "body_en": "Posting an ad is free. You pay only if you choose to: for a boost that makes an ad stand out, or for a business plan. The price page lists every price, and you see the price before you pay. Nothing renews by itself.\n\n## How you pay\n\nYou pay on the secure page of PayHere, our payment provider, by card or another way it offers. Marketeka never sees your card number. After you pay, your order and its invoice are under “My orders” in your account, ready to print.\n\nPay only from your own account on our site. We never send a link to pay by SMS, WhatsApp or chat, and we never ask for a one-time code. A message that does is not from us.\n\n## If a boost cannot run as sold\n\n- A boost’s time counts only while your ad is on the site. If the ad is paused, waiting for review, returned to you or ended, the time left is kept, and runs when the ad is live again.\n- If the ad is not live again within 30 days, the part of the boost that did not run is given back to the card that paid. A free boost that never ran is given back as a free boost.\n- If the site, or its search, did not work for an hour or more, the boosts running then get that time again.\n- If you mark the ad as sold, or it is removed for breaking a rule, its boost ends and nothing is given back.\n- We tell you each time, in your notifications.\n\n## Asking for a refund\n\nIf you were charged twice or by mistake, or something you paid for did not work, write to us within 30 days of paying, at the address on the help page, with your order number. If you change your mind before a boost or plan starts, we give it all back. Once it has started, we give back only time we could not provide.\n\nTwo members of our staff look at each request. A refund goes back to the card or account that paid, never in cash or to anyone else, and you get a credit note for it under “My orders”. Your bank may take some days to show it. Discounts from promo codes and free boosts are not paid out as money.",
+   "body_si": "දැන්වීමක් පළ කිරීම නොමිලේ. ඔබ ගෙවන්නේ ඔබ කැමති නම් පමණි: දැන්වීමක් කැපී පෙනෙන ලෙස කරන ප්‍රවර්ධනයක් සඳහා, නැතහොත් ව්‍යාපාරික සැලසුමක් සඳහා. සියලු මිල ගණන් මිල පිටුවේ ඇති අතර, ගෙවීමට පෙර ඔබට මිල පෙනේ. කිසිවක් ඉබේම අලුත් නොවේ.\n\n## ඔබ ගෙවන ආකාරය\n\nඔබ ගෙවන්නේ අපගේ ගෙවීම් සේවා සපයන්නා වන PayHere හි ආරක්ෂිත පිටුවේ, කාඩ්පතකින් හෝ එය ලබා දෙන වෙනත් ක්‍රමයකිනි. මාකටේකාට කිසිවිටෙක ඔබේ කාඩ්පත් අංකය නොපෙනේ. ගෙවූ පසු ඔබේ ඇණවුම සහ එහි ඉන්වොයිසිය ඔබේ ගිණුමේ “මගේ ඇණවුම්” යටතේ, මුද්‍රණය කිරීමට සූදානම්ව ඇත.\n\nඅපගේ අඩවියේ ඔබේම ගිණුමෙන් පමණක් ගෙවන්න. අපි කිසිවිටෙක SMS, WhatsApp හෝ කතාබස් මගින් ගෙවීමට සබැඳියක් එවන්නේ නැත; එක් වරක් කේතයක් ඉල්ලන්නේද නැත. එසේ කරන පණිවිඩයක් අපෙන් නොවේ.\n\n## ප්‍රවර්ධනයක් විකුණූ ලෙස ක්‍රියාත්මක කළ නොහැකි නම්\n\n- ප්‍රවර්ධනයක කාලය ගණන් වන්නේ ඔබේ දැන්වීම අඩවියේ ඇති විට පමණි. දැන්වීම නවතා ඇත්නම්, සමාලෝචනය බලාපොරොත්තුවෙන් නම්, ඔබට ආපසු යවා ඇත්නම් හෝ අවසන් වී ඇත්නම්, ඉතිරි කාලය රැකෙන අතර දැන්වීම නැවත සජීවී වූ විට ක්‍රියාත්මක වේ.\n- දින 30ක් ඇතුළත දැන්වීම නැවත සජීවී නොවුණොත්, ප්‍රවර්ධනයේ ක්‍රියාත්මක නොවූ කොටස ගෙවූ කාඩ්පතට ආපසු දෙනු ලැබේ. කිසි විටෙක ක්‍රියාත්මක නොවූ නොමිලේ ප්‍රවර්ධනයක් නොමිලේ ප්‍රවර්ධනයක් ලෙසම ආපසු දෙනු ලැබේ.\n- අඩවිය හෝ එහි සෙවුම පැයක් හෝ ඊට වැඩි කාලයක් ක්‍රියා නොකළේ නම්, එවිට ක්‍රියාත්මක වූ ප්‍රවර්ධනවලට එම කාලය නැවත ලැබේ.\n- ඔබ දැන්වීම විකුණූ ලෙස සලකුණු කළොත්, නැතහොත් නීතියක් කඩ කිරීම නිසා එය ඉවත් කළොත්, එහි ප්‍රවර්ධනය අවසන් වන අතර කිසිවක් ආපසු නොදෙනු ලැබේ.\n- සෑම වරම අපි ඔබේ දැනුම්දීම්වලින් ඔබට දන්වමු.\n\n## මුදල් ආපසු ඉල්ලීම\n\nඔබෙන් දෙවරක් හෝ වැරදීමකින් මුදල් අය කළේ නම්, නැතහොත් ඔබ ගෙවූ දෙයක් ක්‍රියා නොකළේ නම්, ගෙවා දින 30ක් ඇතුළත, උදව් පිටුවේ ඇති ලිපිනයට, ඔබේ ඇණවුම් අංකය සමඟ අපට ලියන්න. ප්‍රවර්ධනයක් හෝ සැලසුමක් ආරම්භ වීමට පෙර ඔබ අදහස වෙනස් කළොත්, අපි සියල්ල ආපසු දෙමු. එය ආරම්භ වූ පසු, අපට ලබා දිය නොහැකි වූ කාලය පමණක් ආපසු දෙමු.\n\nසෑම ඉල්ලීමක්ම අපගේ කාර්ය මණ්ඩලයේ දෙදෙනෙකු බලයි. මුදල් ආපසු දීමක් යන්නේ ගෙවූ කාඩ්පතට හෝ ගිණුමට පමණි, කිසිවිටෙක මුදලින් හෝ වෙනත් කෙනෙකුට නොවේ; ඒ සඳහා “මගේ ඇණවුම්” යටතේ ඔබට ණය සටහනක් ලැබේ. ඔබේ බැංකුවට එය පෙන්වීමට දින කිහිපයක් ගත විය හැක. ප්‍රවර්ධන කේතවලින් ලැබෙන වට්ටම් සහ නොමිලේ ප්‍රවර්ධන මුදල් ලෙස ගෙවනු නොලැබේ.",
+   "body_ta": "விளம்பரம் இடுவது இலவசம். நீங்கள் விரும்பினால் மட்டுமே பணம் செலுத்துவீர்கள்: ஒரு விளம்பரத்தைத் தனித்துக் காட்டும் ஊக்கத்துக்கு, அல்லது வணிகத் திட்டத்துக்கு. எல்லா விலைகளும் விலைப் பக்கத்தில் உள்ளன; செலுத்தும் முன் விலையைக் காண்பீர்கள். எதுவும் தானாகப் புதுப்பிக்கப்படாது.\n\n## நீங்கள் செலுத்தும் விதம்\n\nஎங்கள் கட்டணச் சேவை வழங்குநரான PayHere இன் பாதுகாப்பான பக்கத்தில், அட்டை மூலம் அல்லது அது வழங்கும் வேறு வழியில் செலுத்துவீர்கள். உங்கள் அட்டை எண்ணை மார்க்கெட்டேகா ஒருபோதும் பார்ப்பதில்லை. செலுத்திய பின் உங்கள் ஆர்டரும் அதன் விலைப்பட்டியலும் உங்கள் கணக்கில் “எனது ஆர்டர்கள்” என்பதன் கீழ், அச்சிடத் தயாராக இருக்கும்.\n\nஎங்கள் தளத்தில் உங்கள் சொந்தக் கணக்கிலிருந்து மட்டுமே செலுத்துங்கள். SMS, WhatsApp அல்லது அரட்டை மூலம் பணம் செலுத்த இணைப்பை நாங்கள் ஒருபோதும் அனுப்புவதில்லை; ஒருமுறைக் குறியீட்டைக் கேட்பதுமில்லை. அப்படிச் செய்யும் செய்தி எங்களிடமிருந்து வந்ததல்ல.\n\n## ஊக்கம் விற்றபடி இயங்க முடியாவிட்டால்\n\n- உங்கள் விளம்பரம் தளத்தில் இருக்கும்போது மட்டுமே ஊக்கத்தின் நேரம் கணக்கிடப்படும். விளம்பரம் நிறுத்தப்பட்டிருந்தால், மதிப்பாய்வுக்குக் காத்திருந்தால், உங்களிடம் திருப்பி அனுப்பப்பட்டிருந்தால் அல்லது முடிந்திருந்தால், மீதமுள்ள நேரம் காக்கப்பட்டு, விளம்பரம் மீண்டும் நேரலைக்கு வந்ததும் இயங்கும்.\n- 30 நாட்களுக்குள் விளம்பரம் மீண்டும் நேரலைக்கு வராவிட்டால், ஊக்கத்தின் இயங்காத பகுதி செலுத்திய அட்டைக்குத் திருப்பித் தரப்படும். ஒருபோதும் இயங்காத இலவச ஊக்கம் இலவச ஊக்கமாகவே திருப்பித் தரப்படும்.\n- தளம் அல்லது அதன் தேடல் ஒரு மணி நேரம் அல்லது அதற்கு மேல் வேலை செய்யாவிட்டால், அப்போது இயங்கிய ஊக்கங்களுக்கு அந்த நேரம் மீண்டும் கிடைக்கும்.\n- விளம்பரத்தை விற்கப்பட்டதாகக் குறித்தால், அல்லது விதியை மீறியதற்காக அது நீக்கப்பட்டால், அதன் ஊக்கம் முடிவடையும்; எதுவும் திருப்பித் தரப்படாது.\n- ஒவ்வொரு முறையும் உங்கள் அறிவிப்புகளில் தெரிவிப்போம்.\n\n## பணத்தைத் திருப்பிக் கேட்டல்\n\nஉங்களிடம் இருமுறை அல்லது தவறுதலாகக் கட்டணம் வசூலிக்கப்பட்டிருந்தால், அல்லது நீங்கள் செலுத்திய ஒன்று வேலை செய்யவில்லை என்றால், செலுத்திய 30 நாட்களுக்குள், உதவிப் பக்கத்தில் உள்ள முகவரிக்கு, உங்கள் ஆர்டர் எண்ணுடன் எங்களுக்கு எழுதுங்கள். ஊக்கம் அல்லது திட்டம் தொடங்கும் முன் மனம் மாறினால், முழுவதையும் திருப்பித் தருவோம். தொடங்கிய பின், நாங்கள் வழங்க முடியாத நேரத்தை மட்டுமே திருப்பித் தருவோம்.\n\nஒவ்வொரு கோரிக்கையையும் எங்கள் பணியாளர்களில் இருவர் பார்ப்பார்கள். திருப்பித் தரப்படும் பணம் செலுத்திய அட்டைக்கோ கணக்குக்கோ மட்டுமே செல்லும், ஒருபோதும் ரொக்கமாகவோ வேறொருவருக்கோ அல்ல; அதற்கான வரவுக் குறிப்பு “எனது ஆர்டர்கள்” என்பதன் கீழ் கிடைக்கும். உங்கள் வங்கி அதைக் காட்டச் சில நாட்கள் ஆகலாம். சலுகைக் குறியீடுகளின் தள்ளுபடிகளும் இலவச ஊக்கங்களும் பணமாக வழங்கப்படாது."
+  }
+ ],
+ "canned_replies": [
+  {
+   "key": "c01_category",
+   "rule_code": "C01",
+   "position": 0,
+   "text_en": "This item belongs in another category. Please choose the category that matches it, then send the ad again.",
+   "text_si": "මෙම භාණ්ඩය වෙනත් ප්‍රවර්ගයකට අයත් වේ. කරුණාකර එයට ගැළපෙන ප්‍රවර්ගය තෝරා, දැන්වීම නැවත යවන්න.",
+   "text_ta": "இந்தப் பொருள் வேறொரு பிரிவைச் சேர்ந்தது. அதற்குப் பொருந்தும் பிரிவைத் தேர்ந்தெடுத்து, விளம்பரத்தை மீண்டும் அனுப்புங்கள்."
+  },
+  {
+   "key": "c02_title",
+   "rule_code": "C02",
+   "position": 1,
+   "text_en": "Your title should say what the item is, such as its brand and model. Please leave out words like 'urgent' and the price.",
+   "text_si": "ඔබගේ මාතෘකාවෙන් භාණ්ඩය කුමක්දැයි, එහි වෙළඳ නාමය සහ මාදිලිය වැනි දේ, කිව යුතුය. කරුණාකර 'හදිසි' වැනි වචන සහ මිල ඉවත් කරන්න.",
+   "text_ta": "உங்கள் தலைப்பு பொருள் என்ன என்பதை, அதன் வர்த்தக நாமம், மாதிரி போன்றவற்றுடன், சொல்ல வேண்டும். 'அவசரம்' போன்ற சொற்களையும் விலையையும் தவிர்க்கவும்."
+  },
+  {
+   "key": "c03_mismatch",
+   "rule_code": "C03",
+   "position": 2,
+   "text_en": "Some details do not match the photos or the description, such as the year or the mileage. Please correct them.",
+   "text_si": "සමහර විස්තර ඡායාරූප හෝ විස්තරය සමඟ නොගැළපේ, උදාහරණයක් ලෙස වර්ෂය හෝ ධාවනය කළ දුර. කරුණාකර ඒවා නිවැරදි කරන්න.",
+   "text_ta": "சில விவரங்கள் புகைப்படங்களுடனோ விளக்கத்துடனோ பொருந்தவில்லை, எடுத்துக்காட்டாக ஆண்டு அல்லது ஓடிய தூரம். அவற்றைச் சரிசெய்யுங்கள்."
+  },
+  {
+   "key": "c04_contact",
+   "rule_code": "C04",
+   "position": 3,
+   "text_en": "One of your photos shows a phone number, a link or another site's name. Please replace it with a clean photo.",
+   "text_si": "ඔබගේ එක් ඡායාරූපයක දුරකථන අංකයක්, සබැඳියක් හෝ වෙනත් අඩවියක නමක් පෙනේ. කරුණාකර එය පිරිසිදු ඡායාරූපයකින් ප්‍රතිස්ථාපනය කරන්න.",
+   "text_ta": "உங்கள் புகைப்படங்களில் ஒன்றில் தொலைபேசி எண், இணைப்பு அல்லது வேறொரு தளத்தின் பெயர் தெரிகிறது. அதற்குப் பதிலாகச் சுத்தமான புகைப்படத்தைப் பதிவேற்றுங்கள்."
+  },
+  {
+   "key": "c04_not_own",
+   "rule_code": "C04",
+   "position": 4,
+   "text_en": "Your photos look copied from another advert or website. Please upload photos you took of the item yourself.",
+   "text_si": "ඔබගේ ඡායාරූප වෙනත් දැන්වීමකින් හෝ වෙබ් අඩවියකින් පිටපත් කළ ඒවා මෙන් පෙනේ. කරුණාකර ඔබම ගත් භාණ්ඩයේ ඡායාරූප උඩුගත කරන්න.",
+   "text_ta": "உங்கள் புகைப்படங்கள் வேறொரு விளம்பரத்திலிருந்தோ இணையதளத்திலிருந்தோ நகலெடுக்கப்பட்டவை போலத் தெரிகின்றன. பொருளை நீங்களே எடுத்த புகைப்படங்களைப் பதிவேற்றுங்கள்."
+  },
+  {
+   "key": "c04_unrelated",
+   "rule_code": "C04",
+   "position": 5,
+   "text_en": "One of your photos does not show the item you are selling. Please remove it.",
+   "text_si": "ඔබගේ එක් ඡායාරූපයක ඔබ විකුණන භාණ්ඩය නොපෙනේ. කරුණාකර එය ඉවත් කරන්න.",
+   "text_ta": "உங்கள் புகைப்படங்களில் ஒன்று நீங்கள் விற்கும் பொருளைக் காட்டவில்லை. அதை நீக்குங்கள்."
+  },
+  {
+   "key": "c05_part",
+   "rule_code": "C05",
+   "position": 6,
+   "text_en": "The price looks like a monthly payment or a down payment. Please enter the full price; you can mention a lease in the description.",
+   "text_si": "මිල මාසික ගෙවීමක් හෝ මූලික ගෙවීමක් මෙන් පෙනේ. කරුණාකර සම්පූර්ණ මිල ඇතුළත් කරන්න; ලීසිං ගැන විස්තරයේ සඳහන් කළ හැක.",
+   "text_ta": "விலை மாதாந்தக் கட்டணம் அல்லது முற்பணம் போலத் தெரிகிறது. முழு விலையை உள்ளிடுங்கள்; லீசிங் பற்றி விளக்கத்தில் குறிப்பிடலாம்."
+  },
+  {
+   "key": "c05_placeholder",
+   "rule_code": "C05",
+   "position": 7,
+   "text_en": "The price looks like a placeholder, such as Rs. 1. Please enter the real price.",
+   "text_si": "මිල රු. 1 වැනි ආදේශක මිලක් මෙන් පෙනේ. කරුණාකර සැබෑ මිල ඇතුළත් කරන්න.",
+   "text_ta": "விலை ரூ. 1 போன்ற பெயரளவு விலை போலத் தெரிகிறது. உண்மையான விலையை உள்ளிடுங்கள்."
+  },
+  {
+   "key": "c06_text",
+   "rule_code": "C06",
+   "position": 8,
+   "text_en": "Your description has a phone number, an email or a link. Please remove it: buyers reach you with the buttons on your ad.",
+   "text_si": "ඔබගේ විස්තරයේ දුරකථන අංකයක්, ඊමේල් ලිපිනයක් හෝ සබැඳියක් ඇත. කරුණාකර එය ඉවත් කරන්න: ගැනුම්කරුවන් ඔබව සම්බන්ධ කර ගන්නේ ඔබගේ දැන්වීමේ බොත්තම් මගිනි.",
+   "text_ta": "உங்கள் விளக்கத்தில் தொலைபேசி எண், மின்னஞ்சல் அல்லது இணைப்பு உள்ளது. அதை நீக்குங்கள்: வாங்குபவர்கள் உங்கள் விளம்பரத்திலுள்ள பொத்தான்கள் மூலம் உங்களைத் தொடர்புகொள்வார்கள்."
+  },
+  {
+   "key": "c07_items",
+   "rule_code": "C07",
+   "position": 9,
+   "text_en": "Your ad offers several items. Please post one ad for each item.",
+   "text_si": "ඔබගේ දැන්වීමේ භාණ්ඩ කිහිපයක් ඇත. කරුණාකර එක් එක් භාණ්ඩය සඳහා වෙනම දැන්වීමක් පළ කරන්න.",
+   "text_ta": "உங்கள் விளம்பரத்தில் பல பொருட்கள் உள்ளன. ஒவ்வொரு பொருளுக்கும் தனித்தனி விளம்பரம் இடுங்கள்."
+  },
+  {
+   "key": "c09_place",
+   "rule_code": "C09",
+   "position": 10,
+   "text_en": "Please choose the town where buyers can come and see the item.",
+   "text_si": "කරුණාකර ගැනුම්කරුවන්ට පැමිණ භාණ්ඩය බැලිය හැකි නගරය තෝරන්න.",
+   "text_ta": "வாங்குபவர்கள் வந்து பொருளைப் பார்க்கக்கூடிய நகரத்தைத் தேர்ந்தெடுங்கள்."
+  },
+  {
+   "key": "c10_agent",
+   "rule_code": "C10",
+   "position": 11,
+   "text_en": "Your ads look like those of a business or an agent. Please choose 'Agent' under 'Advertised by', or set your account to 'Trader'.",
+   "text_si": "ඔබගේ දැන්වීම් ව්‍යාපාරයක හෝ තැරැව්කරුවෙකුගේ දැන්වීම් මෙන් පෙනේ. කරුණාකර 'දැන්වීම පළ කරන්නේ' යටතේ 'තැරැව්කරු' තෝරන්න, නැතහොත් ඔබේ ගිණුම 'වෙළෙන්දා' ලෙස සකසන්න.",
+   "text_ta": "உங்கள் விளம்பரங்கள் ஒரு வணிகத்தின் அல்லது தரகரின் விளம்பரங்கள் போலத் தெரிகின்றன. 'விளம்பரம் செய்பவர்' என்பதில் 'தரகர்' என்பதைத் தெரிவுசெய்யவும், அல்லது உங்கள் கணக்கை 'வியாபாரி' என அமைக்கவும்."
+  },
+  {
+   "key": "g01_age",
+   "rule_code": "G01",
+   "position": 12,
+   "text_en": "Please add the animal's age, at least 8 weeks, and photos you took of it.",
+   "text_si": "කරුණාකර සතාගේ වයස (අවම වශයෙන් සති 8ක්) සහ ඔබ ගත් එහි ඡායාරූප එක් කරන්න.",
+   "text_ta": "விலங்கின் வயதையும் (குறைந்தது 8 வாரங்கள்), நீங்கள் எடுத்த அதன் புகைப்படங்களையும் சேர்க்கவும்."
+  },
+  {
+   "key": "f02_advance",
+   "rule_code": "F02",
+   "position": 13,
+   "text_en": "Your ad asks buyers to pay before they see the item. Please remove that request.",
+   "text_si": "ඔබගේ දැන්වීම ගැනුම්කරුවන්ගෙන් භාණ්ඩය දැකීමට පෙර ගෙවන ලෙස ඉල්ලයි. කරුණාකර එම ඉල්ලීම ඉවත් කරන්න.",
+   "text_ta": "உங்கள் விளம்பரம், பொருளைப் பார்க்கும் முன் பணம் செலுத்துமாறு வாங்குபவர்களைக் கேட்கிறது. அந்தக் கோரிக்கையை நீக்குங்கள்."
+  },
+  {
+   "key": "d01_duplicate",
+   "rule_code": "D01",
+   "position": 14,
+   "text_en": "You already have an ad for this item. Please change or renew that ad instead of posting a new one.",
+   "text_si": "ඔබට දැනටමත් මෙම භාණ්ඩය සඳහා දැන්වීමක් ඇත. කරුණාකර නව එකක් පළ කරනවා වෙනුවට එම දැන්වීම වෙනස් කරන්න හෝ අලුත් කරන්න.",
+   "text_ta": "இந்தப் பொருளுக்கு ஏற்கனவே உங்களிடம் ஒரு விளம்பரம் உள்ளது. புதியதை இடுவதற்குப் பதிலாக அந்த விளம்பரத்தை மாற்றுங்கள் அல்லது புதுப்பியுங்கள்."
+  },
+  {
+   "key": "any_not_allowed",
+   "rule_code": "",
+   "position": 15,
+   "text_en": "This item may not be sold on Marketeka, under the rule named in this notice. Please do not post it again.",
+   "text_si": "මෙම දැනුම්දීමේ සඳහන් නීතිය යටතේ, මෙම භාණ්ඩය මාකටේකා හි විකිණිය නොහැක. කරුණාකර එය නැවත පළ නොකරන්න.",
+   "text_ta": "இந்த அறிவிப்பில் குறிப்பிட்ட விதியின் கீழ், இந்தப் பொருளை மார்க்கெட்டேகாவில் விற்க முடியாது. அதை மீண்டும் இட வேண்டாம்."
+  },
+  {
+   "key": "any_unclear",
+   "rule_code": "",
+   "position": 16,
+   "text_en": "Please make the ad clearer, so that buyers know exactly what you are selling.",
+   "text_si": "ගැනුම්කරුවන්ට ඔබ විකුණන්නේ කුමක්දැයි හරියටම දැනගත හැකි වන පරිදි, කරුණාකර දැන්වීම වඩාත් පැහැදිලි කරන්න.",
+   "text_ta": "நீங்கள் எதை விற்கிறீர்கள் என்பது வாங்குபவர்களுக்குச் சரியாகத் தெரியும்படி, விளம்பரத்தைத் தெளிவாக்குங்கள்."
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+# FrankenPHP inside the API container: plain HTTP on :8080, reached only by the front Caddy on the
+# internal network (deploy/Caddyfile). TLS ends at Cloudflare; the tunnel is encrypted.
+{
+	auto_https off
+	admin off
+	frankenphp
+}
+
+:8080 {
+	root * /app/public
+	encode zstd gzip
+	php_server
+}

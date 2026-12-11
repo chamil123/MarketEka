@@ -1,0 +1,48 @@
+@import 'tailwindcss';
+
+@source '../js/**/*.tsx';
+
+/*
+ * The back office's tokens. System fonts only (09: no web fonts), with the same fallbacks for
+ * Sinhala and Tamil as the public site (apps/web/src/app/globals.css).
+ */
+@theme {
+    --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Iskoola Pota', 'Nirmala UI', 'Latha', sans-serif;
+    --font-mono: ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace;
+    --color-brand-600: oklch(0.52 0.15 160);
+    --color-brand-700: oklch(0.45 0.14 160);
+    /* Fields' edges: 3.03:1 on white (see below). */
+    --color-field: #8b95a5;
+}
+
+:root {
+    color-scheme: light dark;
+}
+
+/* Sinhala and Tamil need more line height for their stacked vowel signs. */
+:lang(si),
+:lang(ta) {
+    line-height: 1.75;
+}
+
+body {
+    @apply bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100;
+}
+
+/*
+ * Form fields' edges at 3:1 against the page (WCAG 2.2 AA 1.4.11, K-4-26), whatever classes a screen
+ * gave them (slate-300 is 1.5:1). `field` is 3.0:1 on white, as light as the rule allows; slate-500
+ * is 3.7:1 on the dark background. A focused field turns brand green, with the kit's soft ring.
+ * Unlayered, so it wins over the utilities; a field marked invalid keeps its red.
+ */
+:where(input:not([type='checkbox'], [type='radio'], [type='hidden'], [type='file'], [type='range'], [type='submit'], [type='button']), select, textarea):not([aria-invalid='true']) {
+    border-color: var(--color-field);
+
+    &:focus {
+        border-color: var(--color-brand-600);
+    }
+
+    @media (prefers-color-scheme: dark) {
+        border-color: var(--color-slate-500);
+    }
+}

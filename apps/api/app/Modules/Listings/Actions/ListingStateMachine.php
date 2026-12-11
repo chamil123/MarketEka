@@ -1,0 +1,251 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Modules\Listings\Actions;
+
+use App\Modules\Catalogue\Contracts\Categories;
+use App\Modules\Catalogue\Contracts\RuleCodes;
+use App\Modules\Listings\Contracts\ListingLifecycle;
+use App\Modules\Listings\Contracts\ListingStatus;
+use App\Modules\Listings\Events\ListingStatusChanged;
+use App\Modules\Listings\Models\Listing;
+use App\Modules\Listings\Models\ListingStatusChange;
+use App\Shared\Audit\Actor;
+use App\Shared\Audit\ActorType;
+use App\Shared\Audit\AuditLog;
+use App\Shared\Http\ApiException;
+use App\Shared\I18n\Text;
+use Closure;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
+
+/**
+ * The only way an ad changes status (K-2-01). It checks that the move is allowed for who makes it
+ * (ListingStatus), sets the dates that go with it, writes the status history, and announces the
+ * change once it is saved (ListingStatusChanged). Staff decisions come through approve(),
+ * returnToSeller() and remove(), which also write the audit log.
+ *
+ * A staff return or removal names a published rule that fits it (BR7, K-2-18): a return needs a
+ * rule the seller can fix; a removal, a rule for what cannot be published or for the account.
+ *
+ * Dates: going live for the first time sets published_at; approval, reinstatement and renewal
+ * start the category's lifetime again (60 days, rentals 30: BR3); resuming a paused ad keeps its
+ * end date.
+ *
+ * A returned or removed ad goes live again only through reinstate(): an appeal or a second look
+ * found the decision wrong (K-2-19).
+ */
+final class ListingStateMachine implements ListingLifecycle
+{
+    /** A published rule's form, as in data/policy: a letter and two digits (P01, C04). */
+    private const string RULE_CODE = '/^[A-Z]\d{2}$/';
+
+    public function __construct(
+        private readonly Categories $categories,
+        private readonly AuditLog $audit,
+        private readonly RuleCodes $rules,
+    ) {}
+
+    public function approve(string $publicId, int $staffId): void
+    {
+        $listing = $this->find($publicId);
+        $from = $listing->status;
+        $this->move($listing, ListingStatus::Live, Actor::staff($staffId));
+        $this->audit->record('listings.listing.approved', 'listing', $listing->id, before: ['status' => $from->value], after: ['status' => ListingStatus::Live->value], actor: Actor::staff($staffId));
+    }
+
+    public function approveByRules(string $publicId): void
+    {
+        $listing = $this->find($publicId);
+        $from = $listing->status;
+        $this->move($listing, ListingStatus::Live, Actor::system());
+        $this->audit->record('listings.listing.approved_by_rules', 'listing', $listing->id, before: ['status' => $from->value], after: ['status' => ListingStatus::Live->value], actor: Actor::system());
+    }
+
+    public function returnToSeller(string $publicId, int $staffId, string $ruleCode, string $reason): void
+    {
+        $listing = $this->find($publicId);
+        $from = $listing->status;
+        $this->move($listing, ListingStatus::Returned, Actor::staff($staffId), $ruleCode, $reason);
+        $this->audit->record('listings.listing.returned', 'listing', $listing->id, before: ['status' => $from->value], after: ['status' => ListingStatus::Returned->value, 'rule_code' => $ruleCode], reason: $reason, actor: Actor::staff($staffId));
+    }
+
+    public function remove(string $publicId, int $staffId, string $ruleCode, string $reason): void
+    {
+        $listing = $this->find($publicId);
+        $from = $listing->status;
+        $this->move($listing, ListingStatus::Removed, Actor::staff($staffId), $ruleCode, $reason);
+        $this->audit->record('listings.listing.removed', 'listing', $listing->id, before: ['status' => $from->value], after: ['status' => ListingStatus::Removed->value, 'rule_code' => $ruleCode], reason: $reason, actor: Actor::staff($staffId));
+    }
+
+    public function expireDue(): int
+    {
+        $count = 0;
+        Listing::query()
+            ->whereIn('status', [ListingStatus::Live->value, ListingStatus::Paused->value])
+            ->where('expires_at', '<=', now())
+            ->orderBy('id')
+            ->chunkById(200, function ($listings) use (&$count): void {
+                foreach ($listings as $listing) {
+                    $this->move($listing, ListingStatus::Expired, Actor::system());
+                    $count++;
+                }
+            });
+
+        return $count;
+    }
+
+    /** The seller sends a finished ad, or a fixed returned one, for review. */
+    public function submit(Listing $listing, int $sellerId): Listing
+    {
+        return $this->move($listing, ListingStatus::PendingReview, Actor::user($sellerId));
+    }
+
+    public function pause(Listing $listing, int $sellerId): Listing
+    {
+        return $this->move($listing, ListingStatus::Paused, Actor::user($sellerId));
+    }
+
+    public function resume(Listing $listing, int $sellerId): Listing
+    {
+        return $this->move($listing, ListingStatus::Live, Actor::user($sellerId));
+    }
+
+    public function markSold(Listing $listing, int $sellerId): Listing
+    {
+        return $this->move($listing, ListingStatus::Sold, Actor::user($sellerId));
+    }
+
+    /** An expired ad runs again, free, for its category's lifetime (BR3). */
+    public function renew(Listing $listing, int $sellerId): Listing
+    {
+        return $this->move($listing, ListingStatus::Live, Actor::user($sellerId));
+    }
+
+    /**
+     * @throws ApiException listing_move_not_allowed (409), not_found (404: another member's ad)
+     * @throws ValidationException rule_code, reason (a staff return or removal)
+     */
+    public function move(Listing $listing, ListingStatus $to, Actor $actor, ?string $ruleCode = null, ?string $note = null): Listing
+    {
+        $note = $note === null ? null : Text::normalize($note);
+        if ($actor->type === ActorType::Staff && $to->needsRule()) {
+            $this->checkRule($to, $ruleCode, $note);
+        }
+
+        return $this->transition($listing, $to, $actor, $ruleCode, $note, fn (Listing $locked, ListingStatus $from): bool => $from->canMoveTo($to, $actor->type)
+            && ! ($from === ListingStatus::Paused && $to === ListingStatus::Live && $this->ended($locked)));
+    }
+
+    public function reinstate(string $publicId, int $staffId, string $reason): void
+    {
+        $reason = Text::normalize($reason);
+        if (Text::length($reason) < 10) {
+            throw ValidationException::withMessages(['reason' => __('listings::errors.reason_required')]);
+        }
+        $listing = $this->find($publicId);
+        $from = $listing->status;
+        $this->transition($listing, ListingStatus::Live, Actor::staff($staffId), null, $reason, static fn (Listing $locked, ListingStatus $status): bool => $status->canBeReinstated());
+        $this->audit->record('listings.listing.reinstated', 'listing', $listing->id, before: ['status' => $from->value], after: ['status' => ListingStatus::Live->value], reason: $reason, actor: Actor::staff($staffId));
+    }
+
+    /**
+     * Makes one move under a lock, if `$allowed` says it may happen from the status the ad has then.
+     *
+     * @param  Closure(Listing, ListingStatus): bool  $allowed
+     *
+     * @throws ApiException listing_move_not_allowed (409), not_found (404: another member's ad)
+     */
+    private function transition(Listing $listing, ListingStatus $to, Actor $actor, ?string $ruleCode, ?string $note, Closure $allowed): Listing
+    {
+        [$listing, $from] = DB::transaction(function () use ($listing, $to, $actor, $ruleCode, $note, $allowed): array {
+            $listing = Listing::query()->whereKey($listing->id)->lockForUpdate()->firstOrFail();
+            $from = $listing->status;
+
+            if ($actor->type === ActorType::User && $actor->id !== $listing->user_id) {
+                throw new ApiException('not_found', 'errors.not_found', 404);
+            }
+            if (! $allowed($listing, $from)) {
+                throw new ApiException('listing_move_not_allowed', 'listings::errors.move_not_allowed', 409);
+            }
+
+            $this->applyDates($listing, $from, $to);
+            // Sent for review (again): the risk rules look at it as it is now (K-2-17).
+            if ($to === ListingStatus::PendingReview) {
+                $listing->risk_score = null;
+                $listing->review_queue = null;
+            }
+            $listing->status = $to;
+            $listing->save();
+
+            ListingStatusChange::query()->create([
+                'listing_id' => $listing->id,
+                'from_status' => $from,
+                'to_status' => $to,
+                'actor_type' => $actor->type,
+                'actor_id' => $actor->id,
+                'rule_code' => $to->needsRule() ? $ruleCode : null,
+                'note' => $note,
+                'created_at' => now(),
+            ]);
+
+            return [$listing, $from];
+        });
+
+        event(new ListingStatusChanged($listing->id, $listing->public_id, $listing->user_id, $from, $to));
+
+        return $listing;
+    }
+
+    private function applyDates(Listing $listing, ListingStatus $from, ListingStatus $to): void
+    {
+        if ($to === ListingStatus::Live) {
+            $listing->published_at ??= now()->toImmutable();
+            // Approval (first time, or after a fix) and renewal start the lifetime again; resuming keeps it.
+            if ($from !== ListingStatus::Paused) {
+                $days = $this->categories->postingById($listing->category_id)->lifetimeDays ?? 60;
+                $listing->expires_at = now()->toImmutable()->addDays($days);
+                // A new lifetime: its reminders are due again (K-2-15).
+                $listing->reminded_days = null;
+            }
+            if ($from === ListingStatus::Expired) {
+                $listing->renewed_count++;
+            }
+        }
+        if ($to === ListingStatus::Sold) {
+            $listing->sold_at = now()->toImmutable();
+        }
+    }
+
+    private function ended(Listing $listing): bool
+    {
+        return $listing->expires_at !== null && $listing->expires_at->lessThanOrEqualTo(now());
+    }
+
+    /** @throws ValidationException */
+    private function checkRule(ListingStatus $to, ?string $ruleCode, ?string $note): void
+    {
+        $errors = [];
+        $rule = $ruleCode === null || preg_match(self::RULE_CODE, $ruleCode) !== 1 ? null : $this->rules->find($ruleCode);
+        if ($rule === null || ! $rule->active) {
+            $errors['rule_code'] = __('listings::errors.rule_required');
+        } elseif ($to === ListingStatus::Returned && ! $rule->returns()) {
+            $errors['rule_code'] = __('listings::errors.rule_not_for_return', ['code' => $rule->code]);
+        } elseif ($to === ListingStatus::Removed && ! $rule->removes()) {
+            $errors['rule_code'] = __('listings::errors.rule_not_for_removal', ['code' => $rule->code]);
+        }
+        if ($note === null || Text::length($note) < 10) {
+            $errors['reason'] = __('listings::errors.reason_required');
+        }
+        if ($errors !== []) {
+            throw ValidationException::withMessages($errors);
+        }
+    }
+
+    private function find(string $publicId): Listing
+    {
+        return Listing::query()->where('public_id', $publicId)->first()
+            ?? throw new ApiException('not_found', 'errors.not_found', 404);
+    }
+}

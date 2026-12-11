@@ -1,0 +1,25 @@
+# Each app has its own .gitignore as well (apps/api, apps/web).
+
+# dependencies and build output
+node_modules/
+vendor/
+.next/
+__pycache__/
+
+# secrets: never commit
+.env
+.env.*
+!.env.example
+
+# spikes: regenerable data and build output
+spikes/search/data/
+spikes/ad-page/.next/
+spikes/ad-page/public/img/
+spikes/ad-page/results/server-*.log
+spikes/ad-page/results/lh-*.json
+
+# OS and editors
+.DS_Store
+Thumbs.db
+~$*.xlsx
+.idea/

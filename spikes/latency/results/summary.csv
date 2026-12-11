@@ -1,0 +1,15 @@
+run_utc,network,isp_hint,cloudflare_colo,target,sent,lost,min_ms,median_ms,p90_ms,max_ms,stdev_ms
+2026-12-11T05:37+00:00,slt-wifi,slt.lk,CMB,oci-hyderabad,40,0,42,45,52,59,4
+2026-12-11T05:37+00:00,slt-wifi,slt.lk,CMB,oci-mumbai,40,0,30,40,54,64,8
+2026-12-11T05:37+00:00,slt-wifi,slt.lk,CMB,oci-singapore,40,0,39,46,51,60,5
+2026-12-11T05:37+00:00,slt-wifi,slt.lk,CMB,oci-singapore-2,40,0,38,46,52,58,5
+2026-12-11T05:37+00:00,slt-wifi,slt.lk,CMB,oci-chennai,40,0,47,52,62,1054,156
+2026-12-11T05:37+00:00,slt-wifi,slt.lk,CMB,do-bangalore,40,0,38,43,49,59,5
+2026-12-11T05:37+00:00,slt-wifi,slt.lk,CMB,do-singapore,40,0,39,47,54,60,6
+2026-12-11T05:42+00:00,mobitel-hotspot,unknown,CMB,oci-hyderabad,60,0,90,156,197,461,53
+2026-12-11T05:42+00:00,mobitel-hotspot,unknown,CMB,oci-mumbai,60,0,97,141,218,1126,132
+2026-12-11T05:42+00:00,mobitel-hotspot,unknown,CMB,oci-singapore,60,0,69,131,156,1247,146
+2026-12-11T05:42+00:00,mobitel-hotspot,unknown,CMB,oci-singapore-2,60,0,74,134,168,217,34
+2026-12-11T05:42+00:00,mobitel-hotspot,unknown,CMB,oci-chennai,60,0,90,142,182,205,34
+2026-12-11T05:42+00:00,mobitel-hotspot,unknown,CMB,do-bangalore,60,0,70,130,176,228,38
+2026-12-11T05:42+00:00,mobitel-hotspot,unknown,CMB,do-singapore,60,0,66,135,186,272,46

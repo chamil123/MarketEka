@@ -1,0 +1,5 @@
+# The API and the back office are not for search engines (K-3-16). Only the photos of the ads
+# the public may see stay open, for image search: the website's sitemaps list them.
+User-agent: *
+Allow: /api/v1/media/ads/
+Disallow: /

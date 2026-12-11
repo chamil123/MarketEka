@@ -1,0 +1,67 @@
+expect,warning,lang,phrase,source
+warn,advance_payment,en,"Please pay an advance of Rs. 5,000 to reserve it",claude
+warn,advance_payment,en,Send a deposit and I will keep it for you,claude
+warn,advance_payment,en,"There is a booking fee of 10,000",claude
+warn,advance_payment,en,Pay in advance and I will courier it,claude
+warn,advance_payment,latn,aththikaram ekak dala reserve karaganna,claude
+warn,advance_payment,latn,aththikaramak dammoth mama thiyaganna,claude
+warn,advance_payment,latn,aththikarama kiyada?,claude
+warn,advance_payment,latn,advance eka danna puluwanda?,claude
+warn,advance_payment,latn,munpanam anuppunga,claude
+warn,advance_payment,si,අත්තිකාරමක් ගෙව්වොත් මම තියාගන්නම්,claude
+warn,advance_payment,si,රු. 5000ක් ඇඩ්වාන්ස් එකක් දාන්න,claude
+warn,advance_payment,si,කලින් සල්ලි දැම්මොත් කුරියර් කරන්නම්,claude
+warn,advance_payment,ta,முற்பணம் 5000 அனுப்புங்கள்,claude
+warn,advance_payment,ta,அட்வான்ஸ் கொடுத்தால் நான் வைத்திருப்பேன்,claude
+warn,advance_payment,ta,முன்கூட்டியே பணம் செலுத்துங்கள்,claude
+warn,receipt_image,en,"I sent the money, here is the bank slip",claude
+warn,receipt_image,en,Payment screenshot attached,claude
+warn,receipt_image,en,I transferred the money already,claude
+warn,receipt_image,en,"Paid by bank transfer, check the payment receipt",claude
+warn,receipt_image,latn,"salli damma, slip eka yawwa",claude
+warn,receipt_image,latn,"transfer kala, balanna",claude
+warn,receipt_image,si,"මම සල්ලි දැම්මා, ස්ලිප් එක එව්වා",claude
+warn,receipt_image,si,රිසිට් එක බලන්න,claude
+warn,receipt_image,si,බැංකුවට මුදල් තැන්පත් කළා,claude
+warn,receipt_image,ta,"பணம் அனுப்பிவிட்டேன், ரசீது பாருங்கள்",claude
+warn,receipt_image,ta,ஸ்லிப் அனுப்பியுள்ளேன்,claude
+warn,code_request,en,Tell me the OTP you received,claude
+warn,code_request,en,Send me the 6 digit code,claude
+warn,code_request,en,What is the verification code?,claude
+warn,code_request,en,Give me your password,claude
+warn,code_request,latn,awa code eka kiyanna,claude
+warn,code_request,latn,otp eka kiyanna,claude
+warn,code_request,latn,code sollunga,claude
+warn,code_request,si,ඔයාට ආපු කෝඩ් එක කියන්න,claude
+warn,code_request,si,මුරපදය එවන්න,claude
+warn,code_request,ta,உங்களுக்கு வந்த ஓடிபி சொல்லுங்கள்,claude
+warn,code_request,ta,கடவுச்சொல்லை அனுப்புங்கள்,claude
+warn,code_request,ta,குறியீட்டைச் சொல்லுங்கள்,claude
+warn,link,en,Pay here: https://pay-lk.example/xyz,claude
+warn,link,en,Verify your account at www.marketeka-verify.com,claude
+warn,link,si,මෙතනින් ගෙවන්න https://pay.example/a1,claude
+harmless,,en,Is it still available?,claude
+harmless,,en,Can I see it on Saturday?,claude
+harmless,,en,This is the advanced model,claude
+harmless,,en,I will pay cash when I see it,claude
+harmless,,en,What is the last price?,claude
+harmless,,en,Is the ownership transfer done?,claude
+harmless,,en,Are these slip-on shoes?,claude
+harmless,,en,Do you have the warranty card?,claude
+harmless,,en,Does it have a fingerprint and pin lock?,claude
+harmless,,en,What is the model code?,claude
+harmless,,en,Meet at 5.30 pm near the station,claude
+harmless,,en,Is it a 1.5L engine?,claude
+harmless,,latn,mata heta balanna enna puluwanda?,claude
+harmless,,latn,last price eka kiyada?,claude
+harmless,,latn,owner transfer karalada?,claude
+harmless,,latn,mama heta kalin enna balannam,claude
+harmless,,si,මට හෙට බලන්න එන්න පුළුවන්ද?,claude
+harmless,,si,අවසාන මිල කීයද?,claude
+harmless,,si,අයිතිය මාරු කරලාද?,claude
+harmless,,si,භාණ්ඩය මාරු කරන්න පුළුවන්ද?,claude
+harmless,,ta,நான் நாளை பார்க்க வரலாமா?,claude
+harmless,,ta,கடைசி விலை என்ன?,claude
+harmless,,ta,உரிமை மாற்றம் செய்யப்பட்டதா?,claude
+harmless,,ta,கோட்டையில் சந்திக்கலாமா?,claude
+harmless,,ta,மாடல் எண் என்ன?,claude

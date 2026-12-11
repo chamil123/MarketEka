@@ -1,0 +1,124 @@
+warning,lang,term,false_positives
+advance_payment,en,advance,"'advance level' (A/L books); a rent advance in a property ad is normal, and the warning still fits: see the place first."
+advance_payment,en,advance payment,"'advance level' (A/L books); a rent advance in a property ad is normal, and the warning still fits: see the place first."
+advance_payment,en,deposit,"'advance level' (A/L books); a rent advance in a property ad is normal, and the warning still fits: see the place first."
+advance_payment,en,booking fee,"'advance level' (A/L books); a rent advance in a property ad is normal, and the warning still fits: see the place first."
+advance_payment,en,booking amount,"'advance level' (A/L books); a rent advance in a property ad is normal, and the warning still fits: see the place first."
+advance_payment,en,booking payment,"'advance level' (A/L books); a rent advance in a property ad is normal, and the warning still fits: see the place first."
+advance_payment,en,reservation fee,"'advance level' (A/L books); a rent advance in a property ad is normal, and the warning still fits: see the place first."
+advance_payment,en,reservation payment,"'advance level' (A/L books); a rent advance in a property ad is normal, and the warning still fits: see the place first."
+advance_payment,en,token amount,"'advance level' (A/L books); a rent advance in a property ad is normal, and the warning still fits: see the place first."
+advance_payment,en,token payment,"'advance level' (A/L books); a rent advance in a property ad is normal, and the warning still fits: see the place first."
+advance_payment,en,holding fee,"'advance level' (A/L books); a rent advance in a property ad is normal, and the warning still fits: see the place first."
+advance_payment,en,pay first,"'advance level' (A/L books); a rent advance in a property ad is normal, and the warning still fits: see the place first."
+advance_payment,en,pay in advance,"'advance level' (A/L books); a rent advance in a property ad is normal, and the warning still fits: see the place first."
+advance_payment,en,half payment,"'advance level' (A/L books); a rent advance in a property ad is normal, and the warning still fits: see the place first."
+advance_payment,latn,aththikaram,"'advance level' (A/L books); a rent advance in a property ad is normal, and the warning still fits: see the place first."
+advance_payment,latn,athikaram,"'advance level' (A/L books); a rent advance in a property ad is normal, and the warning still fits: see the place first."
+advance_payment,latn,attikaram,"'advance level' (A/L books); a rent advance in a property ad is normal, and the warning still fits: see the place first."
+advance_payment,latn,advance salli,"'advance level' (A/L books); a rent advance in a property ad is normal, and the warning still fits: see the place first."
+advance_payment,latn,booking salli,"'advance level' (A/L books); a rent advance in a property ad is normal, and the warning still fits: see the place first."
+advance_payment,latn,salli kalin,"'advance level' (A/L books); a rent advance in a property ad is normal, and the warning still fits: see the place first."
+advance_payment,latn,kalin gewanna,"'advance level' (A/L books); a rent advance in a property ad is normal, and the warning still fits: see the place first."
+advance_payment,latn,munpanam,"'advance level' (A/L books); a rent advance in a property ad is normal, and the warning still fits: see the place first."
+advance_payment,latn,advance panam,"'advance level' (A/L books); a rent advance in a property ad is normal, and the warning still fits: see the place first."
+advance_payment,latn,booking panam,"'advance level' (A/L books); a rent advance in a property ad is normal, and the warning still fits: see the place first."
+advance_payment,si,අත්තිකාරම,"'advance level' (A/L books); a rent advance in a property ad is normal, and the warning still fits: see the place first."
+advance_payment,si,ඇඩ්වාන්ස,"'advance level' (A/L books); a rent advance in a property ad is normal, and the warning still fits: see the place first."
+advance_payment,si,අඩ්වාන්ස,"'advance level' (A/L books); a rent advance in a property ad is normal, and the warning still fits: see the place first."
+advance_payment,si,තැන්පතු,"'advance level' (A/L books); a rent advance in a property ad is normal, and the warning still fits: see the place first."
+advance_payment,si,ඩිපොසිට,"'advance level' (A/L books); a rent advance in a property ad is normal, and the warning still fits: see the place first."
+advance_payment,si,බුකින,"'advance level' (A/L books); a rent advance in a property ad is normal, and the warning still fits: see the place first."
+advance_payment,si,බුකිං,"'advance level' (A/L books); a rent advance in a property ad is normal, and the warning still fits: see the place first."
+advance_payment,si,කලින් ගෙව,"'advance level' (A/L books); a rent advance in a property ad is normal, and the warning still fits: see the place first."
+advance_payment,si,කලින් සල්ලි,"'advance level' (A/L books); a rent advance in a property ad is normal, and the warning still fits: see the place first."
+advance_payment,si,වෙන් කිරීමේ මුදල,"'advance level' (A/L books); a rent advance in a property ad is normal, and the warning still fits: see the place first."
+advance_payment,si,ටෝකන් මුදල,"'advance level' (A/L books); a rent advance in a property ad is normal, and the warning still fits: see the place first."
+advance_payment,ta,முற்பண,"'advance level' (A/L books); a rent advance in a property ad is normal, and the warning still fits: see the place first."
+advance_payment,ta,அட்வான்ஸ,"'advance level' (A/L books); a rent advance in a property ad is normal, and the warning still fits: see the place first."
+advance_payment,ta,வைப்புத்தொகை,"'advance level' (A/L books); a rent advance in a property ad is normal, and the warning still fits: see the place first."
+advance_payment,ta,டெபாசிட,"'advance level' (A/L books); a rent advance in a property ad is normal, and the warning still fits: see the place first."
+advance_payment,ta,முன்பதிவுக் கட்டண,"'advance level' (A/L books); a rent advance in a property ad is normal, and the warning still fits: see the place first."
+advance_payment,ta,முன்பதிவுப் பணம,"'advance level' (A/L books); a rent advance in a property ad is normal, and the warning still fits: see the place first."
+advance_payment,ta,டோக்கன் பணம,"'advance level' (A/L books); a rent advance in a property ad is normal, and the warning still fits: see the place first."
+advance_payment,ta,முன்கூட்டியே பணம,"'advance level' (A/L books); a rent advance in a property ad is normal, and the warning still fits: see the place first."
+advance_payment,ta,முன்கூட்டியே செலுத்த,"'advance level' (A/L books); a rent advance in a property ad is normal, and the warning still fits: see the place first."
+receipt_image,en,payment receipt,'screenshot' of anything else; 'ගෙව්වා' (paid) about other payments. Images come with R2 and will set it off too.
+receipt_image,en,bank receipt,'screenshot' of anything else; 'ගෙව්වා' (paid) about other payments. Images come with R2 and will set it off too.
+receipt_image,en,transfer receipt,'screenshot' of anything else; 'ගෙව්වා' (paid) about other payments. Images come with R2 and will set it off too.
+receipt_image,en,bank slip,'screenshot' of anything else; 'ගෙව්වා' (paid) about other payments. Images come with R2 and will set it off too.
+receipt_image,en,deposit slip,'screenshot' of anything else; 'ගෙව්වා' (paid) about other payments. Images come with R2 and will set it off too.
+receipt_image,en,payment slip,'screenshot' of anything else; 'ගෙව්වා' (paid) about other payments. Images come with R2 and will set it off too.
+receipt_image,en,transfer slip,'screenshot' of anything else; 'ගෙව්වා' (paid) about other payments. Images come with R2 and will set it off too.
+receipt_image,en,screenshot,'screenshot' of anything else; 'ගෙව්වා' (paid) about other payments. Images come with R2 and will set it off too.
+receipt_image,en,payment proof,'screenshot' of anything else; 'ගෙව්වා' (paid) about other payments. Images come with R2 and will set it off too.
+receipt_image,en,proof of payment,'screenshot' of anything else; 'ගෙව්වා' (paid) about other payments. Images come with R2 and will set it off too.
+receipt_image,en,bank transfer,'screenshot' of anything else; 'ගෙව්වා' (paid) about other payments. Images come with R2 and will set it off too.
+receipt_image,en,online transfer,'screenshot' of anything else; 'ගෙව්වා' (paid) about other payments. Images come with R2 and will set it off too.
+receipt_image,en,money transferred,'screenshot' of anything else; 'ගෙව්වා' (paid) about other payments. Images come with R2 and will set it off too.
+receipt_image,en,transferred the money,'screenshot' of anything else; 'ගෙව්වා' (paid) about other payments. Images come with R2 and will set it off too.
+receipt_image,en,sent the money,'screenshot' of anything else; 'ගෙව්වා' (paid) about other payments. Images come with R2 and will set it off too.
+receipt_image,en,money sent,'screenshot' of anything else; 'ගෙව්වා' (paid) about other payments. Images come with R2 and will set it off too.
+receipt_image,en,already paid,'screenshot' of anything else; 'ගෙව්වා' (paid) about other payments. Images come with R2 and will set it off too.
+receipt_image,en,paid already,'screenshot' of anything else; 'ගෙව්වා' (paid) about other payments. Images come with R2 and will set it off too.
+receipt_image,en,deposited,'screenshot' of anything else; 'ගෙව්වා' (paid) about other payments. Images come with R2 and will set it off too.
+receipt_image,latn,slip eka,'screenshot' of anything else; 'ගෙව්වා' (paid) about other payments. Images come with R2 and will set it off too.
+receipt_image,latn,salli damma,'screenshot' of anything else; 'ගෙව්වා' (paid) about other payments. Images come with R2 and will set it off too.
+receipt_image,latn,salli dammaa,'screenshot' of anything else; 'ගෙව්වා' (paid) about other payments. Images come with R2 and will set it off too.
+receipt_image,latn,salli yawwa,'screenshot' of anything else; 'ගෙව්වා' (paid) about other payments. Images come with R2 and will set it off too.
+receipt_image,latn,salli transfer,'screenshot' of anything else; 'ගෙව්වා' (paid) about other payments. Images come with R2 and will set it off too.
+receipt_image,latn,transfer kala,'screenshot' of anything else; 'ගෙව්වා' (paid) about other payments. Images come with R2 and will set it off too.
+receipt_image,latn,panam anuppinen,'screenshot' of anything else; 'ගෙව්වා' (paid) about other payments. Images come with R2 and will set it off too.
+receipt_image,si,රිසිට,'screenshot' of anything else; 'ගෙව්වා' (paid) about other payments. Images come with R2 and will set it off too.
+receipt_image,si,ස්ලිප,'screenshot' of anything else; 'ගෙව්වා' (paid) about other payments. Images come with R2 and will set it off too.
+receipt_image,si,තිර රුව,'screenshot' of anything else; 'ගෙව්වා' (paid) about other payments. Images come with R2 and will set it off too.
+receipt_image,si,ස්ක්‍රීන්ෂොට,'screenshot' of anything else; 'ගෙව්වා' (paid) about other payments. Images come with R2 and will set it off too.
+receipt_image,si,සල්ලි දැම්ම,'screenshot' of anything else; 'ගෙව්වා' (paid) about other payments. Images come with R2 and will set it off too.
+receipt_image,si,මුදල් තැන්පත් කළා,'screenshot' of anything else; 'ගෙව්වා' (paid) about other payments. Images come with R2 and will set it off too.
+receipt_image,si,තැන්පත් කළා,'screenshot' of anything else; 'ගෙව්වා' (paid) about other payments. Images come with R2 and will set it off too.
+receipt_image,si,සල්ලි මාරු,'screenshot' of anything else; 'ගෙව්වා' (paid) about other payments. Images come with R2 and will set it off too.
+receipt_image,si,මුදල් මාරු,'screenshot' of anything else; 'ගෙව්වා' (paid) about other payments. Images come with R2 and will set it off too.
+receipt_image,si,ට්‍රාන්ස්ෆර,'screenshot' of anything else; 'ගෙව්වා' (paid) about other payments. Images come with R2 and will set it off too.
+receipt_image,si,ගෙව්වා,'screenshot' of anything else; 'ගෙව්වා' (paid) about other payments. Images come with R2 and will set it off too.
+receipt_image,ta,ரசீது,'screenshot' of anything else; 'ගෙව්වා' (paid) about other payments. Images come with R2 and will set it off too.
+receipt_image,ta,ஸ்லிப,'screenshot' of anything else; 'ගෙව්වා' (paid) about other payments. Images come with R2 and will set it off too.
+receipt_image,ta,வங்கிச் சீட்டு,'screenshot' of anything else; 'ගෙව්වා' (paid) about other payments. Images come with R2 and will set it off too.
+receipt_image,ta,ஸ்கிரீன்ஷாட,'screenshot' of anything else; 'ගෙව්වා' (paid) about other payments. Images come with R2 and will set it off too.
+receipt_image,ta,பணம் அனுப்பி,'screenshot' of anything else; 'ගෙව්වා' (paid) about other payments. Images come with R2 and will set it off too.
+receipt_image,ta,பணம் செலுத்தினேன,'screenshot' of anything else; 'ගෙව්වා' (paid) about other payments. Images come with R2 and will set it off too.
+receipt_image,ta,செலுத்திவிட்டேன,'screenshot' of anything else; 'ගෙව්වා' (paid) about other payments. Images come with R2 and will set it off too.
+receipt_image,ta,டிரான்ஸ்பர,'screenshot' of anything else; 'ගෙව්වා' (paid) about other payments. Images come with R2 and will set it off too.
+receipt_image,ta,வைப்பிலிட்ட,'screenshot' of anything else; 'ගෙව්වා' (paid) about other payments. Images come with R2 and will set it off too.
+code_request,en,otp,'wifi password' when a router is sold; 'அஞ்சல் குறியீடு' (postal code). Not 'கோட்' (code): it would catch கோட்டை (Kotte).
+code_request,en,one time password,'wifi password' when a router is sold; 'அஞ்சல் குறியீடு' (postal code). Not 'கோட்' (code): it would catch கோட்டை (Kotte).
+code_request,en,one-time password,'wifi password' when a router is sold; 'அஞ்சல் குறியீடு' (postal code). Not 'கோட்' (code): it would catch கோட்டை (Kotte).
+code_request,en,one time code,'wifi password' when a router is sold; 'அஞ்சல் குறியீடு' (postal code). Not 'கோட்' (code): it would catch கோட்டை (Kotte).
+code_request,en,verification code,'wifi password' when a router is sold; 'அஞ்சல் குறியீடு' (postal code). Not 'கோட்' (code): it would catch கோட்டை (Kotte).
+code_request,en,sms code,'wifi password' when a router is sold; 'அஞ்சல் குறியீடு' (postal code). Not 'கோட்' (code): it would catch கோட்டை (Kotte).
+code_request,en,security code,'wifi password' when a router is sold; 'அஞ்சல் குறியீடு' (postal code). Not 'கோட்' (code): it would catch கோட்டை (Kotte).
+code_request,en,pin number,'wifi password' when a router is sold; 'அஞ்சல் குறியீடு' (postal code). Not 'கோட்' (code): it would catch கோட்டை (Kotte).
+code_request,en,password,'wifi password' when a router is sold; 'அஞ்சல் குறியீடு' (postal code). Not 'கோட்' (code): it would catch கோட்டை (Kotte).
+code_request,en,code you got,'wifi password' when a router is sold; 'அஞ்சல் குறியீடு' (postal code). Not 'கோட்' (code): it would catch கோட்டை (Kotte).
+code_request,en,code you received,'wifi password' when a router is sold; 'அஞ்சல் குறியீடு' (postal code). Not 'கோட்' (code): it would catch கோட்டை (Kotte).
+code_request,en,6 digit code,'wifi password' when a router is sold; 'அஞ்சல் குறியீடு' (postal code). Not 'கோட்' (code): it would catch கோட்டை (Kotte).
+code_request,en,six digit code,'wifi password' when a router is sold; 'அஞ்சல் குறியீடு' (postal code). Not 'கோட்' (code): it would catch கோட்டை (Kotte).
+code_request,latn,code eka,'wifi password' when a router is sold; 'அஞ்சல் குறியீடு' (postal code). Not 'கோட்' (code): it would catch கோட்டை (Kotte).
+code_request,latn,awa code,'wifi password' when a router is sold; 'அஞ்சல் குறியீடு' (postal code). Not 'கோட்' (code): it would catch கோட்டை (Kotte).
+code_request,latn,aawa code,'wifi password' when a router is sold; 'அஞ்சல் குறியீடு' (postal code). Not 'கோட்' (code): it would catch கோட்டை (Kotte).
+code_request,latn,ena code,'wifi password' when a router is sold; 'அஞ்சல் குறியீடு' (postal code). Not 'கோட்' (code): it would catch கோட்டை (Kotte).
+code_request,latn,code sollunga,'wifi password' when a router is sold; 'அஞ்சல் குறியீடு' (postal code). Not 'கோட்' (code): it would catch கோட்டை (Kotte).
+code_request,latn,otp sollunga,'wifi password' when a router is sold; 'அஞ்சல் குறியீடு' (postal code). Not 'கோட்' (code): it would catch கோட்டை (Kotte).
+code_request,si,ඕටීපී,'wifi password' when a router is sold; 'அஞ்சல் குறியீடு' (postal code). Not 'கோட்' (code): it would catch கோட்டை (Kotte).
+code_request,si,කේතය,'wifi password' when a router is sold; 'அஞ்சல் குறியீடு' (postal code). Not 'கோட்' (code): it would catch கோட்டை (Kotte).
+code_request,si,කේත අංකය,'wifi password' when a router is sold; 'அஞ்சல் குறியீடு' (postal code). Not 'கோட்' (code): it would catch கோட்டை (Kotte).
+code_request,si,මුරපද,'wifi password' when a router is sold; 'அஞ்சல் குறியீடு' (postal code). Not 'கோட்' (code): it would catch கோட்டை (Kotte).
+code_request,si,රහස් අංකය,'wifi password' when a router is sold; 'அஞ்சல் குறியீடு' (postal code). Not 'கோட்' (code): it would catch கோட்டை (Kotte).
+code_request,si,කෝඩ් එක,'wifi password' when a router is sold; 'அஞ்சல் குறியீடு' (postal code). Not 'கோட்' (code): it would catch கோட்டை (Kotte).
+code_request,si,ආපු කෝඩ්,'wifi password' when a router is sold; 'அஞ்சல் குறியீடு' (postal code). Not 'கோட்' (code): it would catch கோட்டை (Kotte).
+code_request,si,එන කෝඩ්,'wifi password' when a router is sold; 'அஞ்சல் குறியீடு' (postal code). Not 'கோட்' (code): it would catch கோட்டை (Kotte).
+code_request,si,පින් අංකය,'wifi password' when a router is sold; 'அஞ்சல் குறியீடு' (postal code). Not 'கோட்' (code): it would catch கோட்டை (Kotte).
+code_request,ta,ஓடிபி,'wifi password' when a router is sold; 'அஞ்சல் குறியீடு' (postal code). Not 'கோட்' (code): it would catch கோட்டை (Kotte).
+code_request,ta,கடவுச்சொல்,'wifi password' when a router is sold; 'அஞ்சல் குறியீடு' (postal code). Not 'கோட்' (code): it would catch கோட்டை (Kotte).
+code_request,ta,குறியீட்டை,'wifi password' when a router is sold; 'அஞ்சல் குறியீடு' (postal code). Not 'கோட்' (code): it would catch கோட்டை (Kotte).
+code_request,ta,ரகசிய எண்,'wifi password' when a router is sold; 'அஞ்சல் குறியீடு' (postal code). Not 'கோட்' (code): it would catch கோட்டை (Kotte).
+code_request,ta,பின் நம்பர்,'wifi password' when a router is sold; 'அஞ்சல் குறியீடு' (postal code). Not 'கோட்' (code): it would catch கோட்டை (Kotte).

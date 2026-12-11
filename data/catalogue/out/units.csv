@@ -1,0 +1,20 @@
+key,label_en,label_si,label_ta,dimension,factor_to_base
+km,km,කි.මී.,கி.மீ.,distance,1
+cc,cc,cc,cc,engine,1
+kwh,kWh,kWh,kWh,energy,1
+perch,perches,පර්චස්,பேர்ச்,land,1
+acre,acres,අක්කර,ஏக்கர்,land,160
+sqft,sq ft,වර්ග අඩි,சதுர அடி,area,1
+ft,ft,අඩි,அடி,length,1
+inch,inches,අඟල්,அங்குலம்,screen,1
+gb,GB,GB,GB,memory,1
+btu,BTU,BTU,BTU,cooling,1
+kw,kW,kW,kW,power,1
+kva,kVA,kVA,kVA,power_apparent,1
+litre,litres,ලීටර්,லீட்டர்,volume,1
+kg,kg,කි.ග්‍රෑ.,கி.கி.,mass,1
+month,months,මාස,மாதங்கள்,time,1
+year,years,අවුරුදු,வருடங்கள்,time,12
+night,nights,රාත්‍රී,இரவுகள்,nights,1
+percent,%,%,%,ratio,1
+rupee,Rs.,රු.,ரூ.,money,1

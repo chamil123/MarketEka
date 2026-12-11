@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #ffffff;
+  --surface: #f5f7f7;
+  --fg: #16201f;
+  --muted: #5b6766;
+  --line: #dde3e2;
+  --primary: #0f766e;
+  --on-primary: #ffffff;
+  --ok: #15803d;
+  --warn-bg: #fff7e6;
+  --warn-line: #f0c36d;
+  --warn-fg: #6b4a00;
+  --danger: #b91c1c;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1413;
+    --surface: #18201f;
+    --fg: #e8eeed;
+    --muted: #a3b0ae;
+    --line: #2b3736;
+    --primary: #2dd4bf;
+    --on-primary: #04211e;
+    --ok: #4ade80;
+    --warn-bg: #2a2110;
+    --warn-line: #7a5c1a;
+    --warn-fg: #f5d48a;
+    --danger: #f87171;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-ok: var(--ok);
+  --color-warn-bg: var(--warn-bg);
+  --color-warn-line: var(--warn-line);
+  --color-warn-fg: var(--warn-fg);
+  --color-danger: var(--danger);
+}
+
+html {
+  font-size: 16px;
+  line-height: 1.5;
+  /* The phone's own fonts. Do NOT name "Noto Sans …" here: next/font declares
+     @font-face rules under exactly those names, so naming them would download
+     the web fonts anyway. .webfont (set at build time) puts Noto in front. */
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Iskoola Pota", "Nirmala UI", "Latha", sans-serif;
+}
+html.webfont {
+  font-family: var(--font-noto), var(--font-noto-si), var(--font-noto-ta), system-ui, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+/* Sinhala and Tamil need more size and leading (09 §2). */
+:lang(si),
+:lang(ta) {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+:lang(si) :lang(en),
+:lang(ta) :lang(en) {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.gallery {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.gallery::-webkit-scrollbar {
+  display: none;
+}
+.gallery > * {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+}
+
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
