@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Messaging;
 
+use App\Modules\Messaging\Actions\EloquentContactHistory;
 use App\Modules\Messaging\Actions\EloquentConversations;
 use App\Modules\Messaging\Actions\EloquentUnreadMessages;
 use App\Modules\Messaging\Actions\MessagingHealth;
@@ -11,6 +12,7 @@ use App\Modules\Messaging\Actions\MessagingPersonalData;
 use App\Modules\Messaging\Actions\MessagingRetention;
 use App\Modules\Messaging\Broadcasting\ChatChannel;
 use App\Modules\Messaging\Console\ReplyFactsCommand;
+use App\Modules\Messaging\Contracts\ContactHistory;
 use App\Modules\Messaging\Contracts\Conversations;
 use App\Modules\Messaging\Contracts\UnreadMessages;
 use App\Shared\Health\HealthFigures;
@@ -32,6 +34,7 @@ final class MessagingServiceProvider extends ModuleServiceProvider
     public array $singletons = [
         UnreadMessages::class => EloquentUnreadMessages::class,
         Conversations::class => EloquentConversations::class,
+        ContactHistory::class => EloquentContactHistory::class,
     ];
 
     public function register(): void

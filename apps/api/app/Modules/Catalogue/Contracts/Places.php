@@ -19,6 +19,13 @@ interface Places
     /** An active town of a district, by its slug ("nugegoda" in Colombo). */
     public function cityIn(int $districtId, string $slug): ?Place;
 
+    /**
+     * An active district, or an active town of a district, by what people write in a file
+     * (K-5-06): its slug, its name in any of the three languages or one of its other names,
+     * whatever the case. A town needs its district's id.
+     */
+    public function named(LocationLevel $level, string $name, ?int $parentId = null): ?Place;
+
     /** Any place by id, whatever its status: stored references stay readable after a place is retired. */
     public function find(int $id): ?Place;
 
@@ -33,4 +40,13 @@ interface Places
      * @return array<int, Place>
      */
     public function findActive(array $ids): array;
+
+    /**
+     * The ids of the active towns within this many kilometres of a town, itself first, then the
+     * nearest first (radius search, K-5-14). Straight-line distance between the towns' centres, as
+     * the places data gives them. A place that is not a town, or has no position, gives only itself.
+     *
+     * @return list<int>
+     */
+    public function townsWithin(int $townId, int $km): array;
 }

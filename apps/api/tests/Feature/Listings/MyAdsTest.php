@@ -41,7 +41,7 @@ it('lists the member ads by status, with how many of each', function (): void {
     mine('GET', '')->assertOk()->assertJsonCount(2, 'data')->assertJsonPath('meta.total', 2);
     mine('GET', '?status=live')->assertOk()->assertJsonCount(1, 'data')
         ->assertJsonPath('data.0.id', $live->public_id)
-        ->assertJsonPath('data.0.actions', ['edit' => true, 'pause' => true, 'resume' => false, 'sold' => true, 'renew' => false, 'delete' => true]);
+        ->assertJsonPath('data.0.actions', ['edit' => true, 'pause' => true, 'resume' => false, 'sold' => true, 'renew' => false, 'delete' => true, 'reserve' => true]);
     mine('GET', '/counts')->assertOk()
         ->assertJsonPath('data.live', 1)
         ->assertJsonPath('data.pending_review', 1)

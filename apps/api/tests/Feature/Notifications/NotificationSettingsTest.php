@@ -52,6 +52,7 @@ function tell(User $member, NoticeType $type): void
     ArrayDriver::reset();
     $data = match ($type) {
         NoticeType::SearchAlert => ['search' => 1, 'title' => '“axio”', 'count' => 1, 'path' => '/ads?q=axio'],
+        NoticeType::PriceDropped => ['listing' => '01JLISTING000000000000000', 'title' => 'Toyota Axio', 'amount' => 450_000_000, 'was' => 485_000_000, 'currency' => 'LKR'],
         NoticeType::MessageReceived => ['conversation' => '01JCONVERSATION0000000000', 'name' => 'Nimal', 'title' => 'Toyota Axio'],
         NoticeType::AccountWarned => ['code' => 'C1'],
         default => ['listing' => '01JLISTING000000000000000', 'title' => 'Toyota Axio'],

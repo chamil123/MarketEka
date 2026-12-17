@@ -5,11 +5,14 @@ declare(strict_types=1);
 namespace App\Modules\Business\Http\Controllers;
 
 use App\Modules\Business\Actions\ApplyAsBusiness;
+use App\Modules\Business\Actions\LeadInbox;
+use App\Modules\Business\Actions\TeamSeats;
 use App\Modules\Business\Contracts\Businesses;
 use App\Modules\Business\Contracts\BusinessType;
 use App\Modules\Business\Http\Resources\BusinessAccountResource;
 use App\Modules\Business\Http\Resources\ShopView;
 use App\Modules\Business\Models\Business;
+use App\Modules\Business\Models\BusinessMember;
 use App\Modules\Catalogue\Contracts\LocationLevel;
 use App\Modules\Catalogue\Contracts\Places;
 use App\Modules\Identity\Contracts\Members;
@@ -39,10 +42,14 @@ final class BusinessAccountController
         private readonly Verifications $verifications,
         private readonly Members $members,
         private readonly ShopView $shops,
+        private readonly TeamSeats $seats,
+        private readonly LeadInbox $leads,
     ) {}
 
     /**
-     * The member's business, where its verification stands, and what the form offers.
+     * The member's business, where its verification stands, and what the form offers; or the
+     * business whose team they work for (K-5-02). For a verified business's team, the lead
+     * inbox's overview (K-5-04).
      */
     public function show(Request $request): BusinessAccountResource
     {
@@ -55,7 +62,7 @@ final class BusinessAccountController
      * photos are cleaned of metadata and deleted 30 days after the decision. 202.
      *
      * @throws ValidationException name, type, registration_no, city_id, document, photos
-     * @throws ApiException business_verified (409), verification_pending (409)
+     * @throws ApiException business_verified (409), verification_pending (409), in_a_team (409: the member works for another business's team; they leave it first)
      * @throws TooManyAttempts business_apply
      */
     public function store(Request $request, ApplyAsBusiness $apply, Places $places): JsonResponse
@@ -70,7 +77,7 @@ final class BusinessAccountController
             'registration_no' => ['required', 'string', 'max:60'],
             // Where it trades: a city's id (GET /api/v1/locations); optional.
             'city_id' => ['sometimes', 'nullable', 'integer'],
-            'document' => ['required', Rule::enum(VerificationDocument::class)],
+            'document' => ['required', Rule::in(VerificationDocument::valuesOf(VerificationDocument::forBusiness()))],
             'photos' => ['required', 'array', 'min:1', "max:{$max}"],
             'photos.*' => ['required', 'file', "max:{$kilobytes}"],
         ]);
@@ -127,10 +134,23 @@ final class BusinessAccountController
             ];
         }
 
+        // The business whose team the member works for (K-5-02).
+        $membership = BusinessMember::query()->where('user_id', $memberId)->where('role', '!=', BusinessMember::OWNER)->first();
+        $employer = $membership === null ? null : Business::query()->find($membership->business_id);
+
+        $seat = $this->seats->of($memberId);
+
         return new BusinessAccountResource([
+            'leads' => $seat === null ? null : $this->leads->summary($seat),
             'business' => $business,
             'verification' => $this->verifications->latestFor($memberId),
             'shop' => $shop,
+            'membership' => $membership === null || $employer === null ? null : [
+                'business' => $employer->name,
+                'verified' => $employer->verification_status === 'verified',
+                'role' => $membership->role,
+                'role_label' => $membership->teamRole()->label(Locale::current()),
+            ],
         ]);
     }
 

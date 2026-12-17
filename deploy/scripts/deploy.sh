@@ -18,7 +18,15 @@ profile=()
 if grep -q '^DB_HOST=mysql$' .env; then
     profile=(--profile localdb)
 fi
-compose() { docker compose "${profile[@]}" "$@"; }
+# The way in (EDGE in deploy/.env): the Cloudflare tunnel, or the server's own ports 80 and 443.
+files=(-f compose.yaml)
+if grep -q '^EDGE=direct$' .env; then
+    files+=(-f compose.direct.yaml)
+elif grep -q '^TUNNEL_TOKEN=$' .env; then
+    echo "deploy/.env: TUNNEL_TOKEN is empty. Fill it, or set EDGE=direct (deploy/STEP-BY-STEP.md)." >&2
+    exit 1
+fi
+compose() { docker compose "${files[@]}" "${profile[@]}" "$@"; }
 
 if [ "${1:-}" != "--no-pull" ]; then
     echo "== Newest code"
@@ -32,6 +40,9 @@ echo "== Database changes"
 compose up -d valkey meilisearch
 if [ ${#profile[@]} -gt 0 ]; then compose up -d mysql; fi
 compose run --rm api php artisan migrate --force
+# The catalogue's photo hints (D29: sentences and what follows from a model): only these two
+# columns, safe after staff edits (unlike catalogue:import), so every deploy brings the pack's.
+compose run --rm api php artisan catalogue:vision
 
 echo "== Start"
 compose up -d --remove-orphans

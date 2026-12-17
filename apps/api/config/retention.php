@@ -63,5 +63,14 @@ return [
         // Notifications (11 §11)
         'notices' => '6 months',
         'outbound_messages' => '12 months',
+
+        // AI (11 §12)
+        'ai_results' => '12 months',        // each AI run and what the person did with it
+
+        // Business (11 §9)
+        'team_invitations' => '30 days',    // an invitation to a team, from when it was answered, cancelled or ran out [A]
+        'import_rows' => '30 days',         // the rows of a stock file (K-5-06), from the upload
+        'import_jobs' => '12 months',       // a stock file's summary, from the upload
+        'leads' => '12 months',             // a business's lead (K-5-04), from its last contact or answer [A]
     ],
 ];

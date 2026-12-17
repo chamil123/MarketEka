@@ -80,6 +80,14 @@ return [
         'rejected' => ':name was not verified; the member is told why.',
         'revoked' => 'The badge of :name was withdrawn.',
     ],
+    // A business's team (K-5-02), read only.
+    'team' => [
+        'title' => 'Team',
+        'intro' => 'Who works for the business. Only its owner changes the team, in their account.',
+        'joined' => 'Since :date',
+        'invitations' => '{0} No invitation waiting.|{1} One invitation waiting for an answer.|[2,*] :count invitations waiting for an answer.',
+        'open' => 'Open the member\'s account',
+    ],
     // A verified business's plan (K-6-09).
     'plan' => [
         'title' => 'Plan',

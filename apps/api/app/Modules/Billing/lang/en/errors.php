@@ -46,4 +46,12 @@ return [
     'refund_closed' => 'This refund has already been decided.',
     'same_person' => 'Another staff member must approve a refund you asked for.',
     'gateway_unavailable' => 'The payment gateway did not answer. Try again in a few minutes.',
+    // Bank transfers for plans (K-6-13).
+    'bank_transfer_closed' => 'Paying by bank transfer is not open right now. Choose another way to pay.',
+    'bank_not_waiting' => 'This order is not waiting for a bank transfer.',
+    'bank_reference' => 'Enter the transfer\'s reference as the bank statement shows it (4 to 64 characters).',
+    'bank_reference_used' => 'This bank reference was already recorded for an order. One transfer pays one order.',
+    'bank_amount' => 'The amount must be the order\'s total, Rs. :amount. If another amount arrived, send it back and record nothing.',
+    'bank_received_on' => 'Give the day the money arrived: not before the order was placed, and not in the future.',
+    'bank_refund_by_hand' => 'Paid by bank transfer: send this amount back by bank transfer to the account it came from.',
 ];

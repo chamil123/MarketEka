@@ -39,5 +39,10 @@ return [
     // Business verification (K-5-01).
     'verification_pending' => 'ඔබේ ලේඛන දැනටමත් අපගේ කණ්ඩායම වෙත ඇත. ඒවා පරීක්ෂා කළ විට අපි ඔබට දන්වන්නෙමු.',
     'verification_decided' => 'මෙම තහවුරු කිරීම පිළිබඳව දැනටමත් තීරණය කර ඇත.',
+    // A member's identity check (K-5-10).
+    'identity_verified' => 'ඔබේ අනන්‍යතාව දැනටමත් පරීක්ෂා කර ඇත.',
+    'identity_name' => 'ඔබේ හැඳුනුම් ලේඛනයේ ඇති ආකාරයට, අකුරු 2 සිට 120 දක්වා ඔබේ නම දෙන්න.',
+    'identity_number' => 'ලේඛනයේ ඇති ආකාරයට අංකය දෙන්න: අකුරු සහ ඉලක්කම්.',
+    'identity_photo' => 'ලේඛනයේ ඡායාරූපයක් (JPEG, PNG හෝ WebP) එවන්න.',
     'verification_not_approved' => 'ලාංඡනය ඉවත් කළ හැක්කේ තහවුරු කළ ව්‍යාපාරයකින් පමණි.',
 ];

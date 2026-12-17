@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Search\Http\Controllers;
 
+use App\Modules\Listings\Contracts\AdCard;
 use App\Modules\Search\Actions\Favourites;
 use App\Modules\Search\Http\Resources\SavedAdResource;
 use App\Shared\Http\ApiException;
@@ -29,7 +30,8 @@ final class FavouritesController
     /**
      * One page of the member's saved ads, the newest saved first, each as it is now: `available`
      * (on the site), `shown` (its page can still be opened: live, or sold or ended lately). An ad
-     * deleted for good is left out.
+     * deleted for good is left out. `price_was` is what a cheaper ad cost when the member saved it
+     * (K-5-16).
      *
      * @throws ValidationException page
      */
@@ -41,7 +43,7 @@ final class FavouritesController
         ]);
         $page = (int) ($data['page'] ?? 1);
         $perPage = max(1, (int) config('search.favourites.per_page'));
-        ['cards' => $cards, 'total' => $total] = $this->favourites->page(self::member($request), $page, $perPage, Locale::current());
+        ['cards' => $cards, 'total' => $total, 'known' => $known] = $this->favourites->page(self::member($request), $page, $perPage, Locale::current());
 
         return response()->json([
             'data' => [
@@ -50,7 +52,7 @@ final class FavouritesController
                 'per_page' => (int) $perPage,
                 'last_page' => (int) max(1, ceil($total / $perPage)),
                 /** @var list<SavedAdResource> */
-                'ads' => SavedAdResource::collection($cards)->resolve($request),
+                'ads' => SavedAdResource::collection(array_map(static fn (AdCard $card): array => ['card' => $card, 'was' => $known[$card->publicId] ?? null], $cards))->resolve($request),
             ],
         ]);
     }

@@ -35,9 +35,12 @@ enum VerificationRejection: string
         return (string) __("identity::verification.reasons.{$this->value}.label", [], ($locale ?? Locale::current())->value);
     }
 
-    /** What the member can do about it. */
-    public function help(?Locale $locale = null): string
+    /** What the member can do about it; worded for an identity check (K-5-10) where that differs. */
+    public function help(?Locale $locale = null, string $type = Verifications::BUSINESS): string
     {
-        return (string) __("identity::verification.reasons.{$this->value}.help", [], ($locale ?? Locale::current())->value);
+        $lang = ($locale ?? Locale::current())->value;
+        $own = "identity::verification.reasons.{$this->value}.help_{$type}";
+
+        return (string) (trans()->has($own, $lang, false) ? __($own, [], $lang) : __("identity::verification.reasons.{$this->value}.help", [], $lang));
     }
 }

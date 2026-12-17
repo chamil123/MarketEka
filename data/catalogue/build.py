@@ -3,6 +3,8 @@
 Outputs
   out/categories.csv, out/attributes.csv, out/options.csv,
   out/category_fields.csv, out/units.csv   seed tables for K-1-19 / K-1-20
+                                            (attributes.vision_prompt and options.implies: D29,
+                                            the details suggested from photos)
   out/catalogue.json                        the same, nested
   out/synonyms.json                         the search synonym dictionary's first lists (K-3-04)
   out/icons.json                            the category icon set: names and checked drawings (src/icons.py)
@@ -27,6 +29,7 @@ from openpyxl.worksheet.datavalidation import DataValidation
 sys.path.insert(0, str(Path(__file__).parent / "src"))
 from brands import BRANDS, MODEL_ATTR, OTHER_MODEL  # noqa: E402
 from categories import CATEGORIES, ICONS, SAFETY_NOTICES, SETS  # noqa: E402
+from defaults import IMPLIES  # noqa: E402
 from fields import ATTRIBUTES, OPTIONS, UNITS  # noqa: E402
 from icons import ICON_LABELS, VIEW_BOX, read_icon  # noqa: E402
 from synonyms import SCOPES, SYNONYMS  # noqa: E402
@@ -154,6 +157,18 @@ for a in attrs.values():
         for v in vals:
             if v not in {o["key"] for o in options.get(vk, [])}:
                 err(f"attribute {a['key']}: visible_when value {vk}={v} is not an option")
+    # the photo reader's sentence (D29): English, one "{}" for the option's name, fits the column
+    vision = a.get("vision")
+    if vision is not None:
+        where = f"attribute {a['key']} vision"
+        if a["type"] not in ("select", "dependent_select"):
+            err(f"{where}: only select fields are read from photos, {a['key']} is {a['type']}")
+        if a.get("private") or a.get("fixed"):
+            err(f"{where}: a private or fixed field is never read from photos")
+        if not vision.isascii() or vision.count("{}") != 1 or vision.replace("{}", "").count("{") or "}" in vision.replace("{}", ""):
+            err(f"{where}: an English sentence with exactly one {{}} where the option's name goes")
+        if len(vision) > 120:
+            err(f"{where}: at most 120 characters")
 
 # ---------------------------------------------------------------- categories and rules
 cats = {}
@@ -255,6 +270,47 @@ for ak in attrs:
     if not used_attrs[ak]:
         warn(f"attribute {ak}: not used by any category")
 
+# ---------------------------------------------------------------- values implied by an option (D29, src/defaults.py)
+fields_by_category = defaultdict(dict)  # category -> attribute -> rule
+for rule in rules:
+    fields_by_category[rule["category"]][rule["attribute"]] = rule
+
+
+def offered(rule, value):
+    """Whether a category's field offers this option (it may offer a subset)."""
+    return rule is not None and (rule["options_subset"] is None or value in rule["options_subset"])
+
+
+implied = {}  # (attribute, option key) -> {implied attribute: option key}
+for ak, by_option in IMPLIES.items():
+    if ak not in attrs:
+        err(f"implies: unknown attribute {ak}")
+        continue
+    option_keys = {o["key"] for o in options.get(ak, [])}
+    for source, values in by_option.items():
+        # a model is written (brand key, model name), as in brands.py
+        okey = f"{source[0]}_{slug(source[1])}" if isinstance(source, tuple) else source
+        where = f"implies {ak}.{okey}"
+        if okey not in option_keys:
+            err(f"{where}: not an option of {ak}")
+            continue
+        if not values:
+            err(f"{where}: implies nothing")
+        for ik, iv in values.items():
+            ia = attrs.get(ik)
+            if ia is None:
+                err(f"{where}: unknown attribute {ik}")
+                continue
+            if ik == ak or ia["type"] != "select" or ia.get("private") or ia.get("fixed"):
+                err(f"{where}: {ik} must be another field, a select, neither private nor fixed")
+                continue
+            if iv not in {o["key"] for o in options.get(ik, [])}:
+                err(f"{where}: {ik}={iv} is not an option")
+                continue
+            if not any(ak in fields and offered(fields.get(ik), iv) for fields in fields_by_category.values()):
+                err(f"{where}: no category has both {ak} and {ik} with {ik}={iv} offered")
+        implied[(ak, okey)] = values
+
 # ---------------------------------------------------------------- search synonyms (K-3-04)
 def norm(text):
     return re.sub(r"\s+", " ", unicodedata.normalize("NFC", text)).strip()
@@ -350,14 +406,15 @@ for a in attrs.values():
         type=a["type"], group=a["group"], unit=unit_of(a), min=a.get("min", ""), max=a.get("max", ""),
         depends_on=a.get("depends_on", ""), visible_when=j(a.get("visible_when")), private=b(a.get("private")),
         fixed_column=b(a.get("fixed")), help_en=h[0], help_si=h[1], help_ta=h[2],
-        options=len(options.get(a["key"], [])), used_in_categories=used_attrs[a["key"]], note=a.get("note", "")))
+        options=len(options.get(a["key"], [])), used_in_categories=used_attrs[a["key"]], note=a.get("note", ""),
+        vision_prompt=a.get("vision", "")))
 
 opt_rows = []
 for ak, opts in options.items():
     for pos, o in enumerate(opts, 1):
         opt_rows.append(dict(attribute=ak, key=o["key"], parent=o["parent"] or "", position=pos,
                              label_en=o["label"][0], label_si=o["label"][1], label_ta=o["label"][2],
-                             translated="Y" if o["translate"] else ""))
+                             translated="Y" if o["translate"] else "", implies=j(implied.get((ak, o["key"])))))
 
 rule_rows = [dict(category=r["category"], attribute=r["attribute"], position=r["position"], group=r["group"],
                   required_for=r["required_for"], required_unless=j(r["required_unless"]), filterable=b(r["filterable"]),
@@ -475,7 +532,8 @@ lines = [
     ("Who reviews what", "head"),
     ("Native Sinhala speaker: the Sinhala columns on Categories, Attributes, Options and Units.", "body"),
     ("Native Tamil speaker (Sri Lankan usage): the Tamil columns on the same sheets.", "body"),
-    ("Someone who knows the vehicle and phone market: Brands & models (missing or wrong models).", "body"),
+    ("Someone who knows the vehicle and phone market: Brands & models (missing or wrong models, and whether what "
+     "'Follows from the model' holds for nearly every one on Sri Lankan roads).", "body"),
     ("Owner / product: Open questions, Category fields, and the price ranges and rules on Categories.", "body"),
     ("", "body"),
     ("How to review", "head"),
@@ -532,8 +590,8 @@ for i, (k, v) in enumerate(counts, 1):
 
 # --- Open questions
 QUESTIONS = [
-    ("Scope", "Vehicle services and Veterinary services use the 'service' ad type. 07 puts Vehicle services under Vehicles (Depth), "
-              "but 08 keeps Services out of the MVP. This draft marks Vehicle services 'later' and keeps Veterinary services open. Confirm both."),
+    ("Scope", "Services opened on 16 Dec 2026 (K-5-18) with ikman's six subcategories; Vehicle services opened with it. The service types "
+              "inside each subcategory are a proposal: check the lists, and say whether 'spa / massage' and 'visa' types should exist (left out on purpose)."),
     ("Scope", "Beauty products: only 'New' is offered as a condition. Decide in the posting rules (K-0-14) whether used cosmetics may be sold."),
     ("Design", "A separate brand list per family (vehicle_brand, motorbike_brand, three_wheeler_brand, mobile_brand, computer_brand, tv_brand, "
                "appliance_brand, ac_brand) instead of one brand list. 07 does not say; this keeps each list short."),
@@ -611,7 +669,7 @@ sheet("Attributes",
        ("Help text (English)", "help_en", 40, "text"), ("Help text (Sinhala)", "help_si", 44, "si"), ("Help text (Tamil)", "help_ta", 48, "ta"),
        ("Type", "type", 14, "text"), ("Unit", "unit", 10, "text"), ("Min", "min", 8, "text"), ("Max", "max", 14, "text"),
        ("Depends on", "depends_on", 14, "text"), ("Private", "private", 7, "text"), ("Used in categories", "used_in_categories", 9, "text"),
-       ("Note", "note", 40, "text")],
+       ("Note", "note", 40, "text"), ("Read from photos as", "vision_prompt", 28, "text")],
       attr_rows, freeze="C2")
 
 # --- Options (translated)
@@ -621,15 +679,20 @@ sheet("Options",
       [o for o in opt_rows if o["translated"]], freeze="D2")
 
 # --- Brands & models
+def implied_text(row):
+    """What src/defaults.py says follows from this model (D29), for the market reviewer to check."""
+    return "; ".join(f"{label_of_attr[k]}: {opt_label[(k, v)]}" for k, v in json.loads(row["implies"]).items()) if row["implies"] else ""
+
+
 bm_rows = [o for o in opt_rows if not o["translated"]]
 ws_bm = sheet("Brands & models",
               [("List", "attribute", 20, "text"), ("Brand", lambda x: x["parent"] or x["key"], 16, "text"), ("Key", "key", 30, "text"),
-               ("Name", "label_en", 26, "text"), ("Check", None, 10, "input"), ("Correction or missing models", None, 40, "input"),
-               ("Comment", None, 30, "input")],
+               ("Name", "label_en", 26, "text"), ("Follows from the model", implied_text, 40, "text"),
+               ("Check", None, 10, "input"), ("Correction or missing models", None, 40, "input"), ("Comment", None, 30, "input")],
               bm_rows, freeze="D2")
 dv = DataValidation(type="list", formula1='"OK,Change,Remove,Unsure"', allow_blank=True)
 ws_bm.add_data_validation(dv)
-dv.add(f"E2:E{len(bm_rows) + 1}")
+dv.add(f"F2:F{len(bm_rows) + 1}")
 
 # --- Units
 sheet("Units",
@@ -657,6 +720,7 @@ wb.save(wb_path)
 
 print(f"ok: {len(cat_rows)} categories, {len(attr_rows)} attributes, {len(opt_rows)} options "
       f"({sum(1 for o in opt_rows if o['translated'])} translated), {len(rule_rows)} category fields, {len(unit_rows)} units, "
+      f"{sum(1 for a in attr_rows if a['vision_prompt'])} fields read from photos, {len(implied)} options with implied values, "
       f"{len(synonym_rows)} synonym groups, {len(icon_rows)} icons; "
       f"{len(warnings)} warning(s)")
 print(f"wrote {OUT}/*.csv, {OUT}/catalogue.json, {OUT}/synonyms.json, {OUT}/icons.json, {wb_path.name}")

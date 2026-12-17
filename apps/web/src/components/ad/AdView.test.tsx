@@ -5,6 +5,8 @@ import type { Ad } from "@/lib/api/ads";
 import { AdView } from "./AdView";
 import { daysLeft } from "@/lib/ads/days";
 import { audit } from "@/lib/a11y/audit";
+import { fill } from "@/i18n/fill";
+import { zoomFor } from "./AdMap";
 
 // Rendered outside the app: a stand-in for Next.js's router (the Chat button goes to the conversation).
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn(), refresh: vi.fn() }), usePathname: () => "/si" }));
@@ -23,6 +25,7 @@ const ad: Ad = {
   price: { amount_minor: 485_000_000, currency: "LKR", period: null },
   negotiable: true,
   urgent: false,
+  reserved: false,
   place: { city: "අඟුලාන", district: "කොළඹ" },
   facts: [
     { field: "වෙළඳ නාමය", label: "Toyota", key: false },
@@ -33,21 +36,27 @@ const ad: Ad = {
     // Processed before the screen and medium sizes existed (K-3-19): the master stands in for them.
     { full: "https://api.test/p2/full", screen: null, medium: null, thumb: "https://api.test/p2/thumb", width: 800, height: 600, screen_width: null, medium_width: null, thumb_width: 480 },
   ],
-  seller: { id: "01M8SELLER0000000000000000", name: "Chathura P.", kind: "private", verified_business: null, member_since: "2026-03-01T00:00:00Z", phone_verified: true, live_ads: 2, response: null },
+  seller: { id: "01M8SELLER0000000000000000", name: "Chathura P.", kind: "private", verified_business: null, shop: null, member_since: "2026-03-01T00:00:00Z", phone_verified: true, id_checked: false, live_ads: 2, response: null, rating: null },
   contact: { chat: true, phone: true, whatsapp: false },
   safety: { key: "vehicle", title: "වාහනයක් මිලදී ගැනීම", short: "ගෙවීමට පෙර වාහනය බලන්න.", checklist: ["ලියාපදිංචි පොත බලන්න."] },
   published_at: "2026-11-28T04:00:00Z",
   expires_at: "2027-01-27T04:00:00Z",
   sold_at: null,
+  map: null,
 };
 
-const render = (value: Ad) => renderToStaticMarkup(<AdView ad={value} locale="si" t={getDictionary("si")} now={new Date("2026-11-28T06:00:00Z")} />);
+const render = (value: Ad, shareUrl?: string) =>
+  renderToStaticMarkup(<AdView ad={value} locale="si" t={getDictionary("si")} now={new Date("2026-11-28T06:00:00Z")} shareUrl={shareUrl} />);
 
 describe("the ad page (K-2-12)", () => {
   it("labels an Urgent ad in amber beside its price, and nothing else when it is not (K-6-06, BR8)", () => {
     const t = getDictionary("si");
     expect(render({ ...ad, urgent: true })).toContain(`>${t.ad.urgent}</span>`);
     expect(render({ ...ad, urgent: false })).not.toContain(`>${t.ad.urgent}</span>`);
+    // Reserved for a buyer (K-5-07): a plain label, and a buyer may still ask.
+    expect(render({ ...ad, reserved: true })).toContain(`>${t.ad.reserved}</span>`);
+    expect(render({ ...ad, reserved: true })).toContain(t.ad.reservedNote);
+    expect(render(ad)).not.toContain(t.ad.reservedNote);
   });
 
   it("shows where the ad sits as links, the same trail as its structured data (K-3-15)", () => {
@@ -143,6 +152,48 @@ describe("the ad page (K-2-12)", () => {
     expect(markup.match(/<li[^>]*data-saver-defer=""/g)).toHaveLength(1);
     expect(markup).toContain("ඡායාරූප 2ම පෙන්වන්න");
     expect(render({ ...ad, photos: ad.photos.slice(0, 1) })).not.toContain("data-saver-only");
+  });
+
+  it("shows the area of a property's map pin, with directions, drawn with no script (D28)", () => {
+    const t = getDictionary("si");
+    // The page reads the map from the API, never from the category (fields are data).
+    const markup = render({ ...ad, map: { lat: 6.935, lng: 79.845, radius_m: 500 } });
+
+    expect(markup).toContain(`>${t.ad.location}</h2>`);
+    // The area round the point the API rounded: a circle over map squares that load when seen.
+    expect(markup).toMatch(/<img[^>]*src="https:\/\/tile\.openstreetmap\.org\/15\/\d+\/\d+\.png"[^>]*loading="lazy"/);
+    expect(markup).toContain("<circle");
+    expect(markup).toContain(fill(t.ad.mapApprox, { m: "500" }));
+    expect(markup).toContain('href="https://www.google.com/maps/search/?api=1&amp;query=6.935,79.845"');
+    expect(markup).toContain(t.ad.mapCredit);
+    // With data saver on, the map waits for a tap.
+    expect(markup).toMatch(/<button[^>]*data-saver-only=""[^>]*data-saver-show=""[^>]*>.*සිතියම පෙන්වන්න<\/button>/);
+    expect(audit(markup)).toEqual([]);
+
+    // Without a pin, nothing of it.
+    expect(render(ad)).not.toContain("tile.openstreetmap.org");
+    expect(render(ad)).not.toContain("google.com/maps");
+  });
+
+  it("offers Share on an available ad, with its own address and nothing else in it (D28)", () => {
+    const t = getDictionary("si");
+    const url = `https://marketeka.com/si/ad/toyota-axio-2017-${ad.id}`;
+    const markup = render(ad, url);
+
+    expect(markup).toMatch(new RegExp(`<button[^>]*aria-expanded="false"[^>]*>.*${t.ad.share}</span></button>`));
+    expect(markup).toContain(`https://wa.me/?text=${encodeURIComponent(`${ad.title}\n${url}`)}`);
+    expect(markup).toContain(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`);
+    expect(audit(markup)).toEqual([]);
+    // Not on a sold ad, nor without an address.
+    expect(render({ ...ad, status: "sold", available: false }, url)).not.toContain(t.ad.share);
+    expect(render(ad)).not.toContain("wa.me");
+  });
+
+  it("comes as close on the map as the circle allows (D28)", () => {
+    // 500 m near Colombo: about 105 px at zoom 15, too large at 16.
+    expect(zoomFor(500, 6.935)).toBe(15);
+    expect(zoomFor(2000, 6.935)).toBe(13);
+    expect(zoomFor(1_000_000, 6.935)).toBe(6);
   });
 
   it("counts the days an ad has left", () => {

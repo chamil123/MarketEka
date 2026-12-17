@@ -24,10 +24,11 @@ const shop: Shop = {
   hours: { mon: { opens: "08:30", closes: "17:30" }, tue: { opens: "08:30", closes: "17:30" }, wed: null, thu: null, fri: null, sat: null, sun: null },
   branches: [{ name: "Head office", city: { slug: "angulana", name: "Angulana" }, district: { slug: "colombo", name: "Colombo" }, address: "12 Galle Road" }],
   whatsapp: true,
+  rating: null,
 };
 const seller: Seller = {
-  id, name: "Chathura P.", kind: "trader", verified_business: "Lanka Motors", phone_verified: true, member_since: "2026-03-01T00:00:00Z", live_ads: 0,
-  response: null, indexable: true, page: 1, per_page: 24, last_page: 1, ads: [],
+  id, name: "Chathura P.", kind: "trader", verified_business: "Lanka Motors", shop: id, phone_verified: true, id_checked: false, member_since: "2026-03-01T00:00:00Z", live_ads: 0,
+  response: null, rating: null, indexable: true, page: 1, per_page: 24, last_page: 1, ads: [],
 };
 const render = (locale: (typeof LOCALES)[number], value: Shop, profile: Seller | null = seller) =>
   renderToStaticMarkup(<ShopProfile shop={value} seller={profile} locale={locale} t={getDictionary(locale)} now={new Date("2026-12-07T06:00:00Z")} />);

@@ -14,7 +14,7 @@ use App\Shared\Table\TableResult;
 interface Orders
 {
     /**
-     * Filters: `status`, `offer`.
+     * Filters: `status`, `offer`. Searches the order's id and its bank transfer reference.
      *
      * @return TableResult<OrderData>
      */
@@ -35,4 +35,13 @@ interface Orders
      * `reason`) when it cannot.
      */
     public function grantPlan(int $businessId, string $productCode, int $staffId, string $reason): OrderData;
+
+    /**
+     * Records a bank transfer seen on the bank statement for an order placed to be paid that way
+     * (K-6-13): the transfer's reference at the bank, the amount in whole rupees (the order's
+     * exact total, else nothing is recorded) and the day it arrived (`Y-m-d`, market time). The
+     * order is paid and delivered as with any payment. Throws a ValidationException (`order`,
+     * `bank_reference`, `amount`, `received_on`) when it cannot.
+     */
+    public function confirmBankTransfer(string $orderPublicId, int $staffId, string $bankReference, int $amountRupees, string $receivedOn): OrderData;
 }

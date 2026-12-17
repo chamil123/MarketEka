@@ -9,4 +9,9 @@ return [
     'too_small' => 'This photo is too small to show the item. Choose a larger one.',
     'unreadable' => 'This photo could not be read. Try another one.',
     'missing' => 'The photo did not arrive. Add it again.',
+    // What would make a photo better (K-7-05). Advice only: the photo is kept either way.
+    'advice' => [
+        'dark' => 'This photo looks dark. If you can, take it again in daylight or with the lights on. You can also keep it.',
+        'blurry' => 'This photo looks blurred. If you can, hold the phone still and take it again. You can also keep it.',
+    ],
 ];

@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace App\Modules\Notifications\Listeners;
 
+use App\Modules\Business\Contracts\Leads;
 use App\Modules\Identity\Contracts\Members;
+use App\Modules\Identity\Contracts\TrustFacts;
 use App\Modules\Listings\Contracts\ListingStates;
 use App\Modules\Messaging\Contracts\UnreadMessages;
 use App\Modules\Messaging\Events\MessageSent;
@@ -22,6 +24,10 @@ use Illuminate\Contracts\Queue\ShouldQueue;
  * marks it read (MarkMessageNoticesRead), so the next unread message is told again.
  * The notice names the sender and the ad, never the message's text: a member's words are not
  * sent outside Marketeka, where a link in them could not be shown as plain text (BR11).
+ *
+ * In a business's conversation (K-5-04), a buyer's message is told to the team member the lead is
+ * given to, or else to the ad's seller as before; a message from the business's side names the
+ * business, as the buyer sees it in the chat.
  */
 final class TellMemberOfUnreadMessage implements ShouldQueue
 {
@@ -30,6 +36,8 @@ final class TellMemberOfUnreadMessage implements ShouldQueue
         private readonly Inbox $inbox,
         private readonly Members $members,
         private readonly ListingStates $ads,
+        private readonly Leads $leads,
+        private readonly TrustFacts $trust,
     ) {}
 
     /** Seconds to wait: a member who is in the conversation reads it first. */
@@ -44,8 +52,15 @@ final class TellMemberOfUnreadMessage implements ShouldQueue
         if ($waiting === null) {
             return;
         }
+        $recipientId = $waiting->recipientId;
+        $name = $this->members->find($waiting->senderId)?->displayName;
+        if ($waiting->businessId !== null && $waiting->toSellerSide) {
+            $recipientId = $this->leads->assigneeOf($waiting->conversationId) ?? $recipientId;
+        } elseif ($waiting->businessId !== null) {
+            $name = $this->trust->of([$waiting->senderId])[$waiting->senderId]->verifiedBusiness ?? $name;
+        }
         $told = MemberNotification::query()
-            ->where('user_id', $waiting->recipientId)
+            ->where('user_id', $recipientId)
             ->where('type', NoticeType::MessageReceived->value)
             ->where('data->conversation', $waiting->conversationId)
             ->whereNull('read_at')
@@ -54,9 +69,9 @@ final class TellMemberOfUnreadMessage implements ShouldQueue
             return;
         }
 
-        $this->inbox->notify($waiting->recipientId, NoticeType::MessageReceived, [
+        $this->inbox->notify($recipientId, NoticeType::MessageReceived, [
             'conversation' => $waiting->conversationId,
-            'name' => $this->members->find($waiting->senderId)?->displayName,
+            'name' => $name,
             'title' => $this->ads->findById($waiting->listingId)?->title,
         ]);
     }

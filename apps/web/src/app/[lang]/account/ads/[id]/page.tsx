@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { AdFigures } from "@/components/account/AdFigures";
 import { AppealBox } from "@/components/account/AppealBox";
+import { BoostResults } from "@/components/account/BoostResults";
 import { ListingTimeline } from "@/components/account/ListingTimeline";
 import { MyAdActions } from "@/components/account/MyAdActions";
 import { Banner } from "@/components/ui/Banner";
@@ -15,6 +16,7 @@ import { formatPriceFor } from "@/lib/ads/price";
 import { fill } from "@/i18n/fill";
 import { localePath } from "@/i18n/paths";
 import { adPath } from "@/lib/ads/url";
+import { getBoostResults } from "@/lib/api/figures";
 import { getSiteMeta } from "@/lib/api/meta";
 import { getMyAppeal, getMyListing } from "@/lib/api/posting";
 import { signInPath } from "@/lib/auth/redirect";
@@ -70,6 +72,8 @@ async function MyAd({ params }: { params: Promise<{ lang: string; id: string }> 
   }
 
   const listing = answer.value;
+  // What its boosts did (K-5-08): only an ad that has been on the site can have had one.
+  const results = listing.published_at ? await getBoostResults(lang, listing.id) : [];
   return (
     <>
       <h1 className="text-2xl font-bold">{t.account.ad.title}</h1>
@@ -102,6 +106,11 @@ async function MyAd({ params }: { params: Promise<{ lang: string; id: string }> 
         <Card className="space-y-3">
           <h2 className="font-semibold">{t.account.myAds.figures.title}</h2>
           <AdFigures stats={listing.stats} t={t.account.myAds.figures} detailed />
+        </Card>
+      ) : null}
+      {results.length > 0 ? (
+        <Card>
+          <BoostResults results={results} locale={lang} t={t.account.myAds.boostResults} />
         </Card>
       ) : null}
       <MyAdActions

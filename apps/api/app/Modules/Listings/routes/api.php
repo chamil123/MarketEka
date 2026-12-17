@@ -53,6 +53,7 @@ Route::middleware(['auth:sanctum', 'member-session', 'feature:posting'])->prefix
     Route::delete('drafts/{id}/photos/{photo}', [DraftPhotosController::class, 'destroy'])->where(['id' => $ulid, 'photo' => $ulid])->name('drafts.photos.destroy');
 
     // Step 5 (K-2-08): post the finished draft. The daily limit `ad_posting` is counted in the controller, on success only.
+    Route::put('drafts/{id}/schedule', [DraftsController::class, 'schedule'])->where('id', $ulid)->name('drafts.schedule');
     Route::post('drafts/{id}/submit', SubmitDraftController::class)->where('id', $ulid)->name('drafts.submit');
 });
 
@@ -65,6 +66,7 @@ Route::middleware(['auth:sanctum', 'member-session'])->prefix('me/listings')->na
     Route::post('{id}/resume', 'resume')->where('id', $ulid)->name('resume');
     Route::post('{id}/sold', 'sold')->where('id', $ulid)->name('sold');
     Route::post('{id}/renew', 'renew')->where('id', $ulid)->name('renew');
+    Route::post('{id}/reserved', 'reserved')->where('id', $ulid)->name('reserved');
     Route::post('{id}/edit', 'edit')->where('id', $ulid)->middleware('feature:posting')->name('edit');
     Route::delete('{id}', 'destroy')->where('id', $ulid)->name('destroy');
 });

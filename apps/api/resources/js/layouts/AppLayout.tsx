@@ -139,7 +139,8 @@ export default function AppLayout({ children }: { children: ReactNode }) {
                     </div>
                 </header>
 
-                <main id="content" className="mx-auto w-full max-w-7xl flex-1 space-y-5 p-4 lg:p-6">
+                {/* The page fills the width beside the menu, as tables need; intro texts keep their own reading width (max-w-3xl). */}
+                <main id="content" className="w-full min-w-0 flex-1 space-y-5 p-4 lg:p-6">
                     <Flash />
                     {children}
                 </main>

@@ -23,6 +23,7 @@ export type AnalyticsEvents = {
   "posting.submitted": { category?: string };
   "search.results": { results: number; page: number; words: boolean; filters: number; category?: string; sort?: "relevance" | "newest" | "price_asc" | "price_desc" };
   "search.click": { position: number; page: number };
+  "ad.share": { method: "native" | "copy" | "whatsapp" | "facebook" };
   "chat.warning_shown": { warning: string };
   "chat.warning_report": { warning: string };
 };

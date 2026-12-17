@@ -41,6 +41,7 @@ const order: MemberOrder = {
   cancelled_at: null,
   items: [{ product: "top_7d", name: "Top ad, 7 days", ad: { id: offer.ad.id, title: "Toyota Axio 2017" }, starts_at: "2026-12-11T04:32:00Z", ends_at: "2026-12-18T04:32:00Z", state: "active", refund_on: null }],
   can_pay: false,
+  bank_transfer: null,
   refunded_minor: 0,
   invoice: { number: "INV-2026-000001", issued_at: "2026-12-11T04:32:00Z" },
   credit_notes: [],
@@ -232,6 +233,7 @@ describe("buying a business plan (K-6-09)", () => {
     ],
     starts_at: "2027-12-11T04:30:00Z",
     payments_open: true,
+    bank_transfer: false,
     promo_codes: false,
   };
 
@@ -250,6 +252,62 @@ describe("buying a business plan (K-6-09)", () => {
       expect(html).toContain(`href="/${locale}/help/payments"`);
       expect(audit(html)).toEqual([]);
     }
+  });
+
+  it("asks how to pay only while bank transfers are open, chooses neither way, and still works without a gateway (K-6-13)", () => {
+    for (const locale of LOCALES) {
+      const t = text(locale);
+      expect(renderToStaticMarkup(<PlanCheckout locale={locale} offer={plans} now={NOW} t={t} />)).not.toContain('name="pay-by"');
+
+      const both = renderToStaticMarkup(<PlanCheckout locale={locale} offer={{ ...plans, bank_transfer: true }} now={NOW} t={t} />);
+      expect(both.match(/name="pay-by"/g)).toHaveLength(2);
+      expect(both).not.toMatch(/checked=""/);
+      expect(both).toContain(escape(t.bank.online));
+      expect(both).toContain(escape(t.bank.transferHint));
+      expect(audit(both)).toEqual([]);
+
+      // No gateway yet: the bank transfer is the one way, and the page does not say payments are closed.
+      const bankOnly = renderToStaticMarkup(<PlanCheckout locale={locale} offer={{ ...plans, payments_open: false, bank_transfer: true }} now={NOW} t={t} />);
+      expect(bankOnly.match(/name="pay-by"/g)).toHaveLength(1);
+      expect(bankOnly).not.toContain(escape(t.plan.paymentsClosed));
+      expect(audit(bankOnly)).toEqual([]);
+    }
+  });
+
+  it("shows our account, the reference and the last day on an order that waits for a bank transfer (K-6-13)", () => {
+    const transfer = {
+      bank: "Test Bank",
+      branch: "Colombo 03",
+      account_name: "Marketeka (Pvt) Ltd",
+      account_number: "001234567890",
+      reference: "MK7F3K9Q2D",
+      amount_minor: 450000,
+      currency: "LKR",
+      pay_until: "2026-12-18T04:30:00Z",
+      confirm_days: 2,
+    };
+    const item = { product: "plan_plus_1m", name: "Business Plus, 1 month", ad: null, starts_at: "2026-12-11T04:30:00Z", ends_at: "2027-01-10T04:30:00Z", state: null, refund_on: null };
+    const waiting: MemberOrder = { ...order, status: "pending", offer: null, promo_code: null, discount_minor: 0, subtotal_minor: 450000, total_minor: 450000, paid_at: null, invoice: null, items: [item], bank_transfer: transfer };
+
+    for (const locale of LOCALES) {
+      const t = text(locale);
+      const html = renderToStaticMarkup(<OrderView locale={locale} order={waiting} left={false} t={t} />);
+      expect(html).toContain("MK7F3K9Q2D");
+      expect(html).toContain("001234567890");
+      expect(html).toContain("Marketeka (Pvt) Ltd");
+      expect(html).toContain(escape(fill(t.bank.steps, { amount: formatPrice(450000, locale), days: 2 })));
+      expect(html).toContain(escape(fill(t.bank.until, { date: formatDate("2026-12-18T04:30:00Z", locale) })));
+      // BR11 on the page itself: money goes only to the account shown here.
+      expect(html).toContain(escape(t.bank.safety));
+      // Nothing to wait for on a gateway, and no "Pay now".
+      expect(html).not.toContain(escape(t.order.waiting));
+      expect(html).not.toContain(escape(t.order.payNow));
+      expect(audit(html)).toEqual([]);
+    }
+
+    // Paid or closed: the account is no longer shown.
+    const paid = renderToStaticMarkup(<OrderView locale="en" order={{ ...waiting, status: "paid", paid_at: "2026-12-12T04:30:00Z", bank_transfer: null }} left={false} t={text("en")} />);
+    expect(paid).not.toContain("001234567890");
   });
 
   it("starts at once when nothing is booked, and says when none is on sale", () => {

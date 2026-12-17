@@ -32,12 +32,18 @@ fill REVERB_APP_KEY "$(hex 16)"
 fill REVERB_APP_SECRET "$(hex 32)"
 fill WEBSITE_HOOK_SECRET "$(hex 32)"
 fill LIMITS_WEBSITE_KEY "$(hex 32)"
+fill VISION_TOKEN "$(hex 32)"
 fill BACKUP_KEY "$(openssl rand -base64 32)"
 
 echo
 echo "Still to fill by hand (nano deploy/.env):"
 missing=0
-for key in DOMAIN TUNNEL_TOKEN DB_HOST TURNSTILE_SITE_KEY TURNSTILE_SECRET AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_ENDPOINT ALERT_EMAILS; do
+# The way in decides which of the two is needed: the tunnel's token, or an email for certificates.
+edge_key=TUNNEL_TOKEN
+if grep -q '^EDGE=direct$' .env; then
+    edge_key=ACME_EMAIL
+fi
+for key in DOMAIN "$edge_key" DB_HOST TURNSTILE_SITE_KEY TURNSTILE_SECRET AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_ENDPOINT ALERT_EMAILS; do
     if grep -q "^$key=$" .env; then
         echo "  - $key"
         missing=1

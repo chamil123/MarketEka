@@ -10,6 +10,8 @@ type Status = 'pending' | 'approved' | 'rejected' | 'revoked' | 'withdrawn';
 type Reason = { code: string; label: string; help: string };
 
 type Props = {
+    /** A business's papers, or a member's identity paper (K-5-10): the same page with its own words. */
+    kind: 'business' | 'identity';
     verification: {
         id: string;
         name: string;
@@ -29,7 +31,14 @@ type Props = {
     member: { id: string; name: string | null; member_since: string | null; phone_verified: boolean; url: string | null } | null;
     reasons: Reason[];
     plan: Plan | null;
+    team: Team | null;
     urls: { list: string; approve: string; reject: string; revoke: string };
+};
+
+/** The business's team (K-5-02), read only: staff never change it. */
+type Team = {
+    members: { name: string | null; role: string; role_label: string; joined_at: string | null; url: string | null }[];
+    invitations: string;
 };
 
 type Plan = {
@@ -52,8 +61,9 @@ const field = 'w-full rounded-lg border bg-white px-3 py-2 shadow-xs focus:ring-
  * Staff verify, refuse with a reason the member reads, or withdraw a badge with a written reason;
  * they never change what the member sent.
  */
-export default function BusinessShow({ verification, business, member, reasons, plan, urls }: Props) {
+export default function BusinessShow({ kind, verification, business, member, reasons, plan, team, urls }: Props) {
     const t = useT();
+    const ns = kind === 'identity' ? 'identity_checks' : 'businesses';
     const [open, setOpen] = useState<Open>(null);
     const [processing, setProcessing] = useState(false);
     const [errors, setErrors] = useState<{ reason_code?: string; note?: string; reason?: string }>({});
@@ -65,74 +75,74 @@ export default function BusinessShow({ verification, business, member, reasons, 
             onSuccess: () => setOpen(null),
             onError: (e) => setErrors({ reason_code: e.reason_code, note: e.note, reason: e.reason }),
         });
-    const status = t(`businesses.statuses.${verification.status}`);
+    const status = t(`${ns}.statuses.${verification.status}`);
     const row = (label: string, value: string | null) => (
         <div className="grid grid-cols-[12rem_1fr] gap-2 text-sm">
             <dt className="text-slate-600 dark:text-slate-400">{label}</dt>
-            <dd>{value ?? t('businesses.fields.none')}</dd>
+            <dd>{value ?? t(`${ns}.fields.none`)}</dd>
         </div>
     );
 
     return (
         <>
-            <Head title={t('businesses.one', { name: verification.name })} />
+            <Head title={t(`${ns}.one`, { name: verification.name })} />
             <Link href={urls.list} className={linkClass}>
-                {t('businesses.back')}
+                {t(`${ns}.back`)}
             </Link>
-            <h1 className="text-2xl font-semibold">{t('businesses.one', { name: verification.name })}</h1>
+            <h1 className="text-2xl font-semibold">{t(`${ns}.one`, { name: verification.name })}</h1>
             <p className="text-sm">{status}</p>
-            {verification.superseded && <p className="text-sm text-amber-800 dark:text-amber-300">{t('businesses.superseded')}</p>}
+            {verification.superseded && <p className="text-sm text-amber-800 dark:text-amber-300">{t(`${ns}.superseded`)}</p>}
 
             <div className="grid gap-4 lg:grid-cols-2">
                 <section className={panel}>
-                    <h2 className="font-semibold">{t('businesses.sections.business')}</h2>
+                    <h2 className="font-semibold">{t(`${ns}.sections.business`)}</h2>
                     <dl className="space-y-1">
-                        {row(t('businesses.fields.name'), business?.name ?? verification.name)}
-                        {row(t('businesses.fields.type'), business?.type ?? null)}
-                        {row(t('businesses.fields.registration_no'), business?.registration_no ?? null)}
-                        {row(t('businesses.fields.number_end'), verification.number_end)}
-                        {row(t('businesses.fields.city'), business?.city ?? null)}
-                        {row(t('businesses.fields.document'), verification.document)}
-                        {row(t('businesses.fields.submitted_at'), verification.submitted_at)}
+                        {row(t(`${ns}.fields.name`), business?.name ?? verification.name)}
+                        {kind === 'business' && row(t(`${ns}.fields.type`), business?.type ?? null)}
+                        {kind === 'business' && row(t(`${ns}.fields.registration_no`), business?.registration_no ?? null)}
+                        {row(t(`${ns}.fields.number_end`), verification.number_end)}
+                        {kind === 'business' && row(t(`${ns}.fields.city`), business?.city ?? null)}
+                        {row(t(`${ns}.fields.document`), verification.document)}
+                        {row(t(`${ns}.fields.submitted_at`), verification.submitted_at)}
                     </dl>
                 </section>
 
                 <section className={panel}>
-                    <h2 className="font-semibold">{t('businesses.sections.member')}</h2>
+                    <h2 className="font-semibold">{t(`${ns}.sections.member`)}</h2>
                     {member && (
                         <dl className="space-y-1">
-                            {row(t('businesses.fields.member_name'), member.name ?? t('businesses.fields.unnamed'))}
-                            {row(t('businesses.fields.member_since'), member.member_since)}
-                            {row(t('businesses.fields.phone_verified'), member.phone_verified ? t('businesses.fields.yes') : t('businesses.fields.no'))}
+                            {row(t(`${ns}.fields.member_name`), member.name ?? t(`${ns}.fields.unnamed`))}
+                            {row(t(`${ns}.fields.member_since`), member.member_since)}
+                            {row(t(`${ns}.fields.phone_verified`), member.phone_verified ? t(`${ns}.fields.yes`) : t(`${ns}.fields.no`))}
                         </dl>
                     )}
                     {member?.url && (
                         <Link href={member.url} className={linkClass}>
-                            {t('businesses.fields.open_member')}
+                            {t(`${ns}.fields.open_member`)}
                         </Link>
                     )}
                 </section>
             </div>
 
             <section className={panel}>
-                <h2 className="font-semibold">{t('businesses.sections.papers')}</h2>
+                <h2 className="font-semibold">{t(`${ns}.sections.papers`)}</h2>
                 {verification.documents_deleted ? (
-                    <p className="text-sm">{t('businesses.documents.deleted')}</p>
+                    <p className="text-sm">{t(`${ns}.documents.deleted`)}</p>
                 ) : (
                     <>
-                        <p className="text-sm text-slate-600 dark:text-slate-400">{t('businesses.documents.privacy')}</p>
+                        <p className="text-sm text-slate-600 dark:text-slate-400">{t(`${ns}.documents.privacy`)}</p>
                         <ul className="grid gap-4 md:grid-cols-2">
                             {verification.documents.map((document, index) => (
                                 <li key={index} className="space-y-1">
                                     {document.url ? (
                                         <img
                                             src={document.url}
-                                            alt={t('businesses.documents.photo', { n: index + 1 })}
+                                            alt={t(`${ns}.documents.photo`, { n: index + 1 })}
                                             className="max-h-[70vh] w-full rounded-lg border border-slate-200 object-contain dark:border-slate-700"
                                             referrerPolicy="no-referrer"
                                         />
                                     ) : (
-                                        <p className="text-sm">{t(`businesses.documents.${document.state === 'failed' ? 'failed' : 'processing'}`, { n: index + 1 })}</p>
+                                        <p className="text-sm">{t(`${ns}.documents.${document.state === 'failed' ? 'failed' : 'processing'}`, { n: index + 1 })}</p>
                                     )}
                                 </li>
                             ))}
@@ -142,12 +152,12 @@ export default function BusinessShow({ verification, business, member, reasons, 
             </section>
 
             <section className={panel}>
-                <h2 className="font-semibold">{t('businesses.sections.decision')}</h2>
+                <h2 className="font-semibold">{t(`${ns}.sections.decision`)}</h2>
                 {verification.reviewed_at && (
                     <p className="text-sm">
                         {verification.reviewed_by
-                            ? t('businesses.decided', { status, name: verification.reviewed_by, at: verification.reviewed_at })
-                            : t('businesses.decided_by_system', { status, at: verification.reviewed_at })}
+                            ? t(`${ns}.decided`, { status, name: verification.reviewed_by, at: verification.reviewed_at })
+                            : t(`${ns}.decided_by_system`, { status, at: verification.reviewed_at })}
                     </p>
                 )}
                 {verification.reason && <p className="text-sm font-medium">{verification.reason}</p>}
@@ -155,37 +165,38 @@ export default function BusinessShow({ verification, business, member, reasons, 
                 {verification.status === 'pending' ? (
                     <div className="flex flex-wrap gap-2">
                         <button type="button" onClick={() => setOpen('approve')} className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white shadow-xs hover:bg-brand-700">
-                            {t('businesses.actions.approve')}
+                            {t(`${ns}.actions.approve`)}
                         </button>
                         <button type="button" onClick={() => setOpen('reject')} className={buttonClass}>
-                            {t('businesses.actions.reject')}
+                            {t(`${ns}.actions.reject`)}
                         </button>
                     </div>
                 ) : verification.status === 'approved' ? (
                     <button type="button" onClick={() => setOpen('revoke')} className="rounded-lg bg-red-700 px-3.5 py-2 text-sm font-semibold text-white shadow-xs hover:bg-red-800">
-                        {t('businesses.actions.revoke')}
+                        {t(`${ns}.actions.revoke`)}
                     </button>
                 ) : (
-                    <p className="text-sm">{t('businesses.view_only')}</p>
+                    <p className="text-sm">{t(`${ns}.view_only`)}</p>
                 )}
             </section>
 
             {plan && <PlanPanel plan={plan} />}
+            {team && <TeamPanel team={team} />}
 
             <ConfirmDialog
                 open={open === 'approve'}
-                title={t('businesses.actions.approve_title')}
-                message={t('businesses.actions.approve_message')}
-                confirmLabel={t('businesses.actions.approve')}
+                title={t(`${ns}.actions.approve_title`)}
+                message={t(`${ns}.actions.approve_message`)}
+                confirmLabel={t(`${ns}.actions.approve`)}
                 processing={processing}
                 onConfirm={() => post(urls.approve, {})}
                 onCancel={() => setOpen(null)}
             />
             <ConfirmDialog
                 open={open === 'revoke'}
-                title={t('businesses.actions.revoke_title')}
-                message={t('businesses.actions.revoke_message')}
-                confirmLabel={t('businesses.actions.revoke')}
+                title={t(`${ns}.actions.revoke_title`)}
+                message={t(`${ns}.actions.revoke_message`)}
+                confirmLabel={t(`${ns}.actions.revoke`)}
                 tone="danger"
                 requireReason
                 processing={processing}
@@ -195,6 +206,7 @@ export default function BusinessShow({ verification, business, member, reasons, 
             />
             <RejectDialog
                 open={open === 'reject'}
+                ns={ns}
                 reasons={reasons}
                 processing={processing}
                 errors={errors}
@@ -205,9 +217,37 @@ export default function BusinessShow({ verification, business, member, reasons, 
     );
 }
 
+/** Who works for the business (K-5-02): names, roles and since when; never their numbers. */
+function TeamPanel({ team }: { team: Team }) {
+    const t = useT();
+
+    return (
+        <section className={panel}>
+            <h2 className="font-semibold">{t('businesses.team.title')}</h2>
+            <p className="text-sm text-slate-600 dark:text-slate-400">{t('businesses.team.intro')}</p>
+            <ul className="divide-y divide-slate-200 dark:divide-slate-800">
+                {team.members.map((member, index) => (
+                    <li key={index} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2 text-sm">
+                        <span className="font-medium">{member.name ?? t('businesses.fields.unnamed')}</span>
+                        <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs dark:bg-slate-800">{member.role_label}</span>
+                        {member.joined_at && <span className="text-slate-600 dark:text-slate-400">{t('businesses.team.joined', { date: member.joined_at })}</span>}
+                        {member.url && (
+                            <Link href={member.url} className={`${linkClass} ms-auto`}>
+                                {t('businesses.team.open')}
+                            </Link>
+                        )}
+                    </li>
+                ))}
+            </ul>
+            <p className="text-sm">{team.invitations}</p>
+        </section>
+    );
+}
+
 /** Refusing: one reason the member reads in their language, with what to do, and an optional note. */
 function RejectDialog({
     open,
+    ns,
     reasons,
     processing,
     errors,
@@ -215,6 +255,7 @@ function RejectDialog({
     onCancel,
 }: {
     open: boolean;
+    ns: 'businesses' | 'identity_checks';
     reasons: Reason[];
     processing: boolean;
     errors: { reason_code?: string; note?: string };
@@ -261,11 +302,11 @@ function RejectDialog({
                 }}
             >
                 <h2 id={titleId} className="text-lg font-semibold">
-                    {t('businesses.actions.reject_title')}
+                    {t(`${ns}.actions.reject_title`)}
                 </h2>
                 <div className="space-y-1">
                     <label htmlFor={reasonId} className="block text-sm font-medium">
-                        {t('businesses.actions.reason')}
+                        {t(`${ns}.actions.reason`)}
                     </label>
                     <select
                         id={reasonId}
@@ -291,11 +332,11 @@ function RejectDialog({
                 </div>
                 <div className="space-y-1">
                     <label htmlFor={noteId} className="block text-sm font-medium">
-                        {t('businesses.actions.note')}
+                        {t(`${ns}.actions.note`)}
                     </label>
                     <textarea id={noteId} value={note} onChange={(e) => setNote(e.target.value)} rows={3} maxLength={1000} aria-describedby={`${noteId}-help`} className={field} />
                     <p id={`${noteId}-help`} className="text-sm text-slate-600 dark:text-slate-400">
-                        {t('businesses.actions.note_hint')}
+                        {t(`${ns}.actions.note_hint`)}
                     </p>
                     {errors.note && (
                         <p role="alert" className="text-sm text-red-700 dark:text-red-400">
@@ -308,7 +349,7 @@ function RejectDialog({
                         {t('ui.common.cancel')}
                     </button>
                     <button type="submit" disabled={!chosen || processing} className="rounded-md bg-red-700 px-4 py-2 text-sm font-medium text-white hover:bg-red-800 disabled:opacity-50">
-                        {processing ? t('ui.common.working') : t('businesses.actions.reject')}
+                        {processing ? t('ui.common.working') : t(`${ns}.actions.reject`)}
                     </button>
                 </div>
             </form>

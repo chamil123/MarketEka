@@ -324,6 +324,8 @@ Left navigation (desktop) or tabs (phone): Overview · Ads · Leads · Team · S
 
 - **Overview**: live ads, leads today, unanswered leads (red if over an hour), response time, plan and renewal date.
 - **Ads**: table with search, filters (status, category, staff member), bulk actions (renew, pause, mark sold, edit price), CSV import with a preview and row-by-row errors.
+  - *As built (K-5-05):* a list rather than a table, so it fits a phone [A]: status chips with counts, a small form for category, whose ads and words in the title, a box to choose each ad, and one bar whose buttons say how many chosen ads each applies to (pause, put back on the site, mark sold after a question, renew free, change prices in a sheet). The owner and managers see the whole team's ads, an agent their own. CSV import is K-5-06.
+  - *As built (K-5-06):* the CSV import is its own page, Account → Business → Stock file [A]: choose the category and kind of ad (its columns listed, with a template to download), upload a CSV or Excel file, see every row right or with what to fix, then "Make n drafts". Each draft opens at its photo step; the member posts it as usual.
 - **Leads**: one inbox for chats, phone reveals and WhatsApp clicks, each tied to an ad; status (new, contacted, closed); assign to a team member.
 - **Analytics**: by ad and by period; which ads get views but no contacts; boost results with before/after.
 - **Billing**: plan, invoices, payment history, what each charge bought.

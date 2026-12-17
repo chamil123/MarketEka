@@ -36,6 +36,8 @@ return [
         'earlier_removal' => ['enabled' => true, 'weight' => 50, 'queue' => 'high_risk'],
         // A new account, or a first ad, in a category where scams concentrate (05 §E).
         'new_seller' => ['enabled' => true, 'weight' => 20, 'queue' => 'new_seller'],
+        // A photo of the ad is also on an ad of another account (K-7-07; 05: re-used scam photos).
+        'photo_reused' => ['enabled' => true, 'weight' => 40, 'queue' => 'high_risk'],
     ],
 
     // How many new ads, within how many minutes, make a burst.
@@ -48,6 +50,53 @@ return [
         'categories' => ['vehicles', 'property', 'mobiles', 'electronics'],
     ],
 
+    // The photos an ad's photos are compared with: those other accounts put on ads in the last
+    // `days` days, the newest `max_photos` of them (exact copies are found beyond that number too).
+    // Two photos are the same up to PerceptualHash::SAME_PHOTO bits apart.
+    'photo_reused' => ['days' => 365, 'max_photos' => 50_000],
+
     // How far back a removal of another of the seller's ads counts: the strike window (MODERATION.md §4).
     'earlier_removal' => ['days' => 180],
+
+    /*
+    |--------------------------------------------------------------------------
+    | The seller risk score (K-7-10, TRS-09; 05: "a transparent points system from rules")
+    |--------------------------------------------------------------------------
+    |
+    | Points for what Marketeka already knows about an account, added up and kept between 0 and
+    | 100. Staff see the score with every line that made it, on the member's page and beside an
+    | ad in review. No model, nothing hidden, nothing stored: it is worked out when asked.
+    |
+    | It informs a person. It never holds an ad, never changes an account and is never shown to
+    | members or buyers: the ad queues above keep their own rules (BR6, BR7).
+    |
+    | `points` above zero raise the score, below zero lower it. A factor counted per thing
+    | (strikes, reports…) gives its points for each, up to `max`; `days` is how far back it looks.
+    | All starting values [A], to adjust from what moderators find in the closed beta.
+    */
+    'seller' => [
+        // The score in words: low below `medium_from`, high from `high_from`.
+        'bands' => ['medium_from' => 30, 'high_from' => 60],
+        'factors' => [
+            // The account was opened less than `days` days ago.
+            'new_account' => ['enabled' => true, 'points' => 15, 'days' => 30],
+            // None of the member's ads has been live.
+            'no_ad_live_yet' => ['enabled' => true, 'points' => 10],
+            // Strikes that count now (MODERATION.md §4).
+            'strikes' => ['enabled' => true, 'points' => 15, 'max' => 45],
+            // Suspensions, blocks on new ads and bans; one a staff member lifted does not count.
+            'sanctions' => ['enabled' => true, 'points' => 20, 'max' => 40, 'days' => 365],
+            'warnings' => ['enabled' => true, 'points' => 5, 'max' => 10, 'days' => 365],
+            // Reports about the member that staff acted on; many reports of one ad count once.
+            'reports_upheld' => ['enabled' => true, 'points' => 10, 'max' => 30, 'days' => 180],
+            // The member's ads on which a risk rule above fired, "new seller" aside.
+            'ads_held' => ['enabled' => true, 'points' => 5, 'max' => 15, 'days' => 30],
+            // Staff checked the member's identity paper (K-5-10).
+            'identity_checked' => ['enabled' => true, 'points' => -10],
+            // A business staff verified from its papers (K-5-01).
+            'verified_business' => ['enabled' => true, 'points' => -15],
+            // A member for `days` days, with at least `ads` ads that have been live and no strikes now.
+            'long_standing' => ['enabled' => true, 'points' => -10, 'days' => 365, 'ads' => 5],
+        ],
+    ],
 ];

@@ -8,12 +8,15 @@ use App\Modules\Business\Actions\ShopLogos;
 use App\Modules\Business\Http\Resources\ShopView;
 use App\Modules\Business\Models\Business;
 use App\Modules\Catalogue\Contracts\Places;
+use App\Modules\Identity\Contracts\Affiliations;
 use App\Modules\Identity\Contracts\MemberData;
 use App\Modules\Identity\Contracts\Members;
 use App\Modules\Identity\Contracts\PhoneNumber;
+use App\Shared\Features\Features;
 use App\Shared\Http\ApiException;
 use App\Shared\I18n\Locale;
 use App\Shared\I18n\Text;
+use App\Shared\Reviews\SellerRatings;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -59,6 +62,8 @@ final class ShopController
                 ...$this->view->details($business, $owner->publicId, $locale),
                 // Whether the shop takes WhatsApp chats (POST /api/v1/shops/{id}/whatsapp gives the link).
                 'whatsapp' => $this->whatsappNumber($owner, $business) !== null,
+                /** @var array{count: int, average: float|null}|null The published reviews of the team's sellers together (K-5-09): how many, and the average once there are enough. Null while reviews are off. */
+                'rating' => app(Features::class)->enabled('reviews') ? app(SellerRatings::class)->ofMany([$owner->id, ...app(Affiliations::class)->teamOf($owner->id)], together: true)[0]->toArray() : null,
             ],
         ]);
     }

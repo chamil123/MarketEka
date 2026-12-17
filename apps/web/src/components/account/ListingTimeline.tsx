@@ -20,7 +20,7 @@ const LOOK: Record<State, { icon: IconName; className: string }> = {
 /**
  * Where an ad is (09 §5.5, after posting): Sent → In review → Live, or Returned / Removed with the
  * published rule and the reason staff gave (BR7). Each step says when; the review step says how
- * long review usually takes now.
+ * long review usually takes now. A move made by someone in the seller's business team says who.
  */
 export function ListingTimeline({ listing, locale, t }: { listing: MyListing; locale: Locale; t: Dictionary["account"]["ad"] }) {
   const pending = listing.status === "pending_review";
@@ -28,6 +28,9 @@ export function ListingTimeline({ listing, locale, t }: { listing: MyListing; lo
   const stopped = listing.status === "returned" || listing.status === "removed";
   const wasLive = listing.published_at !== null;
   const after: Partial<Record<MyListing["status"], string>> = { paused: t.paused, sold: t.sold, expired: t.expired };
+  // Someone in the seller's business team made the latest move (K-5-05): say who.
+  const last = listing.history[listing.history.length - 1];
+  const byTeam = last && last.status === listing.status && last.by_team ? (last.by_team.name ? fill(t.byTeam, { name: last.by_team.name }) : t.byTeamUnnamed) : null;
 
   return (
     <ol className="space-y-4">
@@ -72,6 +75,7 @@ export function ListingTimeline({ listing, locale, t }: { listing: MyListing; lo
           <p>{listing.published_at ? formatDateTime(listing.published_at, locale) : null}</p>
           {listing.status === "live" && listing.expires_at ? <p>{fill(t.runsUntil, { date: formatDate(listing.expires_at, locale) })}</p> : null}
           {after[listing.status] ? <p className="font-semibold">{after[listing.status]}</p> : null}
+          {byTeam ? <p>{byTeam}</p> : null}
         </Step>
       ) : (
         <Step state={null} title={t.live} />

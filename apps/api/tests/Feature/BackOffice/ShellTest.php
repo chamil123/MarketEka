@@ -33,12 +33,12 @@ it('shows each person only the screens they may open', function (StaffRole $role
 
     $this->get('/staff')->assertInertia(fn (Page $page) => $page->where('nav', fn ($nav) => collect($nav)->flatMap(fn ($group) => collect($group['items'])->pluck('key'))->all() === $items));
 })->with([
-    [StaffRole::Moderator, ['home', 'moderation_queue', 'moderation_appeals', 'moderation_checks', 'moderation_reports', 'members', 'businesses']],
+    [StaffRole::Moderator, ['home', 'moderation_queue', 'moderation_appeals', 'moderation_checks', 'moderation_reports', 'moderation_reviews', 'members', 'businesses', 'identity_checks']],
     // Support may see ads (ads.view) but not decide on them, nor read reports (K-4-08: they show private messages).
     [StaffRole::Support, ['home', 'moderation_queue', 'moderation_appeals', 'moderation_checks', 'members', 'orders', 'refunds', 'outages']],
     [StaffRole::ContentManager, ['home', 'categories', 'attributes', 'places', 'synonyms', 'legal', 'pages', 'safety_notices', 'rule_texts', 'canned_replies']],
-    [StaffRole::Administrator, ['home', 'health', 'moderation_queue', 'moderation_appeals', 'moderation_checks', 'moderation_reports', 'members', 'businesses', 'orders', 'refunds', 'outages', 'prices', 'promos', 'categories', 'attributes', 'places', 'synonyms', 'legal', 'pages', 'safety_notices', 'rule_texts', 'canned_replies', 'accounts', 'settings']],
-    [StaffRole::SuperAdministrator, ['home', 'health', 'moderation_queue', 'moderation_appeals', 'moderation_checks', 'moderation_reports', 'members', 'businesses', 'data_requests', 'legal_requests', 'orders', 'refunds', 'outages', 'prices', 'promos', 'categories', 'attributes', 'places', 'synonyms', 'legal', 'pages', 'safety_notices', 'rule_texts', 'canned_replies', 'accounts', 'settings', 'flags', 'audit', 'retention']],
+    [StaffRole::Administrator, ['home', 'health', 'transparency', 'moderation_queue', 'moderation_appeals', 'moderation_checks', 'moderation_reports', 'moderation_reviews', 'members', 'businesses', 'identity_checks', 'orders', 'refunds', 'outages', 'revenue', 'prices', 'promos', 'categories', 'attributes', 'places', 'synonyms', 'legal', 'pages', 'safety_notices', 'rule_texts', 'canned_replies', 'accounts', 'settings']],
+    [StaffRole::SuperAdministrator, ['home', 'health', 'transparency', 'moderation_queue', 'moderation_appeals', 'moderation_checks', 'moderation_reports', 'moderation_reviews', 'members', 'businesses', 'identity_checks', 'data_requests', 'legal_requests', 'orders', 'refunds', 'outages', 'revenue', 'prices', 'promos', 'categories', 'attributes', 'places', 'synonyms', 'legal', 'pages', 'safety_notices', 'rule_texts', 'canned_replies', 'accounts', 'settings', 'flags', 'audit', 'retention']],
 ]);
 
 it('refuses a screen without its permission, on the server, with a page in the person\'s language', function (): void {

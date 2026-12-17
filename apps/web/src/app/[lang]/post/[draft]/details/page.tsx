@@ -5,6 +5,7 @@ import { DraftGate } from "@/components/post/DraftGate";
 import { Banner } from "@/components/ui/Banner";
 import { Card } from "@/components/ui/Card";
 import { Skeleton } from "@/components/ui/Feedback";
+import { getSiteMeta } from "@/lib/api/meta";
 import { getCategoryForm } from "@/lib/api/posting";
 
 export const metadata: Metadata = { robots: { index: false, follow: false } };
@@ -16,7 +17,7 @@ export default function DetailsPage({ params }: PageProps<"/[lang]/post/[draft]/
       <Suspense fallback={<Loading />}>
         <DraftGate params={params} step={3} path="/details">
           {async (draft, locale, t) => {
-            const form = await getCategoryForm(draft.category.slug, locale);
+            const [form, meta] = await Promise.all([getCategoryForm(draft.category.slug, locale), getSiteMeta(locale)]);
             if (!form) {
               return (
                 <Banner tone="caution" role="alert">
@@ -28,7 +29,14 @@ export default function DetailsPage({ params }: PageProps<"/[lang]/post/[draft]/
             return (
               <Card>
                 <p className="mb-4 text-sm text-muted">{draft.category.path.join(" › ")}</p>
-                <DetailsForm locale={locale} draft={draft} form={form} t={{ ...t.post.details, network: t.errors.network, unknown: t.errors.unknown, autosave: t.post.autosave }} />
+                <DetailsForm
+                  locale={locale}
+                  draft={draft}
+                  form={form}
+                  // Details suggested from the photos (D29): a new ad only, while the feature is on.
+                  suggest={meta.features.ai_suggestions === true && draft.listing_id === null}
+                  t={{ ...t.post.details, network: t.errors.network, unknown: t.errors.unknown, autosave: t.post.autosave }}
+                />
               </Card>
             );
           }}

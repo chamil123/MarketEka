@@ -53,7 +53,7 @@ describe("the home page (K-3-11)", () => {
     const t = getDictionary("en");
     const ad = {
       id: "01JD6S1E7Y0000000000000000", slug: "honda-fit", title: "Honda Fit", text_lang: "en" as const, ad_type: "sell" as const,
-      price: null, place: null, facts: [], photo: null, photo_count: 0, seller_kind: "private", seller_phone_verified: true, seller_verified_business: false, urgent: false, published_at: null,
+      price: null, place: null, facts: [], photo: null, photo_count: 0, seller_kind: "private", seller_phone_verified: true, seller_verified_business: false, urgent: false, reserved: false, published_at: null,
     };
     const grid = renderToStaticMarkup(<AdCard ad={ad} locale="en" t={t} now={new Date()} layout="grid" />);
     const list = renderToStaticMarkup(<AdCard ad={ad} locale="en" t={t} now={new Date()} />);

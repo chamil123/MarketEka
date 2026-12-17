@@ -30,7 +30,7 @@ final class EloquentAdCards implements AdCards
 
     private const array LANG = ['sinh' => 'si', 'taml' => 'ta', 'latn' => 'en'];
 
-    private const array COLUMNS = ['id', 'public_id', 'user_id', 'slug', 'title', 'text_script', 'category_id', 'ad_type', 'price_minor', 'price_period', 'currency', 'city_id', 'district_id', 'attribute_values', 'cover_media_id', 'media_count', 'seller_kind', 'published_at', 'urgent_until'];
+    private const array COLUMNS = ['id', 'public_id', 'user_id', 'slug', 'title', 'text_script', 'category_id', 'ad_type', 'price_minor', 'price_period', 'currency', 'city_id', 'district_id', 'attribute_values', 'cover_media_id', 'media_count', 'seller_kind', 'published_at', 'urgent_until', 'reserved_at'];
 
     public function __construct(
         private readonly AttributeRules $forms,
@@ -91,7 +91,12 @@ final class EloquentAdCards implements AdCards
 
     public function ofSeller(int $sellerId, int $page, int $perPage, Locale $locale): array
     {
-        $live = Listing::query()->where('user_id', $sellerId)->where('status', ListingStatus::Live->value)->whereNull('held_at');
+        return $this->ofSellers([$sellerId], $page, $perPage, $locale);
+    }
+
+    public function ofSellers(array $sellerIds, int $page, int $perPage, Locale $locale): array
+    {
+        $live = Listing::query()->whereIn('user_id', array_values(array_unique($sellerIds)))->where('status', ListingStatus::Live->value)->whereNull('held_at');
         $total = (clone $live)->count();
         $ads = $live->orderByDesc('published_at')->orderByDesc('id')->forPage(max(1, $page), max(1, $perPage))->get(self::COLUMNS);
 
@@ -151,6 +156,7 @@ final class EloquentAdCards implements AdCards
                 pricePeriod: $ad->price_period,
                 sellerVerifiedBusiness: ($sellers[$ad->user_id]->verifiedBusiness ?? null) !== null,
                 urgent: $ad->urgent_until !== null && $ad->urgent_until->isFuture(),
+                reserved: ! $withheld && $ad->reserved_at !== null,
             );
         }
 

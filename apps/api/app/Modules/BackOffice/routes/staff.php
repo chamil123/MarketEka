@@ -18,6 +18,7 @@ use App\Modules\BackOffice\Http\Controllers\Content\SafetyNoticesController;
 use App\Modules\BackOffice\Http\Controllers\DataRequestsController;
 use App\Modules\BackOffice\Http\Controllers\HealthController;
 use App\Modules\BackOffice\Http\Controllers\HomeController;
+use App\Modules\BackOffice\Http\Controllers\IdentityChecksController;
 use App\Modules\BackOffice\Http\Controllers\LegalDocumentsController;
 use App\Modules\BackOffice\Http\Controllers\LegalRequestsController;
 use App\Modules\BackOffice\Http\Controllers\LocaleController;
@@ -26,10 +27,12 @@ use App\Modules\BackOffice\Http\Controllers\ModerationController;
 use App\Modules\BackOffice\Http\Controllers\PlatformController;
 use App\Modules\BackOffice\Http\Controllers\ReportsController;
 use App\Modules\BackOffice\Http\Controllers\RetentionController;
+use App\Modules\BackOffice\Http\Controllers\ReviewsController;
 use App\Modules\BackOffice\Http\Controllers\SignInController;
 use App\Modules\BackOffice\Http\Controllers\SignOutController;
 use App\Modules\BackOffice\Http\Controllers\StaffAccountsController;
 use App\Modules\BackOffice\Http\Controllers\TotpController;
+use App\Modules\BackOffice\Http\Controllers\TransparencyController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -87,9 +90,20 @@ Route::middleware('auth:staff')->group(function (): void {
     Route::middleware('can:reports.handle')->prefix('moderation/reports')->name('moderation.reports.')->controller(ReportsController::class)->group(function (): void {
         Route::get('/', 'index')->name('index');
         Route::get('{id}', 'show')->where('id', '[0-9A-Za-z]{26}')->name('show');
+        // A photo sent in the reported conversation (K-5-12).
+        Route::get('{id}/photos/{message}', 'photo')->where('id', '[0-9A-Za-z]{26}')->where('message', '[0-9A-Za-z]{26}')->name('photo');
         Route::post('{id}/dismiss', 'dismiss')->where('id', '[0-9A-Za-z]{26}')->name('dismiss');
         Route::post('{id}/action', 'action')->where('id', '[0-9A-Za-z]{26}')->name('action');
         Route::post('{id}/remove', 'remove')->where('id', '[0-9A-Za-z]{26}')->middleware('can:ads.moderate')->name('remove');
+    });
+
+    // Reviews (K-5-09): held, reported and hidden ones, with reports.handle. Publish, keep or hide;
+    // no route changes what a member wrote or the stars they gave (BR6).
+    Route::middleware('can:reports.handle')->prefix('moderation/reviews')->name('moderation.reviews.')->controller(ReviewsController::class)->group(function (): void {
+        Route::get('/', 'index')->name('index');
+        Route::post('{id}/publish', 'publish')->where('id', '[0-9A-Za-z]{26}')->name('publish');
+        Route::post('{id}/keep', 'keep')->where('id', '[0-9A-Za-z]{26}')->name('keep');
+        Route::post('{id}/hide', 'hide')->where('id', '[0-9A-Za-z]{26}')->name('hide');
     });
 
     // Members (K-2-21): find and look at them with users.view; warn and suspend with users.sanction;
@@ -120,8 +134,12 @@ Route::middleware('auth:staff')->group(function (): void {
         Route::post('refunds/{id}/approve', 'approveRefund')->where('id', '[0-9A-Za-z]{26}')->middleware('can:billing.refunds')->name('refunds.approve');
         Route::post('refunds/{id}/reject', 'rejectRefund')->where('id', '[0-9A-Za-z]{26}')->middleware('can:billing.refunds')->name('refunds.reject');
         Route::post('orders/grant', 'grant')->middleware('can:billing.grant')->name('grant');
+        // A bank transfer for a plan, seen on the bank statement (K-6-13): recorded by an administrator.
+        Route::post('orders/{id}/bank-transfer', 'confirmBankTransfer')->where('id', '[0-9A-Za-z]{26}')->middleware('can:billing.payments')->name('bank.confirm');
         // Outages (K-6-08): seen with the orders; recorded by those who may give boosts.
         Route::get('outages', 'outages')->middleware('can:billing.orders')->name('outages');
+        // Revenue from the ledger (K-6-12): for those who set prices [A], until there is a Finance role.
+        Route::get('revenue', 'revenue')->middleware('can:billing.prices')->name('revenue');
         Route::post('outages', 'recordOutage')->middleware('can:billing.grant')->name('outages.record');
         Route::middleware('can:billing.prices')->group(function (): void {
             Route::get('prices', 'prices')->name('prices');
@@ -134,6 +152,17 @@ Route::middleware('auth:staff')->group(function (): void {
             Route::post('promos', 'storePromo')->name('promos.store');
             Route::post('promos/{id}/stop', 'stopPromo')->whereNumber('id')->name('promos.stop');
         });
+    });
+
+    // Members' identity checks (K-5-10): the identity papers members sent, and the "ID checked" mark.
+    // The same permission as business papers: both are private papers [A].
+    Route::middleware('can:businesses.verify')->prefix('identity-checks')->name('identity_checks.')->controller(IdentityChecksController::class)->group(function (): void {
+        Route::get('/', 'index')->name('index');
+        Route::get('{id}', 'show')->where('id', '[0-9A-Za-z]{26}')->name('show');
+        Route::get('{id}/documents/{index}', 'document')->where('id', '[0-9A-Za-z]{26}')->whereNumber('index')->name('document');
+        Route::post('{id}/approve', 'approve')->where('id', '[0-9A-Za-z]{26}')->name('approve');
+        Route::post('{id}/reject', 'reject')->where('id', '[0-9A-Za-z]{26}')->name('reject');
+        Route::post('{id}/revoke', 'revoke')->where('id', '[0-9A-Za-z]{26}')->name('revoke');
     });
 
     // Business verification (K-5-01): the papers members sent, and the "Verified business" badge.
@@ -275,6 +304,8 @@ Route::middleware('auth:staff')->group(function (): void {
 
     // The marketplace health dashboard (K-4-22, ADM-08).
     Route::get('health', [HealthController::class, 'index'])->middleware('can:health.view')->name('health');
+    // The figures for the transparency note (K-5-19, TRS-13): counts only, a calendar year at a time.
+    Route::get('transparency', [TransparencyController::class, 'index'])->middleware('can:health.view')->name('transparency');
 
     Route::middleware('can:audit.view')->group(function (): void {
         Route::get('audit', [AuditLogController::class, 'index'])->name('audit.index');

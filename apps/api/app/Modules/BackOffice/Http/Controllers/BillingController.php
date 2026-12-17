@@ -23,6 +23,8 @@ use App\Modules\Billing\Contracts\PromoCodes;
 use App\Modules\Billing\Contracts\PromoTerms;
 use App\Modules\Billing\Contracts\RefundData;
 use App\Modules\Billing\Contracts\Refunds;
+use App\Modules\Billing\Contracts\RevenueMonth;
+use App\Modules\Billing\Contracts\RevenueReport;
 use App\Modules\Catalogue\Contracts\Categories;
 use App\Modules\Catalogue\Contracts\Markets;
 use App\Modules\Catalogue\Contracts\PostingRules;
@@ -71,6 +73,7 @@ final readonly class BillingController
         private PromoCodes $promos,
         private Refunds $refunds,
         private Outages $outages,
+        private RevenueReport $revenue,
     ) {}
 
     public function prices(): Response
@@ -182,6 +185,17 @@ final readonly class BillingController
                     'granted_by' => $order->grantedBy === null ? null : ($grantors[$order->grantedBy] ?? null),
                     'reason' => $order->grantReason,
                     'created_at' => $this->times->dateTime($order->createdAt),
+                    // A plan to be paid by bank transfer (K-6-13): the reference the member writes on it,
+                    // and, while the money is awaited, where an administrator records the transfer.
+                    'bank' => $order->payReference === null ? null : [
+                        'reference' => $order->payReference,
+                        // The form's amount, in whole rupees: only the exact total pays the order.
+                        'amount' => intdiv($order->totalMinor, 100),
+                        'amount_label' => $this->money($order->totalMinor, $order->currency, $locale),
+                        'confirm_url' => $order->awaitsBankTransfer && $viewer->can(StaffPermission::BillingPayments)
+                            ? route('backoffice.billing.bank.confirm', $order->publicId, false) : null,
+                        'waiting' => $order->awaitsBankTransfer,
+                    ],
                     'payments' => array_map(fn (PaymentData $payment): array => [
                         'id' => $payment->id,
                         'reference' => $payment->reference,
@@ -205,7 +219,29 @@ final readonly class BillingController
                 static fn (ProductData $p): bool => $p->active,
             ))),
             'grant_url' => $viewer->can(StaffPermission::BillingGrant) ? route('backoffice.billing.grant', [], false) : null,
+            // The latest day a bank transfer can have arrived: today, in market time.
+            'today' => CarbonImmutable::now()->setTimezone($this->markets->default()->timezone)->format('Y-m-d'),
         ]);
+    }
+
+    /**
+     * Records a bank transfer that reached Marketeka's account for an order (K-6-13): the order is
+     * paid and delivered. Audited by Billing.
+     */
+    public function confirmBankTransfer(Request $request, string $id): RedirectResponse
+    {
+        $data = $request->validate([
+            'bank_reference' => ['required', 'string', 'max:64'],
+            'amount' => ['required', 'integer', 'min:1'],
+            'received_on' => ['required', 'date_format:Y-m-d'],
+        ]);
+        $staff = CurrentStaff::of($request) ?? abort(403);
+        $order = $this->orders->confirmBankTransfer($id, $staff->id, (string) $data['bank_reference'], (int) $data['amount'], (string) $data['received_on']);
+
+        return redirect()->route('backoffice.billing.orders')->with('status', ['tone' => 'success', 'message' => __('backoffice::billing.done.bank_confirmed', [
+            'reference' => $order->payReference ?? '',
+            'product' => $order->items[0]->productName ?? '',
+        ])]);
     }
 
     /** Asks for a payment of an order to be given back; another staff member decides. */
@@ -287,6 +323,45 @@ final readonly class BillingController
         $tone = $refund->status === 'failed' ? 'error' : 'success';
 
         return redirect()->route('backoffice.billing.refunds')->with('status', ['tone' => $tone, 'message' => __("backoffice::billing.done.refund_{$refund->status}", ['message' => $refund->gatewayMessage ?? ''])]);
+    }
+
+    /**
+     * Revenue by month (K-6-12, ADM-07), from the ledger only: the last `billing.revenue.months`
+     * months in the market's time, the current one first, and their total. Figures to read; nothing
+     * to change.
+     */
+    public function revenue(): Response
+    {
+        $locale = Locale::current();
+        $months = $this->revenue->months((int) config('billing.revenue.months', 12));
+        $currency = $months[0]->currency ?? $this->markets->default()->currency->code;
+        $sum = static fn (callable $of): int => array_sum(array_map($of, $months));
+        $row = fn (int $sales, int $refunded, int $tax, int $fees, int $payments, int $refunds): array => [
+            'sales' => $this->money($sales, $currency, $locale),
+            'refunded' => $this->money($refunded, $currency, $locale),
+            'net' => $this->money($sales - $refunded, $currency, $locale),
+            'tax' => $this->money($tax, $currency, $locale),
+            'fees' => $this->money($fees, $currency, $locale),
+            'payments' => $payments,
+            'refunds' => $refunds,
+        ];
+
+        return Inertia::render('billing/Revenue', [
+            'months' => array_map(static fn (RevenueMonth $m): array => [
+                'month' => $m->month,
+                ...$row($m->salesMinor, $m->refundedMinor, $m->taxMinor, $m->feesMinor, $m->payments, $m->refunds),
+                'empty' => $m->salesMinor === 0 && $m->refundedMinor === 0 && $m->feesMinor === 0 && $m->taxMinor === 0,
+            ], $months),
+            'total' => $row(
+                $sum(static fn (RevenueMonth $m): int => $m->salesMinor),
+                $sum(static fn (RevenueMonth $m): int => $m->refundedMinor),
+                $sum(static fn (RevenueMonth $m): int => $m->taxMinor),
+                $sum(static fn (RevenueMonth $m): int => $m->feesMinor),
+                $sum(static fn (RevenueMonth $m): int => $m->payments),
+                $sum(static fn (RevenueMonth $m): int => $m->refunds),
+            ),
+            'timezone' => $this->markets->default()->timezone,
+        ]);
     }
 
     /** Outages recorded (K-6-08), the newest first, and the form to record one. */

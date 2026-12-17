@@ -43,6 +43,10 @@ return [
         // Messages in conversations already started (K-4-01): a fast typist, not a sender of spam.
         'chat_messages' => [['max' => 60, 'per' => 60, 'by' => 'user'], ['max' => 1000, 'per' => 86_400, 'by' => 'user']],
 
+        // Photos in chat (K-5-12) [A]: far fewer than messages; each is decoded and stored.
+        'chat_images' => [['max' => 20, 'per' => 3600, 'by' => 'user'], ['max' => 60, 'per' => 86_400, 'by' => 'user']],
+        // Offers in chat (K-5-13) [A]: bargaining takes a few, not dozens.
+        'chat_offers' => [['max' => 10, 'per' => 3600, 'by' => 'user'], ['max' => 30, 'per' => 86_400, 'by' => 'user']],
         // New conversations (K-4-07): an account younger than chat.new_member_days starts fewer, and
         // not all at once (12 §1.5: 20 a day for new accounts); older accounts more [A].
         'first_messages_new' => [['max' => 10, 'per' => 3600, 'by' => 'user'], ['max' => 20, 'per' => 86_400, 'by' => 'user']],
@@ -50,10 +54,14 @@ return [
 
         // New accounts: ads posted (per day).
         'ad_posting' => [['max' => 5, 'per' => 86_400, 'by' => 'user']],
+        // A business's people (traders) post their stock, from a file too (K-5-06, K-5-07) [A].
+        'ad_posting_trader' => [['max' => 100, 'per' => 86_400, 'by' => 'user']],
         // Drafts started in the posting wizard (K-2-02); finishing one is ad_posting.
         'posting_drafts' => [['max' => 30, 'per' => 86_400, 'by' => 'user']],
         // A draft's typing saved as the seller types (K-2-09): a save after each pause, so a few a minute [A].
         'posting_autosave' => [['max' => 30, 'per' => 60, 'by' => 'user'], ['max' => 600, 'per' => 3_600, 'by' => 'user']],
+        // Asking for a draft's suggestions from photos (D29): the details step asks every 5 seconds while they are read [A].
+        'posting_suggestions' => [['max' => 30, 'per' => 60, 'by' => 'user']],
         // Photos added to drafts (K-2-03): an ad has at most 10, and a retry on a weak signal asks again.
         'photo_uploads' => [['max' => 60, 'per' => 600, 'by' => 'user'], ['max' => 400, 'per' => 86_400, 'by' => 'user']],
         // Reports sent (K-4-07): a report sent again about the same thing does not count.
@@ -78,9 +86,25 @@ return [
         'profile_update' => [['max' => 20, 'per' => 86_400, 'by' => 'user']],
         // Applying as a business with papers (K-5-01): each try uploads photos for staff to check [A].
         'business_apply' => [['max' => 5, 'per' => 86_400, 'by' => 'user']],
+        // Sending an identity paper to be checked (K-5-10): each try uploads photos for staff [A].
+        'identity_apply' => [['max' => 5, 'per' => 86_400, 'by' => 'user']],
         // A shop page (K-5-03): saving its details and logo, and opening its WhatsApp chat [A].
         'shop_update' => [['max' => 30, 'per' => 3600, 'by' => 'user']],
         'shop_contact' => [['max' => 20, 'per' => 3600, 'by' => 'ip']],
+        // Inviting people to a business's team by their number (K-5-02): a member may be told of
+        // each, so an owner cannot use it to reach many numbers [A].
+        'team_invite' => [['max' => 20, 'per' => 86_400, 'by' => 'user']],
+        // A team's changes to many of its business's ads at once (K-5-05): each names up to
+        // `members.ads.bulk_max` ads [A].
+        'business_ads' => [['max' => 120, 'per' => 3600, 'by' => 'user']],
+        // Stock files (K-5-06): uploading one and making its drafts; each holds up to
+        // `members.imports.max_rows` rows [A].
+        'business_import' => [['max' => 20, 'per' => 3600, 'by' => 'user']],
+
+        // Reviews (K-5-09) [A]: written, answered by the seller, and reported, per member.
+        'review_write' => [['max' => 10, 'per' => 86_400, 'by' => 'user']],
+        'review_reply' => [['max' => 30, 'per' => 3600, 'by' => 'user']],
+        'review_report' => [['max' => 20, 'per' => 86_400, 'by' => 'user']],
 
         // Paying (K-6-03, K-6-07, K-6-10): orders and gateway pages a member asks for, promo codes a
         // member tries (so codes cannot be guessed), and callbacks from the gateway's servers.

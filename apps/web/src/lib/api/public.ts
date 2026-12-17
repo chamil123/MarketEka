@@ -1,5 +1,6 @@
 import createClient from "openapi-fetch";
 import type { Locale } from "./locale";
+import { patience } from "./patience";
 import type { paths } from "./schema";
 import { apiUrl } from "./url";
 
@@ -9,10 +10,14 @@ import { apiUrl } from "./url";
  * and its answers shared between visitors.
  */
 export function publicApi(locale: Locale) {
-  return createClient<paths>({
+  const client = createClient<paths>({
     baseUrl: `${apiUrl()}/api/v1`,
     headers: { Accept: "application/json", "X-Locale": locale, ...websiteKey() },
   });
+  // A slow development PC may ask for a longer wait (API_TIMEOUT_MS); otherwise this does nothing.
+  client.use(patience);
+
+  return client;
 }
 
 /**

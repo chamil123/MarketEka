@@ -3,7 +3,8 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { BusinessApplication } from "@/components/account/BusinessApplication";
 import { BusinessPlanCard } from "@/components/account/BusinessPlanCard";
-import { BusinessStatus } from "@/components/account/BusinessStatus";
+import { BusinessStatus, Membership } from "@/components/account/BusinessStatus";
+import { LeadsOverview } from "@/components/account/LeadsArea";
 import { ShopForm } from "@/components/account/ShopForm";
 import { Banner } from "@/components/ui/Banner";
 import { ButtonLink } from "@/components/ui/Button";
@@ -26,7 +27,9 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/account/bu
  * Business account (K-5-01, BIZ-01; 09 §5.8): where the member's business verification stands,
  * the reason and what to do when staff could not verify it, and the form to apply or send new
  * papers. How the photos are kept is said before they are sent. A verified business sees its plan
- * (K-6-09) and writes its shop page (K-5-03). The member's account reads the session, so it
+ * (K-6-09), writes its shop page (K-5-03) and manages its team (K-5-02); a team member sees the
+ * business they sell for and their role. Everyone in a verified business's team sees the lead
+ * inbox's overview and the way to it (K-5-04). The member's account reads the session, so it
  * streams in Suspense.
  */
 export default async function BusinessPage({ params }: PageProps<"/[lang]/account/business">) {
@@ -88,7 +91,60 @@ async function YourBusiness({ locale, t }: { locale: Locale; t: Dictionary }) {
   return (
     <>
       <BusinessStatus account={account} locale={locale} t={t} />
+      {account.membership ? <Membership membership={account.membership} locale={locale} t={t} /> : null}
       {plan ? <BusinessPlanCard plan={plan} locale={locale} t={t} buy={meta.features.member_checkout === true} /> : null}
+      {account.leads ? (
+        // The lead inbox (K-5-04), for everyone in a verified business's team.
+        <Card className="space-y-4">
+          <div className="space-y-1">
+            <h2 className="text-lg font-semibold">{b.leadsCard.title}</h2>
+            <p className="text-sm text-muted">{b.leadsCard.intro}</p>
+          </div>
+          <LeadsOverview summary={account.leads} t={b.leads} />
+          <ButtonLink href={localePath(locale, "/account/business/leads")} variant={account.leads.unanswered > 0 ? "primary" : "secondary"}>
+            {b.leadsCard.open}
+          </ButtonLink>
+        </Card>
+      ) : null}
+      {account.leads ? (
+        // The team's tools for its ads (K-5-05): for the same people as the lead inbox.
+        <Card className="space-y-3">
+          <h2 className="text-lg font-semibold">{b.adsCard.title}</h2>
+          <p className="text-sm text-muted">{b.adsCard.intro}</p>
+          <ButtonLink href={localePath(locale, "/account/business/ads")} variant="secondary">
+            {b.adsCard.open}
+          </ButtonLink>
+        </Card>
+      ) : null}
+      {account.leads ? (
+        // Analytics (K-5-08): for the same people as the team's ads.
+        <Card className="space-y-3">
+          <h2 className="text-lg font-semibold">{b.figuresCard.title}</h2>
+          <p className="text-sm text-muted">{b.figuresCard.intro}</p>
+          <ButtonLink href={localePath(locale, "/account/business/figures")} variant="secondary">
+            {b.figuresCard.open}
+          </ButtonLink>
+        </Card>
+      ) : null}
+      {account.leads ? (
+        // Stock files (K-5-06): for the same people as the team's ads.
+        <Card className="space-y-3">
+          <h2 className="text-lg font-semibold">{b.importCard.title}</h2>
+          <p className="text-sm text-muted">{b.importCard.intro}</p>
+          <ButtonLink href={localePath(locale, "/account/business/imports")} variant="secondary">
+            {b.importCard.open}
+          </ButtonLink>
+        </Card>
+      ) : null}
+      {verified ? (
+        <Card className="space-y-3">
+          <h2 className="text-lg font-semibold">{b.teamCard.title}</h2>
+          <p className="text-sm text-muted">{b.teamCard.intro}</p>
+          <ButtonLink href={localePath(locale, "/account/business/team")} variant="secondary">
+            {b.teamCard.open}
+          </ButtonLink>
+        </Card>
+      ) : null}
       {account.shop ? (
         <Card className="space-y-4">
           <div className="flex flex-wrap items-center gap-2">

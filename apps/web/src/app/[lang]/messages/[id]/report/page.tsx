@@ -85,7 +85,7 @@ async function Report({ params, searchParams }: { params: Promise<{ lang: string
 
   const data = answer.value;
   const name = data.other?.name ?? c.thisMember;
-  const reported = typeof query.message === "string" ? data.messages.find((message) => message.id === query.message && !message.from_me) : undefined;
+  const reported = typeof query.message === "string" ? data.messages.find((message) => message.id === query.message && !message.by_us) : undefined;
 
   return (
     <>

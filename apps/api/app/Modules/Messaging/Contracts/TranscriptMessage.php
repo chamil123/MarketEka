@@ -23,5 +23,11 @@ final readonly class TranscriptMessage
         public ?string $script,
         public array $warnings,
         public CarbonImmutable $sentAt,
+        /** The message is a photo (K-5-12): no words; its bytes through Conversations::image(). */
+        public bool $image = false,
+        /** An offer or its answer (K-5-13), in place of words: offer, offer_accepted or offer_declined; null otherwise. */
+        public ?string $offer = null,
+        public ?int $amountMinor = null,
+        public ?string $currency = null,
     ) {}
 }

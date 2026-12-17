@@ -76,7 +76,17 @@ return [
     'seller' => ['per_page' => 24, 'index_from' => 5],
 
     // A member's saved ads (K-4-11): at most `max` [A], and `per_page` a page of their list.
-    'favourites' => ['max' => 500, 'per_page' => 24],
+    // Price-drop alerts (K-5-16): a member is told when a saved ad costs less than the lowest
+    // price they know. A drop under `min_percent` of that price is not told [A]; one alert per
+    // saved ad in `every_hours` hours [A]. `on` false stops them all.
+    'favourites' => [
+        'max' => 500,
+        'per_page' => 24,
+        'price_alerts' => ['on' => (bool) env('PRICE_DROP_ALERTS', true), 'min_percent' => 1, 'every_hours' => 24],
+    ],
+
+    // Radius search (K-5-14, SRC-08): the distances in kilometres a buyer may choose around a town [A].
+    'radius' => ['choices' => [5, 10, 25, 50]],
 
     // Recently viewed ads (K-4-15; 11 §6): at most `max` a member, each kept for the period
     // `recently_viewed` of config/retention.php (K-4-19). A guest's stay on their device, with the

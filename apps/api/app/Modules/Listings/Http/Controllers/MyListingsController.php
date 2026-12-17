@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace App\Modules\Listings\Http\Controllers;
 
+use App\Modules\Listings\Actions\AdFlags;
 use App\Modules\Listings\Actions\DraftPhotos;
 use App\Modules\Listings\Actions\EditListing;
 use App\Modules\Listings\Actions\ListingStateMachine;
 use App\Modules\Listings\Actions\Stats\ListingStatistics;
+use App\Modules\Listings\Contracts\AdFlag;
 use App\Modules\Listings\Contracts\ListingStatus;
 use App\Modules\Listings\Events\ListingDeleted;
 use App\Modules\Listings\Http\Resources\DraftResource;
@@ -36,6 +38,7 @@ final class MyListingsController
         private readonly EditListing $edits,
         private readonly DraftPhotos $photos,
         private readonly ListingStatistics $statistics,
+        private readonly AdFlags $flags,
     ) {}
 
     /**
@@ -127,6 +130,20 @@ final class MyListingsController
     public function renew(Request $request, string $id): MyListingResource
     {
         return self::answer($this->lifecycle->renew(self::find($request, $id), self::userId($request)));
+    }
+
+    /**
+     * Marks a live or paused ad reserved for a buyer, or available again (K-5-07, BIZ-08). It stays
+     * on the site, labelled "Reserved"; nothing is reviewed.
+     *
+     * @throws ApiException not_found, flag_not_switchable (409)
+     */
+    public function reserved(Request $request, string $id): MyListingResource
+    {
+        $data = $request->validate(['reserved' => ['required', 'boolean']]);
+        [$listing] = $this->flags->set($id, AdFlag::Reserved, (bool) $data['reserved'], [self::userId($request)]);
+
+        return self::answer($listing);
     }
 
     /**

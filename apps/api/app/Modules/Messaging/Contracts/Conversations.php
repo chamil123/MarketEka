@@ -13,7 +13,10 @@ namespace App\Modules\Messaging\Contracts;
  */
 interface Conversations
 {
-    /** The conversation, when the member is one of its two sides; otherwise null. */
+    /**
+     * The conversation, when the member is one of its two sides, or a member of a business's team
+     * who may answer it for the seller (K-5-04); otherwise null.
+     */
     public function ofMember(string $publicId, int $memberId): ?ConversationParties;
 
     /** The conversation by its id, for staff (K-4-08). */
@@ -31,4 +34,10 @@ interface Conversations
 
     /** One message of the conversation by its public id, for a report that points at it (K-4-08); null when it is not in it. */
     public function message(int $conversationId, string $messageId): ?TranscriptMessage;
+
+    /**
+     * A photo sent in the conversation (K-5-12), as WebP, for staff reading it for a report; null
+     * when the message is not a photo of this conversation, or the photo is gone.
+     */
+    public function image(int $conversationId, string $messageId): ?string;
 }

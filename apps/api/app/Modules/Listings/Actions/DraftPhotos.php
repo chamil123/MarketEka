@@ -7,6 +7,7 @@ namespace App\Modules\Listings\Actions;
 use App\Modules\Catalogue\Contracts\AdType;
 use App\Modules\Catalogue\Contracts\Categories;
 use App\Modules\Listings\Contracts\PhotoStatus;
+use App\Modules\Listings\Events\DraftPhotoReady;
 use App\Modules\Listings\Jobs\ProcessPhoto;
 use App\Modules\Listings\Models\ListingDraft;
 use App\Modules\Listings\Models\ListingMedia;
@@ -183,11 +184,18 @@ final class DraftPhotos
         $draft->unsetRelation('media');
     }
 
-    /** A photo is ready: once a draft has enough, it continues at step 3. */
+    /**
+     * A photo is ready: others may read it now (DraftPhotoReady), and once a draft has enough,
+     * it continues at step 3.
+     */
     public function processed(ListingMedia $media): void
     {
         $draft = $media->draft;
-        if ($draft === null || $draft->step >= 3) {
+        if ($draft === null) {
+            return;
+        }
+        event(new DraftPhotoReady($draft->public_id));
+        if ($draft->step >= 3) {
             return;
         }
         $ready = $draft->media()->where('status', PhotoStatus::Ready->value)->count();

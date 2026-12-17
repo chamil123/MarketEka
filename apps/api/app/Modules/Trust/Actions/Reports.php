@@ -24,7 +24,9 @@ use Illuminate\Validation\ValidationException;
  * Members' reports (TRS-01, FR-T1), with a reason and, for "something else", their own words.
  * They wait in the reports queue (K-4-08, ReportDesk), and the reporter is told it came.
  *
- * - A conversation (K-4-07, MSG-07): the other side's conduct in a conversation they are in.
+ * - A conversation (K-4-07, MSG-07): the other side's conduct in a conversation they are in. In a
+ *   business's conversation (K-5-04), a message from the business's side is reported against the
+ *   team member who wrote it, and a team member who answers it may report the buyer.
  * - An ad (K-4-08) on the site, or paused or ended (a moderator may still remove it): what it
  *   sells or says. Its seller is the member reported; nobody reports their own ad.
  * - A member (K-2-13), from their profile, while their account is not closed; nobody reports
@@ -65,8 +67,12 @@ final class Reports
             ReportTarget::Member => $this->member($targetId, $reporterId),
         };
 
-        // One message the other side wrote, in a conversation (K-4-08): another message is another report.
-        $messageRef = $target === ReportTarget::Conversation && $messageId !== null ? $this->message($id, $subject, $messageId) : null;
+        // One message the other side wrote, in a conversation (K-4-08): another message is another
+        // report. On a business's side, the member reported is the one who wrote it (K-5-04).
+        $messageRef = null;
+        if ($target === ReportTarget::Conversation && $messageId !== null) {
+            [$messageRef, $subject] = $this->message($id, $reporterId, $subject, $messageId);
+        }
 
         $open = Report::query()->where('reporter_id', $reporterId)->where('target_type', $target->value)->where('target_id', $id)->where('status', Report::OPEN)
             ->where(static fn ($query) => $messageRef === null ? $query->whereNull('message_ref') : $query->where('message_ref', $messageRef))->first();
@@ -106,18 +112,27 @@ final class Reports
     }
 
     /**
-     * A message of the conversation that the member reported wrote: its public id.
+     * A message of the conversation that the other side wrote: its public id, and who wrote it.
+     * The other side is the buyer for anyone on the seller's side, and for the buyer the seller or,
+     * in a business's conversation, the team member who wrote (K-5-04).
      *
-     * @throws ApiException not_found (not in the conversation, or the member's own)
+     * @return array{0: string, 1: int}
+     *
+     * @throws ApiException not_found (not in the conversation, or from the member's own side)
      */
-    private function message(int $conversationId, int $subjectId, string $messageId): string
+    private function message(int $conversationId, int $reporterId, int $subjectId, string $messageId): array
     {
         $message = $this->conversations->message($conversationId, $messageId);
-        if ($message === null || $message->senderId !== $subjectId) {
+        $parties = $this->conversations->find($conversationId);
+        if ($message === null || $parties === null || $message->senderId === $reporterId) {
+            throw new ApiException('not_found', 'errors.not_found', 404);
+        }
+        $fromOtherSide = $reporterId === $parties->buyerId ? $message->senderId !== $parties->buyerId : $message->senderId === $parties->buyerId;
+        if (! $fromOtherSide || ($parties->businessId === null && $message->senderId !== $subjectId)) {
             throw new ApiException('not_found', 'errors.not_found', 404);
         }
 
-        return $message->publicId;
+        return [$message->publicId, $message->senderId];
     }
 
     /**

@@ -6,6 +6,7 @@ namespace App\Modules\BackOffice\Http\Controllers;
 
 use App\Modules\BackOffice\Http\CurrentStaff;
 use App\Modules\BackOffice\Http\DecisionSummary;
+use App\Modules\BackOffice\Http\SellerRiskView;
 use App\Modules\Billing\Contracts\CreditData;
 use App\Modules\Billing\Contracts\Credits;
 use App\Modules\Billing\Contracts\PriceBook;
@@ -35,7 +36,7 @@ use Inertia\Response;
 
 /**
  * Members (K-2-21, ADM-03; 09 §6): find one by phone, email, name or id; see their numbers,
- * devices, ads, strikes and sanctions; warn, suspend or ban them under a published rule with a
+ * devices, ads, risk score (K-7-10), strikes and sanctions; warn, suspend or ban them under a published rule with a
  * reason; lift a sanction with a reason; sign them out of every device. Opening a member is
  * audited (12: the weekly review looks for profiles opened without a decision). Nothing here
  * changes what a member wrote.
@@ -52,6 +53,7 @@ final class MembersController
         private readonly AuditLog $audit,
         private readonly Credits $credits,
         private readonly PriceBook $prices,
+        private readonly SellerRiskView $risk,
     ) {}
 
     public function index(Request $request): Response
@@ -89,6 +91,8 @@ final class MembersController
                 'posting_blocked_until' => $member['posting_blocked_until'] === null ? null : $this->summary->time($member['posting_blocked_until']),
             ],
             'ads' => $this->listings->countsOf($member['id']),
+            // K-7-10: points from plain rules, with every line that counted. It informs; nothing acts on it.
+            'risk' => $this->risk->of($member['id']),
             'strikes' => [
                 'count' => $strikes->count(),
                 'ban_review' => $strikes->banReview,

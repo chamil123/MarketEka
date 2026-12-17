@@ -1,0 +1,4 @@
+# Photos for the slow test (tests/test_model.py): the owner's own or partners', never from another site.
+# Kept out of git unless the owner agrees to commit a small set.
+*
+!.gitignore

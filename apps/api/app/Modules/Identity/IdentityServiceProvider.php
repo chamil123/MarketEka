@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Identity;
 
+use App\Modules\Identity\Actions\EloquentAffiliations;
 use App\Modules\Identity\Actions\EloquentConsentLedger;
 use App\Modules\Identity\Actions\EloquentLegalDocuments;
 use App\Modules\Identity\Actions\EloquentMemberDirectory;
@@ -20,6 +21,7 @@ use App\Modules\Identity\Actions\TotpStaffSignIn;
 use App\Modules\Identity\Auth\ScopedSessionManager;
 use App\Modules\Identity\Auth\StaffSession;
 use App\Modules\Identity\Console\CreateStaffCommand;
+use App\Modules\Identity\Contracts\Affiliations;
 use App\Modules\Identity\Contracts\ConsentLedger;
 use App\Modules\Identity\Contracts\LegalDocuments;
 use App\Modules\Identity\Contracts\MemberDirectory;
@@ -78,6 +80,7 @@ final class IdentityServiceProvider extends ModuleServiceProvider
         TrustFacts::class => EloquentTrustFacts::class,
         SignedInDevices::class => EloquentSignedInDevices::class,
         Verifications::class => EloquentVerifications::class,
+        Affiliations::class => EloquentAffiliations::class,
     ];
 
     public function register(): void

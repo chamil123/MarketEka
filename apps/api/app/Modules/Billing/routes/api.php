@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Modules\Billing\Http\Controllers\GatewayNotifyController;
+use App\Modules\Billing\Http\Controllers\MyBoostResultsController;
 use App\Modules\Billing\Http\Controllers\MyBoostsController;
 use App\Modules\Billing\Http\Controllers\MyCreditsController;
 use App\Modules\Billing\Http\Controllers\MyInvoiceController;
@@ -45,6 +46,8 @@ Route::middleware(['feature:member_checkout', 'feature:business_accounts', 'auth
 
 // The member's orders and invoices (K-6-05, K-6-07): a boost staff gave shows here too.
 Route::middleware(['auth:sanctum', 'member-session'])->group(function (): void {
+    // What each boost of the member's ad did (K-5-08).
+    Route::get('me/ads/{id}/boost-results', MyBoostResultsController::class)->whereUlid('id')->name('billing.boosts.results');
     Route::get('me/orders', [MyOrdersController::class, 'index'])->name('billing.orders.index');
     Route::get('me/orders/{id}', [MyOrdersController::class, 'show'])->whereUlid('id')->name('billing.orders.show');
     Route::get('me/invoices/{number}', MyInvoiceController::class)->where('number', '[A-Z]{1,6}-[0-9]{4}-[0-9]{6}')->name('billing.invoices.show');

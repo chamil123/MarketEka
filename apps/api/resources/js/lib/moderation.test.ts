@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { queueLabelKey, shortcutFor } from './moderation';
+import { queueLabelKey, shortcutFor, signedPoints } from './moderation';
 
 describe('the moderation queues (K-2-17)', () => {
     it('labels each queue, and an ad not read by the risk rules yet as not checked', () => {
@@ -7,6 +7,14 @@ describe('the moderation queues (K-2-17)', () => {
         expect(queueLabelKey('new_seller')).toBe('moderation.queues.new_seller');
         expect(queueLabelKey('standard')).toBe('moderation.queues.standard');
         expect(queueLabelKey(null)).toBe('moderation.queues.unchecked');
+    });
+});
+
+describe('the seller risk score (K-7-10)', () => {
+    it('shows a line\'s points with their sign, so staff see what raised the score and what lowered it', () => {
+        expect(signedPoints(15)).toBe('+15');
+        expect(signedPoints(-10)).toBe('−10');
+        expect(signedPoints(0)).toBe('+0');
     });
 });
 

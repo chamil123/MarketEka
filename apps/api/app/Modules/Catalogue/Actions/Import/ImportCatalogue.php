@@ -18,7 +18,8 @@ use RuntimeException;
 
 /**
  * Loads the catalogue seed (data/catalogue/out, K-0-12) and the safety notices
- * (data/policy/out/safety_notices.csv, K-0-14).
+ * (data/policy/out/safety_notices.csv, K-0-14). The photo prompts and implied values (D29) come
+ * with the fields and options; ImportPhotoHints also loads them on their own.
  *
  * Idempotent: rows are matched on their stable keys. Anything no longer in the files is retired,
  * never deleted (07 §1). Once staff edit the catalogue in the back office, the database is the
@@ -116,7 +117,8 @@ final class ImportCatalogue
                 'validation' => $validation,
                 'visible_when' => $row['visible_when'] === '' ? null : self::json($row['visible_when']),
                 'help_en' => $row['help_en'] ?: null, 'help_si' => $row['help_si'] ?: null, 'help_ta' => $row['help_ta'] ?: null,
-                'is_private' => $row['private'] === 'Y', 'is_fixed' => $row['fixed_column'] === 'Y', 'status' => 'active',
+                'is_private' => $row['private'] === 'Y', 'is_fixed' => $row['fixed_column'] === 'Y',
+                'vision_prompt' => ImportPhotoHints::prompt($row), 'status' => 'active',
             ]);
             $byKey[$row['key']] = $attribute;
             $seen[$row['key']] = true;
@@ -161,7 +163,7 @@ final class ImportCatalogue
             $this->save($result, $option, [
                 'parent_option_id' => $parentId, 'position' => (int) $row['position'],
                 'label_en' => $row['label_en'], 'label_si' => $row['label_si'], 'label_ta' => $row['label_ta'],
-                'aliases' => $option->aliases ?? [], 'status' => 'active',
+                'aliases' => $option->aliases ?? [], 'implies' => ImportPhotoHints::implies($row), 'status' => 'active',
             ]);
             $byKey[$id] = $option;
             $seen[$id] = true;

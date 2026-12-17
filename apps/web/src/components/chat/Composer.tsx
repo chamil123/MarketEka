@@ -5,6 +5,8 @@ import { useEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore 
 import { Button } from "@/components/ui/Button";
 import { cx } from "@/components/ui/cx";
 import { TextAreaField } from "@/components/ui/Field";
+import { OfferBox } from "./Offers";
+import { PhotoButton } from "./PhotoButton";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { textLang } from "@/i18n/text";
@@ -25,8 +27,13 @@ type Text = Dictionary["chat"] & { unknown: string };
  * "Edit" and "Remove": the member's words are never lost.
  *
  * `known`: the keys of the member's messages the page already shows, which no longer wait here.
+ * `side`: the quick replies offered (K-5-12, MSG-05) are the buyer's questions or the seller's
+ * answers. One tapped goes into the box, never straight to the other person, so it can be changed.
+ * `photos`: whether a photo can be sent here (K-5-12, MSG-06): the switch is on and the other
+ * person has written. `offers`: whether a price can be offered here (K-5-13): the switch is on and
+ * the ad is on the site.
  */
-export function Composer({ locale, conversationId, known, t }: { locale: Locale; conversationId: string; known: readonly string[]; t: Text }) {
+export function Composer({ locale, conversationId, known, side, photos = false, offers = false, t }: { locale: Locale; conversationId: string; known: readonly string[]; side: "buying" | "selling"; photos?: boolean; offers?: boolean; t: Text }) {
   const api = useMemo(() => browserApi(locale), [locale]);
   const router = useRouter();
   const online = useOnline();
@@ -89,6 +96,11 @@ export function Composer({ locale, conversationId, known, t }: { locale: Locale;
     setBody("");
   }
 
+  function quick(text: string) {
+    setBody((now) => (now.trim() === "" ? text : `${now.trimEnd()} ${text}`));
+    document.getElementById("chat-message")?.focus();
+  }
+
   function edit(item: Outgoing) {
     dispatch({ type: "remove", key: item.key });
     setBody((now) => (now.trim() === "" ? item.body : `${now}\n${item.body}`));
@@ -111,13 +123,40 @@ export function Composer({ locale, conversationId, known, t }: { locale: Locale;
             {t.offline}
           </p>
         )}
+        <QuickReplies replies={Object.values(t.quick[side])} label={t.quick.label} hint={t.quick.hint} onPick={quick} />
         {/* No maxLength: it would cut a pasted message without a word. The API says when one is too long. */}
         <TextAreaField id="chat-message" label={t.messageLabel} value={body} onChange={(event) => setBody(event.target.value)} rows={2} />
         <Button type="submit" disabled={body.trim() === ""} block>
           {t.send}
         </Button>
       </form>
+      {/* Outside the form: choosing a photo sends it, and never the words waiting in the box. */}
+      {offers ? <OfferBox locale={locale} conversationId={conversationId} t={{ ...t.offer, unknown: t.unknown }} /> : null}
+      {photos ? <PhotoButton locale={locale} conversationId={conversationId} t={{ ...t.photo, unknown: t.unknown }} /> : null}
     </>
+  );
+}
+
+/**
+ * Ready-made lines for the commonest questions and answers (K-5-12, MSG-05), in the page's
+ * language: a row that scrolls sideways on a phone, so the box stays in view.
+ */
+export function QuickReplies({ replies, label, hint, onPick }: { replies: readonly string[]; label: string; hint: string; onPick: (text: string) => void }) {
+  if (replies.length === 0) return null;
+
+  return (
+    <div role="group" aria-label={label} className="space-y-1">
+      <p className="sr-only">{hint}</p>
+      <ul className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
+        {replies.map((reply) => (
+          <li key={reply} className="shrink-0">
+            <button type="button" onClick={() => onPick(reply)} className="inline-flex min-h-11 items-center rounded-full border border-line bg-bg px-3 text-sm text-fg transition-colors duration-150 hover:bg-surface">
+              {reply}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 

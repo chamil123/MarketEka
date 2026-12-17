@@ -8,6 +8,10 @@ return [
         'business_registration' => 'Business registration certificate',
         'incorporation' => 'Certificate of incorporation (company)',
         'trade_licence' => 'Trade licence from the local council',
+        // A member's own identity (K-5-10).
+        'national_id' => 'National identity card (NIC)',
+        'passport' => 'Passport',
+        'driving_licence' => 'Driving licence',
     ],
     'reasons' => [
         'unreadable' => [
@@ -17,14 +21,17 @@ return [
         'mismatch' => [
             'label' => 'The name or number does not match',
             'help' => 'Give the business name and registration number exactly as the paper shows them.',
+            'help_identity' => 'Give your name and the number exactly as your identity card, passport or licence shows them.',
         ],
         'not_accepted' => [
             'label' => 'We cannot accept this paper',
             'help' => 'Send a business registration certificate, a certificate of incorporation or a trade licence.',
+            'help_identity' => 'Send your national identity card, your passport or your driving licence.',
         ],
         'expired' => [
             'label' => 'The paper has expired',
             'help' => 'Send the current certificate or licence.',
+            'help_identity' => 'Send an identity card, passport or licence that has not expired.',
         ],
         'incomplete' => [
             'label' => 'Part of the paper is missing',

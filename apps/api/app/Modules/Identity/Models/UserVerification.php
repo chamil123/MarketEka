@@ -12,12 +12,12 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 
 /**
- * A business's papers and staff's decision (K-5-01; 11 §3).
+ * A business's papers, or a member's identity paper (K-5-10), and staff's decision (K-5-01; 11 §3).
  *
  * @property int $id
  * @property string $public_id
  * @property int $user_id
- * @property string $type business
+ * @property string $type business or identity (K-5-10)
  * @property int|null $business_id
  * @property string $subject_name
  * @property VerificationDocument $document_type
@@ -36,6 +36,8 @@ use Illuminate\Support\Str;
 final class UserVerification extends Model
 {
     public const string BUSINESS = 'business';
+
+    public const string IDENTITY = 'identity';
 
     protected $table = 'user_verifications';
 

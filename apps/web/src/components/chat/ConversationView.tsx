@@ -7,11 +7,14 @@ import { viewEvent } from "@/lib/analytics/events";
 import { Icon } from "@/components/ui/Icon";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
+import { fill } from "@/i18n/fill";
 import { formatDateTime } from "@/i18n/format";
 import { formatPriceFor } from "@/lib/ads/price";
 import { localePath } from "@/i18n/paths";
 import { adPath } from "@/lib/ads/url";
 import type { ConversationView as Data } from "@/lib/api/chat";
+import { formatPrice } from "@/i18n/format";
+import { OfferAnswer } from "./Offers";
 
 /**
  * One conversation (K-4-01, 09 §5.6): the other person and their trust facts ("New member" on a
@@ -23,11 +26,18 @@ import type { ConversationView as Data } from "@/lib/api/chat";
  * messages are on the right with their mark: ✓ sent, ✓✓ delivered (it reached the other side's
  * app), ✓✓ seen (K-4-02), in words as well as ticks.
  *
+ * On the seller's side of a business's conversation (K-5-04), everyone in the team who answers it
+ * reads it as the business: the team's messages are on the right, a colleague's with their name,
+ * and a line says whose conversation it is. The buyer sees the business, never who wrote.
+ *
  * `actions` is the header's "⋮ More" (report, block: K-4-07), given by the page.
  *
  * Under a message, the safety warnings it set off for this member (K-4-05: an advance payment, a
  * receipt, a link, a request for a code). The API decides which and words them in the member's
- * language, from the policy pack; the website never looks for trigger words itself.
+ * language, from the policy pack; the website never looks for trigger words itself. A photo from
+ * the buyer carries, on the seller's side, the warning that payment slips can be faked (K-5-12).
+ *
+ * An offer (K-5-13) is drawn from its amount and status, never from words: see `Offer`.
  */
 export function ConversationView({
   locale,
@@ -35,12 +45,15 @@ export function ConversationView({
   data,
   olderHref,
   actions,
+  answerOffers = false,
 }: {
   locale: Locale;
   t: Dictionary;
   data: Data;
   olderHref: string | null;
   actions?: ReactNode;
+  /** The member can answer an open offer here (K-5-13): the switch is on and the conversation can be written in. */
+  answerOffers?: boolean;
 }) {
   const c = t.chat;
   const other = data.other;
@@ -61,6 +74,12 @@ export function ConversationView({
         {other ? (
           // How they answer buyers says something only about the seller (K-4-09).
           <TrustFacts facts={{ ...other, response: data.role === "buying" ? other.response : null }} locale={locale} t={t} />
+        ) : null}
+        {data.business ? (
+          <p className="flex items-center gap-1 text-sm text-muted">
+            <Icon name="shield" className="size-4" />
+            {fill(c.teamNote, { business: data.business })}
+          </p>
         ) : null}
         {actions}
 
@@ -117,20 +136,44 @@ export function ConversationView({
 
       <ol className="space-y-2" aria-label={c.messagesLabel}>
         {data.messages.map((message) => (
-          <li key={message.id} className={cx("flex flex-col gap-1", message.from_me ? "items-end" : "items-start")}>
-            <div className={cx("max-w-[85%] rounded-2xl px-3 py-2", message.from_me ? "rounded-br-sm bg-primary-soft" : "rounded-bl-sm border border-line bg-bg")}>
-              <span className="sr-only">{message.from_me ? c.fromMe : c.fromThem}</span>
-              <p className="break-words whitespace-pre-wrap" lang={message.text_lang ?? undefined}>
-                {message.body}
-              </p>
+          <li key={message.id} className={cx("flex flex-col gap-1", message.by_us ? "items-end" : "items-start")}>
+            {/* A colleague's message, on the business's side (K-5-04): who in the team wrote it. */}
+            {message.by_us && !message.from_me ? <p className="text-xs text-muted" aria-hidden="true">{message.author || c.colleague}</p> : null}
+            <div className={cx("max-w-[85%] rounded-2xl px-3 py-2", message.by_us ? "rounded-br-sm bg-primary-soft" : "rounded-bl-sm border border-line bg-bg")}>
+              <span className="sr-only">{message.from_me ? c.fromMe : message.by_us ? fill(c.fromColleague, { name: message.author || c.colleague }) : c.fromThem}</span>
+              {message.kind === "image" && message.image ? (
+                // A photo (K-5-12): the small one here, the large one behind it. Both come through
+                // the website with the member's session; nobody outside the conversation gets them.
+                <a href={localePath(locale, `/messages/${data.id}/photos/${message.id}`)} target="_blank" rel="noopener" className="block">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={`${localePath(locale, `/messages/${data.id}/photos/${message.id}`)}?size=thumb`}
+                    alt={c.photo.open}
+                    width={message.image.thumb_width}
+                    height={message.image.thumb_height}
+                    loading="lazy"
+                    className="h-auto max-w-full rounded-lg bg-surface"
+                  />
+                </a>
+              ) : message.offer ? (
+                <Offer message={message} offer={message.offer} locale={locale} t={c.offer} />
+              ) : (
+                <p className="break-words whitespace-pre-wrap" lang={message.text_lang ?? undefined}>
+                  {message.body}
+                </p>
+              )}
               <p className="mt-1 text-right text-xs text-muted">
                 {message.sent_at ? formatDateTime(message.sent_at, locale) : null}
-                {message.from_me ? <Mark message={message} t={c} /> : null}
+                {message.by_us ? <Mark message={message} t={c} /> : null}
               </p>
             </div>
             <Warnings warnings={message.warnings} why={{ href: safety, label: t.safety.why }} />
-            {/* One message the other person wrote can be reported on its own (K-4-08). */}
-            {message.from_me ? null : (
+            {/* The other side's open offer (K-5-13): this side answers it. */}
+            {answerOffers && message.kind === "offer" && message.offer?.status === "open" && !message.by_us ? (
+              <OfferAnswer locale={locale} conversationId={data.id} offerId={message.id} t={{ ...c.offer, unknown: t.errors.unknown }} />
+            ) : null}
+            {/* One message the other side wrote can be reported on its own (K-4-08). */}
+            {message.by_us ? null : (
               <Link href={`${localePath(locale, `/messages/${data.id}/report`)}?message=${message.id}`} className="inline-flex min-h-11 items-center text-xs text-muted underline">
                 {c.reportMessage}
               </Link>
@@ -139,6 +182,45 @@ export function ConversationView({
         ))}
       </ol>
     </div>
+  );
+}
+
+/**
+ * An offer, or the answer to one, in place of a message's words (K-5-13, BUY-04): the price, who
+ * offered it and where it stands, in words. Under an accepted one, what accepting is not: a
+ * payment (BR14).
+ */
+export function Offer({
+  message,
+  offer,
+  locale,
+  t,
+}: {
+  message: Pick<Data["messages"][number], "kind" | "by_us">;
+  offer: NonNullable<Data["messages"][number]["offer"]>;
+  locale: Locale;
+  t: Dictionary["chat"]["offer"];
+}) {
+  const price = formatPrice(offer.amount_minor, locale, offer.currency);
+  const accepted = offer.status === "accepted";
+
+  if (message.kind === "offer_answer") {
+    const words = accepted ? (message.by_us ? t.acceptedByMe : t.acceptedByThem) : message.by_us ? t.declinedByMe : t.declinedByThem;
+    return (
+      <>
+        <p className="font-semibold">{fill(words, { price })}</p>
+        {accepted ? <p className="mt-1 text-sm text-muted">{t.agreed}</p> : null}
+      </>
+    );
+  }
+
+  const status = offer.status === "accepted" || offer.status === "declined" || offer.status === "replaced" ? t.status[offer.status] : t.status.open;
+  return (
+    <>
+      <p className="text-xs font-semibold text-muted">{t.label}</p>
+      <p className="text-lg font-bold">{fill(message.by_us ? t.mine : t.theirs, { price })}</p>
+      <p className="text-sm text-muted">{status}</p>
+    </>
   );
 }
 

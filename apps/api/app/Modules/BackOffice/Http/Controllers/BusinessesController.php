@@ -39,7 +39,8 @@ use Inertia\Response;
  * business's details beside the photos, and approve, or refuse with a reason the member reads in
  * their language. A verified business's badge can be withdrawn with a written reason. Opening the
  * papers is audited, as opening a member's account is; staff never change what the member sent.
- * A verified business's plan shows here, and staff with `billing.grant` can give one (K-6-09).
+ * A verified business's plan shows here, and staff with `billing.grant` can give one (K-6-09);
+ * so does its team, read only (K-5-02).
  */
 final class BusinessesController
 {
@@ -60,6 +61,7 @@ final class BusinessesController
         $query = TableQuery::fromRequest($request, sortable: ['submitted_at', 'reviewed_at'], filterable: ['status'], defaultSort: 'submitted_at', defaultDirection: 'asc');
 
         return Inertia::render('businesses/Index', [
+            'kind' => 'business',
             'verifications' => $this->verifications->list($query)->map(fn (VerificationData $verification): array => [
                 'id' => $verification->publicId,
                 'name' => $verification->name,
@@ -78,7 +80,7 @@ final class BusinessesController
 
     public function show(Request $request, string $id): Response
     {
-        $verification = $this->verifications->find($id) ?? abort(404);
+        $verification = $this->business($id);
         $staff = CurrentStaff::of($request) ?? abort(403);
         $this->verifications->viewed($id, $staff->id);
         $locale = Locale::current();
@@ -88,6 +90,7 @@ final class BusinessesController
         $latest = $this->verifications->latestFor($verification->memberId);
 
         return Inertia::render('businesses/Show', [
+            'kind' => 'business',
             'verification' => [
                 'id' => $verification->publicId,
                 'name' => $verification->name,
@@ -123,6 +126,8 @@ final class BusinessesController
                 'url' => $staff->can(StaffPermission::UsersView) ? route('backoffice.members.show', $member->publicId, false) : null,
             ],
             'plan' => $business === null || $business->verification !== 'verified' ? null : $this->plan($business->id, $verification->publicId, $staff->can(StaffPermission::BillingGrant), $locale),
+            // Who works for the business (K-5-02), read only: staff never change a business's team [A].
+            'team' => $business === null ? null : $this->team($business->id, $staff->can(StaffPermission::UsersView), $locale),
             'reasons' => array_map(static fn (VerificationRejection $reason): array => [
                 'code' => $reason->value,
                 'label' => $reason->label(),
@@ -140,6 +145,7 @@ final class BusinessesController
     /** A cleaned photo of the papers: private, never cached, for staff with the permission. */
     public function document(string $id, int $index): HttpResponse
     {
+        $this->business($id);
         $bytes = $this->verifications->document($id, $index) ?? abort(404);
 
         return response($bytes, 200, [
@@ -184,7 +190,7 @@ final class BusinessesController
             'product' => ['required', 'string', 'max:40'],
             'reason' => ['required', 'string', 'max:2000'],
         ]);
-        $verification = $this->verifications->find($id) ?? abort(404);
+        $verification = $this->business($id);
         $staff = CurrentStaff::of($request) ?? abort(403);
         $business = $verification->businessId === null ? null : $this->businesses->find($verification->businessId);
         if ($business === null || $business->verification !== 'verified') {
@@ -199,6 +205,29 @@ final class BusinessesController
             'from' => $item?->startsAt === null ? '' : $this->times->dateTime($item->startsAt),
             'to' => $item?->endsAt === null ? '' : $this->times->dateTime($item->endsAt),
         ])]);
+    }
+
+    /**
+     * The business's team (K-5-02): its members with their role and since when, without their
+     * numbers, and how many invitations wait.
+     *
+     * @return array{members: list<array{name: string|null, role: string, role_label: string, joined_at: string|null, url: string|null}>, invitations: string}
+     */
+    private function team(int $businessId, bool $canOpenMembers, Locale $locale): array
+    {
+        $members = [];
+        foreach ($this->businesses->team($businessId) as $teamMember) {
+            $member = $this->members->find($teamMember->memberId);
+            $members[] = [
+                'name' => $member?->displayName,
+                'role' => $teamMember->role->value,
+                'role_label' => $teamMember->role->label($locale),
+                'joined_at' => $teamMember->joinedAt === null ? null : $this->times->dateTime($teamMember->joinedAt),
+                'url' => $canOpenMembers && $member !== null ? route('backoffice.members.show', $member->publicId, false) : null,
+            ];
+        }
+
+        return ['members' => $members, 'invitations' => trans_choice('backoffice::businesses.team.invitations', $this->businesses->invitationsWaiting($businessId))];
     }
 
     /**
@@ -233,12 +262,20 @@ final class BusinessesController
         ];
     }
 
+    /** A business's verification by its id; a member's identity check (K-5-10) is not opened here. */
+    private function business(string $id): VerificationData
+    {
+        $verification = $this->verifications->find($id);
+
+        return $verification !== null && $verification->type === Verifications::BUSINESS ? $verification : abort(404);
+    }
+
     /**
      * @param  Closure(int): VerificationData  $decision
      */
     private function decide(Request $request, string $id, string $outcome, Closure $decision): RedirectResponse
     {
-        $verification = $this->verifications->find($id) ?? abort(404);
+        $verification = $this->business($id);
         $staff = CurrentStaff::of($request) ?? abort(403);
 
         try {

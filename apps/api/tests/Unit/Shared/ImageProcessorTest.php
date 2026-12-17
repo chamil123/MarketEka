@@ -7,6 +7,7 @@ use App\Shared\Media\ImageRejected;
 use App\Shared\Media\ImageRules;
 use App\Shared\Media\ImageType;
 use App\Shared\Media\PerceptualHash;
+use App\Shared\Media\Watermark;
 use Tests\Support\TestPhotos;
 
 /**
@@ -110,6 +111,52 @@ it('gives the same photo nearly the same hash, and another photo a distant one',
         ->and(PerceptualHash::distance($a, $other))->toBeGreaterThan(PerceptualHash::SAME_PHOTO)
         ->and(PerceptualHash::distance($a, $a))->toBe(0)
         ->and(PerceptualHash::informative($a))->toBeTrue();
+});
+
+/** The mark as config/media.php sets it, with the file the repository ships (D27). */
+$watermark = fn (array $overrides = []): ?Watermark => Watermark::fromConfig($overrides + [
+    'enabled' => true,
+    'file' => dirname(__DIR__, 3).'/resources/media/watermark.png',
+    'opacity' => 40,
+    'width' => 0.45,
+    'variants' => ['full', 'screen', 'medium'],
+]);
+
+it('stamps the Marketeka mark over the centre of the sizes it names, never the thumbnail (D27)', function () use ($rules, $watermark): void {
+    $upload = TestPhotos::jpeg(TestPhotos::plain(1600, 1200));
+    $marked = (new ImageProcessor)->process($upload, $rules()->withWatermark($watermark()));
+    $clean = (new ImageProcessor)->process($upload, $rules());
+
+    foreach (['master', 'screen', 'medium'] as $size) {
+        // White over the dark centre, and the corners as they were.
+        expect(TestPhotos::markTrace($marked->{$size}))->toBeGreaterThan(15)
+            ->and(TestPhotos::markTrace($clean->{$size}))->toBeLessThan(2)
+            ->and(abs(TestPhotos::brightness($marked->{$size}, 0, 0, 0.1, 0.1) - TestPhotos::brightness($clean->{$size}, 0, 0, 0.1, 0.1)))->toBeLessThan(2);
+    }
+    expect($marked->thumbnail)->toBe($clean->thumbnail)
+        // The sizes and the hash are the photo's, mark or not: a marked copy still matches its original.
+        ->and([$marked->width, $marked->height, $marked->screenWidth, $marked->mediumWidth])->toBe([$clean->width, $clean->height, $clean->screenWidth, $clean->mediumWidth])
+        ->and($marked->phash)->toBe($clean->phash);
+});
+
+it('keeps the mark inside a tall, narrow photo', function () use ($rules, $watermark): void {
+    $marked = (new ImageProcessor)->process(TestPhotos::jpeg(TestPhotos::plain(400, 1600)), $rules()->withWatermark($watermark()));
+    $image = imagecreatefromstring($marked->screen);
+
+    // 45% of 320 px is 144 px: the word sits in the middle, the sides stay dark.
+    expect(TestPhotos::brightness($marked->screen, 0.3, 0.49, 0.7, 0.51))->toBeGreaterThan(TestPhotos::brightness($marked->screen, 0, 0.49, 0.1, 0.51) + 15)
+        ->and(imagesx($image))->toBe(320);
+});
+
+it('marks nothing unless the rules ask for it: logos, papers and remade sizes stay clean', function () use ($rules, $watermark): void {
+    // ImageRules::fromConfig never carries the mark, whatever config/media.php says.
+    expect($rules(['watermark' => ['enabled' => true]])->watermark)->toBeNull()
+        ->and($watermark(['enabled' => false]))->toBeNull()
+        ->and(TestPhotos::markTrace((new ImageProcessor)->process(TestPhotos::jpeg(TestPhotos::plain(1600, 1200)), $rules())->screen))->toBeLessThan(2);
+});
+
+it('refuses to run with the mark on and its file missing, rather than let photos through unmarked', function () use ($watermark): void {
+    expect(fn () => $watermark(['file' => '/nowhere/watermark.png']))->toThrow(RuntimeException::class);
 });
 
 it('does not compare plain photos, which all hash alike', function () use ($rules): void {

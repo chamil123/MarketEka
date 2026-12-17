@@ -1,0 +1,6 @@
+# The vision image needs only apps/vision (without its local model files, tests or evaluation photos).
+**
+!apps/vision/requirements.txt
+!apps/vision/scripts/fetch_model.py
+!apps/vision/app/**
+apps/vision/app/**/__pycache__

@@ -18,7 +18,8 @@ use Illuminate\Support\Str;
 /**
  * A member applies as a business (K-5-01, BIZ-01): the business is recorded (or its details
  * changed, while it is not verified) and its papers go to staff through Identity's Verifications.
- * The member owns the business; one business per member for now [A].
+ * The member owns the business; one business per member [A], so a member of another business's
+ * team (K-5-02) leaves it before applying.
  */
 final readonly class ApplyAsBusiness
 {
@@ -30,11 +31,15 @@ final readonly class ApplyAsBusiness
     /**
      * @param  list<string>  $photos  the papers' photos, as bytes
      *
-     * @throws ApiException business_verified (409), verification_pending (409)
+     * @throws ApiException business_verified (409), verification_pending (409), in_a_team (409)
      */
     public function apply(int $memberId, string $name, BusinessType $type, string $registrationNo, ?int $cityId, VerificationDocument $document, array $photos): VerificationData
     {
         return DB::transaction(function () use ($memberId, $name, $type, $registrationNo, $cityId, $document, $photos): VerificationData {
+            // One business per member at a time (K-5-02): a member of a team leaves it first.
+            if (BusinessMember::query()->where('user_id', $memberId)->where('role', '!=', BusinessMember::OWNER)->exists()) {
+                throw new ApiException('in_a_team', 'business::errors.in_a_team', 409);
+            }
             $business = Business::query()->where('owner_user_id', $memberId)->lockForUpdate()->first();
             if ($business?->verification_status === 'verified') {
                 throw new ApiException('business_verified', 'business::errors.business_verified', 409);
@@ -51,7 +56,7 @@ final readonly class ApplyAsBusiness
             ];
             if ($business === null) {
                 $business = Business::query()->create(['market_id' => $this->markets->default()->id, 'owner_user_id' => $memberId, ...$details]);
-                BusinessMember::query()->create(['business_id' => $business->id, 'user_id' => $memberId, 'role' => BusinessMember::OWNER, 'created_at' => now()]);
+                BusinessMember::query()->create(['business_id' => $business->id, 'user_id' => $memberId, 'role' => BusinessMember::OWNER, 'invited_by' => null, 'created_at' => now()]);
             } else {
                 $business->forceFill($details)->save();
             }

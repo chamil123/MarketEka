@@ -27,6 +27,7 @@ use App\Modules\Catalogue\Actions\EloquentSearchSynonyms;
 use App\Modules\Catalogue\Actions\Forms\FormEngine;
 use App\Modules\Catalogue\Console\ImportCatalogueCommand;
 use App\Modules\Catalogue\Console\ImportCategoryIconsCommand;
+use App\Modules\Catalogue\Console\ImportPhotoHintsCommand;
 use App\Modules\Catalogue\Contracts\AttributeEditor;
 use App\Modules\Catalogue\Contracts\AttributeRules;
 use App\Modules\Catalogue\Contracts\CannedReplies;
@@ -90,7 +91,7 @@ final class CatalogueServiceProvider extends ModuleServiceProvider
         parent::boot();
 
         if ($this->app->runningInConsole()) {
-            $this->commands([ImportCatalogueCommand::class, ImportCategoryIconsCommand::class]);
+            $this->commands([ImportCatalogueCommand::class, ImportCategoryIconsCommand::class, ImportPhotoHintsCommand::class]);
         }
     }
 }

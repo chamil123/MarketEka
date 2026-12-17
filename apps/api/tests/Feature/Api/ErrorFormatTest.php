@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Shared\Http\ApiException;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Exceptions;
 use Illuminate\Support\Facades\Route;
 
 /**
@@ -15,6 +16,7 @@ beforeEach(function (): void {
         Route::post('validate', fn (Request $request) => $request->validate(['phone' => ['required', 'string']]));
         Route::get('explode', fn () => throw new RuntimeException('secret detail'));
         Route::get('domain', fn () => throw new ApiException('otp_expired', 'errors.session_expired', 410));
+        Route::get('unavailable', fn () => throw new ApiException('search_unavailable', 'errors.session_expired', 503));
         Route::get('throttled', fn () => 'ok')->middleware('throttle:1,1');
     });
 });
@@ -74,6 +76,18 @@ it('passes on a module\'s own error code and status', function (): void {
         ->assertStatus(410)
         ->assertJsonPath('error.code', 'otp_expired')
         ->assertJsonPath('error.message', 'Your session has expired. Please refresh the page.');
+});
+
+it('does not log a module\'s own answer under 500, and still logs a failure', function (): void {
+    Exceptions::fake();
+
+    $this->getJson('/api/v1/__test/domain')->assertStatus(410);
+    $this->getJson('/api/v1/__test/unavailable')->assertStatus(503);
+    $this->getJson('/api/v1/__test/explode')->assertStatus(500);
+
+    Exceptions::assertNotReported(fn (ApiException $e): bool => $e->status === 410);
+    Exceptions::assertReported(fn (ApiException $e): bool => $e->status === 503);
+    Exceptions::assertReported(RuntimeException::class);
 });
 
 it('tells the client how long to wait when rate-limited', function (): void {

@@ -7,6 +7,7 @@ A trilingual (English, Sinhala, Tamil) classifieds marketplace for Sri Lanka. Th
 | Path | What it is |
 |---|---|
 | `apps/api` | Laravel 13 (PHP 8.4): the `/api/v1` API and the back office (Inertia 3 + React, under `/staff`; rules in `.ai/rules/backoffice.md`). Modular monolith. Read `apps/api/CLAUDE.md` and `apps/api/.ai/rules/` before changing it |
+| `apps/vision` | The photo reader (D29): a small Python service (FastAPI, SigLIP on onnxruntime) that scores photos against the catalogue's words for the posting form's suggestions. Only the API calls it. Read its `README.md`; tests: `python -m pytest` |
 | `apps/web` | Next.js 16 public site over the API. Read `apps/web/AGENTS.md`: this Next.js differs from older versions, and its docs are in `node_modules/next/dist/docs/` |
 | `data/catalogue`, `data/locations`, `data/policy` | Seed data (categories and fields, places, rule codes, safety texts and help pages). Generated: edit `src/`, run `build.py`, never edit `out/` or the workbooks by hand. Once staff edit the catalogue in the back office, the database is the source of truth and `catalogue:import` refuses to overwrite it |
 | `deploy/` | The site on one server: Docker Compose, the API and website images, setup and deploy scripts. Plan: `docs/marketplace-research/HOSTING-ORACLE-CLOUD.md`; steps: `deploy/README.md`. Settings live in `deploy/.env` on the server, never committed |
@@ -41,6 +42,7 @@ They come from `08-product-requirements-document.md` §10 and the trust design.
   cd apps/api && npm run check         # back office: TypeScript, Vitest, build
   cd apps/web && npm run check         # API contract, TypeScript, Vitest, production build
   cd data/<pack> && python -X utf8 build.py
+  cd apps/vision && python -m pytest  # the photo reader; -m slow too, once scripts/fetch_model.py has run
   ```
 
 - Rate limits, feature flags and settings are configuration (`config/limits.php`, `features.php`, `settings.php`); see `apps/api/.ai/rules/api.md`. Never hard-code a limit or a switch.

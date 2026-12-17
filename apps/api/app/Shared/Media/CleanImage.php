@@ -28,5 +28,7 @@ final readonly class CleanImage
         public int $thumbHeight,
         /** 16 hexadecimal digits (PerceptualHash). */
         public string $phash,
+        /** How dark and how blurred it looks (K-7-05); null unless the rules asked for it. */
+        public ?ImageQuality $quality = null,
     ) {}
 }

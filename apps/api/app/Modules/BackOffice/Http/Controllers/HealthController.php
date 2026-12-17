@@ -82,6 +82,8 @@ final class HealthController
             ['key' => 'contacts.answered_share', 'kind' => 'share', 'better' => 'up'],
             ['key' => 'contacts.numbers_shown', 'kind' => 'count', 'better' => 'up'],
             ['key' => 'contacts.whatsapp_opened', 'kind' => 'count', 'better' => 'up'],
+            // Buyers a verified business has left without an answer past members.leads.unanswered_minutes (K-5-04).
+            ['key' => 'contacts.business_leads_waiting', 'kind' => 'count', 'now' => true],
         ],
         'search' => [
             ['key' => 'search.searches', 'kind' => 'count', 'better' => 'up'],

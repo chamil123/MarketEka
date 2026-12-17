@@ -123,7 +123,8 @@ export function securityHeaders(api: string | undefined): HeaderRule[] {
         { key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" },
         { key: "X-Content-Type-Options", value: "nosniff" },
         { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-        { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()" },
+        // Location only for the site itself: "Use where I am now" on a property's or land's map pin (D28).
+        { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(self), payment=(), usb=(), browsing-topics=()" },
         { key: "X-Frame-Options", value: "DENY" },
         { key: "Content-Security-Policy", value: enforced.join("; ") },
         { key: "Content-Security-Policy-Report-Only", value: sources.join("; ") },

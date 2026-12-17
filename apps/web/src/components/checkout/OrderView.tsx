@@ -33,11 +33,13 @@ export function OrderStatus({ order, t }: { order: Pick<MemberOrder, "status">; 
  * and how. While it waits for the gateway's word the page draws itself again every few seconds;
  * the member can pay again after leaving the gateway's page. The invoice (K-6-05) and the credit
  * notes (one per refund, whole or part) open as printable pages. A boost waiting for its ad to be
- * live again, or given back because it could not run as sold (K-6-08), says so.
+ * live again, or given back because it could not run as sold (K-6-08), says so. An order that waits
+ * for a bank transfer (K-6-13) shows Marketeka's account, the reference to write and the last day.
  */
 export function OrderView({ locale, order, left, t }: { locale: Locale; order: MemberOrder; left: boolean; t: Text }) {
   const money = (amount: number) => formatPrice(amount, locale, order.currency);
   const offer = offerOf(order, t);
+  const bank = order.status === "pending" ? order.bank_transfer : null;
 
   return (
     <div className="space-y-4">
@@ -48,17 +50,45 @@ export function OrderView({ locale, order, left, t }: { locale: Locale; order: M
         </div>
         <p className="text-sm text-muted">{fill(t.order.placed, { date: formatDateTime(order.created_at, locale) })}</p>
 
-        {order.status === "pending" && left ? (
+        {order.status === "pending" && left && !bank ? (
           <Banner tone="caution" role="status">
             {t.order.left}
           </Banner>
         ) : null}
-        {order.status === "pending" && !left ? (
+        {order.status === "pending" && !left && !bank ? (
           <Banner tone="info" role="status">
             {t.order.waiting}
           </Banner>
         ) : null}
-        {order.status === "pending" ? <RefreshWhileOpen every={5000} /> : null}
+        {/* A bank transfer takes days: nothing to poll for. */}
+        {order.status === "pending" && !bank ? <RefreshWhileOpen every={5000} /> : null}
+        {bank ? (
+          <section aria-labelledby="bank-transfer-title" className="space-y-2 rounded-xl border border-line p-4">
+            <h2 id="bank-transfer-title" className="font-semibold">
+              {t.bank.title}
+            </h2>
+            <p className="text-sm">{fill(t.bank.steps, { amount: formatPrice(bank.amount_minor, locale, bank.currency), days: bank.confirm_days })}</p>
+            <dl className="space-y-1 text-sm">
+              {(
+                [
+                  [t.bank.bank, bank.bank],
+                  [t.bank.branch, bank.branch],
+                  [t.bank.accountName, bank.account_name],
+                  [t.bank.accountNumber, bank.account_number],
+                  [t.bank.amount, formatPrice(bank.amount_minor, locale, bank.currency)],
+                  [t.bank.reference, bank.reference],
+                ] as const
+              ).map(([label, value]) => (
+                <div key={label} className="flex flex-wrap justify-between gap-x-3">
+                  <dt className="text-muted">{label}</dt>
+                  <dd className="font-semibold select-all">{value}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="text-sm">{fill(t.bank.until, { date: formatDate(bank.pay_until, locale) })}</p>
+            <p className="text-sm text-muted">{t.bank.safety}</p>
+          </section>
+        ) : null}
         {order.status === "cancelled" ? <Banner tone="caution">{t.order.cancelled}</Banner> : null}
         {order.status === "paid" && order.paid_at ? <Banner tone="success">{fill(t.order.paid, { date: formatDateTime(order.paid_at, locale) })}</Banner> : null}
         {order.status === "refunded" ? <Banner tone="info">{t.order.refunded}</Banner> : null}

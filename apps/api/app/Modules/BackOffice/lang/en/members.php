@@ -63,6 +63,30 @@ return [
         'ban_review' => 'This member has reached the number of strikes for a review for a ban. Someone who may ban decides.',
         'none' => 'No strikes.',
     ],
+    // The seller risk score (K-7-10): points from plain rules, with every line that counted.
+    'risk' => [
+        'title' => 'Risk score',
+        'score' => ':score of 100 (:band)',
+        'intro' => 'Points from plain rules, with no AI. It tells you where to look; it does not decide, and the member never sees it. Read the lines before you act.',
+        'none' => 'No rule counts for this member.',
+        'bands' => [
+            'low' => 'low',
+            'medium' => 'medium',
+            'high' => 'high',
+        ],
+        'factors' => [
+            'new_account' => 'A new account (days since it was opened: :count)',
+            'no_ad_live_yet' => 'None of their ads has been live yet',
+            'strikes' => 'Strikes now: :count',
+            'sanctions' => 'Suspensions, blocks on new ads and bans in the last :days days: :count',
+            'warnings' => 'Warnings in the last :days days: :count',
+            'reports_upheld' => 'Ads or conversations reported, where staff acted, in the last :days days: :count',
+            'ads_held' => 'Their ads the risk rules held in the last :days days: :count',
+            'identity_checked' => 'Staff checked their identity paper',
+            'verified_business' => 'A business that staff verified from its papers',
+            'long_standing' => 'A member for over :days days, with ads that have been live (:count) and no strikes now',
+        ],
+    ],
     'sanctions' => [
         'title' => 'Sanctions',
         'none' => 'None.',

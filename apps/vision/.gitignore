@@ -1,0 +1,6 @@
+# The model files (about 210 MB), fetched by scripts/fetch_model.py
+models/
+# Evaluation photos and their answers (docs/marketplace-research/AI-PHOTO-SUGGESTIONS.md §9)
+eval/
+.pytest_cache/
+.venv/

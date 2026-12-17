@@ -22,6 +22,15 @@ Route::middleware(['auth:sanctum', 'member-session', 'feature:chat'])->group(fun
         Route::post('conversations', 'store')->name('store');
         Route::get('conversations/{id}', 'show')->where('id', $ulid)->name('show');
         Route::post('conversations/{id}/messages', 'send')->where('id', $ulid)->name('send');
+        // Photos (K-5-12): sending one while `chat_images` is on; one already sent stays readable.
+        Route::post('conversations/{id}/images', 'sendImage')->where('id', $ulid)->middleware('feature:chat_images')->name('send_image');
+        Route::get('conversations/{id}/messages/{message}/image', 'image')->where('id', $ulid)->where('message', $ulid)->name('image');
+        // Offers (K-5-13), while `chat_offers` is on: a price offered, accepted or declined. Never a payment.
+        Route::middleware('feature:chat_offers')->group(function () use ($ulid): void {
+            Route::post('conversations/{id}/offers', 'offer')->where('id', $ulid)->name('offer');
+            Route::post('conversations/{id}/offers/{message}/accept', 'acceptOffer')->where('id', $ulid)->where('message', $ulid)->name('accept_offer');
+            Route::post('conversations/{id}/offers/{message}/decline', 'declineOffer')->where('id', $ulid)->where('message', $ulid)->name('decline_offer');
+        });
         Route::post('conversations/{id}/read', 'read')->where('id', $ulid)->name('read');
         // Blocking the other person (K-4-07).
         Route::post('conversations/{id}/block', 'block')->where('id', $ulid)->name('block');

@@ -29,9 +29,11 @@ use App\Shared\I18n\Text;
  *   burst                many new ads from the seller in a few minutes
  *   earlier_removal      another of the seller's ads removed by staff in the strike window
  *   new_seller           a new account, or a first ad, in a launch category
+ *   photo_reused         a photo of the ad is also on an ad of another account (K-7-07; C04). The
+ *                        same picture by its perceptual hash: no model reads the photo.
  *
  * Not yet: a price far below comparable ads (07 §5 "once enough data exists"; AI-03 needs 30 per
- * group), photos reused across accounts (K-7-07), numbers written in words.
+ * group), numbers written in words.
  */
 final class RiskRules
 {
@@ -48,7 +50,7 @@ final class RiskRules
     public function signals(SubmittedAd $ad, ?PostingRules $category): array
     {
         $signals = $this->inText($ad);
-        foreach ([$this->priceOutsideRange($ad, $category), $this->burst($ad), $this->earlierRemoval($ad), $this->newSeller($ad, $category)] as $signal) {
+        foreach ([$this->priceOutsideRange($ad, $category), $this->burst($ad), $this->earlierRemoval($ad), $this->newSeller($ad, $category), $this->photoReused($ad)] as $signal) {
             if ($signal !== null) {
                 $signals[] = $signal;
             }
@@ -173,6 +175,24 @@ final class RiskRules
         }
 
         return null;
+    }
+
+    private function photoReused(SubmittedAd $ad): ?RiskSignal
+    {
+        $days = max(1, (int) config('risk.photo_reused.days', 365));
+        if (! self::on(RiskRule::PhotoReused)) {
+            return null;
+        }
+        $found = $this->ads->photosOnOtherAccounts($ad->listingId, $ad->sellerId, $ad->sentAt->subDays($days), max(1, (int) config('risk.photo_reused.max_photos', 50_000)));
+
+        return $found === null ? null : self::signal(RiskRule::PhotoReused, 'C04', [
+            'photos' => $found->photos,
+            'ads' => $found->ads,
+            'accounts' => $found->accounts,
+            'removed' => $found->removed,
+            'examples' => implode(',', $found->examples),
+            'days' => $days,
+        ]);
     }
 
     /** Whether a category is one where new sellers are read first: a listed top category or one under it. */

@@ -10,6 +10,7 @@ const photo = (id: string, status: Photo["status"] = "ready"): Photo => ({
   url: status === "ready" ? `https://api.test/media/photos/${id}/full?signature=x` : null,
   thumb_url: status === "ready" ? `https://api.test/media/photos/${id}/thumb?signature=x` : null,
   rejection: status === "rejected" ? "This file is not a photo." : null,
+  advice: [],
 });
 
 const json = (status: number, body: unknown, headers: Record<string, string> = {}) =>

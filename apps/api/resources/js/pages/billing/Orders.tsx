@@ -36,6 +36,8 @@ type Row = {
     granted_by: string | null;
     reason: string | null;
     created_at: string;
+    /** a plan to be paid by bank transfer (K-6-13): its reference, the total in whole rupees, and where to record the transfer */
+    bank: { reference: string; amount: number; amount_label: string; confirm_url: string | null; waiting: boolean } | null;
     payments: Payment[];
 };
 
@@ -47,16 +49,22 @@ type Props = {
     boosts: { code: string; name: string }[];
     grant_url: string | null;
     reconciliation: Reconciliation | null;
+    /** today in market time (Y-m-d): the latest day a bank transfer can have arrived */
+    today: string;
 };
 
 type Errors = Partial<Record<'listing' | 'product' | 'reason', string>>;
 
+type BankErrors = Partial<Record<'order' | 'bank_reference' | 'amount' | 'received_on', string>>;
+
 /**
  * Orders (K-6-02), the newest first, with their payments (K-6-03); a boost given free to a live ad
  * (K-6-01); a refund asked for on a payment (K-6-11, decided by someone else under Refunds); and
- * the latest daily check against the payment gateway (K-6-04).
+ * the latest daily check against the payment gateway (K-6-04). A plan to be paid by bank transfer
+ * (K-6-13) shows its reference; an administrator records the transfer once it is on the bank
+ * statement.
  */
-export default function Orders({ orders, query, statuses, offers, boosts, grant_url, reconciliation }: Props) {
+export default function Orders({ orders, query, statuses, offers, boosts, grant_url, reconciliation, today }: Props) {
     const t = useT();
     const ids = { listing: useId(), product: useId(), reason: useId() };
     const [open, setOpen] = useState(false);
@@ -68,6 +76,25 @@ export default function Orders({ orders, query, statuses, offers, boosts, grant_
     const [refundAmount, setRefundAmount] = useState('');
     const [amountError, setAmountError] = useState<string | undefined>();
     const amountId = useId();
+    const bankIds = { reference: useId(), amount: useId(), day: useId() };
+    const [banking, setBanking] = useState<Row | null>(null);
+    const [bankForm, setBankForm] = useState({ bank_reference: '', amount: '', received_on: '' });
+    const [bankErrors, setBankErrors] = useState<BankErrors>({});
+
+    const recordTransfer = () => {
+        if (banking?.bank?.confirm_url == null) return;
+        router.post(
+            banking.bank.confirm_url,
+            { ...bankForm, amount: Number(bankForm.amount) },
+            {
+                preserveScroll: true,
+                onStart: () => setProcessing(true),
+                onFinish: () => setProcessing(false),
+                onSuccess: () => setBanking(null),
+                onError: (e) => setBankErrors(e as BankErrors),
+            },
+        );
+    };
 
     const askRefund = (reason: string) => {
         if (refunding?.refund_url == null) return;
@@ -223,6 +250,25 @@ export default function Orders({ orders, query, statuses, offers, boosts, grant_
                                 {t(`billing.statuses.${row.status}`)}
                                 <span className="block text-xs text-slate-500">{t(`billing.offers.${row.offer ?? 'none'}`)}</span>
                                 {row.granted_by && <span className="block text-xs text-slate-500">{t('billing.granted_by', { name: row.granted_by, reason: row.reason ?? '' })}</span>}
+                                {row.bank && (
+                                    <span className="block text-xs text-slate-500">
+                                        {t('billing.bank.line', { reference: row.bank.reference })}
+                                        {row.bank.waiting && ` · ${t('billing.bank.waiting')}`}
+                                    </span>
+                                )}
+                                {row.bank?.confirm_url && (
+                                    <button
+                                        type="button"
+                                        className={linkClass}
+                                        onClick={() => {
+                                            setBankErrors({});
+                                            setBankForm({ bank_reference: '', amount: String(row.bank?.amount ?? ''), received_on: today });
+                                            setBanking(row);
+                                        }}
+                                    >
+                                        {t('billing.bank.record')}
+                                    </button>
+                                )}
                             </span>
                         ),
                     },
@@ -290,6 +336,66 @@ export default function Orders({ orders, query, statuses, offers, boosts, grant_
                     </Field>
                 )}
             />
+
+            <FormDialog
+                open={banking !== null}
+                title={t('billing.bank.title', { reference: banking?.bank?.reference ?? '' })}
+                intro={t('billing.bank.intro', { amount: banking?.bank?.amount_label ?? '' })}
+                submitLabel={t('billing.bank.submit')}
+                processing={processing}
+                onSubmit={recordTransfer}
+                onCancel={() => setBanking(null)}
+            >
+                {bankErrors.order && (
+                    <p role="alert" className="text-sm text-red-700 dark:text-red-400">
+                        {bankErrors.order}
+                    </p>
+                )}
+                <Field id={bankIds.reference} label={t('billing.bank.bank_reference')} hint={t('billing.bank.bank_reference_hint')} error={bankErrors.bank_reference}>
+                    <input
+                        id={bankIds.reference}
+                        required
+                        maxLength={64}
+                        value={bankForm.bank_reference}
+                        onChange={(e) => setBankForm({ ...bankForm, bank_reference: e.target.value })}
+                        aria-describedby={`${bankIds.reference}-hint`}
+                        aria-invalid={bankErrors.bank_reference ? true : undefined}
+                        className={fieldClass}
+                    />
+                </Field>
+                <Field
+                    id={bankIds.amount}
+                    label={t('billing.bank.amount')}
+                    hint={t('billing.bank.amount_hint', { amount: banking?.bank?.amount_label ?? '' })}
+                    error={bankErrors.amount}
+                >
+                    <input
+                        id={bankIds.amount}
+                        type="number"
+                        inputMode="numeric"
+                        min={1}
+                        step={1}
+                        required
+                        value={bankForm.amount}
+                        onChange={(e) => setBankForm({ ...bankForm, amount: e.target.value })}
+                        aria-describedby={`${bankIds.amount}-hint`}
+                        aria-invalid={bankErrors.amount ? true : undefined}
+                        className={fieldClass}
+                    />
+                </Field>
+                <Field id={bankIds.day} label={t('billing.bank.received_on')} error={bankErrors.received_on}>
+                    <input
+                        id={bankIds.day}
+                        type="date"
+                        required
+                        max={today}
+                        value={bankForm.received_on}
+                        onChange={(e) => setBankForm({ ...bankForm, received_on: e.target.value })}
+                        aria-invalid={bankErrors.received_on ? true : undefined}
+                        className={fieldClass}
+                    />
+                </Field>
+            </FormDialog>
 
             <FormDialog
                 open={open}

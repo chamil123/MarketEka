@@ -36,6 +36,7 @@ use Laravel\Sanctum\HasApiTokens;
  * @property int|null $primary_phone_id
  * @property Locale $locale
  * @property MemberKind $kind
+ * @property int|null $business_id the business they work for as a manager or an agent (K-5-02)
  * @property MemberStatus $status
  * @property CarbonImmutable|null $posting_blocked_until no new ads until then (K-2-21)
  * @property int $trust_level
@@ -119,6 +120,7 @@ class User extends Authenticatable
             'status' => MemberStatus::class,
             'posting_blocked_until' => 'immutable_datetime',
             'trust_level' => 'integer',
+            'business_id' => 'integer',
         ];
     }
 }

@@ -85,20 +85,32 @@ describe("the saved ads in the browser (K-4-11)", () => {
 describe("the saved ads page (K-4-11)", () => {
   const card = {
     id, slug: "toyota-axio-2017", title: "Toyota Axio 2017", text_lang: "en", ad_type: "sell" as const, price: null, place: null, facts: [],
-    photo: null, photo_count: 0, seller_kind: "private", seller_phone_verified: true, seller_verified_business: false, urgent: false, published_at: null,
+    photo: null, photo_count: 0, seller_kind: "private", seller_phone_verified: true, seller_verified_business: false, urgent: false, reserved: false, published_at: null,
   };
   const page = (ads: SavedAdsPage["ads"]): SavedAdsPage => ({ total: ads.length, page: 1, per_page: 24, last_page: 1, ads });
   const render = (value: SavedAdsPage) => renderToStaticMarkup(<SavedAds page={value} locale="si" t={t} now={new Date("2026-12-06T06:00:00Z")} />);
 
   it("draws each saved ad as its card, and says when one is no longer on the site", () => {
-    const markup = render(page([{ ad: card, available: true, shown: true }, { ad: { ...card, id: "01M8SOLD000000000000000000", title: "Honda Fit" }, available: false, shown: true }]));
+    const markup = render(page([{ ad: card, available: true, shown: true, price_was_minor: null }, { ad: { ...card, id: "01M8SOLD000000000000000000", title: "Honda Fit" }, available: false, shown: true, price_was_minor: null }]));
     expect(markup).toContain(`href="/si/ad/toyota-axio-2017-${id}"`);
     expect(markup).toContain("Honda Fit");
     expect(markup.match(new RegExp(t.favourites.unavailable, "g"))).toHaveLength(1);
   });
 
+  it("says what a cheaper ad cost when it was saved, in every language (K-5-16)", () => {
+    const cheaper = { ...card, price: { amount_minor: 450_000_000, currency: "LKR", period: null } };
+    for (const locale of ["en", "si", "ta"] as const) {
+      const words = getDictionary(locale);
+      const html = renderToStaticMarkup(<SavedAds page={page([{ ad: cheaper, available: true, shown: true, price_was_minor: 485_000_000 }])} locale={locale} t={words} now={new Date("2026-12-06T06:00:00Z")} />);
+      expect(html).toContain(words.favourites.priceWas.split("{price}")[0]);
+      expect(html).toContain("4,850,000");
+      const same = renderToStaticMarkup(<SavedAds page={page([{ ad: cheaper, available: true, shown: true, price_was_minor: null }])} locale={locale} t={words} now={new Date("2026-12-06T06:00:00Z")} />);
+      expect(same).not.toContain("4,850,000");
+    }
+  });
+
   it("keeps an ad whose page is gone as its title, without a link, to take it off", () => {
-    const markup = render(page([{ ad: card, available: false, shown: false }]));
+    const markup = render(page([{ ad: card, available: false, shown: false, price_was_minor: null }]));
     expect(markup).not.toContain("href=");
     expect(markup).toContain("Toyota Axio 2017");
     expect(markup).toContain('aria-pressed="false"');

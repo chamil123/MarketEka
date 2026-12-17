@@ -49,6 +49,41 @@ return [
         'link_minutes' => 60,
         // Uploads never confirmed, rejected photos, and photos of discarded drafts are deleted after this.
         'abandoned_hours' => 24,
+        // Advice to the seller about a photo that looks dark or blurred (K-7-05). Image statistics
+        // only, no model (App\Shared\Media\ImageQuality): the worker measures each new photo and
+        // keeps the numbers; these limits turn them into advice when the photo is shown, so they
+        // can change without reading photos again. Nothing is ever refused for it.
+        //   dark: the average brightness (0–255) is under `dark_below` and even the brightest
+        //         parts are under `dark_light_below` (a lit item in a dark room is not dark);
+        //   blurred: the sharpness (0–100) is under `blurry_below`, in a photo with at least
+        //         `min_contrast` between its dark and bright parts (a plain wall is not judged).
+        // Measured on 15 sample photographs [O]: sharp ones 34 to 87, visibly blurred ones 17 or
+        // less. Starting values [A], to check against real ad photos in the closed beta.
+        'advice' => [
+            'enabled' => (bool) env('PHOTO_ADVICE', true),
+            'dark_below' => 50,
+            'dark_light_below' => 150,
+            'blurry_below' => 18,
+            'min_contrast' => 40,
+        ],
+    ],
+
+    // The Marketeka mark on ad photos (owner's decision D27, 11 Dec 2026): the name, white with a
+    // soft shadow, over the centre of the photo, stamped by the worker as it processes a new upload,
+    // so the seller does nothing. Only new uploads: photos processed before the mark stay as they
+    // are, and the sizes remade from an older master (listings:photo-sizes), shop logos and
+    // verification papers are never stamped (ImageRules::withWatermark is asked for by ProcessPhoto
+    // alone). The file: apps/web/scripts/make_watermark.py.
+    'watermark' => [
+        'enabled' => (bool) env('PHOTO_WATERMARK', true),
+        'file' => resource_path('media/watermark.png'),
+        // How strongly it shows, 1 to 100 [A]: readable, and the photo still clear under it.
+        'opacity' => 40,
+        // Its width as a share of the photo's width [A].
+        'width' => 0.45,
+        // The sizes it goes on. The thumbnail (480 px, in lists) stays clean: at that size the
+        // word would only be noise [A]. Add "thumb" to mark it too.
+        'variants' => ['full', 'screen', 'medium'],
     ],
     // A shop's logo (K-5-03): small, square or not, cleaned like a photo; 512 px and 128 px [A].
     'logos' => [

@@ -23,9 +23,15 @@ final readonly class Gateways
         };
     }
 
-    /** The gateway in use, if its code is this one (a callback's address names it). */
+    /**
+     * The gateway in use, if its code is this one (a callback's address names it). A bank transfer
+     * (K-6-13) is always known, so a payment made that way can be refunded whatever is in use.
+     */
     public function named(string $code): ?Gateway
     {
+        if ($code === BankTransfer::CODE) {
+            return $this->app->make(BankTransfer::class);
+        }
         $gateway = $this->current();
 
         return $gateway !== null && $gateway->code() === $code ? $gateway : null;

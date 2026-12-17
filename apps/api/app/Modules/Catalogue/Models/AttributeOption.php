@@ -18,6 +18,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string $label_si
  * @property string $label_ta
  * @property list<string> $aliases
+ * @property array<string, string>|null $implies values that follow from this option, field key => option value (D29)
  * @property int $position
  * @property string $status
  */
@@ -35,6 +36,7 @@ final class AttributeOption extends Model
         return [
             // Unescaped, so Sinhala and Tamil aliases stay readable and searchable in the column.
             'aliases' => 'json:unicode',
+            'implies' => 'array',
             'position' => 'integer',
         ];
     }

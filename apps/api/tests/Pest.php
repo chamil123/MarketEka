@@ -9,6 +9,7 @@ use App\Modules\Identity\Models\StaffUser;
 use App\Modules\Identity\Models\User;
 use App\Modules\Listings\Actions\ListingStateMachine;
 use App\Modules\Listings\Contracts\ListingStatus;
+use App\Modules\Listings\Contracts\PhotoStatus;
 use App\Modules\Listings\Models\Listing;
 use App\Modules\Listings\Models\ListingMedia;
 use App\Modules\Notifications\Channels\ArrayDriver;
@@ -263,6 +264,26 @@ function establishedSeller(): User
 function sentForReview(User $seller, array $state = [], string $category = 'cars'): Listing
 {
     $ad = Listing::factory()->in($category)->create(['user_id' => $seller->id, ...$state]);
+    app(ListingStateMachine::class)->submit($ad, $seller->id);
+
+    return $ad->refresh();
+}
+
+/**
+ * An ad of the seller with ready photos of these perceptual hashes, then sent for review, so the
+ * risk rules read it with its photos (K-7-07). The hashes are made up: no photo file is needed.
+ *
+ * @param  list<string>  $hashes  16 hexadecimal digits each
+ */
+function sentWithPhotos(User $seller, array $hashes, array $state = [], string $category = 'cars'): Listing
+{
+    $ad = Listing::factory()->in($category)->create(['user_id' => $seller->id, ...$state]);
+    foreach ($hashes as $position => $hash) {
+        ListingMedia::query()->create([
+            'user_id' => $seller->id, 'listing_id' => $ad->id, 'status' => PhotoStatus::Ready, 'upload_type' => 'image/jpeg', 'upload_bytes' => 1000,
+            'storage_key' => "photos/{$ad->id}-{$position}.webp", 'thumb_key' => "photos/{$ad->id}-{$position}-thumb.webp", 'phash' => $hash, 'position' => $position,
+        ]);
+    }
     app(ListingStateMachine::class)->submit($ad, $seller->id);
 
     return $ad->refresh();

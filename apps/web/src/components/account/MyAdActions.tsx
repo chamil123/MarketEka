@@ -20,8 +20,8 @@ const DONE: Record<Move, "paused" | "resumed" | "markedSold" | "renewed"> = { pa
 /**
  * What a seller may do with one of their ads now (K-2-14, FR-L5), as the API says: change it (or
  * fix and send a returned one again), pause it and put it back, mark it sold, renew it free once it
- * ended, and delete it after a second tap. While boosts are sold, a live ad links to its boost page
- * (K-6-07).
+ * ended, mark it reserved for a buyer and available again (K-5-07), and delete it after a second
+ * tap. While boosts are sold, a live ad links to its boost page (K-6-07).
  */
 export function MyAdActions({
   locale,
@@ -31,7 +31,7 @@ export function MyAdActions({
   boost,
 }: {
   locale: Locale;
-  listing: Pick<MyListing, "id" | "status" | "actions" | "editing"> & { held?: boolean };
+  listing: Pick<MyListing, "id" | "status" | "actions" | "editing"> & { held?: boolean; reserved?: boolean };
   t: Text;
   compact?: boolean;
   /** The words of the link to boost a live ad (K-6-07), while boosts are sold; none: no link. */
@@ -67,6 +67,9 @@ export function MyAdActions({
 
   const move = (name: Move) =>
     run(() => api.POST(`/me/listings/{id}/${name}`, path), t[DONE[name]]);
+
+  const reserve = (on: boolean) =>
+    run(() => api.POST("/me/listings/{id}/reserved", { ...path, body: { reserved: on } }), on ? t.reservedDone : t.availableDone);
 
   async function edit() {
     setBusy(true);
@@ -139,6 +142,11 @@ export function MyAdActions({
           {actions.sold ? (
             <Button variant="secondary" size={size} busy={busy} onClick={() => void move("sold")}>
               {t.sold}
+            </Button>
+          ) : null}
+          {actions.reserve ? (
+            <Button variant="secondary" size={size} busy={busy} onClick={() => void reserve(!listing.reserved)}>
+              {listing.reserved ? t.unreserve : t.reserve}
             </Button>
           ) : null}
           {actions.delete ? (

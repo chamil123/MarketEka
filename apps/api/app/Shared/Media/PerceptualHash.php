@@ -71,6 +71,32 @@ final class PerceptualHash
         return $distance;
     }
 
+    /**
+     * A hash as two 32-bit numbers, to compare one photo with many (apart()); null for anything
+     * that is not 16 hexadecimal digits.
+     *
+     * @return array{int, int}|null
+     */
+    public static function halves(string $hash): ?array
+    {
+        if (strlen($hash) !== 16 || ! ctype_xdigit($hash)) {
+            return null;
+        }
+
+        return [(int) hexdec(substr($hash, 0, 8)), (int) hexdec(substr($hash, 8, 8))];
+    }
+
+    /**
+     * The same count as distance(), from halves(): about ten times faster over many photos.
+     *
+     * @param  array{int, int}  $a
+     * @param  array{int, int}  $b
+     */
+    public static function apart(array $a, array $b): int
+    {
+        return substr_count(decbin($a[0] ^ $b[0]), '1') + substr_count(decbin($a[1] ^ $b[1]), '1');
+    }
+
     private static function grey(GdImage $image, int $x, int $y): float
     {
         $rgb = imagecolorat($image, $x, $y);

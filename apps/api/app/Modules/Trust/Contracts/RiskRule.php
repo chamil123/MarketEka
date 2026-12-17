@@ -17,4 +17,6 @@ enum RiskRule: string
     case Burst = 'burst';
     case EarlierRemoval = 'earlier_removal';
     case NewSeller = 'new_seller';
+    /** A photo of the ad is also on an ad of another account (K-7-07). */
+    case PhotoReused = 'photo_reused';
 }

@@ -14,6 +14,8 @@ use Illuminate\Database\Eloquent\Model;
  * @property int $listing_id
  * @property string $listing_public_id
  * @property int|null $price_at_save_minor
+ * @property int|null $price_alerted_minor the lowest price the member was told of (K-5-16)
+ * @property CarbonImmutable|null $price_alerted_at
  * @property CarbonImmutable|null $created_at
  */
 final class Favourite extends Model
@@ -33,6 +35,6 @@ final class Favourite extends Model
      */
     protected function casts(): array
     {
-        return ['user_id' => 'integer', 'listing_id' => 'integer', 'price_at_save_minor' => 'integer', 'created_at' => 'immutable_datetime'];
+        return ['user_id' => 'integer', 'listing_id' => 'integer', 'price_at_save_minor' => 'integer', 'price_alerted_minor' => 'integer', 'price_alerted_at' => 'immutable_datetime', 'created_at' => 'immutable_datetime'];
     }
 }

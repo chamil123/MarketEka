@@ -153,10 +153,13 @@ final class Limits
             $reason = __('limits.default', [], $locale);
         }
 
+        // The unit is chosen after rounding up, so 3,599 seconds read "one hour", not "60 minutes".
+        $minutes = (int) ceil($seconds / 60);
+        $hours = (int) ceil($seconds / 3600);
         [$unit, $count] = match (true) {
             $seconds < 60 => ['seconds', max(1, $seconds)],
-            $seconds < 3600 => ['minutes', (int) ceil($seconds / 60)],
-            $seconds < 86_400 => ['hours', (int) ceil($seconds / 3600)],
+            $minutes < 60 => ['minutes', $minutes],
+            $hours < 24 => ['hours', $hours],
             default => ['days', (int) ceil($seconds / 86_400)],
         };
 

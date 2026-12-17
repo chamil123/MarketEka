@@ -71,6 +71,21 @@ it('says how long to wait in words, in each language', function (): void {
         ->and(Limits::message('no_such_limit_message', 1, 'en'))->toBe('Too many attempts. Try again in one second.');
 });
 
+it('chooses the unit after rounding up, so a wait just under an hour or a day reads as one', function (int $seconds, string $wait): void {
+    // A refusal is worded a moment after the limit was hit, so an hour's wait arrives as 3,599 s.
+    expect(Limits::message('no_such_limit_message', $seconds, 'en'))->toBe("Too many attempts. Try again in {$wait}.");
+})->with([
+    [59, '59 seconds'],
+    [60, 'one minute'],
+    [3540, '59 minutes'],
+    [3541, 'one hour'],
+    [3599, 'one hour'],
+    [3600, 'one hour'],
+    [3601, '2 hours'],
+    [86_399, 'one day'],
+    [86_401, '2 days'],
+]);
+
 it('refuses a limit that is not configured', function (): void {
     expect(fn () => app(Limits::class)->hit('made_up', requestFrom('203.0.113.1')))->toThrow(InvalidArgumentException::class);
 });

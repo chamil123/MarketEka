@@ -41,6 +41,10 @@ declare(strict_types=1);
 |           `members` members whose ad goes live, usable for `days`, once each, while the
 |           `launch_credits` flag is on [A]. Bumps and Urgent only: Top and Featured have few slots.
 | credits   The most staff give a member at once, and for how long (K-6-10) [A].
+| bank_transfer  K-6-13: Marketeka's own bank account, shown to a member who pays a plan by bank
+|           transfer (the `bank_transfer` flag). Until all four are filled in, the choice is not
+|           offered. `days`: how long such an order waits for the money before it is cancelled;
+|           `confirm_days`: the working days the member is told a check takes [A].
 |
 | Money is in minor units (cents) of the market's currency; prices are whole rupees.
 */
@@ -90,7 +94,19 @@ return [
     ],
 
     'gateway' => env('BILLING_GATEWAY'),
+
+    'bank_transfer' => [
+        'bank' => env('BANK_TRANSFER_BANK'),
+        'branch' => env('BANK_TRANSFER_BRANCH'),
+        'account_name' => env('BANK_TRANSFER_ACCOUNT_NAME'),
+        'account_number' => env('BANK_TRANSFER_ACCOUNT_NUMBER'),
+        'days' => 7,
+        'confirm_days' => 2,
+    ],
     'pending_minutes' => 120,
+    // What a boost did (K-5-08) [A]: the `shown` latest boosts of an ad, and the days a bump is
+    // measured over (the day it ran, then the days after).
+    'results' => ['shown' => 10, 'bump_days' => 3],
     'buyer_email' => env('BILLING_BUYER_EMAIL'),
 
     'payhere' => [
@@ -107,6 +123,9 @@ return [
         'max_orders' => 2000,
         'pause_ms' => 600,
     ],
+
+    // The revenue screen (K-6-12): how many months it lists, the current one first.
+    'revenue' => ['months' => 12],
 
     // The fair-delivery rule (K-6-08; 13 §4.1) [A]: a boost whose ad is off the site waits up to
     // `wait_days`, then what it did not run is given back; an outage staff record gives the boosts

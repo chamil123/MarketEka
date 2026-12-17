@@ -23,7 +23,9 @@ type Quoted = PromoQuote & { product: string };
  * (nothing is chosen for them), sees when it starts (when the plans booked run out, or now), the
  * price and what a code takes off, and only then pays on the gateway's own page. The order's key
  * is made on this device for each choice, so a second tap never buys twice. A plan is a prepaid
- * period: it never renews by itself (MR3).
+ * period: it never renews by itself (MR3). While bank transfers are open (K-6-13) the member also
+ * chooses how to pay: on the gateway's page, or by a transfer to Marketeka's account, whose details
+ * and reference the order's page then shows.
  */
 export function PlanCheckout({ locale, offer, now, t }: { locale: Locale; offer: PlanOffer; now: number; t: BoostCheckoutText }) {
   const api = useMemo(() => browserApi(locale), [locale]);
@@ -37,6 +39,7 @@ export function PlanCheckout({ locale, offer, now, t }: { locale: Locale; offer:
   const [busy, setBusy] = useState(false);
   const [leaving, setLeaving] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
+  const [way, setWay] = useState<"online" | "bank" | null>(null);
   const p = t.plan;
 
   const plan = offer.plans.find((choice) => choice.product === product) ?? null;
@@ -46,7 +49,10 @@ export function PlanCheckout({ locale, offer, now, t }: { locale: Locale; offer:
       ? { subtotal: quoted.subtotal_minor, discount: quoted.discount_minor, total: quoted.total_minor, currency: quoted.currency }
       : { subtotal: plan.price.amount_minor, discount: 0, total: plan.price.amount_minor, currency: plan.price.currency }
     : null;
-  const closed = totals !== null && totals.total > 0 && !offer.payments_open;
+  // How to pay is asked only when a bank transfer is one of the ways, and not for a plan a code made free.
+  const asksWay = offer.bank_transfer && (totals === null || totals.total > 0);
+  const byBank = asksWay && way === "bank";
+  const closed = totals !== null && totals.total > 0 && !offer.payments_open && !offer.bank_transfer;
   const later = new Date(offer.starts_at).getTime() > now + 60_000;
   const money = (amount: number, currency: string) => formatPrice(amount, locale, currency);
 
@@ -79,14 +85,14 @@ export function PlanCheckout({ locale, offer, now, t }: { locale: Locale; offer:
       return;
     }
     const promo = offer.promo_codes && quoted ? quoted.code : null;
-    const choice = `${plan.product}|${promo ?? ""}`;
+    const choice = `${plan.product}|${promo ?? ""}|${byBank ? "bank" : ""}`;
     const key = keys.current.get(choice) ?? orderKey();
     keys.current.set(choice, key);
 
     setBusy(true);
     setProblem(null);
     try {
-      const { data, error } = await api.POST("/me/plan/orders", { body: { product: plan.product, promo_code: promo, key } });
+      const { data, error } = await api.POST("/me/plan/orders", { body: { product: plan.product, promo_code: promo, key, ...(byBank ? { pay_by: "bank_transfer" as const } : {}) } });
       if (data) {
         const { order, checkout } = data.data;
         if (checkout) {
@@ -188,6 +194,25 @@ export function PlanCheckout({ locale, offer, now, t }: { locale: Locale; offer:
         </dl>
       ) : null}
 
+      {asksWay ? (
+        <fieldset className="space-y-2">
+          <legend className="mb-1 font-semibold">{t.bank.choose}</legend>
+          {offer.payments_open ? (
+            <label htmlFor="pay-online" className="flex min-h-11 cursor-pointer items-start gap-3 rounded-xl border border-line p-3">
+              <input id="pay-online" type="radio" name="pay-by" checked={way === "online"} disabled={busy} onChange={() => setWay("online")} className="mt-1 size-5 shrink-0 accent-primary" />
+              <span className="font-semibold">{t.bank.online}</span>
+            </label>
+          ) : null}
+          <label htmlFor="pay-bank" className="flex min-h-11 cursor-pointer items-start gap-3 rounded-xl border border-line p-3">
+            <input id="pay-bank" type="radio" name="pay-by" checked={way === "bank"} disabled={busy} onChange={() => setWay("bank")} className="mt-1 size-5 shrink-0 accent-primary" />
+            <span className="min-w-0 flex-1 space-y-0.5">
+              <span className="block font-semibold">{t.bank.transfer}</span>
+              <span className="block text-sm text-muted">{t.bank.transferHint}</span>
+            </span>
+          </label>
+        </fieldset>
+      ) : null}
+
       {closed ? (
         <Banner tone="caution" role="status">
           {p.paymentsClosed}
@@ -204,11 +229,21 @@ export function PlanCheckout({ locale, offer, now, t }: { locale: Locale; offer:
         </Banner>
       ) : null}
 
-      <Button size="lg" block busy={busy} disabled={!totals || closed || checking} onClick={() => void buy()}>
-        {busy ? t.working : !totals ? p.choose : totals.total > 0 ? fill(t.pay, { amount: money(totals.total, totals.currency) }) : p.getFree}
+      <Button size="lg" block busy={busy} disabled={!totals || closed || checking || (asksWay && way === null)} onClick={() => void buy()}>
+        {busy
+          ? t.working
+          : !totals
+            ? p.choose
+            : asksWay && way === null
+              ? t.bank.choose
+              : byBank
+                ? t.bank.place
+                : totals.total > 0
+                  ? fill(t.pay, { amount: money(totals.total, totals.currency) })
+                  : p.getFree}
       </Button>
       <p className="text-sm text-muted">{p.once}</p>
-      <p className="text-sm text-muted">{t.gatewayNote}</p>
+      <p className="text-sm text-muted">{byBank ? t.bank.safety : t.gatewayNote}</p>
       <p className="text-sm">
         <Link href={localePath(locale, "/help/payments")} className="inline-flex min-h-11 items-center text-primary underline">
           {t.refunds}

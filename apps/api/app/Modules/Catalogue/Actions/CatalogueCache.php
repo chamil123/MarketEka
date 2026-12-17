@@ -20,6 +20,13 @@ final class CatalogueCache
 {
     private const string VERSION_KEY = 'catalogue:version';
 
+    /**
+     * The shape of the cached objects. Raise it whenever a cached class gains or loses a property
+     * (FieldDefinition::$visionPrompt, FieldOption::$implies: 2), so a release never reads back an
+     * object the previous code wrote: its new readonly properties would be uninitialised.
+     */
+    private const int FORMAT = 2;
+
     /** The version as last read, and when (real seconds): reads within a second ask no store. */
     private static ?int $version = null;
 
@@ -33,7 +40,7 @@ final class CatalogueCache
      */
     public static function remember(string $key, Closure $build): mixed
     {
-        return Cache::remember('catalogue:v'.self::version().':'.$key, now()->addDay(), $build);
+        return Cache::remember('catalogue:f'.self::FORMAT.':v'.self::version().':'.$key, now()->addDay(), $build);
     }
 
     /**

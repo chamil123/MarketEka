@@ -74,7 +74,11 @@ final class EngineListingSearch implements ListingSearch
             $always[] = match ($place->level) {
                 LocationLevel::Province => ['province_id', '=', $place->id],
                 LocationLevel::District => ['district_id', '=', $place->id],
-                LocationLevel::City => ['city_id', '=', $place->id],
+                // A town with a distance (K-5-14): the towns within it. Ads are placed by town, so the
+                // distance is between towns' centres, never from or to anyone's address.
+                LocationLevel::City => $query->radiusKm === null
+                    ? ['city_id', '=', $place->id]
+                    : ['city_id', 'in', $this->places->townsWithin($place->id, $query->radiusKm)],
                 LocationLevel::Area => ['city_id', '=', $place->parentId ?? 0], // ads are placed by town
             };
         }

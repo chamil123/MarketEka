@@ -25,6 +25,9 @@ use App\Shared\I18n\Text;
  */
 final class SafetyWarnings
 {
+    /** The policy pack's warning about payment slips and screenshots (data/policy, `receipt_image`). */
+    public const string RECEIPT = 'receipt_image';
+
     public function __construct(private readonly ChatWarnings $warnings) {}
 
     /**
@@ -48,6 +51,23 @@ final class SafetyWarnings
         }
 
         return $found;
+    }
+
+    /**
+     * The warnings a photo sets off (K-5-12, MSG-06): the receipt warning, while the pack has it.
+     * A photo is not read: any photo from a buyer may be a payment slip, and slips can be faked.
+     *
+     * @return list<string>
+     */
+    public function forImage(): array
+    {
+        foreach ($this->warnings->active() as $warning) {
+            if ($warning->key === self::RECEIPT) {
+                return [$warning->key];
+            }
+        }
+
+        return [];
     }
 
     /**
@@ -83,13 +103,17 @@ final class SafetyWarnings
         return null;
     }
 
+    /**
+     * Sides, not people (K-5-04): a business's team member reads as the seller, and a message from
+     * the seller's side was received by the buyer, not by the sender's colleagues.
+     */
     private static function isFor(ChatWarningData $warning, Conversation $conversation, int $senderId, int $memberId): bool
     {
         return match ($warning->shownTo) {
             ChatWarningAudience::Both => true,
-            ChatWarningAudience::Buyer => $memberId === $conversation->buyer_id,
-            ChatWarningAudience::Seller => $memberId === $conversation->seller_id,
-            ChatWarningAudience::Recipient => $memberId !== $senderId,
+            ChatWarningAudience::Buyer => $conversation->isBuyer($memberId),
+            ChatWarningAudience::Seller => ! $conversation->isBuyer($memberId),
+            ChatWarningAudience::Recipient => $conversation->isBuyer($memberId) !== $conversation->isBuyer($senderId),
         };
     }
 }

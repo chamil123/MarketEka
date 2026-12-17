@@ -24,6 +24,8 @@ use Illuminate\Support\Str;
  * @property AdType $ad_type
  * @property array{attributes?: array<string, mixed>, details?: array<string, mixed>, place?: array<string, int|null>, contact?: array{phone_ids?: list<int>, whatsapp?: bool}, removed_media?: list<int>, progress?: array{step: string, data: array<string, mixed>, saved_at: string}} $payload
  * @property int $step
+ * @property CarbonImmutable|null $submit_at sent for review then, by listings:submit-scheduled (K-5-07)
+ * @property string|null $schedule_error why it could not be sent then: an error code
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at
  * @property-read Collection<int, ListingMedia> $media
@@ -68,6 +70,7 @@ final class ListingDraft extends Model
             'ad_type' => AdType::class,
             'payload' => 'array',
             'step' => 'integer',
+            'submit_at' => 'immutable_datetime',
             'created_at' => 'immutable_datetime',
             'updated_at' => 'immutable_datetime',
         ];

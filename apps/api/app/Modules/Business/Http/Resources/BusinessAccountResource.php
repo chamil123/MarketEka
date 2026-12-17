@@ -24,7 +24,7 @@ final class BusinessAccountResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        /** @var array{business: BusinessData|null, verification: VerificationData|null, shop: array<string, mixed>|null} $account */
+        /** @var array{business: BusinessData|null, verification: VerificationData|null, shop: array<string, mixed>|null, membership: array{business: string, verified: bool, role: string, role_label: string}|null, leads?: array{today: int, unanswered: int, overdue: int, response_seconds: int|null, unanswered_minutes: int}|null} $account */
         $account = $this->resource;
         $locale = Locale::current();
         $business = $account['business'];
@@ -61,12 +61,16 @@ final class BusinessAccountResource extends JsonResource
             ],
             /** @var array{about: string|null, about_lang: string|null, logo: array{full: string, thumb: string}|null, hours: array{mon: array{opens: string, closes: string}|null, tue: array{opens: string, closes: string}|null, wed: array{opens: string, closes: string}|null, thu: array{opens: string, closes: string}|null, fri: array{opens: string, closes: string}|null, sat: array{opens: string, closes: string}|null, sun: array{opens: string, closes: string}|null}|null, branches: list<array{name: string, city: array{slug: string, name: string}, district: array{slug: string, name: string}|null, address: string}>, whatsapp_phone_id: int|null, phones: list<array{id: int, number: string}>, path: string, logo_max_mb: int, about_max: int, max_branches: int}|null The shop page (K-5-03) of a verified business that is open: its details, the owner's verified numbers that may take WhatsApp chats, and its address on the website. */
             'shop' => $account['shop'] ?? null,
-            // The member may send papers now: not verified, and none waiting.
-            'can_apply' => $status !== 'verified' && $status !== 'pending',
+            /** @var array{business: string, verified: bool, role: 'manager'|'agent', role_label: string}|null The business whose team the member works for (K-5-02): its name, whether it is verified, and their role. Null: none. */
+            'membership' => $account['membership'] ?? null,
+            /** @var array{today: int, unanswered: int, overdue: int, response_seconds: int|null, unanswered_minutes: int}|null The lead inbox's overview (K-5-04), for the team of a verified, open business (the owner included): leads since midnight, those waiting for an answer, those waiting over `unanswered_minutes`, and the typical seconds to a first answer (null until enough were answered). Null for anyone else. */
+            'leads' => $account['leads'] ?? null,
+            // The member may send papers now: not verified, none waiting, and in no other business's team.
+            'can_apply' => $status !== 'verified' && $status !== 'pending' && ($account['membership'] ?? null) === null,
             /** @var list<array{value: string, label: string}> The kinds of business the form offers. */
             'types' => array_map(static fn (BusinessType $type): array => ['value' => $type->value, 'label' => $type->label($locale)], BusinessType::cases()),
             /** @var list<array{value: string, label: string}> The papers accepted. */
-            'documents' => array_map(static fn (VerificationDocument $document): array => ['value' => $document->value, 'label' => $document->label($locale)], VerificationDocument::cases()),
+            'documents' => array_map(static fn (VerificationDocument $document): array => ['value' => $document->value, 'label' => $document->label($locale)], VerificationDocument::forBusiness()),
             // Photos per application, and the size of each in megabytes.
             'max_photos' => (int) config('members.verification.max_documents'),
             'max_mb' => (int) round((int) config('members.verification.max_bytes') / 1_048_576),

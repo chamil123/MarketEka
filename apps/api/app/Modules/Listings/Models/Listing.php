@@ -58,6 +58,9 @@ use Illuminate\Support\Str;
  * @property CarbonImmutable|null $top_until a Top ad until then (K-6-06)
  * @property CarbonImmutable|null $urgent_until labelled Urgent until then (K-6-06)
  * @property CarbonImmutable|null $featured_until Featured until then (K-6-06)
+ * @property CarbonImmutable|null $reserved_at held for a buyer since then; null: available (K-5-07)
+ * @property bool $auto_renew a business's ad runs again by itself when it ends (K-5-07)
+ * @property int $auto_renewals renewals in a row by itself, since it was set on
  * @property string|null $content_hash
  * @property int|null $cover_media_id
  * @property int $media_count
@@ -144,6 +147,9 @@ final class Listing extends Model
             'bumped_at' => 'immutable_datetime',
             'top_until' => 'immutable_datetime',
             'urgent_until' => 'immutable_datetime',
+            'reserved_at' => 'immutable_datetime',
+            'auto_renew' => 'boolean',
+            'auto_renewals' => 'integer',
             'featured_until' => 'immutable_datetime',
             'cover_media_id' => 'integer',
             'media_count' => 'integer',

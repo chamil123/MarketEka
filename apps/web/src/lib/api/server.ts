@@ -1,6 +1,7 @@
 import createClient from "openapi-fetch";
 import { cookies, headers } from "next/headers";
 import type { Locale } from "./locale";
+import { patience } from "./patience";
 import type { paths } from "./schema";
 import { apiUrl } from "./url";
 
@@ -21,7 +22,7 @@ export async function serverApi(locale: Locale) {
   // The id of the visitor's request, when a proxy set one; otherwise the API makes its own.
   const requestId = incoming.get("x-request-id");
 
-  return createClient<paths>({
+  const client = createClient<paths>({
     baseUrl: `${apiUrl()}/api/v1`,
     headers: {
       Accept: "application/json",
@@ -35,4 +36,8 @@ export async function serverApi(locale: Locale) {
       ...(requestId ? { "X-Request-Id": requestId } : {}),
     },
   });
+  // A slow development PC may ask for a longer wait (API_TIMEOUT_MS); otherwise this does nothing.
+  client.use(patience);
+
+  return client;
 }

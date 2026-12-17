@@ -10,6 +10,7 @@ import type { Dictionary } from "@/i18n/dictionaries";
 import { fill } from "@/i18n/fill";
 import { formatDate, formatRelative } from "@/i18n/format";
 import { localePath } from "@/i18n/paths";
+import { getInvitations } from "@/lib/api/business";
 import { getAccount } from "@/lib/api/me";
 import { getSiteMeta } from "@/lib/api/meta";
 import { getDistricts } from "@/lib/api/places";
@@ -19,15 +20,18 @@ import { EmailForm } from "./EmailForm";
 import { ProfileForm } from "./ProfileForm";
 import { PhoneList, RemoveEmail } from "./SignInMethods";
 import { SignOutButton } from "./SignOutButton";
+import { InvitationAnswers } from "./Team";
 
 /**
  * The account (09 §5.8; K-1-13, K-1-14): who is signed in, their profile, their numbers and email
  * address (K-1-12; adding and removing them), their devices, the way to their notification and
- * marketing choices (K-4-14) and the documents they accepted. It reads the session cookie, so the account
- * page renders it inside Suspense; the rest of the page stays static. Facts only (09 §1).
+ * marketing choices (K-4-14) and the documents they accepted; invitations to a business's team
+ * waiting for an answer come first (K-5-02). It reads the session cookie, so the account page
+ * renders it inside Suspense; the rest of the page stays static. Facts only (09 §1).
  */
 export async function AccountArea({ locale, t }: { locale: Locale; t: Dictionary }) {
-  const [account, districts, meta] = await Promise.all([getAccount(locale), getDistricts(locale), getSiteMeta(locale)]);
+  // Invitations are null for a guest and while business accounts are closed.
+  const [account, districts, meta, invitations] = await Promise.all([getAccount(locale), getDistricts(locale), getSiteMeta(locale), getInvitations(locale)]);
 
   if (account.status === "unavailable") {
     return (
@@ -66,6 +70,20 @@ export async function AccountArea({ locale, t }: { locale: Locale; t: Dictionary
         </Banner>
       ) : null}
 
+      {/* Invitations to a business's team (K-5-02): first, as they wait for an answer. */}
+      {meta.features.business_accounts && invitations && invitations.invitations.length > 0 ? (
+        <section id="invitations" className="scroll-mt-20">
+          <Section title={t.account.business.invitations.title} intro={t.account.business.invitations.intro}>
+            <InvitationAnswers
+              locale={locale}
+              invitations={invitations.invitations}
+              canAccept={invitations.can_accept}
+              t={{ ...t.account.business.invitations, ...errors }}
+            />
+          </Section>
+        </section>
+      ) : null}
+
       <Card className="space-y-4">
         {user.display_name ? <p className="text-xl font-semibold">{user.display_name}</p> : null}
         <dl className="grid gap-4 sm:grid-cols-2">
@@ -94,6 +112,12 @@ export async function AccountArea({ locale, t }: { locale: Locale; t: Dictionary
           <ButtonLink href={localePath(locale, "/recent")} variant="secondary">
             {t.recent.title}
           </ButtonLink>
+          {/* Reviews written and received (K-5-09), while reviews are on. */}
+          {meta.features.reviews ? (
+            <ButtonLink href={localePath(locale, "/account/reviews")} variant="secondary">
+              {t.reviews.mine.link}
+            </ButtonLink>
+          ) : null}
           {/* Orders (K-6-07): boosts bought, and plans, while either is offered. */}
           {meta.features.member_checkout || meta.features.business_accounts ? (
             <ButtonLink href={localePath(locale, "/account/orders")} variant="secondary">
@@ -162,6 +186,15 @@ export async function AccountArea({ locale, t }: { locale: Locale; t: Dictionary
         </ul>
         {others.length > 1 ? <EndOthersButton locale={locale} t={deviceText} /> : null}
       </Section>
+
+      {/* The optional identity check (K-5-10), while it is offered. */}
+      {meta.features.identity_verification ? (
+        <Section title={t.account.identity.title} intro={t.account.identity.linkIntro}>
+          <ButtonLink href={localePath(locale, "/account/identity")} variant="secondary">
+            {t.account.identity.link}
+          </ButtonLink>
+        </Section>
+      ) : null}
 
       {/* Business accounts (K-5-01), while they are offered. */}
       {meta.features.business_accounts ? (

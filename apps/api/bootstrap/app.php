@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Modules\BackOffice\Http\BackOfficeErrors;
 use App\Shared\Http\ApiErrors;
+use App\Shared\Http\ApiException;
 use App\Shared\Http\Middleware\AssignRequestId;
 use App\Shared\Http\Middleware\JsonUnescapedUnicode;
 use App\Shared\Http\Middleware\SetLocaleFromRequest;
@@ -41,6 +42,11 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->redirectUsersTo(fn () => route('backoffice.home'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
+        // A module's own answer under 500 (not found, expired, closed, too large) is the API
+        // working, not failing: it is not logged. Logged, each was an error with a stack trace of
+        // about 100 lines, and on the server (50 MB of log per container) routine 404s would
+        // soon push the real failures out. A 5xx ApiException is still reported.
+        $exceptions->dontReportWhen(fn (Throwable $e): bool => $e instanceof ApiException && $e->status < 500);
         $exceptions->render(fn (Throwable $e, Request $request) => ApiErrors::render($e, $request));
         $exceptions->shouldRenderJsonWhen(fn (Request $request) => ApiErrors::appliesTo($request));
         $exceptions->respond(fn (Response $response, Throwable $e, Request $request) => BackOfficeErrors::respond($response, $e, $request));

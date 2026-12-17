@@ -16,7 +16,7 @@ use Illuminate\Support\Str;
  * @property int $conversation_id
  * @property int $sender_id
  * @property string|null $client_key the sending device's key, so that sending again stores it once (K-4-02)
- * @property string $kind text (offer, image, system and warning come later)
+ * @property string $kind text, image (K-5-12), offer or offer_answer (K-5-13); system and warning come later
  * @property string $body
  * @property string|null $text_script
  * @property array<string, mixed>|null $meta
@@ -28,6 +28,18 @@ use Illuminate\Support\Str;
 final class Message extends Model
 {
     public const string TEXT = 'text';
+
+    /** A photo (K-5-12): no words; `meta.image` has its sizes, and the files are ChatImages'. */
+    public const string IMAGE = 'image';
+
+    /**
+     * A price one side offers the other (K-5-13): no words; `meta.offer` has `amount_minor`,
+     * `currency` and `status` (open, accepted, declined, or replaced by a later offer).
+     */
+    public const string OFFER = 'offer';
+
+    /** The other side's answer to an offer (K-5-13): `meta.answer` has the offer's id, `status` and the amount. */
+    public const string OFFER_ANSWER = 'offer_answer';
 
     public const null UPDATED_AT = null;
 

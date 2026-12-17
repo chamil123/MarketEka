@@ -134,7 +134,11 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** The member's business, where its verification stands, and what the form offers */
+        /**
+         * The member's business, where its verification stands, and what the form offers; or the
+         *     business whose team they work for (K-5-02). For a verified business's team, the lead
+         *     inbox's overview (K-5-04)
+         */
         get: operations["v1.business.account.show"];
         put?: never;
         /**
@@ -309,11 +313,11 @@ export interface paths {
         };
         /**
          * The member's conversations, the latest first
-         * @description `box`: all (default), buying (about others' ads), selling (about the member's own), or
-         *     unread. Each with the other person, the ad as it is now, the last message and how many the
-         *     member has not read. `unread` is the member's unread messages in all their conversations.
-         *     The other side's messages in the conversations listed are delivered: their senders see
-         *     "Delivered".
+         * @description `box`: all (default), buying (about others' ads), selling (about the member's own, and, in a
+         *     business's team, the business's conversations they may answer, K-5-04), or unread. Each with
+         *     the other person, the ad as it is now, the last message and how many the member has not read.
+         *     `unread` is the member's unread messages in all their conversations. The other side's
+         *     messages in the conversations listed are delivered: their senders see "Delivered".
          */
         get: operations["v1.messaging.conversations.index"];
         put?: never;
@@ -361,6 +365,7 @@ export interface paths {
          *     since it (for a screen that is open). `has_more`: older messages exist. The other side's
          *     messages are now delivered: their sender sees "Delivered". Each message carries the safety
          *     warnings meant for the member (K-4-05); `safety` is the line for the top of the conversation.
+         *     A member of a business's team who may answer it (K-5-04) reads it as the seller's side.
          */
         get: operations["v1.messaging.conversations.show"];
         put?: never;
@@ -386,6 +391,111 @@ export interface paths {
          *     is stored once: 200 with the message stored the first time.
          */
         post: operations["v1.messaging.conversations.send"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/conversations/{id}/images": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Sends a photo in a conversation (K-5-12, MSG-06), while `chat_images` is on: multipart, one
+         *     `photo` (JPEG, PNG or WebP). It is cleaned of metadata and location before it is kept, and
+         *     only the people in the conversation can open it. Allowed once the other side has written.
+         *     A photo from the buyer shows the seller the warning that payment slips can be faked
+         * @description 201 with the new message (`kind` image). Sent again with the same `client_key`, it is
+         *     stored once: 200 with the message stored the first time.
+         */
+        post: operations["v1.messaging.conversations.send_image"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/conversations/{id}/messages/{message}/image": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A photo sent in the conversation (K-5-12), as WebP: `size=thumb` for the small one shown in
+         *     the conversation, anything else for the one that fills a screen. For the people in the
+         *     conversation only; never cached by anything shared
+         */
+        get: operations["v1.messaging.conversations.image"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/conversations/{id}/offers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Offers a price for the ad in a conversation (K-5-13, BUY-04), while `chat_offers` is on: the
+         *     buyer's offer, or the seller's own price back. Not a payment: nothing is charged or held, and
+         *     the ad's price stays. A new offer replaces the one still open
+         * @description 201 with the new message (`kind` offer). Sent again with the same `client_key`: 200 with
+         *     the message stored the first time.
+         */
+        post: operations["v1.messaging.conversations.offer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/conversations/{id}/offers/{message}/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Accepts the other side's open offer (K-5-13). 201 with the answer (`kind` offer_answer).
+         *     An agreement between the two members only: no payment is taken and the ad does not change
+         */
+        post: operations["v1.messaging.conversations.accept_offer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/conversations/{id}/offers/{message}/decline": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Declines the other side's open offer (K-5-13). 201 with the answer (`kind` offer_answer) */
+        post: operations["v1.messaging.conversations.decline_offer"];
         delete?: never;
         options?: never;
         head?: never;
@@ -588,6 +698,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/posting/drafts/{id}/suggestions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Details suggested from a draft's photos (D29): read by our own photo reader after the photos
+         *     step, for the seller to check on the details step. Only for a new ad, and only while the
+         *     feature is on (otherwise `off`). Scores are never sent
+         */
+        get: operations["v1.ai.posting.suggestions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/posting/drafts": {
         parameters: {
             query?: never;
@@ -650,6 +781,27 @@ export interface paths {
          *     PATCH, does that, and clears it), and is given back with the draft as `progress`.
          */
         put: operations["v1.listings.posting.drafts.progress"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/posting/drafts/{id}/schedule": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Posts a finished new ad later (K-5-07, LST-11): it is sent for review at `at`, with every
+         *     check that "Post" makes, and goes live once reviewed. `at` from 10 minutes to 30 days ahead;
+         *     null takes the time away. Choosing a time counts as posting towards the day's limit
+         */
+        put: operations["v1.listings.posting.drafts.schedule"];
         post?: never;
         delete?: never;
         options?: never;
@@ -778,7 +930,8 @@ export interface paths {
         /**
          * One page of the member's saved ads, the newest saved first, each as it is now: `available`
          *     (on the site), `shown` (its page can still be opened: live, or sold or ended lately). An ad
-         *     deleted for good is left out
+         *     deleted for good is left out. `price_was` is what a cheaper ad cost when the member saved it
+         *     (K-5-16)
          */
         get: operations["v1.search.favourites.index"];
         put?: never;
@@ -846,6 +999,29 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/me/business/figures": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The figures of the last `days` days, today included (Sri Lanka's days). `days` is one of
+         *     `meta.periods` (30 when left out); `member`: one team member's ads, for the owner and
+         *     managers. `previous` covers as many days just before. `ads` lists the most viewed ads
+         *     first (up to 50), then live ads not seen yet; `ads_total` counts every ad with figures or
+         *     live in the period. `quiet`: live ads seen at least 10 times with no contact
+         */
+        get: operations["v1.business.figures"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/payments/{gateway}/notify": {
         parameters: {
             query?: never;
@@ -903,6 +1079,213 @@ export interface paths {
         options?: never;
         head?: never;
         patch?: never;
+        trace?: never;
+    };
+    "/me/identity-check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Where the member's identity check stands, and what the form offers */
+        get: operations["v1.identity.check.show"];
+        put?: never;
+        /**
+         * Sends an identity paper to be checked, or a new one after a refusal: multipart, with 1 to
+         *     `max_photos` photos (JPEG, PNG or WebP). The photos are cleaned of metadata, seen by staff
+         *     only, and deleted 30 days after the decision; of the number, only the last four characters
+         *     are kept. 202
+         */
+        post: operations["v1.identity.check.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/me/business/imports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The member's own stock files, the newest first, without their rows */
+        get: operations["v1.business.imports.index"];
+        put?: never;
+        /**
+         * Reads a file and checks every row, making nothing yet. Send it as `multipart/form-data`:
+         *     a .csv file (UTF-8) or an Excel workbook (.xlsx, its first sheet), the first line being the
+         *     headings. The answer lists every row with what to fix; POST …/{id}/confirm then makes the
+         *     drafts of the right rows
+         */
+        post: operations["v1.business.imports.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/me/business/imports/columns": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The columns a file for this category and kind of ad may have: the heading to use (`key`),
+         *     its name, whether every row must fill it, and what a cell may hold. A heading may also be
+         *     the column's name in any of the three languages
+         */
+        get: operations["v1.business.imports.columns"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/me/business/imports/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One of the member's stock files, with its rows */
+        get: operations["v1.business.imports.show"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/me/business/imports/{id}/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Makes a draft of each right row of a checked file, for the member, with their verified
+         *     numbers as the contact. Rows with something to fix are left out. Once only: a second call
+         *     answers `import_done`
+         */
+        post: operations["v1.business.imports.confirm"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/me/business/invitations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The invitations waiting for the member, the newest first */
+        get: operations["v1.business.invitations.index"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/me/business/invitations/{id}/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Accepts an invitation: the member joins the team with the role offered, and the owner is
+         *     told. Their ads show the business's "Verified business" badge from now on. Answers with the
+         *     team
+         */
+        post: operations["v1.business.invitations.accept"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/me/business/invitations/{id}/decline": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Declines an invitation. Nobody is told. 204 */
+        post: operations["v1.business.invitations.decline"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/me/business/leads": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The leads the member may see, the latest activity first, a page at a time
+         * @description Filters: `status`, `source` (the buyer used that way), `assignee` (`mine`, `unassigned`, or
+         *     a team member's id) and `ad` (an ad's id). `meta.counts` counts every lead the member may
+         *     see by status; `meta.summary` is the overview: leads since midnight (Sri Lanka's time),
+         *     those waiting for an answer, those waiting over `unanswered_minutes`, and the typical time to
+         *     a first answer once enough were answered. `meta.team` is who a lead can be given to (for
+         *     the owner and managers).
+         */
+        get: operations["v1.business.leads.index"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/me/business/leads/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Changes a lead: its `status` (the owner and managers, the person it is given to, or the
+         *     agent whose ad it is while it is given to no one), and who it is given to, `assignee` (a
+         *     team member's id, or null for no one; the owner and managers). Marking it contacted or closed
+         *     ends the buyer's wait. Answers the lead
+         */
+        patch: operations["v1.business.leads.update"];
         trace?: never;
     };
     "/legal/{kind}": {
@@ -1017,6 +1400,27 @@ export interface paths {
         put?: never;
         /** Appeals the ad's last return or removal, saying why it is wrong */
         post: operations["v1.trust.appeals.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/me/ads/{id}/boost-results": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The ad's boosts that have begun, the latest first. `days`: how many days each figure covers
+         *     (the days it ran, up to today while it runs); `before`: the same number of days just before
+         *     it began. A contact is a number shown, a WhatsApp opened or a chat
+         */
+        get: operations["v1.billing.boosts.results"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -1229,6 +1633,26 @@ export interface paths {
         put?: never;
         /** Runs an ended ad again, free, for its category's lifetime (BR3) */
         post: operations["v1.listings.mine.renew"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/me/listings/{id}/reserved": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Marks a live or paused ad reserved for a buyer, or available again (K-5-07, BIZ-08). It stays
+         *     on the site, labelled "Reserved"; nothing is reviewed
+         */
+        post: operations["v1.listings.mine.reserved"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1465,9 +1889,124 @@ export interface paths {
         /**
          * Buys a plan for the member's verified business, with a promo code or without. `key` is made
          *     once on the device and sent again on every retry: the same key gives the same order. 201 with
-         *     the order and, when it must be paid, the gateway's page (`checkout`: post `fields` to `url`)
+         *     the order and, when it must be paid, the gateway's page (`checkout`: post `fields` to `url`).
+         *     With `pay_by: "bank_transfer"` (K-6-13) there is no page: the order's `bank_transfer` says
+         *     where to send the money and the reference to write on it, and staff record it when it arrives
          */
         post: operations["v1.billing.plan.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/me/reviews": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The reviews the member wrote, the latest first (with whether each is on the site, waits for a
+         *     check, or was hidden and under which rule), and the ads they may still review: contacted
+         *     at least a day ago and within 90 days, not yet reviewed
+         */
+        get: operations["v1.trust.reviews.index"];
+        put?: never;
+        /**
+         * Writes a review of the ad's seller. It shows at once, or waits for a person's check
+         *     (`status: held`)
+         */
+        post: operations["v1.trust.reviews.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/me/reviews/check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Whether the member may review this ad now, and what the form offers: the ad, its seller, the
+         *     words to tick, and the longest words allowed. Refused with why, as the API error
+         */
+        get: operations["v1.trust.reviews.check"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/me/reviews/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Deletes one of the member's own reviews */
+        delete: operations["v1.trust.reviews.destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/me/reviews/received": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The published reviews of the member's own ads, the latest first, with their answers */
+        get: operations["v1.trust.reviews.received"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/me/reviews/{id}/reply": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** The seller's answer to a review of their ad; empty or null removes it */
+        put: operations["v1.trust.reviews.reply"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/reviews/{id}/report": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reports a published review to staff. Always 204: the member learns nothing more */
+        post: operations["v1.trust.reviews.report"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2104,6 +2643,9 @@ export interface paths {
          *     `item=toyota,toyota_axio`). It is the same as those filters, and a value that is not one of
          *     the field's choices, or a model of another brand, is not found.
          *
+         *     `radius` (K-5-14): with a town as `place`, the ads of the towns within that many kilometres
+         *     too ("within 10 km of Maharagama").
+         *
          *     `place` is a province, district or town, by its slug (K-3-07). `places` lists the places one
          *     level down with their counts: the districts, or the towns of the chosen district.
          *
@@ -2140,12 +2682,29 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * A seller's profile and one page of their live ads, the newest first
+         * A seller's profile and one page of their live ads, the newest first. A verified business's
+         *     profile lists its team's live ads with its own (K-5-02)
          * @description A member has a profile while their account is active, once one of their ads has been on the
          *     site; it is not found otherwise. `indexable`: it has enough live ads to be worth a search
          *     engine's index (`search.seller.index_from`).
          */
         get: operations["v1.search.seller"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sellers/{id}/reviews": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.trust.reviews.seller"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2463,6 +3022,196 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/me/business/team": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The member's team: everyone in it with their role and a masked number, and, for the owner,
+         *     the invitations waiting
+         */
+        get: operations["v1.business.team.show"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/me/business/team/invitations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Invites someone by their number, as a manager or an agent. The answer is the same whether
+         *     or not the number has an account. A member who holds the number, verified, is told in the
+         *     notification centre and by email or on their devices (never by SMS); a number without an
+         *     account is sent nothing. Whoever signs in with that number verified may accept, until the
+         *     invitation expires (`invitation_days`). 201, with the team
+         */
+        post: operations["v1.business.team.invite"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/me/business/team/invitations/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Cancels an invitation that waits for an answer. 204 */
+        delete: operations["v1.business.team.invitations.cancel"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/me/business/team/{member}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Removes a member from the team: they keep their ads, which stop showing the business's
+         *     badge. They are told. 204
+         */
+        delete: operations["v1.business.team.remove"];
+        options?: never;
+        head?: never;
+        /** Gives a member of the team another role: manager or agent. The owner keeps theirs */
+        patch: operations["v1.business.team.update"];
+        trace?: never;
+    };
+    "/me/business/membership": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Leaves the team the member works for: they keep their ads, which stop showing the
+         *     business's badge. The owner is told. The owner cannot leave their own business. 204
+         */
+        delete: operations["v1.business.team.leave"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/me/business/ads": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The ads the member manages, the most recently changed first, a page at a time
+         * @description Filters: `status`, `category` (a category's slug), `member` (a team member's id, for the
+         *     owner and managers) and `q` (words in the title). `meta.counts` counts every ad the member
+         *     manages by status, whatever the filters; `meta.categories` the categories they are in.
+         *     `meta.whole_team` says whether the member manages the whole team's ads (the owner and
+         *     managers) or only their own (an agent); `meta.team` is who to filter by. `meta.bulk_max` is the
+         *     most ads one change may name.
+         */
+        get: operations["v1.business.ads.index"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/me/business/ads/moves": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Makes one move on each of the ads named: `pause` (live ads), `resume` (paused ads whose time
+         *     has not run out), `sold` (live or paused ads; final) or `renew` (ended ads, free). Each ad is
+         *     changed on its own: the answer says, ad by ad, whether it was done and, if not, why
+         */
+        post: operations["v1.business.ads.move"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/me/business/ads/prices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Gives each ad named a new price, typed as in posting ("4850000", "48.5 lakhs"). Live and
+         *     paused ads only; it shows at once. An empty price clears it where the category allows ads
+         *     without one. A price outside the category's usual range is refused with `price_unusual`
+         *     until it is sent again with `confirmed`. Ad by ad, as for moves
+         */
+        post: operations["v1.business.ads.prices"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/me/business/ads/flags": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Switches `reserved` (the item is held for a buyer; live and paused ads) or `auto_renew` (the
+         *     ad runs again by itself when it ends; live and paused ads) on or off for each ad named
+         *     (K-5-07). Neither changes what the ad says, so neither is reviewed. Ad by ad, as for moves
+         */
+        post: operations["v1.business.ads.flags"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/auth/otp/verify": {
         parameters: {
             query?: never;
@@ -2521,7 +3270,42 @@ export interface components {
             seller_verified_business: boolean;
             /** @description A paid "Urgent" label runs on the ad now (K-6-06): always shown as paid for (BR8). */
             urgent: boolean;
+            /** @description Its seller marked the item reserved for a buyer (K-5-07): still on the site. */
+            reserved: boolean;
             published_at: string | null;
+        };
+        /** AdFigureRowResource */
+        AdFigureRowResource: {
+            id: string;
+            slug: string;
+            title: string;
+            /** @description The language its title is written in: en, si or ta; null when mixed. */
+            text_lang: string | null;
+            /** @enum {string} */
+            status: "pending_review" | "live" | "returned" | "paused" | "sold" | "expired" | "removed";
+            /** @description Buyers can open its page now: live, and not held. */
+            shown: boolean;
+            category: {
+                slug: string;
+                name: string;
+            };
+            /** @description The team member whose ad it is. */
+            seller: {
+                id: string;
+                name: string | null;
+                you: boolean;
+            } | null;
+            /** @description Its figures in the period; `contacts` adds numbers shown, WhatsApp opened and chats. */
+            figures: {
+                views: number;
+                reveals: number;
+                whatsapp: number;
+                chats: number;
+                saves: number;
+                contacts: number;
+            };
+            /** @description The views an ad of its category had on average in the same days, over the category's ads seen at least once; null when none was. */
+            category_views: number | null;
         };
         /** AdResource */
         AdResource: {
@@ -2557,9 +3341,17 @@ export interface components {
             negotiable: boolean;
             /** @description A paid "Urgent" label runs on the ad now (K-6-06): shown as paid for (BR8). */
             urgent: boolean;
+            /** @description Its seller marked the item reserved for a buyer (K-5-07): it stays on the site; a buyer may still ask. */
+            reserved: boolean;
             place: {
                 city: string;
                 district: string;
+            } | null;
+            /** @description Where the ad is on a map, when the seller put a pin on one (D28: property and land): the area, never the exact place. The point is moved to the nearest point of a grid (about 550 m apart); `radius_m` is the circle to draw around it, which covers the place. Null: no pin. */
+            map: {
+                lat: number;
+                lng: number;
+                radius_m: number;
             } | null;
             /** @description Every public field, in the form's order; `key`: one of the few shown first ("Key facts"). */
             facts: {
@@ -2585,16 +3377,25 @@ export interface components {
                 name: string | null;
                 /** @description private or trader. */
                 kind: string;
-                /** @description The name of the seller's business, verified by staff from its papers: the "Verified business" badge (K-5-01). Null: not a verified business. */
+                /** @description The name of the seller's business, verified by staff from its papers: the "Verified business" badge (K-5-01); or of the verified business whose team they work for (K-5-02). Null: neither. */
                 verified_business: string | null;
+                /** @description That business's shop page (/shop/{id}, K-5-03): its owner's public id, the seller's own or that of the business whose team they work for (K-5-02). Null: none. */
+                shop: string | null;
                 member_since: string | null;
                 phone_verified: boolean;
+                /** @description Staff checked the seller's identity paper (K-5-10): "ID checked". It says what was checked, not that the seller is safe. False while the check is not offered. */
+                id_checked: boolean;
                 live_ads: number;
                 /** @description How the seller answers buyers (K-4-09): usually within an hour, a few hours, a day, or more; and the share of chats they answer, in per cent. Null until there is enough to say. */
                 response: {
                     /** @enum {string} */
                     speed: "hour" | "hours" | "day" | "days";
                     rate: number;
+                } | null;
+                /** @description The seller's published reviews (K-5-09): how many, and the average to one decimal once there are enough. Null while reviews are off. */
+                rating: {
+                    count: number;
+                    average: number | null;
                 } | null;
             };
             /** @description How buyers reach the seller, only what the seller offers: chat always (FR-M1); a call and WhatsApp when they chose numbers. */
@@ -2762,7 +3563,23 @@ export interface components {
                 about_max: number;
                 max_branches: number;
             } | null;
-            /** @description The member may send papers now: not verified, and none waiting. */
+            /** @description The business whose team the member works for (K-5-02): its name, whether it is verified, and their role. Null: none. */
+            membership: {
+                business: string;
+                verified: boolean;
+                /** @enum {string} */
+                role: "manager" | "agent";
+                role_label: string;
+            } | null;
+            /** @description The lead inbox's overview (K-5-04), for the team of a verified, open business (the owner included): leads since midnight, those waiting for an answer, those waiting over `unanswered_minutes`, and the typical seconds to a first answer (null until enough were answered). Null for anyone else. */
+            leads: {
+                today: number;
+                unanswered: number;
+                overdue: number;
+                response_seconds: number | null;
+                unanswered_minutes: number;
+            } | null;
+            /** @description The member may send papers now: not verified, none waiting, and in no other business's team. */
             can_apply: boolean;
             /** @description The kinds of business the form offers. */
             types: {
@@ -2818,24 +3635,29 @@ export interface components {
         ConversationResource: {
             id: string;
             /**
-             * @description The member is the buyer (about another's ad) or the seller.
+             * @description The member is the buyer (about another's ad) or on the seller's side: the seller, or a member of their business's team (K-5-04).
              * @enum {string}
              */
             role: "buying" | "selling";
+            /** @description The business whose team answers it, by its verified name (K-5-04): given to the seller's side only, so the team sees whose inbox it is in. Null for the buyer and for a conversation between two members. */
+            business: string | null;
+            /** @description The member answers it for their business's team, not as the ad's seller (K-5-04). */
+            for_team: boolean;
             /**
              * @description `blocked`: one side blocked the other, and neither can write (K-4-07).
              * @enum {string}
              */
             status: "open" | "blocked" | "closed";
-            /** @description The member blocked the other person, and may unblock them (K-4-07). False when only the other side blocked. */
+            /** @description The member blocked the other person, and may unblock them (K-4-07). False when only the other side blocked. On the seller's side of a business's conversation, the block is the seller's (K-5-04). */
             blocked_by_me: boolean;
-            /** @description The other person; null when their account is gone. `name` null: none given. `verified_business`: their business's name, verified by staff (K-5-01); null: not a verified business. `new_member`: the account is younger than `chat.new_member_days`, shown as a label (K-4-05). `reachable`: their account is active, so they can be written to. `response`: how they answer buyers (K-4-09), null until there is enough to say. */
+            /** @description The other person; null when their account is gone. `name` null: none given. `verified_business`: their business's name, verified by staff (K-5-01); null: not a verified business. `id_checked`: staff checked their identity paper (K-5-10). `new_member`: the account is younger than `chat.new_member_days`, shown as a label (K-4-05). `reachable`: their account is active, so they can be written to. `response`: how they answer buyers (K-4-09), null until there is enough to say. */
             other: {
                 id: string;
                 name: string | null;
                 kind: string;
                 verified_business: string | null;
                 phone_verified: boolean;
+                id_checked: boolean;
                 member_since: string | null;
                 new_member: boolean;
                 reachable: boolean;
@@ -2860,14 +3682,15 @@ export interface components {
                 shown: boolean;
                 available: boolean;
             } | null;
-            /** @description The last message, its start only. */
+            /** @description The last message, its start only; a photo (`kind` image, K-5-12) has no words. `from_me`: the member's side wrote it (on a business's side, any of the team). */
             last_message: {
+                kind: string;
                 body: string;
                 text_lang: string | null;
                 from_me: boolean;
                 sent_at: string | null;
             } | null;
-            /** @description Messages the member has not read in it. */
+            /** @description Messages the member has not read in it (on a business's side, the team's shared count). */
             unread: number;
             last_message_at: string | null;
         };
@@ -2981,8 +3804,38 @@ export interface components {
                 };
                 saved_at: string;
             } | null;
+            /** @description Posting later (K-5-07): when it will be sent for review (PUT …/schedule), or, when it could not be sent then, why (the code of the refusal, and a sentence to show). */
+            schedule: {
+                at: string | null;
+                failed: {
+                    code: string;
+                    message: string;
+                } | null;
+            };
             created_at: string | null;
             updated_at: string | null;
+        };
+        /** DraftSuggestionsResource */
+        DraftSuggestionsResource: {
+            /**
+             * @description off: show nothing; pending: ask again in about 5 seconds; ready: offer the fields; none: show nothing.
+             *     | |
+             *     |---|
+             *     | `off` <br/> The feature is off, or the draft changes an existing ad: the website shows nothing. |
+             *     | `pending` <br/> Photos are being read: ask again in a few seconds. |
+             *     | `ready` <br/> Suggestions are there. |
+             *     | `none` <br/> Nothing to suggest (no photo was clear enough, or the category has no such fields). |
+             */
+            status: components["schemas"]["SuggestionStatus"];
+            /** @description How many photos were read. */
+            photos: number;
+            /** @description Field key => the suggested option and where it came from: "photo" (read from the photos) or "implied" (follows from another suggestion). Fill only fields the seller has not filled, and mark them; the seller saves them with the details as usual. */
+            fields: {
+                [key: string]: {
+                    value: string;
+                    source: string;
+                };
+            };
         };
         /** FieldResource */
         FieldResource: {
@@ -3038,6 +3891,151 @@ export interface components {
          * @enum {string}
          */
         FilterKind: "options" | "toggle" | "range";
+        /** IdentityCheckResource */
+        IdentityCheckResource: {
+            /** @description Staff checked the member's identity: their ads, profile and chats say "ID checked". */
+            checked: boolean;
+            /** @description The latest paper sent and staff's decision; `reason` and `note` with a refusal. Null until one is sent. */
+            check: {
+                /** @enum {string} */
+                status: "pending" | "approved" | "rejected" | "revoked" | "withdrawn";
+                document: string;
+                document_label: string;
+                photos: number;
+                sent_at: string;
+                decided_at: string | null;
+                reason: {
+                    code: string;
+                    label: string;
+                    help: string;
+                } | null;
+                note: string | null;
+            } | null;
+            /** @description The member may send a paper now: none waiting, and not checked already. */
+            can_apply: boolean;
+            /** @description The papers accepted. */
+            documents: {
+                value: string;
+                label: string;
+            }[];
+            /** @description Photos per check, and the size of each in megabytes. */
+            max_photos: number;
+            max_mb: number;
+        };
+        /** ImportJobResource */
+        ImportJobResource: {
+            id: string;
+            file_name: string;
+            /** @enum {string} */
+            format: "csv" | "xlsx";
+            category: {
+                slug: string;
+                /** @description Names from the top category down: ["Vehicles", "Cars"]. */
+                path: string[];
+            };
+            ad_type: components["schemas"]["AdType"];
+            /**
+             * @description checked: read and checked, nothing made yet; imported: its right rows became drafts.
+             * @enum {string}
+             */
+            status: "checked" | "imported";
+            /** @description Rows in the file, the headings not counted. */
+            total: number;
+            /** @description Rows that passed the check; once imported, the same as `created`. */
+            ready: number;
+            /** @description Rows with something to fix: no draft is made of them. */
+            failed: number;
+            /** @description Drafts made. */
+            created: number;
+            /** @description Headings of the file that name no column: those columns were not read. */
+            ignored_columns: string[];
+            uploaded_at: string | null;
+            imported_at: string | null;
+            /** @description The rows, by their line in the file (the headings are line 1): the title as written, what to fix in which column (in the language of the upload), and the draft made from it (GET /posting/drafts/{id}). Null in a list of files; a file's rows are deleted 30 days after the upload, and then this is empty. */
+            rows: {
+                line: number;
+                title: string;
+                ok: boolean;
+                errors: {
+                    column: string;
+                    label: string;
+                    message: string;
+                }[];
+                draft: string | null;
+            }[] | null;
+        };
+        /** InvitationsResource */
+        InvitationsResource: {
+            /** @description The newest first. `business` is its name as staff verified it, `shop` its shop page's id (/shop/{id}), `phone` which of the member's numbers it was sent to, masked. */
+            invitations: {
+                id: string;
+                business: string;
+                shop: string | null;
+                /** @enum {string} */
+                role: "manager" | "agent";
+                role_label: string;
+                role_help: string;
+                phone: string;
+                sent_at: string;
+                expires_at: string;
+            }[];
+            /** @description False while the member owns a business or works for one: they leave it before accepting another. */
+            can_accept: boolean;
+        };
+        /** LeadResource */
+        LeadResource: {
+            id: string;
+            /**
+             * @description New until the business answers or someone marks it; contacted once answered; closed when the team is done with it.
+             * @enum {string}
+             */
+            status: "new" | "contacted" | "closed";
+            /** @description The ad as it is now: its cover's thumbnail (null without photos or once its page is gone), `shown` its page can be opened, `available` it is live. Null when the ad was deleted. */
+            ad: {
+                id: string;
+                slug: string;
+                title: string;
+                text_lang: string | null;
+                photo: string | null;
+                shown: boolean;
+                available: boolean;
+            } | null;
+            /** @description The buyer's name as they chose to show it; null when they gave none ("A Marketeka member"). Never their number. */
+            buyer: string | null;
+            /** @description The team member whose ad it is. */
+            seller: {
+                id: string;
+                name: string | null;
+                you: boolean;
+            } | null;
+            /** @description Who the lead is given to; null: no one. */
+            assignee: {
+                id: string;
+                name: string | null;
+                you: boolean;
+            } | null;
+            /** @description How the buyer got in touch: chat, the number shown, WhatsApp opened; each with its first and last time. */
+            sources: {
+                /** @enum {string} */
+                source: "chat" | "phone" | "whatsapp";
+                first_at: string;
+                last_at: string;
+            }[];
+            /** @description When the lead began. */
+            started_at: string;
+            /** @description The latest contact or answer. */
+            last_activity_at: string;
+            /** @description The buyer's message waits for an answer. */
+            unanswered: boolean;
+            /** @description For how many minutes the buyer has waited; null when nothing waits. */
+            waiting_minutes: number | null;
+            /** @description The buyer has waited at least `unanswered_minutes` (an hour): shown as late. */
+            overdue: boolean;
+            /** @description The conversation's id (/messages/{id}), once the buyer wrote; null for a number seen or WhatsApp opened only. */
+            conversation: string | null;
+            /** @description The member may change its status: the owner and managers, the person it is given to, or the agent whose ad it is while it is given to no one. */
+            can_change_status: boolean;
+        };
         /**
          * LegalDocumentKind
          * @description The documents members accept (06 §9): the terms of use and the privacy notice.
@@ -3078,14 +4076,33 @@ export interface components {
         /** MessageResource */
         MessageResource: {
             id: string;
+            /** @description The member wrote it. */
             from_me: boolean;
+            /** @description The member's side wrote it: the member, or, on the seller's side of a business's conversation, a colleague (K-5-04). Draw it as the member's own. */
+            by_us: boolean;
+            /** @description Who in the team wrote it, for the team only (K-5-04): a colleague's name ('' when they gave none); null for the member's own messages, the other side's and outside a business. */
+            author: string | null;
             /**
              * @description The key the member's device sent it with (K-4-02), so the device knows it arrived;
              *     null for the other side's messages.
              */
             client_key: string | null;
-            /** @description text now; offers, images and Marketeka's own notes come later. */
+            /** @description text, image (K-5-12), offer or offer_answer (K-5-13); Marketeka's own notes come later. */
             kind: string;
+            /** @description A photo's sizes in pixels, for `kind` image (its `body` is empty): the photo is GET /conversations/{id}/messages/{message}/image, with `?size=thumb` for the small one. Null for any other kind. */
+            image: {
+                width: number;
+                height: number;
+                thumb_width: number;
+                thumb_height: number;
+            } | null;
+            /** @description A price offered (`kind` offer; `status` open, accepted, declined or replaced; the side that did not make it answers an open one), or the answer to one (`kind` offer_answer; `status` accepted or declined, `answers` the offer's message id). No words in `body`. Null for any other kind. An offer is not a payment. */
+            offer: {
+                amount_minor: number;
+                currency: string;
+                status: string;
+                answers: string | null;
+            } | null;
             /** @description As written. Show it as plain text: a link in it is never made clickable (K-4-05, 09 §5.6). */
             body: string;
             /** @description The language it was written in (en, si, ta), for its `lang` attribute; null when mixed. */
@@ -3140,7 +4157,7 @@ export interface components {
                 /** @description About how long a review takes now, in minutes (the last week's median). */
                 usual_minutes: number;
             };
-            /** @description Each change, the oldest first. A return or removal by staff names the published rule (its title, why, and how to fix it, in the request's language) and says what to change. */
+            /** @description Each change, the oldest first. A return or removal by staff names the published rule (its title, why, and how to fix it, in the request's language) and says what to change. `by_team`: someone in the seller's business team made the change (K-5-05), with the name they chose. */
             history: {
                 status: components["schemas"]["ListingStatus"];
                 at: string;
@@ -3151,8 +4168,15 @@ export interface components {
                     fix_hint: string | null;
                 } | null;
                 reason: string | null;
+                by_team: {
+                    name: string | null;
+                } | null;
             }[];
-            /** @description What the seller may do with it now (K-2-14). */
+            /** @description Marked reserved for a buyer (K-5-07): it stays on the site, labelled so. */
+            reserved: boolean;
+            /** @description A business's ad that runs again by itself when it ends (K-5-07; set by the business's team). */
+            auto_renew: boolean;
+            /** @description What the seller may do with it now (K-2-14); `reserve`: mark it reserved or available (POST …/reserved, K-5-07). */
             actions: {
                 edit: boolean;
                 pause: boolean;
@@ -3160,6 +4184,7 @@ export interface components {
                 sold: boolean;
                 renew: boolean;
                 delete: boolean;
+                reserve: boolean;
             };
             /** @description The draft that changes this ad, while one is open: continue it at /post/{id}. */
             editing: unknown;
@@ -3185,7 +4210,7 @@ export interface components {
          * @description What a member is told (K-2-22, NTF-01; 09 §5.7 "each item says what happened and what to do"). Their texts are notifications::inbox.<type> in three languages; `group` is the filter of the notification centre.
          * @enum {string}
          */
-        NoticeType: "ad_live" | "ad_returned" | "ad_removed" | "ad_reinstated" | "ad_ending" | "ad_ended" | "appeal_upheld" | "account_warned" | "posting_blocked" | "ads_paused" | "ads_back" | "account_suspended" | "account_banned" | "account_restored" | "data_export_ready" | "business_verified" | "business_not_verified" | "business_withdrawn" | "business_plan_offer" | "business_plan_booked" | "business_plan_ending" | "credits_given" | "boost_rerun" | "boost_refunded" | "message_received" | "search_alert" | "report_received" | "report_actioned" | "report_dismissed";
+        NoticeType: "ad_live" | "ad_returned" | "ad_removed" | "ad_reinstated" | "ad_ending" | "ad_ended" | "appeal_upheld" | "account_warned" | "posting_blocked" | "ads_paused" | "ads_back" | "account_suspended" | "account_banned" | "account_restored" | "data_export_ready" | "business_verified" | "business_not_verified" | "business_withdrawn" | "identity_checked" | "identity_not_checked" | "identity_withdrawn" | "team_invited" | "team_joined" | "team_left" | "team_removed" | "team_role_changed" | "business_plan_offer" | "business_plan_booked" | "business_plan_ending" | "credits_given" | "boost_rerun" | "boost_refunded" | "message_received" | "lead_unanswered" | "search_alert" | "price_dropped" | "report_received" | "report_actioned" | "report_dismissed" | "review_received";
         /** NotificationResource */
         NotificationResource: {
             id: string;
@@ -3232,6 +4257,8 @@ export interface components {
             thumb_url: string | null;
             /** @description Why the photo was not kept, for the seller; null unless rejected. */
             rejection: string | null;
+            /** @description What would make the photo better, in sentences for the seller (it looks dark, it looks blurred); empty when nothing was found. Advice only: the photo is kept either way (K-7-05). */
+            advice: string[];
         };
         /**
          * PhotoStatus
@@ -3320,6 +4347,8 @@ export interface components {
             available: boolean;
             /** @description Its page can still be opened (live, or sold or ended in the last 30 days). */
             shown: boolean;
+            /** @description The price when the member saved it, in minor units, while the ad is on the site for less; else null. */
+            price_was_minor: number | null;
         };
         /** SavedSearchResource */
         SavedSearchResource: {
@@ -3372,6 +4401,149 @@ export interface components {
          * @enum {string}
          */
         SuggestionKind: "category" | "item" | "query";
+        /**
+         * SuggestionStatus
+         * @description Where a draft's suggestions from photos are (D29).
+         *     | |
+         *     |---|
+         *     | `off` <br/> The feature is off, or the draft changes an existing ad: the website shows nothing. |
+         *     | `pending` <br/> Photos are being read: ask again in a few seconds. |
+         *     | `ready` <br/> Suggestions are there. |
+         *     | `none` <br/> Nothing to suggest (no photo was clear enough, or the category has no such fields). |
+         * @enum {string}
+         */
+        SuggestionStatus: "off" | "pending" | "ready" | "none";
+        /** TeamAdOutcomeResource */
+        TeamAdOutcomeResource: {
+            /** @description The ad's id, as sent. */
+            id: string;
+            done: boolean;
+            /** @description Something changed: false when the ad already had that price. */
+            changed: boolean;
+            /**
+             * @description Its status now, when done.
+             * @enum {string|null}
+             */
+            status: "pending_review" | "live" | "returned" | "paused" | "sold" | "expired" | "removed" | null;
+            /** @description Its price now, when done and it has one. */
+            price: {
+                amount_minor: number;
+                currency: string;
+            } | null;
+            /** @description Why it was not done: not_found, listing_move_not_allowed, price_not_changeable, price_required, price_unreadable or price_unusual (confirm the price and send it again), with a sentence to show. */
+            error: {
+                code: string;
+                message: string;
+            } | null;
+        };
+        /** TeamAdResource */
+        TeamAdResource: {
+            id: string;
+            /** @description The public page's address part, /{lang}/ad/{slug}-{id}. */
+            slug: string;
+            title: string;
+            /** @description The language of the title's script, for the page's `lang` attribute; null when unknown. */
+            text_lang: string | null;
+            /**
+             * @description In review, live, returned to fix, paused, sold, ended or removed.
+             * @enum {string}
+             */
+            status: "pending_review" | "live" | "returned" | "paused" | "sold" | "expired" | "removed";
+            /** @description Off the site because of decisions on the seller's account (K-2-21), whatever its status. */
+            held: boolean;
+            /** @description Buyers can open its page now: live and not held. */
+            shown: boolean;
+            /** @description Its category; `path` the names from the top category down. */
+            category: {
+                slug: string;
+                path: string[];
+            };
+            /** @enum {string} */
+            ad_type: "sell" | "rent" | "wanted" | "service" | "job";
+            price: {
+                amount_minor: number;
+                currency: string;
+            } | null;
+            /** @description What a rent is for: night, day, month or year; null for other ads. */
+            price_period: string | null;
+            /** @description The cover's thumbnail (a link that works for an hour); null without photos. */
+            cover_url: string | null;
+            /** @description The team member whose ad it is: their id, the name they chose, and whether it is the member's own. */
+            seller: {
+                id: string;
+                name: string | null;
+                you: boolean;
+            } | null;
+            expires_at: string | null;
+            published_at: string | null;
+            updated_at: string | null;
+            /** @description Marked reserved for a buyer (K-5-07): still on the site, labelled so. */
+            reserved: boolean;
+            /** @description Runs again by itself when it ends (K-5-07): traders' live ads only. */
+            auto_renew: boolean;
+            /** @description What the team's tools can do with it now: the moves (POST /me/business/ads/moves), a new price (POST /me/business/ads/prices: live or paused ads), and switching `reserved` or `auto_renew` (POST /me/business/ads/flags). */
+            actions: {
+                pause: boolean;
+                resume: boolean;
+                sold: boolean;
+                renew: boolean;
+                price: boolean;
+                reserved: boolean;
+                auto_renew: boolean;
+            };
+        };
+        /** TeamResource */
+        TeamResource: {
+            /** @description The business: its name as staff verified it, and its shop page's id (/shop/{id}) while it is verified and open. */
+            business: {
+                id: string;
+                name: string;
+                verified: boolean;
+                shop: string | null;
+            };
+            /**
+             * @description The member's own role.
+             * @enum {string}
+             */
+            role: "owner" | "manager" | "agent";
+            role_label: string;
+            /** @description The member is the owner: they may give roles, remove members and cancel invitations. */
+            can_manage: boolean;
+            /** @description The owner may invite now: the business is verified and open, and the team has room. */
+            can_invite: boolean;
+            /** @description The owner first, then managers and agents. `phone` is their number masked (077 ••• 4567); `name` null: none given. */
+            members: {
+                id: string;
+                name: string | null;
+                phone: string | null;
+                /** @enum {string} */
+                role: "owner" | "manager" | "agent";
+                role_label: string;
+                joined_at: string | null;
+                you: boolean;
+            }[];
+            /** @description Invitations waiting for an answer, by masked number: for the owner only (empty for others). */
+            invitations: {
+                id: string;
+                phone: string;
+                /** @enum {string} */
+                role: "manager" | "agent";
+                role_label: string;
+                sent_at: string;
+                expires_at: string;
+            }[];
+            /** @description Every role and what it may do. */
+            roles: {
+                /** @enum {string} */
+                value: "owner" | "manager" | "agent";
+                label: string;
+                help: string;
+            }[];
+            /** @description At most this many people, the owner and the invitations waiting included (the plan's number once plan limits are on). */
+            max_members: number;
+            /** @description Days an invitation waits for an answer. */
+            invitation_days: number;
+        };
         /** TopCategoryResource */
         TopCategoryResource: {
             key: string;
@@ -3402,12 +4574,6 @@ export interface components {
                 name: string;
             } | null;
         };
-        /**
-         * VerificationDocument
-         * @description The papers a business may send to be verified (K-5-01, BIZ-01) [A]: the business registration certificate a Divisional Secretariat or Provincial Council issues to a sole proprietor or a partnership, the Registrar of Companies' certificate of incorporation, or a local authority's trade licence. Their names are in identity::verification.documents.
-         * @enum {string}
-         */
-        VerificationDocument: "business_registration" | "incorporation" | "trade_licence";
         /** ViewedAdResource */
         ViewedAdResource: {
             ad: components["schemas"]["AdCardResource"];
@@ -3723,7 +4889,8 @@ export interface operations {
                     registration_no: string;
                     /** @description Where it trades: a city's id (GET /api/v1/locations); optional. */
                     city_id?: number | null;
-                    document: components["schemas"]["VerificationDocument"];
+                    /** @enum {string} */
+                    document: "business_registration" | "incorporation" | "trade_licence";
                     photos: string[];
                 };
             };
@@ -4266,24 +5433,29 @@ export interface operations {
                         data: {
                             id: string;
                             /**
-                             * @description The member is the buyer (about another's ad) or the seller.
+                             * @description The member is the buyer (about another's ad) or on the seller's side: the seller, or a member of their business's team (K-5-04).
                              * @enum {string}
                              */
                             role: "buying" | "selling";
+                            /** @description The business whose team answers it, by its verified name (K-5-04): given to the seller's side only, so the team sees whose inbox it is in. Null for the buyer and for a conversation between two members. */
+                            business: string | null;
+                            /** @description The member answers it for their business's team, not as the ad's seller (K-5-04). */
+                            for_team: boolean;
                             /**
                              * @description `blocked`: one side blocked the other, and neither can write (K-4-07).
                              * @enum {string}
                              */
                             status: "open" | "blocked" | "closed";
-                            /** @description The member blocked the other person, and may unblock them (K-4-07). False when only the other side blocked. */
+                            /** @description The member blocked the other person, and may unblock them (K-4-07). False when only the other side blocked. On the seller's side of a business's conversation, the block is the seller's (K-5-04). */
                             blocked_by_me: boolean;
-                            /** @description The other person; null when their account is gone. `name` null: none given. `verified_business`: their business's name, verified by staff (K-5-01); null: not a verified business. `new_member`: the account is younger than `chat.new_member_days`, shown as a label (K-4-05). `reachable`: their account is active, so they can be written to. `response`: how they answer buyers (K-4-09), null until there is enough to say. */
+                            /** @description The other person; null when their account is gone. `name` null: none given. `verified_business`: their business's name, verified by staff (K-5-01); null: not a verified business. `id_checked`: staff checked their identity paper (K-5-10). `new_member`: the account is younger than `chat.new_member_days`, shown as a label (K-4-05). `reachable`: their account is active, so they can be written to. `response`: how they answer buyers (K-4-09), null until there is enough to say. */
                             other: {
                                 id: string;
                                 name: string | null;
                                 kind: string;
                                 verified_business: string | null;
                                 phone_verified: boolean;
+                                id_checked: boolean;
                                 member_since: string | null;
                                 new_member: boolean;
                                 reachable: boolean;
@@ -4308,14 +5480,15 @@ export interface operations {
                                 shown: boolean;
                                 available: boolean;
                             } | null;
-                            /** @description The last message, its start only. */
+                            /** @description The last message, its start only; a photo (`kind` image, K-5-12) has no words. `from_me`: the member's side wrote it (on a business's side, any of the team). */
                             last_message: {
+                                kind: string;
                                 body: string;
                                 text_lang: string | null;
                                 from_me: boolean;
                                 sent_at: string | null;
                             } | null;
-                            /** @description Messages the member has not read in it. */
+                            /** @description Messages the member has not read in it (on a business's side, the team's shared count). */
                             unread: number;
                             last_message_at: string | null;
                             /** @description Older messages than these exist. */
@@ -4393,6 +5566,260 @@ export interface operations {
             };
             401: components["responses"]["AuthenticationException"];
             422: components["responses"]["ValidationException"];
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Any other failure, in the ApiError format */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    "v1.messaging.conversations.send_image": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /**
+                     * Format: binary
+                     * @description Maximum file size: 10240 kilobytes.
+                     */
+                    photo: string;
+                    /** @description As for a message: the sending device's own key, so a photo sent again is stored once. */
+                    client_key?: string;
+                };
+            };
+        };
+        responses: {
+            /** @description `MessageResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["MessageResource"];
+                    };
+                };
+            };
+            /** @description `MessageResource` */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["MessageResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            422: components["responses"]["ValidationException"];
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Any other failure, in the ApiError format */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    "v1.messaging.conversations.image": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                message: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    "Cache-Control"?: "private, max-age=3600";
+                    "X-Content-Type-Options"?: "nosniff";
+                    "Content-Disposition"?: "inline";
+                    [name: string]: unknown;
+                };
+                content: {
+                    "image/webp": string | null;
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            /** @description Any other failure, in the ApiError format */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    "v1.messaging.conversations.offer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @description Whole rupees. */
+                    amount: number;
+                    /** @description As for a message: the sending device's own key, so an offer sent again is stored once. */
+                    client_key?: string;
+                };
+            };
+        };
+        responses: {
+            /** @description `MessageResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["MessageResource"];
+                    };
+                };
+            };
+            /** @description `MessageResource` */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["MessageResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            422: components["responses"]["ValidationException"];
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Any other failure, in the ApiError format */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    "v1.messaging.conversations.accept_offer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                message: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `MessageResource` */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["MessageResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Any other failure, in the ApiError format */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    "v1.messaging.conversations.decline_offer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                message: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `MessageResource` */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["MessageResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
             /** @description Too many requests */
             429: {
                 headers: {
@@ -4930,6 +6357,49 @@ export interface operations {
             };
         };
     };
+    "v1.ai.posting.suggestions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `DraftSuggestionsResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DraftSuggestionsResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Any other failure, in the ApiError format */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
     "v1.listings.posting.drafts.index": {
         parameters: {
             query?: never;
@@ -5165,6 +6635,60 @@ export interface operations {
                     data: {
                         [key: string]: unknown;
                     };
+                };
+            };
+        };
+        responses: {
+            /** @description `DraftResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DraftResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            422: components["responses"]["ValidationException"];
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Any other failure, in the ApiError format */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    "v1.listings.posting.drafts.schedule": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /**
+                     * Format: date-time
+                     * @description When to send it for review, ISO 8601 with its offset; null: not later.
+                     */
+                    at: string | null;
                 };
             };
         };
@@ -5697,6 +7221,91 @@ export interface operations {
             };
         };
     };
+    "v1.business.figures": {
+        parameters: {
+            query?: {
+                /** @description One of meta.periods. */
+                days?: number;
+                /** @description A team member's id. */
+                member?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            days: number;
+                            /** @description The first and the last day (today), Y-m-d in Sri Lanka. */
+                            from: string;
+                            to: string;
+                            totals: {
+                                views: number;
+                                reveals: number;
+                                whatsapp: number;
+                                chats: number;
+                                saves: number;
+                                contacts: number;
+                            };
+                            /** @description The same, for as many days just before. */
+                            previous: {
+                                views: number;
+                                reveals: number;
+                                whatsapp: number;
+                                chats: number;
+                                saves: number;
+                                contacts: number;
+                            };
+                            /** @description Every day of the period, the oldest first. */
+                            series: {
+                                date: string;
+                                views: number;
+                                contacts: number;
+                            }[];
+                            ads: components["schemas"]["AdFigureRowResource"][];
+                            ads_total: number;
+                            quiet: components["schemas"]["AdFigureRowResource"][];
+                        };
+                        meta: {
+                            /** @description The periods offered, in days; the first is the default. */
+                            periods: number[];
+                            /** @description The member sees the whole team's ads (the owner and managers); false: only their own (an agent). */
+                            whole_team: boolean;
+                            /** @description Whose ads to filter by: everyone in the team, for the owner and managers; empty for an agent. */
+                            team: {
+                                id: string;
+                                name: string | null;
+                                /** @enum {string} */
+                                role: "owner" | "manager" | "agent";
+                                role_label: string;
+                                you: boolean;
+                            }[];
+                            /** @description The views that make an ad without contacts worth a look. */
+                            quiet_min_views: number;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            422: components["responses"]["ValidationException"];
+            /** @description Any other failure, in the ApiError format */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
     "v1.billing.gateway.notify": {
         parameters: {
             query?: never;
@@ -5837,6 +7446,518 @@ export interface operations {
                     "application/json": components["schemas"]["ApiError"];
                 };
             };
+            /** @description Any other failure, in the ApiError format */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    "v1.identity.check.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `IdentityCheckResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["IdentityCheckResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            /** @description Any other failure, in the ApiError format */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    "v1.identity.check.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** @description The member's name, as the paper shows it. Staff compare it; it is never shown to others. */
+                    name: string;
+                    /** @enum {string} */
+                    document: "national_id" | "passport" | "driving_licence";
+                    /** @description The paper's number, as it shows it. Only its last four characters are kept. */
+                    number: string;
+                    photos: string[];
+                };
+            };
+        };
+        responses: {
+            /** @description `IdentityCheckResource` */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["IdentityCheckResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            422: components["responses"]["ValidationException"];
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Any other failure, in the ApiError format */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    "v1.business.imports.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Array of `ImportJobResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ImportJobResource"][];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            /** @description Any other failure, in the ApiError format */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    "v1.business.imports.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /**
+                     * Format: binary
+                     * @description Maximum file size: 2048 kilobytes.
+                     */
+                    file: string;
+                    /** @description The category's web address: one category per file. */
+                    category: string;
+                    ad_type: components["schemas"]["AdType"];
+                };
+            };
+        };
+        responses: {
+            /** @description `ImportJobResource` */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ImportJobResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            422: components["responses"]["ValidationException"];
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Any other failure, in the ApiError format */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    "v1.business.imports.columns": {
+        parameters: {
+            query: {
+                /** @description The category's web address. */
+                category: string;
+                ad_type: components["schemas"]["AdType"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description `kind`: choice is one of `choices` (the first of them; `more_choices` counts the rest), choices several separated by ";", yes_no "yes" or "no", date 2026-12-31, price as typed in posting ("48.5 lakhs"), place a district's or town's name. A number may be followed by one of `units` ("2 acres"); the first is assumed. */
+                        data: {
+                            key: string;
+                            label: string;
+                            required: boolean;
+                            /** @enum {string} */
+                            kind: "text" | "number" | "year" | "choice" | "choices" | "yes_no" | "date" | "price" | "place";
+                            choices: string[];
+                            more_choices: number;
+                            units: string[];
+                        }[];
+                        meta: {
+                            /** @description The most rows one file may have, and its largest size in bytes. */
+                            max_rows: number;
+                            max_bytes: number;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            422: components["responses"]["ValidationException"];
+            /** @description Any other failure, in the ApiError format */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    "v1.business.imports.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `ImportJobResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ImportJobResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            /** @description Any other failure, in the ApiError format */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    "v1.business.imports.confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `ImportJobResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ImportJobResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Any other failure, in the ApiError format */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    "v1.business.invitations.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `InvitationsResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["InvitationsResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            /** @description Any other failure, in the ApiError format */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    "v1.business.invitations.accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `TeamResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["TeamResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            /** @description Any other failure, in the ApiError format */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    "v1.business.invitations.decline": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["AuthenticationException"];
+            /** @description Any other failure, in the ApiError format */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    "v1.business.leads.index": {
+        parameters: {
+            query?: {
+                status?: "new" | "contacted" | "closed";
+                source?: "chat" | "phone" | "whatsapp";
+                /** @description mine, unassigned, or a team member's id. */
+                assignee?: string;
+                /** @description An ad's id. */
+                ad?: string;
+                page?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["LeadResource"][];
+                        meta: {
+                            page: number;
+                            last_page: number;
+                            total: number;
+                            /** @description Every lead the member may see, by status. */
+                            counts: {
+                                all: number;
+                                new: number;
+                                contacted: number;
+                                closed: number;
+                            };
+                            /** @description The overview: leads since midnight, waiting for an answer, waiting over `unanswered_minutes`, and the typical seconds to a first answer (null until enough were answered). */
+                            summary: {
+                                today: number;
+                                unanswered: number;
+                                overdue: number;
+                                response_seconds: number | null;
+                                unanswered_minutes: number;
+                            };
+                            /** @description The member may give leads to someone (the owner and managers). */
+                            can_assign: boolean;
+                            /** @description Who a lead can be given to: everyone in the team, for the owner and managers; empty for an agent. */
+                            team: {
+                                id: string;
+                                name: string | null;
+                                /** @enum {string} */
+                                role: "owner" | "manager" | "agent";
+                                role_label: string;
+                                you: boolean;
+                            }[];
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            422: components["responses"]["ValidationException"];
+            /** @description Any other failure, in the ApiError format */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    "v1.business.leads.update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    /** @enum {string} */
+                    status?: "new" | "contacted" | "closed";
+                    /** @description A team member's id; null gives the lead to no one. */
+                    assignee?: string | null;
+                };
+            };
+        };
+        responses: {
+            /** @description `LeadResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["LeadResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            422: components["responses"]["ValidationException"];
             /** @description Any other failure, in the ApiError format */
             default: {
                 headers: {
@@ -6122,6 +8243,65 @@ export interface operations {
             };
             401: components["responses"]["AuthenticationException"];
             422: components["responses"]["ValidationException"];
+            /** @description Any other failure, in the ApiError format */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    "v1.billing.boosts.results": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description The latest first; `running`: still running, counted up to today. */
+                        data: {
+                            product: string;
+                            name: string;
+                            /** @enum {string} */
+                            placement: "bump" | "top" | "urgent" | "featured";
+                            starts_at: string;
+                            ends_at: string;
+                            running: boolean;
+                            days: number;
+                            before: {
+                                views: number;
+                                reveals: number;
+                                whatsapp: number;
+                                chats: number;
+                                saves: number;
+                                contacts: number;
+                            };
+                            during: {
+                                views: number;
+                                reveals: number;
+                                whatsapp: number;
+                                chats: number;
+                                saves: number;
+                                contacts: number;
+                            };
+                        }[];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
             /** @description Any other failure, in the ApiError format */
             default: {
                 headers: {
@@ -6694,6 +8874,47 @@ export interface operations {
             };
         };
     };
+    "v1.listings.mine.reserved": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    reserved: boolean;
+                };
+            };
+        };
+        responses: {
+            /** @description `MyListingResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["MyListingResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            422: components["responses"]["ValidationException"];
+            /** @description Any other failure, in the ApiError format */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
     "v1.listings.mine.edit": {
         parameters: {
             query?: never;
@@ -6978,6 +9199,21 @@ export interface operations {
                             }[];
                             /** @description Waiting for payment, and a gateway to pay on (POST /api/v1/me/orders/{id}/checkout). */
                             can_pay: boolean;
+                            /**
+                             * @description K-6-13: the order waits for a bank transfer. Where to send the money, the reference to
+                             *     write on it, and until when; null for every other order, and once it is paid or closed.
+                             */
+                            bank_transfer: {
+                                bank: string;
+                                branch: string;
+                                account_name: string;
+                                account_number: string;
+                                reference: string;
+                                amount_minor: number;
+                                currency: string;
+                                pay_until: string;
+                                confirm_days: number;
+                            } | null;
                             /** @description Given back so far, in whole or in parts (K-6-11), by staff or by the fair-delivery rule (K-6-08). */
                             refunded_minor: number;
                             invoice: {
@@ -7074,6 +9310,21 @@ export interface operations {
                                 }[];
                                 /** @description Waiting for payment, and a gateway to pay on (POST /api/v1/me/orders/{id}/checkout). */
                                 can_pay: boolean;
+                                /**
+                                 * @description K-6-13: the order waits for a bank transfer. Where to send the money, the reference to
+                                 *     write on it, and until when; null for every other order, and once it is paid or closed.
+                                 */
+                                bank_transfer: {
+                                    bank: string;
+                                    branch: string;
+                                    account_name: string;
+                                    account_number: string;
+                                    reference: string;
+                                    amount_minor: number;
+                                    currency: string;
+                                    pay_until: string;
+                                    confirm_days: number;
+                                } | null;
                                 /** @description Given back so far, in whole or in parts (K-6-11), by staff or by the fair-delivery rule (K-6-08). */
                                 refunded_minor: number;
                                 invoice: {
@@ -7223,6 +9474,21 @@ export interface operations {
                             }[];
                             /** @description Waiting for payment, and a gateway to pay on (POST /api/v1/me/orders/{id}/checkout). */
                             can_pay: boolean;
+                            /**
+                             * @description K-6-13: the order waits for a bank transfer. Where to send the money, the reference to
+                             *     write on it, and until when; null for every other order, and once it is paid or closed.
+                             */
+                            bank_transfer: {
+                                bank: string;
+                                branch: string;
+                                account_name: string;
+                                account_number: string;
+                                reference: string;
+                                amount_minor: number;
+                                currency: string;
+                                pay_until: string;
+                                confirm_days: number;
+                            } | null;
                             /** @description Given back so far, in whole or in parts (K-6-11), by staff or by the fair-delivery rule (K-6-08). */
                             refunded_minor: number;
                             invoice: {
@@ -7348,6 +9614,8 @@ export interface operations {
                             starts_at: string;
                             /** @description A gateway is set up: plans can be bought. */
                             payments_open: boolean;
+                            /** @description A plan can be paid by bank transfer (K-6-13): send `pay_by: "bank_transfer"` with the order. */
+                            bank_transfer: boolean;
                             /** @description The promo code box is shown (K-6-10). */
                             promo_codes: boolean;
                         };
@@ -7433,6 +9701,8 @@ export interface operations {
                     product: string;
                     promo_code?: string | null;
                     key: string;
+                    /** @enum {string|null} */
+                    pay_by?: "bank_transfer" | null;
                 };
             };
         };
@@ -7481,6 +9751,21 @@ export interface operations {
                                 }[];
                                 /** @description Waiting for payment, and a gateway to pay on (POST /api/v1/me/orders/{id}/checkout). */
                                 can_pay: boolean;
+                                /**
+                                 * @description K-6-13: the order waits for a bank transfer. Where to send the money, the reference to
+                                 *     write on it, and until when; null for every other order, and once it is paid or closed.
+                                 */
+                                bank_transfer: {
+                                    bank: string;
+                                    branch: string;
+                                    account_name: string;
+                                    account_number: string;
+                                    reference: string;
+                                    amount_minor: number;
+                                    currency: string;
+                                    pay_until: string;
+                                    confirm_days: number;
+                                } | null;
                                 /** @description Given back so far, in whole or in parts (K-6-11), by staff or by the fair-delivery rule (K-6-08). */
                                 refunded_minor: number;
                                 invoice: {
@@ -7507,6 +9792,405 @@ export interface operations {
             };
             401: components["responses"]["AuthenticationException"];
             422: components["responses"]["ValidationException"];
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Any other failure, in the ApiError format */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    "v1.trust.reviews.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            written: {
+                                id: string;
+                                rating: number;
+                                tags: {
+                                    key: string;
+                                    label: string;
+                                }[];
+                                body: string | null;
+                                text_lang: string | null;
+                                reviewer: {
+                                    name: string | null;
+                                };
+                                ad: {
+                                    id: string;
+                                    title: string;
+                                } | null;
+                                created_at: string | null;
+                                reply: {
+                                    body: string | null;
+                                    text_lang: string | null;
+                                    at: string | null;
+                                } | null;
+                                status: string;
+                                rule: {
+                                    code: string;
+                                    title: string;
+                                } | null;
+                            }[];
+                            can_review: {
+                                ad: {
+                                    id: string;
+                                    title: string;
+                                };
+                                seller: {
+                                    name: string | null;
+                                };
+                                contacted_at: string;
+                                /** @enum {string} */
+                                via: "chat" | "reveal";
+                            }[];
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            /** @description Any other failure, in the ApiError format */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    "v1.trust.reviews.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    ad: string;
+                    rating: number;
+                    tags?: string[];
+                    body?: string | null;
+                };
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: string;
+                            rating: number;
+                            tags: {
+                                key: string;
+                                label: string;
+                            }[];
+                            body: string | null;
+                            text_lang: string | null;
+                            reviewer: {
+                                name: string | null;
+                            };
+                            ad: {
+                                id: string;
+                                title: string;
+                            } | null;
+                            created_at: string | null;
+                            reply: {
+                                body: string | null;
+                                text_lang: string | null;
+                                at: string | null;
+                            } | null;
+                            status: string;
+                            rule: {
+                                code: string;
+                                title: string;
+                            } | null;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            422: components["responses"]["ValidationException"];
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Any other failure, in the ApiError format */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    "v1.trust.reviews.check": {
+        parameters: {
+            query: {
+                ad: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            ad: {
+                                id: string;
+                                title: string;
+                            } | null;
+                            seller: {
+                                name: string | null;
+                            };
+                            tags: {
+                                key: string;
+                                label: string;
+                            }[];
+                            tags_max: number;
+                            body_max: number;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            422: components["responses"]["ValidationException"];
+            /** @description Any other failure, in the ApiError format */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    "v1.trust.reviews.destroy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["AuthenticationException"];
+            /** @description Any other failure, in the ApiError format */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    "v1.trust.reviews.received": {
+        parameters: {
+            query?: {
+                page?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: string;
+                            rating: number;
+                            tags: {
+                                key: string;
+                                label: string;
+                            }[];
+                            body: string | null;
+                            text_lang: string | null;
+                            reviewer: {
+                                name: string | null;
+                            };
+                            ad: {
+                                id: string;
+                                title: string;
+                            } | null;
+                            created_at: string | null;
+                            reply: {
+                                body: string;
+                                text_lang: string | null;
+                                at: string | null;
+                            } | null;
+                        }[];
+                        meta: {
+                            page: number;
+                            last_page: number;
+                            total: number;
+                            reply_max: number;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            422: components["responses"]["ValidationException"];
+            /** @description Any other failure, in the ApiError format */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    "v1.trust.reviews.reply": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    reply: string | null;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: string;
+                            rating: number;
+                            tags: {
+                                key: string;
+                                label: string;
+                            }[];
+                            body: string | null;
+                            text_lang: string | null;
+                            reviewer: {
+                                name: string | null;
+                            };
+                            ad: {
+                                id: string;
+                                title: string;
+                            } | null;
+                            created_at: string | null;
+                            reply: {
+                                body: string | null;
+                                text_lang: string | null;
+                                at: string | null;
+                            } | null;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            422: components["responses"]["ValidationException"];
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Any other failure, in the ApiError format */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    "v1.trust.reviews.report": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["AuthenticationException"];
             /** @description Too many requests */
             429: {
                 headers: {
@@ -9403,6 +12087,8 @@ export interface operations {
                 sort?: string;
                 /** @description 1: only ads with a paid "Urgent" label (K-6-06). Another value is ignored. */
                 urgent?: string;
+                /** @description With a town as `place`: also the towns within this many kilometres (K-5-14). One of `radius.choices` in the answer; another value is ignored. */
+                radius?: number | null;
             };
             header?: never;
             path?: never;
@@ -9490,6 +12176,11 @@ export interface operations {
                                     name: string;
                                 }[];
                             } | null;
+                            /** @description Radius search (K-5-14): `choices` are the distances in kilometres a buyer may add around the chosen town (empty unless `place` is a town whose position is known); `km` is the one chosen. The distance is between towns' centres: ads are placed by town. */
+                            radius: {
+                                km: number | null;
+                                choices: number[];
+                            };
                             /** @description Places to narrow to, most ads first: the districts, or the towns of the chosen district. None below a town. */
                             places: {
                                 slug: string;
@@ -9573,10 +12264,15 @@ export interface operations {
                              * @enum {string}
                              */
                             kind: "private" | "trader";
-                            /** @description The name of their business, verified by staff from its papers: the "Verified business" badge (K-5-01). Null: not a verified business. */
+                            /** @description The name of their business, verified by staff from its papers: the "Verified business" badge (K-5-01); or of the verified business whose team they work for (K-5-02). Null: neither. */
                             verified_business: string | null;
+                            /** @description The shop page of that business (/shop/{id}, K-5-03): its owner's public id, the seller's own or that of the business whose team they work for (K-5-02). Null: none. */
+                            shop: string | null;
                             phone_verified: boolean;
+                            /** @description Staff checked their identity paper (K-5-10): "ID checked". False while the check is not offered. */
+                            id_checked: boolean;
                             member_since: string | null;
+                            /** @description Live ads listed below: a verified business's include its team's (K-5-02). */
                             live_ads: number;
                             /** @description How they answer buyers (K-4-09): usually within an hour, a few hours, a day, or more, and the share of chats answered; null until there is enough to say. */
                             response: {
@@ -9584,11 +12280,98 @@ export interface operations {
                                 speed: "hour" | "hours" | "day" | "days";
                                 rate: number;
                             } | null;
+                            /** @description Their published reviews (K-5-09): how many, and the average to one decimal once there are enough. Null while reviews are off. */
+                            rating: {
+                                count: number;
+                                average: number | null;
+                            } | null;
                             indexable: boolean;
                             page: number;
                             per_page: number;
                             last_page: number;
                             ads: components["schemas"]["AdCardResource"][];
+                        };
+                    };
+                };
+            };
+            422: components["responses"]["ValidationException"];
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Any other failure, in the ApiError format */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    "v1.trust.reviews.seller": {
+        parameters: {
+            query?: {
+                page?: number;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: string;
+                            rating: number;
+                            tags: {
+                                key: string;
+                                label: string;
+                            }[];
+                            body: string | null;
+                            text_lang: string | null;
+                            reviewer: {
+                                name: string | null;
+                            };
+                            ad: {
+                                id: string;
+                                title: string;
+                            } | null;
+                            created_at: string | null;
+                            reply: {
+                                body: string;
+                                text_lang: string | null;
+                                at: string | null;
+                            } | null;
+                        }[];
+                        meta: {
+                            /** @description `average` to one decimal, once there are enough reviews. */
+                            summary: {
+                                count: number;
+                                average: number | null;
+                            };
+                            /** @description How many reviews gave each rating, from 5 down to 1. */
+                            stars: {
+                                rating: number;
+                                reviews: number;
+                            }[];
+                            page: number;
+                            last_page: number;
+                            /** @description Reviews before an average is shown. */
+                            min_shown: number;
                         };
                     };
                 };
@@ -9857,6 +12640,11 @@ export interface operations {
                             }[];
                             /** @description Whether the shop takes WhatsApp chats (POST /api/v1/shops/{id}/whatsapp gives the link). */
                             whatsapp: boolean;
+                            /** @description The published reviews of the team's sellers together (K-5-09): how many, and the average once there are enough. Null while reviews are off. */
+                            rating: {
+                                count: number;
+                                average: number | null;
+                            } | null;
                         };
                     };
                 };
@@ -10277,6 +13065,460 @@ export interface operations {
                     };
                 };
             };
+            422: components["responses"]["ValidationException"];
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Any other failure, in the ApiError format */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    "v1.business.team.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `TeamResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["TeamResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            /** @description Any other failure, in the ApiError format */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    "v1.business.team.invite": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @description A Sri Lankan mobile number, as people write it: 077 123 4567, +94 77 123 4567. */
+                    phone: string;
+                    /** @enum {string} */
+                    role: "manager" | "agent";
+                };
+            };
+        };
+        responses: {
+            /** @description `TeamResource` */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["TeamResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            422: components["responses"]["ValidationException"];
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Any other failure, in the ApiError format */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    "v1.business.team.invitations.cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["AuthenticationException"];
+            /** @description Any other failure, in the ApiError format */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    "v1.business.team.remove": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                member: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["AuthenticationException"];
+            /** @description Any other failure, in the ApiError format */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    "v1.business.team.update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                member: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @enum {string} */
+                    role: "manager" | "agent";
+                };
+            };
+        };
+        responses: {
+            /** @description `TeamResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["TeamResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            422: components["responses"]["ValidationException"];
+            /** @description Any other failure, in the ApiError format */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    "v1.business.team.leave": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["AuthenticationException"];
+            /** @description Any other failure, in the ApiError format */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    "v1.business.ads.index": {
+        parameters: {
+            query?: {
+                status?: string;
+                /** @description A category's slug. */
+                category?: string;
+                /** @description A team member's id. */
+                member?: string;
+                /** @description Words in the title. */
+                q?: string;
+                page?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["TeamAdResource"][];
+                        meta: {
+                            page: number;
+                            last_page: number;
+                            total: number;
+                            /** @description Every ad the member manages, by status. */
+                            counts: {
+                                all: number;
+                                pending_review: number;
+                                live: number;
+                                returned: number;
+                                paused: number;
+                                sold: number;
+                                expired: number;
+                                removed: number;
+                            };
+                            /** @description The categories of those ads, by name. */
+                            categories: {
+                                slug: string;
+                                name: string;
+                            }[];
+                            /** @description The member manages the whole team's ads (the owner and managers); false: only their own (an agent). */
+                            whole_team: boolean;
+                            /** @description Whose ads to filter by: everyone in the team, for the owner and managers; empty for an agent. */
+                            team: {
+                                id: string;
+                                name: string | null;
+                                /** @enum {string} */
+                                role: "owner" | "manager" | "agent";
+                                role_label: string;
+                                you: boolean;
+                            }[];
+                            /** @description The most ads one change may name. */
+                            bulk_max: number;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            422: components["responses"]["ValidationException"];
+            /** @description Any other failure, in the ApiError format */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    "v1.business.ads.move": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @enum {string} */
+                    move: "pause" | "resume" | "sold" | "renew";
+                    ads: string[];
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["TeamAdOutcomeResource"][];
+                        meta: {
+                            /** @description How many ads were done, and how many not. */
+                            done: number;
+                            failed: number;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            422: components["responses"]["ValidationException"];
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Any other failure, in the ApiError format */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    "v1.business.ads.prices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    prices: {
+                        ad: string;
+                        price: string | null;
+                        /** @description The member checked an unusual price and confirms it. */
+                        confirmed?: boolean;
+                    }[];
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["TeamAdOutcomeResource"][];
+                        meta: {
+                            /** @description How many ads were done, and how many not. */
+                            done: number;
+                            failed: number;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            422: components["responses"]["ValidationException"];
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Any other failure, in the ApiError format */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    "v1.business.ads.flags": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @enum {string} */
+                    flag: "reserved" | "auto_renew";
+                    on: boolean;
+                    ads: string[];
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["TeamAdOutcomeResource"][];
+                        meta: {
+                            /** @description How many ads were done, and how many not. */
+                            done: number;
+                            failed: number;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
             422: components["responses"]["ValidationException"];
             /** @description Too many requests */
             429: {

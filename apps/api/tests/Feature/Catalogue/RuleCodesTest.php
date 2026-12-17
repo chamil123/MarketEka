@@ -21,11 +21,11 @@ function policyJson(): string
     return config('catalogue.seed_path').'/policy/out/policy.json';
 }
 
-it('loads the 41 rules of the policy pack, and loading again changes nothing', function (): void {
-    expect(RuleCode::query()->count())->toBe(41);
+it('loads the 45 rules of the policy pack, and loading again changes nothing', function (): void {
+    expect(RuleCode::query()->count())->toBe(45);
 
     $again = (new ImportRuleCodes)(policyJson());
-    expect($again->toArray())->toMatchArray(['created' => 0, 'updated' => 0, 'unchanged' => 41, 'retired' => 0]);
+    expect($again->toArray())->toMatchArray(['created' => 0, 'updated' => 0, 'unchanged' => 45, 'retired' => 0]);
 
     $c04 = app(RuleCodes::class)->find('C04');
     expect($c04?->decision)->toBe(RuleDecision::Return)
@@ -35,9 +35,9 @@ it('loads the 41 rules of the policy pack, and loading again changes nothing', f
         ->and(app(RuleCodes::class)->find('A01')?->removes())->toBeTrue()
         ->and(app(RuleCodes::class)->find('G01')?->appliesTo)->toBe(['animals.pets', 'animals.farm']);
 
-    // The pack's appeals rules: every decision can be appealed, but L01 and A02 (K-2-19).
+    // The pack's appeals rules: every decision can be appealed, but L01 and A02 (K-2-19), and a hidden review (R, K-5-09).
     $closed = array_values(array_map(static fn ($rule) => $rule->code, array_filter(app(RuleCodes::class)->all(), static fn ($rule) => ! $rule->appealable)));
-    expect($closed)->toBe(['A02', 'L01']);
+    expect($closed)->toBe(['A02', 'R01', 'R02', 'R03', 'R04', 'L01']);
 });
 
 it('retires a rule that left the pack, and still reads it for old decisions', function (): void {
@@ -50,14 +50,14 @@ it('retires a rule that left the pack, and still reads it for old decisions', fu
     CatalogueCache::bump();
 
     $codes = array_map(static fn ($rule) => $rule->code, app(RuleCodes::class)->all());
-    expect($codes)->not->toContain('C09')->toHaveCount(40)
+    expect($codes)->not->toContain('C09')->toHaveCount(44)
         ->and(app(RuleCodes::class)->find('C09')?->active)->toBeFalse();
 });
 
 it('publishes the rules by group in the language of the request', function (): void {
     $response = $this->getJson('/api/v1/rules', ['X-Locale' => 'si'])->assertOk();
 
-    expect(array_column($response->json('data'), 'key'))->toBe(['P', 'G', 'C', 'D', 'F', 'A', 'L'])
+    expect(array_column($response->json('data'), 'key'))->toBe(['P', 'G', 'C', 'D', 'F', 'A', 'R', 'L'])
         ->and($response->json('data.0.name'))->toBe('තහනම් භාණ්ඩ')
         ->and($response->json('data.0.rules.0.code'))->toBe('P01')
         ->and($response->json('data.0.rules.0.title'))->toBe('ආයුධ සහ පුපුරණ ද්‍රව්‍ය')

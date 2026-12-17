@@ -42,5 +42,7 @@ final readonly class SearchQuery
         public bool $urgent = false,
         /** Only ads holding this paid placement now: `top` or `featured`, for their labelled slots (K-6-06). */
         public ?string $placement = null,
+        /** With a town as the place: also the ads of the towns within this many kilometres of it (K-5-14). Ignored for a district or a province. */
+        public ?int $radiusKm = null,
     ) {}
 }

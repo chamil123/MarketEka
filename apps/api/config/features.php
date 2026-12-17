@@ -25,8 +25,18 @@ return [
     'new_device_alerts' => ['default' => true, 'public' => false],
     'google_sign_in' => ['default' => false, 'public' => true],
     'ai' => ['default' => false, 'public' => false],
+    // Details suggested from a new ad's photos (D29) by our own photo reader (VISION_URL). Needs `ai`
+    // too. Off until the photo reader passes its evaluation (AI-PHOTO-SUGGESTIONS.md §9).
+    'ai_suggestions' => ['default' => false, 'public' => true],
     // Ads the risk rules find nothing in go live without a person (K-2-17). Off at launch (D18).
     'auto_approve' => ['default' => false, 'public' => false],
+    // Photos in chat (K-5-12, MSG-06): a member may send a photo once the other side has written.
+    // Off until moderators are ready to see photos in reported conversations [A]. Photos already
+    // sent stay readable while it is off.
+    'chat_images' => ['default' => false, 'public' => true],
+    // Offers in chat (K-5-13, BUY-04): a price offered, accepted or declined, as a message. Never a
+    // payment (BR14). Off until the owner has tried it [A].
+    'chat_offers' => ['default' => false, 'public' => true],
     // How a seller usually answers, on ads and in chat (K-4-09, TRS-05). Collected every night from
     // the start; shown once there is enough data (05 §C: "MVP collected, R2 shown") [A].
     'reply_facts' => ['default' => false, 'public' => false],
@@ -40,6 +50,11 @@ return [
     // check them, and a "Verified business" badge shows on their ads, profile and chats. Off until
     // the business offer is launched (R2): the form is closed and no badge is shown [A].
     'business_accounts' => ['default' => false, 'public' => true],
+    // A member's optional identity check (K-5-10, ACC-08): they send their identity card, passport
+    // or driving licence, staff check it, and their ads, profile and chats say "ID checked". Off
+    // until moderators have time for the queue and the owner has confirmed the privacy notice
+    // names it [A].
+    'identity_verification' => ['default' => false, 'public' => true],
     // The launch offer for businesses (K-6-09, D11): the first `billing.launch_offer.businesses`
     // verified businesses get the plan in `billing.launch_offer.product` free, from the day they
     // are verified. On: the owner decided it (D11); it does nothing while business accounts are off.
@@ -58,4 +73,13 @@ return [
     // and the order and invoice pages. Paid boosts need a gateway too (`billing.gateway`, K-6-03);
     // free boosts and fully discounted ones work without one. Off until the owner opens payments.
     'member_checkout' => ['default' => false, 'public' => true],
+    // A business plan paid by bank transfer (K-6-13, PAY-03): the member sends the amount with the
+    // order's reference to Marketeka's account (`billing.bank_transfer`), and an administrator
+    // records it from the bank statement. Needs `member_checkout` and the account's details. Off
+    // until the owner has the account and someone to read its statement [A].
+    'bank_transfer' => ['default' => false, 'public' => true],
+    // Reviews of sellers (K-5-09, TRS-06; BR12): writing them, the ratings on ad pages, seller
+    // profiles and shop pages, and the staff's reviews queue. Off until there is enough activity
+    // for reviews to mean something (17 "Gate: needs activity") and moderators to read the queue.
+    'reviews' => ['default' => false, 'public' => true],
 ];

@@ -1,0 +1,28 @@
+# The front door when there is no Cloudflare tunnel yet (EDGE=direct, compose.direct.yaml): Caddy
+# answers on the server's ports 80 and 443, gets a certificate for each name by itself and renews
+# it, and sends plain HTTP on to HTTPS. The names must already point at this server.
+{
+	admin off
+	# Where the certificate authority writes about a certificate that is about to end.
+	email {$ACME_EMAIL}
+}
+
+# The bare name goes to www.
+{$DOMAIN} {
+	redir https://www.{$DOMAIN}{uri} permanent
+}
+
+# The public website.
+www.{$DOMAIN} {
+	reverse_proxy web:3000
+}
+
+# The API and the back office (/staff).
+api.{$DOMAIN} {
+	reverse_proxy api:8080
+}
+
+# Live chat (Reverb WebSockets).
+ws.{$DOMAIN} {
+	reverse_proxy reverb:8080
+}

@@ -22,6 +22,8 @@ const empty: BusinessAccount = {
   max_photos: 3,
   max_mb: 10,
   shop: null,
+  membership: null,
+  leads: null,
 };
 
 const rejected: BusinessAccount = {

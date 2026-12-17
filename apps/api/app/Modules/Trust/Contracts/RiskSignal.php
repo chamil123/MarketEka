@@ -18,6 +18,9 @@ use Carbon\CarbonImmutable;
  *   burst                count, minutes
  *   earlier_removal      count, days
  *   new_seller           reason (new_account, first_ad), days (the account's age; null when unknown)
+ *   photo_reused         photos (how many of the ad's photos), ads and accounts (where they were
+ *                        found), removed (how many of those ads staff removed), examples (public
+ *                        ids of up to three of those ads, joined by commas), days
  */
 final readonly class RiskSignal
 {

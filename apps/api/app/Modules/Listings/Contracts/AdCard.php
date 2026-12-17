@@ -49,5 +49,7 @@ final readonly class AdCard
         public bool $sellerVerifiedBusiness = false,
         /** A paid "Urgent" label runs now (K-6-06; BR8: always labelled). */
         public bool $urgent = false,
+        /** Its seller marked the item reserved for a buyer (K-5-07): still on the site, labelled so. */
+        public bool $reserved = false,
     ) {}
 }

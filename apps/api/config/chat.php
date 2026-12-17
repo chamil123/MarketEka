@@ -34,6 +34,18 @@ return [
     // until they open it. Never with the message's text.
     'notify_after_minutes' => (int) env('CHAT_NOTIFY_AFTER_MINUTES', 5),
 
+    // Photos in a conversation (K-5-12, MSG-06), while `chat_images` is on: kept on a private
+    // disk, cleaned like ad photos (config/media.php `photos` gives the sizes), read only by the
+    // people in the conversation, and by staff when it is reported. Limit: `chat_images`.
+    'images' => [
+        'disk' => env('CHAT_IMAGES_DISK', 'local'),
+        'max_bytes' => 10 * 1024 * 1024,
+    ],
+
+    // Offers in a conversation (K-5-13, BUY-04), while `chat_offers` is on: a price in whole
+    // rupees, from 1 to `max` [A]. Limit: `chat_offers`.
+    'offers' => ['max' => 1_000_000_000],
+
     // Live delivery (K-4-01 part 2): when broadcasting is Reverb (BROADCAST_CONNECTION=reverb), the
     // website opens a WebSocket to this address and hears "this conversation changed" on the
     // member's private channel, chat.{member}. It is the address browsers use, which may differ

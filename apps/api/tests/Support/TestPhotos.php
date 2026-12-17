@@ -47,6 +47,68 @@ final class TestPhotos
         return $image;
     }
 
+    /** The same picture out of focus: softened this many times (K-7-05). */
+    public static function blurred(GdImage $image, int $passes = 30): GdImage
+    {
+        $copy = imagecreatetruecolor(imagesx($image), imagesy($image));
+        imagecopy($copy, $image, 0, 0, 0, 0, imagesx($image), imagesy($image));
+        for ($pass = 0; $pass < $passes; $pass++) {
+            imagefilter($copy, IMG_FILTER_GAUSSIAN_BLUR);
+        }
+
+        return $copy;
+    }
+
+    /** The same picture taken with too little light (K-7-05). */
+    public static function darkened(GdImage $image, int $by = 200): GdImage
+    {
+        $copy = imagecreatetruecolor(imagesx($image), imagesy($image));
+        imagecopy($copy, $image, 0, 0, 0, 0, imagesx($image), imagesy($image));
+        imagefilter($copy, IMG_FILTER_BRIGHTNESS, -$by);
+
+        return $copy;
+    }
+
+    /** One flat grey: wherever the Marketeka mark lies, it shows against it (D27). */
+    public static function plain(int $width, int $height, int $grey = 40): GdImage
+    {
+        $image = imagecreatetruecolor($width, $height);
+        imagefill($image, 0, 0, (int) imagecolorallocate($image, $grey, $grey, $grey));
+
+        return $image;
+    }
+
+    /**
+     * The average brightness (0 to 255) of a box of an image file, given as shares of its width
+     * and height: to see whether the mark is over the centre.
+     */
+    public static function brightness(string $bytes, float $left, float $top, float $right, float $bottom): float
+    {
+        $image = imagecreatefromstring($bytes);
+        if (! $image instanceof GdImage) {
+            return 0.0;
+        }
+        $width = imagesx($image);
+        $height = imagesy($image);
+        $sum = 0;
+        $count = 0;
+        for ($y = (int) ($top * $height); $y < (int) ($bottom * $height); $y++) {
+            for ($x = (int) ($left * $width); $x < (int) ($right * $width); $x++) {
+                $rgb = imagecolorat($image, $x, $y);
+                $sum += ((($rgb >> 16) & 0xFF) + (($rgb >> 8) & 0xFF) + ($rgb & 0xFF)) / 3;
+                $count++;
+            }
+        }
+
+        return $count === 0 ? 0.0 : $sum / $count;
+    }
+
+    /** How much brighter the band across the centre is than the top-left corner: the mark's trace. */
+    public static function markTrace(string $bytes): float
+    {
+        return self::brightness($bytes, 0.3, 0.47, 0.7, 0.53) - self::brightness($bytes, 0.02, 0.02, 0.12, 0.12);
+    }
+
     public static function jpeg(GdImage $image, int $quality = 90): string
     {
         ob_start();

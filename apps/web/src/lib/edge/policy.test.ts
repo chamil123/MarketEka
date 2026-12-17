@@ -50,7 +50,9 @@ describe("security headers on every page (12 §1.6)", () => {
     expect(header("X-Content-Type-Options")).toBe("nosniff");
     expect(header("Strict-Transport-Security")).toContain("max-age=31536000");
     expect(header("Referrer-Policy")).toBe("strict-origin-when-cross-origin");
-    expect(header("Permissions-Policy")).toContain("geolocation=()");
+    // Location for the site's own map pin only (D28); never for a frame or another site.
+    expect(header("Permissions-Policy")).toContain("geolocation=(self)");
+    expect(header("Permissions-Policy")).toContain("camera=()");
   });
 
   it("lists the API, its live connection and Turnstile as the only other sources, in report-only mode", () => {

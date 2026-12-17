@@ -103,7 +103,7 @@ final readonly class IdentityPersonalData implements PersonalData
                 'last_active_at' => self::time($session->last_active_at),
                 'signed_out_at' => self::time($session->revoked_at),
             ])->all(),
-            // A business's papers and the decision (K-5-01); the photos are not in the copy.
+            // A business's papers or an identity paper (K-5-10) and the decision (K-5-01); the photos are not in the copy.
             'verifications' => UserVerification::query()->where('user_id', $memberId)->orderBy('id')->get()->map(static fn (UserVerification $verification): array => [
                 'id' => $verification->public_id,
                 'type' => $verification->type,

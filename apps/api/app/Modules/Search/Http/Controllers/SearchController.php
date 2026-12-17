@@ -70,6 +70,9 @@ final class SearchController
      * `item=toyota,toyota_axio`). It is the same as those filters, and a value that is not one of
      * the field's choices, or a model of another brand, is not found.
      *
+     * `radius` (K-5-14): with a town as `place`, the ads of the towns within that many kilometres
+     * too ("within 10 km of Maharagama").
+     *
      * `place` is a province, district or town, by its slug (K-3-07). `places` lists the places one
      * level down with their counts: the districts, or the towns of the chosen district.
      *
@@ -116,6 +119,8 @@ final class SearchController
             'sort' => ['sometimes', 'string', 'max:16'],
             // 1: only ads with a paid "Urgent" label (K-6-06). Another value is ignored.
             'urgent' => ['sometimes', 'string', 'max:1'],
+            // With a town as `place`: also the towns within this many kilometres (K-5-14). One of `radius.choices` in the answer; another value is ignored.
+            'radius' => ['sometimes', 'nullable', 'integer', 'min:0', 'max:1000'],
         ]);
 
         $perPage = (int) config('search.per_page');
@@ -216,6 +221,8 @@ final class SearchController
                     /** @var list<array{slug: string, name: string}> The places above it, the province first. */
                     'path' => $this->above($place, $locale),
                 ],
+                /** @var array{km: int|null, choices: list<int>} Radius search (K-5-14): `choices` are the distances in kilometres a buyer may add around the chosen town (empty unless `place` is a town whose position is known); `km` is the one chosen. The distance is between towns' centres: ads are placed by town. */
+                'radius' => ['km' => $query->radiusKm, 'choices' => SearchAddress::radiusChoices($place)],
                 /** @var list<array{slug: string, name: string, count: int}> Places to narrow to, most ads first: the districts, or the towns of the chosen district. None below a town. */
                 'places' => $this->placesBelow($result, $locale),
                 /** @var list<array{key: string, label: string, kind: FilterKind, multiple: bool, depends_on: string|null, options: list<array{value: string, label: string, count: int, selected: bool}>, count: int|null, selected: bool, units: list<array{key: string, label: string}>, unit: string|null, min: int|float|null, max: int|float|null}> The filters to draw, in order. `key` names the query parameter (`<key>_min`, `<key>_max` and `<key>_unit` for a range). `options` are for kind "options" (`multiple`: several may be chosen, comma-separated); `count` is the ads with a yes, for kind "toggle"; `min` and `max` are the chosen bounds of a range, in `unit` (the one the buyer chose, else the first of `units`; null without units). */

@@ -11,14 +11,12 @@ use App\Modules\Catalogue\Contracts\Markets;
 use App\Modules\Catalogue\Contracts\Places;
 use App\Modules\Identity\Contracts\Members;
 use App\Modules\Identity\Contracts\PhoneNumber;
+use App\Modules\Listings\Events\DraftDetailsSaved;
 use App\Modules\Listings\Models\ListingDraft;
 use App\Shared\Http\ApiException;
 use App\Shared\I18n\ContactDetails;
 use App\Shared\I18n\Locale;
 use App\Shared\I18n\Text;
-use App\Shared\Money\Money;
-use App\Shared\Money\MoneyFormatter;
-use App\Shared\Money\PriceParser;
 use Illuminate\Validation\ValidationException;
 
 /**
@@ -59,12 +57,34 @@ final class DraftSteps
      */
     public function details(ListingDraft $draft, array $input): ListingDraft
     {
-        $form = $this->forms->formOf($draft->category_id) ?? throw new ApiException('category_not_found', 'listings::errors.category_not_found', 404);
-        $rules = $this->categories->postingById($draft->category_id);
+        $checked = $this->checkDetails($draft->category_id, $draft->ad_type, $input);
+
+        $draft->payload = [...$draft->payload, ...$checked];
+        DraftProgress::clear($draft, 'details');
+        $draft->step = max($draft->step, 4);
+        $draft->save();
+        event(new DraftDetailsSaved($draft->public_id, $checked['attributes']));
+
+        return $draft;
+    }
+
+    /**
+     * The details step's check on its own, saving nothing: what `details()` would store, or the
+     * fields to fix. A stock file's rows are checked with it before any draft is made (K-5-06).
+     *
+     * @param  array{values?: array<string, mixed>, title?: string|null, description?: string|null, price?: string|int|null, price_confirmed?: bool, negotiable?: bool}  $input
+     * @return array{attributes: array<string, mixed>, details: array{title: string, description: string, text_script: string, price_minor: int|null, price_confirmed: bool, negotiable: bool}}
+     *
+     * @throws ValidationException details.*
+     */
+    public function checkDetails(int $categoryId, AdType $adType, array $input): array
+    {
+        $form = $this->forms->formOf($categoryId) ?? throw new ApiException('category_not_found', 'listings::errors.category_not_found', 404);
+        $rules = $this->categories->postingById($categoryId);
         $locale = Locale::current();
         $errors = [];
 
-        $check = $this->forms->check($form, $draft->ad_type, (array) ($input['values'] ?? []), $locale);
+        $check = $this->forms->check($form, $adType, (array) ($input['values'] ?? []), $locale);
         foreach ($check->errors as $field => $message) {
             $errors["details.values.{$field}"] = $message;
         }
@@ -78,41 +98,27 @@ final class DraftSteps
             $errors['details.description'] = $problem;
         }
 
-        $typed = trim((string) ($input['price'] ?? ''));
-        $price = $typed === '' ? null : PriceParser::parse($typed, $this->markets->default()->currency);
         $confirmed = (bool) ($input['price_confirmed'] ?? false);
-        if ($typed === '' && ($rules->priceRequired ?? true) && $draft->ad_type !== AdType::Wanted) {
-            $errors['details.price'] = __('listings::errors.price_required');
-        } elseif ($typed !== '' && $price === null) {
-            $errors['details.price'] = __('listings::errors.price_unreadable');
-        } elseif ($price !== null && ! $confirmed && $rules !== null && self::unusual($price, $rules->priceMinMinor, $rules->priceMaxMinor)) {
-            $errors['details.price_confirmed'] = __('listings::errors.price_unusual', [
-                'min' => MoneyFormatter::format(Money::ofMinor((int) $rules->priceMinMinor, $price->currency), $locale),
-                'max' => MoneyFormatter::format(Money::ofMinor((int) $rules->priceMaxMinor, $price->currency), $locale),
-            ]);
+        $price = PriceCheck::of((string) ($input['price'] ?? ''), $confirmed, $rules, $adType, $this->markets->default()->currency, $locale);
+        if (! $price->passed()) {
+            $errors[$price->error === 'price_unusual' ? 'details.price_confirmed' : 'details.price'] = (string) $price->message;
         }
 
         if ($errors !== []) {
             throw ValidationException::withMessages($errors);
         }
 
-        $draft->payload = [
-            ...$draft->payload,
+        return [
             'attributes' => $check->values,
             'details' => [
                 'title' => $title,
                 'description' => $description,
                 'text_script' => Text::script($title.' '.$description)->value,
-                'price_minor' => $price?->amountMinor,
+                'price_minor' => $price->price?->amountMinor,
                 'price_confirmed' => $confirmed,
                 'negotiable' => (bool) ($input['negotiable'] ?? false),
             ],
         ];
-        DraftProgress::clear($draft, 'details');
-        $draft->step = max($draft->step, 4);
-        $draft->save();
-
-        return $draft;
     }
 
     /**
@@ -176,10 +182,5 @@ final class DraftSteps
             ContactDetails::in($text) => __('listings::errors.no_contact_in_text'),
             default => null,
         };
-    }
-
-    private static function unusual(Money $price, ?int $min, ?int $max): bool
-    {
-        return ($min !== null && $price->amountMinor < $min) || ($max !== null && $price->amountMinor > $max);
     }
 }

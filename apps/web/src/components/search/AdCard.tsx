@@ -132,6 +132,12 @@ export function AdCard({
             {per ? <span className="ms-1 text-sm font-medium text-muted">{per}</span> : null}
           </p>
         ) : null}
+        {ad.reserved ? (
+          // Kept for a buyer by its seller (K-5-07): a plain label, never the paid amber.
+          <p>
+            <Badge icon="clock">{t.ad.reserved}</Badge>
+          </p>
+        ) : null}
         {ad.facts.length > 0 ? <p className="line-clamp-1 text-sm">{ad.facts.join(" · ")}</p> : null}
         {where ? (
           <p className="mt-auto flex items-center gap-1 pt-1 text-xs text-muted">

@@ -6,7 +6,7 @@ import { MyAdActions } from "./MyAdActions";
 // Rendered outside the app: a stand-in for Next.js's router.
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn(), refresh: vi.fn() }) }));
 
-const none = { edit: false, pause: false, resume: false, sold: false, renew: false, delete: true };
+const none = { edit: false, pause: false, resume: false, sold: false, renew: false, delete: true, reserve: false };
 const t = { ...getDictionary("en").account.myAds, network: "", unknown: "" };
 const render = (status: "live" | "returned" | "paused" | "expired" | "sold", actions: Partial<typeof none>, editing: string | null = null) =>
   renderToStaticMarkup(<MyAdActions locale="en" listing={{ id: "01M8FZX2RVG0TVW4JPENH73C27", status, actions: { ...none, ...actions }, editing }} t={t} />);
@@ -41,6 +41,13 @@ describe("what a seller may do with an ad (K-2-14)", () => {
     expect(renderToStaticMarkup(<MyAdActions locale="en" listing={{ ...listing, status: "live" }} t={t} />)).not.toContain(link);
     expect(renderToStaticMarkup(<MyAdActions locale="en" listing={{ ...listing, status: "live", held: true }} t={t} boost="Boost" />)).not.toContain(link);
     expect(renderToStaticMarkup(<MyAdActions locale="en" listing={{ ...listing, status: "paused" }} t={t} boost="Boost" />)).not.toContain(link);
+  });
+
+  it("marks a live or paused ad reserved, and available again, when the API allows it (K-5-07)", () => {
+    const listing = { id: "01M8FZX2RVG0TVW4JPENH73C27", status: "live" as const, editing: null };
+    expect(renderToStaticMarkup(<MyAdActions locale="en" listing={{ ...listing, actions: { ...none, reserve: true } }} t={t} />)).toContain(`>${t.reserve}<`);
+    expect(renderToStaticMarkup(<MyAdActions locale="en" listing={{ ...listing, reserved: true, actions: { ...none, reserve: true } }} t={t} />)).toContain(`>${t.unreserve}<`);
+    expect(renderToStaticMarkup(<MyAdActions locale="en" listing={{ ...listing, actions: none }} t={t} />)).not.toContain(t.reserve);
   });
 
   it("has every My ads text in every language", () => {

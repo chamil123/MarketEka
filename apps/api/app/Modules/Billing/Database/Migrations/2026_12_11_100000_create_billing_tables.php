@@ -144,7 +144,8 @@ return new class extends Migration
             $table->timestamps();
             $table->index('listing_id');
             $table->index(['placement', 'status', 'ends_at']);
-            $table->index(['placement', 'category_id', 'district_id', 'starts_at']);
+            // Named: the generated name is 68 characters, over MySQL's limit of 64.
+            $table->index(['placement', 'category_id', 'district_id', 'starts_at'], 'listing_promotions_placement_place_start_index');
         });
 
         if (DB::getDriverName() === 'mysql') {

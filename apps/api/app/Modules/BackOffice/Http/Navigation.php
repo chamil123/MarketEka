@@ -19,16 +19,19 @@ final class Navigation
         'overview' => [
             ['key' => 'home', 'route' => 'backoffice.home', 'permission' => null],
             ['key' => 'health', 'route' => 'backoffice.health', 'permission' => StaffPermission::HealthView],
+            ['key' => 'transparency', 'route' => 'backoffice.transparency', 'permission' => StaffPermission::HealthView],
         ],
         'moderation' => [
             ['key' => 'moderation_queue', 'route' => 'backoffice.moderation.index', 'permission' => StaffPermission::AdsView],
             ['key' => 'moderation_appeals', 'route' => 'backoffice.moderation.appeals.index', 'permission' => StaffPermission::AdsView],
             ['key' => 'moderation_checks', 'route' => 'backoffice.moderation.checks.index', 'permission' => StaffPermission::AdsView],
             ['key' => 'moderation_reports', 'route' => 'backoffice.moderation.reports.index', 'permission' => StaffPermission::ReportsHandle],
+            ['key' => 'moderation_reviews', 'route' => 'backoffice.moderation.reviews.index', 'permission' => StaffPermission::ReportsHandle],
         ],
         'people' => [
             ['key' => 'members', 'route' => 'backoffice.members.index', 'permission' => StaffPermission::UsersView],
             ['key' => 'businesses', 'route' => 'backoffice.businesses.index', 'permission' => StaffPermission::BusinessesVerify],
+            ['key' => 'identity_checks', 'route' => 'backoffice.identity_checks.index', 'permission' => StaffPermission::BusinessesVerify],
             ['key' => 'data_requests', 'route' => 'backoffice.data_requests.index', 'permission' => StaffPermission::DataRequestsHandle],
             ['key' => 'legal_requests', 'route' => 'backoffice.legal_requests.index', 'permission' => StaffPermission::LegalHandle],
         ],
@@ -36,6 +39,7 @@ final class Navigation
             ['key' => 'orders', 'route' => 'backoffice.billing.orders', 'permission' => StaffPermission::BillingOrders],
             ['key' => 'refunds', 'route' => 'backoffice.billing.refunds', 'permission' => StaffPermission::BillingOrders],
             ['key' => 'outages', 'route' => 'backoffice.billing.outages', 'permission' => StaffPermission::BillingOrders],
+            ['key' => 'revenue', 'route' => 'backoffice.billing.revenue', 'permission' => StaffPermission::BillingPrices],
             ['key' => 'prices', 'route' => 'backoffice.billing.prices', 'permission' => StaffPermission::BillingPrices],
             ['key' => 'promos', 'route' => 'backoffice.billing.promos', 'permission' => StaffPermission::BillingPromos],
         ],

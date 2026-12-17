@@ -7,6 +7,7 @@ namespace App\Modules\Listings\Http\Resources;
 use App\Modules\Listings\Actions\PhotoFiles;
 use App\Modules\Listings\Contracts\PhotoStatus;
 use App\Modules\Listings\Models\ListingMedia;
+use App\Shared\Media\ImageQuality;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -42,6 +43,19 @@ final class PhotoResource extends JsonResource
             'thumb_url' => $ready ? $files->link($media, 'thumb') : null,
             // Why the photo was not kept, for the seller; null unless rejected.
             'rejection' => $media->status === PhotoStatus::Rejected ? (string) __('listings::photos.'.($media->rejection ?? 'unreadable')) : null,
+            /** @var list<string> What would make the photo better, in sentences for the seller (it looks dark, it looks blurred); empty when nothing was found. Advice only: the photo is kept either way (K-7-05). */
+            'advice' => self::advice($media),
         ];
+    }
+
+    /**
+     * @return list<string>
+     */
+    private static function advice(ListingMedia $media): array
+    {
+        $limits = (array) config('media.photos.advice', []);
+        $quality = $media->status === PhotoStatus::Ready && ($limits['enabled'] ?? true) ? ImageQuality::fromArray($media->quality) : null;
+
+        return array_map(static fn (string $problem): string => (string) __("listings::photos.advice.{$problem}"), $quality?->problems($limits) ?? []);
     }
 }

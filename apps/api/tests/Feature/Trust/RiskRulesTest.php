@@ -147,6 +147,73 @@ it('puts new sellers in launch categories in their own queue, and not elsewhere'
         ->and(RiskEvent::query()->where('subject_id', $neverPosted->id)->sole()->context)->toEqual(['reason' => 'first_ad', 'days' => 60]);
 });
 
+it('holds an ad whose photo is also on an ad of another account, and says where (K-7-07)', function (): void {
+    // Made-up perceptual hashes: the car, the same car saved again (3 of 64 bits differ), and two other photos.
+    [$car, $carAgain, $interior, $other] = ['a5a5a5a5a5a5a5a5', 'a5a5a5a5a5a5a5a2', '0f0f3c3cf0f0c3c3', '3c3c0ff0c3c3f00f'];
+    $owner = establishedSeller();
+    $original = sentWithPhotos($owner, [$car, $interior], ['title' => 'Toyota Aqua 2015']);
+    $this->travel(2)->days();
+
+    $copy = sentWithPhotos(establishedSeller(), [$carAgain, $other], ['title' => 'Toyota Aqua 2015 urgent sale']);
+    // The owner's own photos on another of their ads are not this rule's business (the same-account check, K-2-16).
+    $ownAgain = sentWithPhotos($owner, [$interior], ['title' => 'Toyota Aqua 2015 interior parts']);
+
+    $event = RiskEvent::query()->where('subject_id', $copy->id)->sole();
+    expect($copy->review_queue)->toBe(ReviewQueue::HighRisk)
+        ->and($copy->risk_score)->toBe(40)
+        // Still an ad waiting for a person: the rule holds, it never rejects.
+        ->and($copy->status)->toBe(ListingStatus::PendingReview)
+        ->and([$event->rule, $event->rule_code])->toBe(['photo_reused', 'C04'])
+        ->and($event->context)->toEqual(['photos' => 1, 'ads' => 1, 'accounts' => 1, 'removed' => 0, 'examples' => $original->public_id, 'days' => 365])
+        ->and(eventsOf($original))->toBe([])
+        ->and(eventsOf($ownAgain))->toBe([]);
+});
+
+it('names the ads staff removed first, never compares plain photos, and looks back only so far (K-7-07)', function (): void {
+    [$car, $plain] = ['a5a5a5a5a5a5a5a5', '0000000000000001'];
+    $scam = sentWithPhotos(establishedSeller(), [$car, $plain], ['title' => 'Toyota Aqua 2015 pay advance']);
+    app(ListingStateMachine::class)->remove($scam->public_id, staffMember(StaffRole::Moderator)->id, 'F03', 'Uses another seller\'s photos and name.');
+    $this->travel(1)->days();
+    $other = sentWithPhotos(establishedSeller(), [$car], ['title' => 'Toyota Aqua 2015']);
+    $this->travel(1)->days();
+
+    // A white wall is on thousands of ads: it says nothing.
+    $wall = sentWithPhotos(establishedSeller(), [$plain], ['title' => 'Honda Fit 2014']);
+    $again = sentWithPhotos(establishedSeller(), [$car], ['title' => 'Aqua 2015 quick sale']);
+
+    expect(eventsOf($wall))->toBe([])
+        ->and(RiskEvent::query()->where('subject_id', $again->id)->sole()->context)
+        ->toEqual(['photos' => 1, 'ads' => 2, 'accounts' => 2, 'removed' => 1, 'examples' => "{$scam->public_id},{$other->public_id}", 'days' => 365]);
+
+    // After the look-back time, the old photos are no longer compared.
+    $this->travel(400)->days();
+    $muchLater = sentWithPhotos(establishedSeller(), [$car], ['title' => 'Toyota Aqua 2015 one owner']);
+
+    expect(eventsOf($muchLater))->toBe([]);
+});
+
+it('counts a deleted ad that has the photo, but names only ads staff can open (K-7-07)', function (): void {
+    $car = 'a5a5a5a5a5a5a5a5';
+    $deleted = sentWithPhotos(establishedSeller(), [$car], ['title' => 'Toyota Aqua 2015']);
+    $kept = sentWithPhotos(establishedSeller(), [$car], ['title' => 'Toyota Aqua 2015 hybrid']);
+    // Deleted by its seller, or with their account: its photo is evidence until retention removes it.
+    $deleted->delete();
+
+    $again = sentWithPhotos(establishedSeller(), [$car], ['title' => 'Aqua 2015 quick sale']);
+
+    expect(RiskEvent::query()->where('subject_id', $again->id)->sole()->context)
+        ->toEqual(['photos' => 1, 'ads' => 2, 'accounts' => 2, 'removed' => 0, 'examples' => $kept->public_id, 'days' => 365]);
+});
+
+it('switches the photo rule off from configuration (K-7-07)', function (): void {
+    config(['risk.rules.photo_reused.enabled' => false]);
+    sentWithPhotos(establishedSeller(), ['a5a5a5a5a5a5a5a5']);
+
+    $copy = sentWithPhotos(establishedSeller(), ['a5a5a5a5a5a5a5a5']);
+
+    expect(eventsOf($copy))->toBe([])->and($copy->review_queue)->toBe(ReviewQueue::Standard);
+});
+
 it('reads an ad again each time it is sent for review, and only once each time', function (): void {
     $seller = establishedSeller();
     $ad = sentForReview($seller, ['description' => 'Comes with an air rifle.']);

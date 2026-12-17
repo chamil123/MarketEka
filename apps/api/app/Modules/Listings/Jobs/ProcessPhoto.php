@@ -12,15 +12,18 @@ use App\Shared\Media\CleanImage;
 use App\Shared\Media\ImageProcessor;
 use App\Shared\Media\ImageRejected;
 use App\Shared\Media\ImageRules;
+use App\Shared\Media\MemoryLimit;
+use App\Shared\Media\Watermark;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 use Throwable;
 
 /**
  * Processes an uploaded ad photo (K-2-03; 10 §8): checks and re-encodes it (ImageProcessor), so
- * the stored copy has no metadata and no GPS location (K-2-04), stores the clean master and
- * thumbnail with the perceptual hash, and deletes the original. A file that is not a usable
- * photo is rejected with the reason, which the seller sees.
+ * the stored copy has no metadata and no GPS location (K-2-04), stamps the Marketeka mark on the
+ * sizes the public sees (D27), stores the master and the other sizes with the perceptual hash
+ * and how dark and blurred the photo looks (K-7-05, advice only), and deletes the original. A file that is not a usable photo is rejected with the reason, which
+ * the seller sees.
  */
 final class ProcessPhoto implements ShouldQueue
 {
@@ -61,13 +64,16 @@ final class ProcessPhoto implements ShouldQueue
             return;
         }
 
-        $memory = (string) config('media.photos.memory_limit', '');
-        if ($memory !== '') {
-            ini_set('memory_limit', $memory);
-        }
+        MemoryLimit::atLeast((string) config('media.photos.memory_limit', ''));
+
+        // The only place that asks for the mark: it goes on new photos of ads, nothing else.
+        $rules = ImageRules::fromConfig((array) config('media.photos', []))
+            ->withWatermark(Watermark::fromConfig((array) config('media.watermark', [])))
+            // K-7-05: how dark and how blurred it looks, kept as numbers for advice to the seller.
+            ->measuringQuality((bool) config('media.photos.advice.enabled', true));
 
         try {
-            $clean = $processor->process((string) $disk->get($incoming), ImageRules::fromConfig((array) config('media.photos', [])));
+            $clean = $processor->process((string) $disk->get($incoming), $rules);
         } catch (ImageRejected $rejected) {
             self::reject($media, $files, $rejected->reason);
 
@@ -106,6 +112,7 @@ final class ProcessPhoto implements ShouldQueue
             'height' => $clean->height,
             'bytes' => strlen($clean->master),
             'phash' => $clean->phash,
+            'quality' => $clean->quality?->toArray(),
             'processed_at' => now(),
         ])->save();
 

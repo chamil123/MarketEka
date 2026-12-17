@@ -11,6 +11,7 @@ import { formatDate } from "@/i18n/format";
 import { alternatesFor } from "@/i18n/metadata";
 import { isUlid } from "@/lib/api/chat";
 import { getSiteMeta } from "@/lib/api/meta";
+import { getSellerReviews } from "@/lib/api/reviews";
 import { getSeller, pageOf } from "@/lib/api/sellers";
 
 /**
@@ -66,7 +67,11 @@ async function Profile({ params, searchParams }: { params: Promise<{ lang: strin
   const { lang, id } = await params;
   if (!isLocale(lang) || !isUlid(id)) notFound();
   const t = getDictionary(lang);
-  const [answer, meta] = await Promise.all([getSeller(lang, id, pageOf((await searchParams).page)), getSiteMeta(lang)]);
+  const query = await searchParams;
+  const reviewsPage = pageOf(query.reviews);
+  const [answer, meta] = await Promise.all([getSeller(lang, id, pageOf(query.page)), getSiteMeta(lang)]);
+  // The seller's reviews (K-5-09), while they are on.
+  const reviews = meta.features.reviews === true ? await getSellerReviews(lang, id, reviewsPage) : null;
 
   if (answer.status === "missing") notFound();
   if (answer.status !== "ok") {
@@ -78,5 +83,14 @@ async function Profile({ params, searchParams }: { params: Promise<{ lang: strin
   }
 
   // A verified business's shop page (K-5-03) is open while business accounts are.
-  return <SellerProfile seller={answer.seller} locale={lang} t={t} now={new Date()} shops={meta.features.business_accounts === true} />;
+  return (
+    <SellerProfile
+      seller={answer.seller}
+      locale={lang}
+      t={t}
+      now={new Date()}
+      shops={meta.features.business_accounts === true}
+      reviews={reviews?.status === "ok" ? { page: reviews.page, pageNo: reviewsPage } : undefined}
+    />
+  );
 }

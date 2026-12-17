@@ -8,10 +8,13 @@ use App\Modules\Catalogue\Contracts\Categories;
 use App\Modules\Catalogue\Contracts\Places;
 use App\Modules\Catalogue\Contracts\ReviewMode;
 use App\Modules\Catalogue\Contracts\RuleCodes;
+use App\Modules\Identity\Contracts\Members;
+use App\Modules\Listings\Actions\AdFlags;
 use App\Modules\Listings\Actions\EditListing;
 use App\Modules\Listings\Actions\PhotoFiles;
 use App\Modules\Listings\Actions\ReviewTimes;
 use App\Modules\Listings\Actions\Stats\ListingStatistics;
+use App\Modules\Listings\Contracts\AdFlag;
 use App\Modules\Listings\Contracts\ListingStatus;
 use App\Modules\Listings\Models\Listing;
 use App\Modules\Listings\Models\ListingDraft;
@@ -45,6 +48,7 @@ final class MyListingResource extends JsonResource
         $cover = $listing->media->firstWhere('id', $listing->cover_media_id);
         $history = $listing->statusHistory;
         $rules = app(RuleCodes::class);
+        $members = app(Members::class);
         $sent = $history->filter(static fn (ListingStatusChange $change): bool => $change->to_status === ListingStatus::PendingReview)->last();
 
         return [
@@ -77,9 +81,10 @@ final class MyListingResource extends JsonResource
                 // About how long a review takes now, in minutes (the last week's median).
                 'usual_minutes' => (int) app(ReviewTimes::class)->usualMinutes(),
             ],
-            /** @var list<array{status: ListingStatus, at: string, rule_code: string|null, rule: array{title: string, explanation: string, fix_hint: string|null}|null, reason: string|null}> Each change, the oldest first. A return or removal by staff names the published rule (its title, why, and how to fix it, in the request's language) and says what to change. */
-            'history' => $history->map(static function (ListingStatusChange $change) use ($rules, $locale): array {
+            /** @var list<array{status: ListingStatus, at: string, rule_code: string|null, rule: array{title: string, explanation: string, fix_hint: string|null}|null, reason: string|null, by_team: array{name: string|null}|null}> Each change, the oldest first. A return or removal by staff names the published rule (its title, why, and how to fix it, in the request's language) and says what to change. `by_team`: someone in the seller's business team made the change (K-5-05), with the name they chose. */
+            'history' => $history->map(static function (ListingStatusChange $change) use ($rules, $locale, $listing, $members): array {
                 $rule = $change->rule_code === null ? null : $rules->find($change->rule_code);
+                $byTeam = $change->actor_type === ActorType::User && $change->actor_id !== null && $change->actor_id !== $listing->user_id;
 
                 return [
                     'status' => $change->to_status,
@@ -87,9 +92,14 @@ final class MyListingResource extends JsonResource
                     'rule_code' => $change->rule_code,
                     'rule' => $rule === null ? null : ['title' => $rule->title($locale), 'explanation' => $rule->explanation($locale), 'fix_hint' => $rule->fixHint($locale)],
                     'reason' => $change->actor_type === ActorType::Staff && $change->to_status->needsRule() ? $change->note : null,
+                    'by_team' => $byTeam ? ['name' => $members->find((int) $change->actor_id)?->displayName] : null,
                 ];
             })->values()->all(),
-            /** @var array{edit: bool, pause: bool, resume: bool, sold: bool, renew: bool, delete: bool} What the seller may do with it now (K-2-14). */
+            // Marked reserved for a buyer (K-5-07): it stays on the site, labelled so.
+            'reserved' => $listing->reserved_at !== null,
+            // A business's ad that runs again by itself when it ends (K-5-07; set by the business's team).
+            'auto_renew' => (bool) $listing->auto_renew,
+            /** @var array{edit: bool, pause: bool, resume: bool, sold: bool, renew: bool, delete: bool, reserve: bool} What the seller may do with it now (K-2-14); `reserve`: mark it reserved or available (POST …/reserved, K-5-07). */
             'actions' => [
                 'edit' => EditListing::editable($listing),
                 'pause' => $listing->status === ListingStatus::Live,
@@ -97,6 +107,7 @@ final class MyListingResource extends JsonResource
                 'sold' => in_array($listing->status, [ListingStatus::Live, ListingStatus::Paused], true),
                 'renew' => $listing->status === ListingStatus::Expired,
                 'delete' => true,
+                'reserve' => AdFlags::switchable($listing, AdFlag::Reserved),
             ],
             // The draft that changes this ad, while one is open: continue it at /post/{id}.
             'editing' => ListingDraft::query()->where('listing_id', $listing->id)->value('public_id'),

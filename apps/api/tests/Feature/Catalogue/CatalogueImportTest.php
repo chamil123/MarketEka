@@ -3,6 +3,8 @@
 declare(strict_types=1);
 
 use App\Modules\Catalogue\Actions\Import\ImportCatalogue;
+use App\Modules\Catalogue\Actions\Import\ImportPhotoHints;
+use App\Modules\Catalogue\Contracts\AttributeRules;
 use App\Modules\Catalogue\Models\Attribute;
 use App\Modules\Catalogue\Models\AttributeOption;
 use App\Modules\Catalogue\Models\Category;
@@ -18,11 +20,11 @@ it('loads the whole seed and links it up', function (): void {
     // seeded once per test process (tests/TestCase.php); loading again must succeed
     expect(Artisan::call('catalogue:import'))->toBe(0);
 
-    expect(Category::query()->count())->toBe(90)
-        ->and(Category::query()->where('status', 'hidden')->pluck('key')->sort()->values()->all())->toBe(['jobs', 'services', 'vehicles.services'])
-        ->and(Attribute::query()->count())->toBe(136)
-        ->and(AttributeOption::query()->count())->toBe(896)
-        ->and(CategoryAttribute::query()->count())->toBe(497)
+    expect(Category::query()->count())->toBe(96)
+        ->and(Category::query()->where('status', 'hidden')->pluck('key')->sort()->values()->all())->toBe(['jobs'])
+        ->and(Attribute::query()->count())->toBe(140)
+        ->and(AttributeOption::query()->count())->toBe(972)
+        ->and(CategoryAttribute::query()->count())->toBe(520)
         ->and(Location::query()->where('level', 'province')->count())->toBe(9)
         ->and(Location::query()->where('level', 'district')->count())->toBe(25)
         ->and(Location::query()->where('level', 'city')->count())->toBe(2122);
@@ -54,6 +56,42 @@ it('loads the whole seed and links it up', function (): void {
         ->whereHas('attribute', fn ($q) => $q->where('key', 'condition'))->firstOrFail();
     expect($condition->options_subset)->toBe(['new', 'used', 'reconditioned'])
         ->and($condition->required_for_types)->toBe(['sell']);
+});
+
+it('loads what a photo can say and what follows from a model (D29)', function (): void {
+    $aqua = ['fuel' => 'hybrid', 'transmission' => 'automatic', 'body_type' => 'hatchback'];
+
+    expect(Attribute::query()->whereNotNull('vision_prompt')->pluck('key')->sort()->values()->all())->toBe([
+        'bike_type', 'body_type', 'colour', 'machinery_type', 'motorbike_brand', 'motorbike_model', 'property_type',
+        'three_wheeler_brand', 'three_wheeler_model', 'vehicle_brand', 'vehicle_model',
+    ])
+        ->and(Attribute::query()->where('key', 'vehicle_brand')->value('vision_prompt'))->toBe('a photo of a {} car')
+        ->and(AttributeOption::query()->where('value', 'toyota_aqua')->firstOrFail()->implies)->toBe($aqua)
+        ->and(AttributeOption::query()->where('value', 'toyota_other')->firstOrFail()->implies)->toBeNull();
+
+    // Other modules read both from the category's form.
+    $cars = app(AttributeRules::class)->form('cars');
+    expect($cars?->field('vehicle_model')?->visionPrompt)->toBe('a photo of a {}')
+        ->and($cars?->field('mileage_km')?->visionPrompt)->toBeNull()
+        ->and($cars?->field('vehicle_model')?->option('toyota_aqua')?->implies)->toBe($aqua)
+        ->and($cars?->field('fuel')?->option('hybrid')?->implies)->toBeNull();
+});
+
+it('refuses photo hints of the wrong shape', function (): void {
+    $prompt = static fn (string $text): ?string => ImportPhotoHints::prompt(['key' => 'colour', 'vision_prompt' => $text]);
+    $implies = static fn (string $json): ?array => ImportPhotoHints::implies(['attribute' => 'vehicle_model', 'key' => 'toyota_aqua', 'implies' => $json]);
+
+    expect($prompt(''))->toBeNull()
+        ->and($prompt('a photo of a {} vehicle'))->toBe('a photo of a {} vehicle')
+        ->and(fn () => $prompt('a photo of a vehicle'))->toThrow(RuntimeException::class)
+        ->and(fn () => $prompt('a {} and a {}'))->toThrow(RuntimeException::class)
+        ->and(fn () => $prompt('a photo of a {} '.str_repeat('x', 120)))->toThrow(RuntimeException::class)
+        ->and(fn () => $prompt('වාහනයක {}'))->toThrow(RuntimeException::class)
+        ->and($implies(''))->toBeNull()
+        ->and($implies('{"fuel": "hybrid"}'))->toBe(['fuel' => 'hybrid'])
+        ->and(fn () => $implies('["hybrid"]'))->toThrow(RuntimeException::class)
+        ->and(fn () => $implies('{"fuel": 1}'))->toThrow(RuntimeException::class)
+        ->and(fn () => $implies('{"Fuel": "Hybrid"}'))->toThrow(RuntimeException::class);
 });
 
 it('changes nothing when loaded again', function (): void {

@@ -6,6 +6,7 @@ namespace App\Modules\BackOffice\Http\Controllers;
 
 use App\Modules\BackOffice\Http\CurrentStaff;
 use App\Modules\BackOffice\Http\LocalTimes;
+use App\Modules\BackOffice\Http\SellerRiskView;
 use App\Modules\Catalogue\Contracts\CannedReplies;
 use App\Modules\Catalogue\Contracts\RuleCodeData;
 use App\Modules\Catalogue\Contracts\RuleCodes;
@@ -57,6 +58,7 @@ final class ModerationController
         private readonly LocalTimes $times,
         private readonly ReportDesk $reports,
         private readonly CannedReplies $replies,
+        private readonly SellerRiskView $sellerRisk,
     ) {}
 
     public function index(Request $request): Response
@@ -117,6 +119,8 @@ final class ModerationController
                     'decisions' => array_map(static fn (array $decision): array => [...$decision, 'at' => $time($decision['at'])], $ad['seller']['decisions']),
                     // K-2-21: their strikes now, and their member page for staff who may open it.
                     'strikes' => $this->sanctions->strikes($ad['seller']['id'])->count(),
+                    // K-7-10: the seller's risk score from plain rules, with the lines that made it.
+                    'risk' => $this->sellerRisk->of($ad['seller']['id']),
                     'member_url' => CurrentStaff::of($request)?->can(StaffPermission::UsersView) === true && $ad['seller']['public_id'] !== '' ? route('backoffice.members.show', $ad['seller']['public_id'], false) : null,
                 ],
             ],
@@ -229,7 +233,7 @@ final class ModerationController
     /**
      * A risk rule that fired, as a sentence for the moderator, with the published rule it hints at.
      *
-     * @return array{rule: string, text: string, code: string|null, code_title: string|null}
+     * @return array{rule: string, text: string, code: string|null, code_title: string|null, links: list<array{label: string, url: string}>}
      */
     private function signal(RiskSignal $signal, Locale $locale): array
     {
@@ -254,7 +258,13 @@ final class ModerationController
                 ($detail['days'] ?? null) === null => __('backoffice::moderation.risk.found.new_account_unknown'),
                 default => __('backoffice::moderation.risk.found.new_account', ['days' => (int) $detail['days']]),
             },
+            RiskRule::PhotoReused => trim(((string) __('backoffice::moderation.risk.found.photo_reused', [
+                'photos' => (int) ($detail['photos'] ?? 0), 'ads' => (int) ($detail['ads'] ?? 0),
+                'accounts' => (int) ($detail['accounts'] ?? 0), 'days' => (int) ($detail['days'] ?? 0),
+            ])).' '.((int) ($detail['removed'] ?? 0) > 0 ? (string) __('backoffice::moderation.risk.found.photo_reused_removed', ['count' => (int) $detail['removed']]) : '')),
         };
+        // K-7-07: the other ads a photo was found on, to open beside this one.
+        $examples = $signal->rule === RiskRule::PhotoReused ? array_values(array_filter(explode(',', (string) ($detail['examples'] ?? '')))) : [];
         $rule = $signal->ruleCode === null ? null : $this->rules->find($signal->ruleCode);
 
         return [
@@ -262,6 +272,10 @@ final class ModerationController
             'text' => (string) $text,
             'code' => $rule?->code,
             'code_title' => $rule?->title($locale),
+            'links' => array_map(static fn (string $id, int $index): array => [
+                'label' => (string) __('backoffice::moderation.risk.found.photo_reused_open', ['number' => $index + 1]),
+                'url' => route('backoffice.moderation.show', $id, false),
+            ], $examples, array_keys($examples)),
         ];
     }
 

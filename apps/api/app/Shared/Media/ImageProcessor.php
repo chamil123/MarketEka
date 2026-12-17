@@ -13,7 +13,12 @@ use GdImage;
  *   2. its size and pixel count, read from the header before decoding (decompression bombs);
  *   3. decoded, and turned the right way up from the camera's orientation tag;
  *   4. re-encoded as WebP, as a master, a photo for screens, a medium one and a thumbnail,
- *      flattened on white.
+ *      flattened on white;
+ *   5. when the rules carry the Marketeka mark (D27, a new photo of an ad), stamped over the
+ *      centre of the sizes the mark names, after the perceptual hash is taken from the clean
+ *      master, so that the same photo hashes the same with or without it;
+ *   6. when the rules ask (a photo of an ad, K-7-05), measured for darkness and blur
+ *      (ImageQuality), also before the mark.
  *
  * Re-encoding writes pixels only: every piece of metadata in the upload (camera, time, GPS
  * location) is left behind. A test asserts it for a photo with GPS (K-2-04), because a phone
@@ -54,9 +59,19 @@ final class ImageProcessor
         }
 
         $master = self::fit($image, $rules->masterEdge);
+        $phash = PerceptualHash::of($master);
+        $quality = $rules->measureQuality ? ImageQuality::of($master) : null;
         $screen = self::fit($image, $rules->screenEdge);
         $medium = self::fit($image, $rules->mediumEdge);
         $thumbnail = self::fit($image, $rules->thumbEdge);
+
+        if ($rules->watermark !== null) {
+            foreach (['full' => $master, 'screen' => $screen, 'medium' => $medium, 'thumb' => $thumbnail] as $variant => $copy) {
+                if ($rules->watermark->covers($variant)) {
+                    $rules->watermark->stamp($copy);
+                }
+            }
+        }
 
         return new CleanImage(
             master: self::webp($master, $rules->quality),
@@ -71,7 +86,8 @@ final class ImageProcessor
             thumbnail: self::webp($thumbnail, $rules->quality),
             thumbWidth: imagesx($thumbnail),
             thumbHeight: imagesy($thumbnail),
-            phash: PerceptualHash::of($master),
+            phash: $phash,
+            quality: $quality,
         );
     }
 

@@ -39,5 +39,10 @@ return [
     // Business verification (K-5-01).
     'verification_pending' => 'Your papers are already with our team. We will tell you when they are checked.',
     'verification_decided' => 'This verification was already decided.',
+    // A member's identity check (K-5-10).
+    'identity_verified' => 'Your identity is already checked.',
+    'identity_name' => 'Give your name, 2 to 120 characters, as your identity paper shows it.',
+    'identity_number' => 'Give the number as the paper shows it: letters and digits.',
+    'identity_photo' => 'Send a photo (JPEG, PNG or WebP) of the paper.',
     'verification_not_approved' => 'Only a verified business can have its badge withdrawn.',
 ];

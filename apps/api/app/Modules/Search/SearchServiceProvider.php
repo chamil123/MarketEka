@@ -30,6 +30,7 @@ use App\Modules\Search\Engine\NullEngine;
 use App\Modules\Search\Engine\SearchEngine;
 use App\Modules\Search\Listeners\PushSynonyms;
 use App\Modules\Search\Listeners\QueueIndexChanges;
+use App\Modules\Search\Listeners\TellSaversOfPriceDrop;
 use App\Shared\Health\HealthFigures;
 use App\Shared\Modules\ModuleServiceProvider;
 use App\Shared\Privacy\PersonalData;
@@ -88,6 +89,8 @@ final class SearchServiceProvider extends ModuleServiceProvider
 
         Event::listen([ListingStatusChanged::class, ListingUpdated::class, ListingDeleted::class, SellerAdsHeld::class, SellerAdsChanged::class], QueueIndexChanges::class);
         Event::listen(SynonymsChanged::class, PushSynonyms::class);
+        // A lower price on a saved ad (K-5-16).
+        Event::listen(ListingUpdated::class, TellSaversOfPriceDrop::class);
 
         $this->callAfterResolving(Schedule::class, static function (Schedule $schedule): void {
             $schedule->command('search:sync')->everyMinute()->withoutOverlapping();

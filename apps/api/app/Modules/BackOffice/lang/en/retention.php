@@ -34,6 +34,11 @@ return [
         'legal_requests' => 'Requests from authorities, once answered and not on hold',
         'notices' => 'Notices in the notification centre',
         'outbound_messages' => 'The log of messages sent (without their text)',
+        'ai_results' => 'AI runs and what sellers did with their suggestions',
+        'team_invitations' => 'Invitations to a business\'s team, from when they were answered, cancelled or ran out',
+        'leads' => 'A business\'s leads (who got in touch about its ads), from their last contact or answer',
+        'import_rows' => 'A stock file\'s rows, from the upload',
+        'import_jobs' => 'A stock file\'s summary (name, counts, outcome), from the upload',
     ],
     'units' => [
         'hours' => '{1} :count hour|[2,*] :count hours',

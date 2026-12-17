@@ -57,7 +57,7 @@ it('shows each side its inbox: buying or selling, the other person, the ad, the 
     expect($mine['meta'])->toBe(['page' => 1, 'last_page' => 1, 'unread' => 0])
         ->and($mine['data'][0])->toMatchArray([
             'id' => $id, 'role' => 'buying', 'status' => 'open', 'unread' => 0,
-            'last_message' => ['body' => 'Is it still available?', 'text_lang' => 'en', 'from_me' => true, 'sent_at' => $mine['data'][0]['last_message']['sent_at']],
+            'last_message' => ['kind' => 'text', 'body' => 'Is it still available?', 'text_lang' => 'en', 'from_me' => true, 'sent_at' => $mine['data'][0]['last_message']['sent_at']],
         ])
         ->and($mine['data'][0]['other'])->toMatchArray(['id' => $this->seller->public_id, 'name' => 'Chathura P.', 'kind' => 'private', 'phone_verified' => true, 'reachable' => true])
         ->and($mine['data'][0]['ad'])->toMatchArray(['id' => $this->ad->public_id, 'title' => 'Toyota Axio 2017', 'shown' => true, 'available' => true]);

@@ -1,6 +1,6 @@
 {
  "version": "1.0-draft",
- "generated": "2026-12-11",
+ "generated": "2026-12-16",
  "groups": {
   "P": {
    "en": "Prohibited items",
@@ -36,6 +36,11 @@
    "en": "Legal requests",
    "si": "නීතිමය ඉල්ලීම්",
    "ta": "சட்டக் கோரிக்கைகள்"
+  },
+  "R": {
+   "en": "Reviews",
+   "si": "සමාලෝචන",
+   "ta": "மதிப்புரைகள்"
   }
  },
  "rules_page_intro": [
@@ -876,6 +881,90 @@
    "note": ""
   },
   {
+   "code": "R01",
+   "group": "R",
+   "group_en": "Reviews",
+   "decision": "account",
+   "severity": "minor",
+   "title_en": "Not about a real dealing",
+   "title_si": "සැබෑ ගනුදෙනුවක් ගැන නොවේ",
+   "title_ta": "உண்மையான பரிவர்த்தனை பற்றியதல்ல",
+   "explanation_en": "A review must describe your own dealing with the seller about this ad. Reviews that are paid for, swapped, or written for someone else are not allowed.",
+   "explanation_si": "සමාලෝචනයක් මෙම දැන්වීම ගැන විකුණන්නා සමඟ ඔබේම ගනුදෙනුව විස්තර කළ යුතුය. මුදල් ගෙවා ලියවූ, හුවමාරු කරගත්, හෝ වෙනත් අයෙකු වෙනුවෙන් ලියූ සමාලෝචනවලට ඉඩ නොදේ.",
+   "explanation_ta": "ஒரு மதிப்புரை இந்த விளம்பரம் குறித்து விற்பனையாளருடன் உங்கள் சொந்த பரிவர்த்தனையை விவரிக்க வேண்டும். பணம் பெற்று, பரிமாற்றம் செய்து, அல்லது வேறொருவருக்காக எழுதப்பட்ட மதிப்புரைகள் அனுமதிக்கப்படமாட்டாது.",
+   "fix_hint_en": "",
+   "fix_hint_si": "",
+   "fix_hint_ta": "",
+   "applies_to": "all",
+   "detect": "risk",
+   "appealable": false,
+   "basis": "CAA direction on fake reviews (04; FEATURE-CATALOG TRS-06) [O].",
+   "note": "Hides the review only. The reviewer may write to support; there is no appeal form for reviews [A]."
+  },
+  {
+   "code": "R02",
+   "group": "R",
+   "group_en": "Reviews",
+   "decision": "account",
+   "severity": "minor",
+   "title_en": "Abuse or personal details",
+   "title_si": "අපහාස හෝ පුද්ගලික තොරතුරු",
+   "title_ta": "அவதூறு அல்லது தனிப்பட்ட விவரங்கள்",
+   "explanation_en": "Insults, threats, and anyone's phone number, address or other personal details are not allowed in a review or a reply.",
+   "explanation_si": "සමාලෝචනයක හෝ පිළිතුරක අපහාස, තර්ජන, සහ කිසිවෙකුගේ දුරකථන අංකය, ලිපිනය හෝ වෙනත් පුද්ගලික තොරතුරු ඇතුළත් කිරීමට ඉඩ නොදේ.",
+   "explanation_ta": "மதிப்புரையிலோ பதிலிலோ அவமதிப்புகள், அச்சுறுத்தல்கள், மற்றும் எவருடைய தொலைபேசி எண், முகவரி அல்லது பிற தனிப்பட்ட விவரங்களும் அனுமதிக்கப்படமாட்டாது.",
+   "fix_hint_en": "",
+   "fix_hint_si": "",
+   "fix_hint_ta": "",
+   "applies_to": "all",
+   "detect": "report",
+   "appealable": false,
+   "basis": "Personal data (PDPA No. 9 of 2022, 06 §9) [O]; Marketeka's choice for abuse [R].",
+   "note": "Hides the review or the seller's reply. No appeal form for reviews: the reviewer or seller may write to support [A]."
+  },
+  {
+   "code": "R03",
+   "group": "R",
+   "group_en": "Reviews",
+   "decision": "account",
+   "severity": "minor",
+   "title_en": "Off topic or advertising",
+   "title_si": "මාතෘකාවට අදාළ නැති හෝ දැන්වීම්",
+   "title_ta": "தலைப்புக்கு அப்பாற்பட்டது அல்லது விளம்பரம்",
+   "explanation_en": "A review is about the dealing, not about other sellers, other ads, politics, or advertising. Links are not allowed.",
+   "explanation_si": "සමාලෝචනයක් ගනුදෙනුව ගැනයි; වෙනත් විකුණන්නන්, වෙනත් දැන්වීම්, දේශපාලනය හෝ දැන්වීම් ගැන නොවේ. සබැඳිවලට ඉඩ නොදේ.",
+   "explanation_ta": "மதிப்புரை பரிவர்த்தனை பற்றியது; பிற விற்பனையாளர்கள், பிற விளம்பரங்கள், அரசியல் அல்லது விளம்பரம் பற்றியதல்ல. இணைப்புகள் அனுமதிக்கப்படமாட்டாது.",
+   "fix_hint_en": "",
+   "fix_hint_si": "",
+   "fix_hint_ta": "",
+   "applies_to": "all",
+   "detect": "report",
+   "appealable": false,
+   "basis": "Marketeka's choice; no links in messages (BR11) [R].",
+   "note": "Hides the review or the reply. No appeal form for reviews: write to support [A]."
+  },
+  {
+   "code": "R04",
+   "group": "R",
+   "group_en": "Reviews",
+   "decision": "account",
+   "severity": "minor",
+   "title_en": "Conflict of interest",
+   "title_si": "අවශ්‍යතා ගැටුම",
+   "title_ta": "நலன் முரண்பாடு",
+   "explanation_en": "You may not review yourself, your own business or team, or a seller you are paid by or related to.",
+   "explanation_si": "ඔබට ඔබ ගැනම, ඔබේම ව්‍යාපාරය හෝ කණ්ඩායම ගැන, හෝ ඔබට ගෙවන හෝ ඔබට ඥාති විකුණන්නෙකු ගැන සමාලෝචනය කළ නොහැක.",
+   "explanation_ta": "உங்களைப் பற்றியோ, உங்கள் சொந்த வணிகம் அல்லது குழுவைப் பற்றியோ, உங்களுக்குப் பணம் தரும் அல்லது உறவினரான விற்பனையாளரைப் பற்றியோ நீங்கள் மதிப்புரை எழுதக்கூடாது.",
+   "fix_hint_en": "",
+   "fix_hint_si": "",
+   "fix_hint_ta": "",
+   "applies_to": "all",
+   "detect": "system",
+   "appealable": false,
+   "basis": "CAA direction on fake reviews (04) [O]; BR12.",
+   "note": "A member of the seller's own team is refused by the product (K-5-09); staff use this for the rest. No appeal form for reviews: write to support [A]."
+  },
+  {
    "code": "L01",
    "group": "L",
    "group_en": "Legal requests",
@@ -996,6 +1085,19 @@
    "checklist_si": "[\"ගොස් සතා ඔබම බලන්න. බලු පැටියෙකු හෝ පූස් පැටියෙකු නම්, එහි මව බැලීමට ඉල්ලන්න.\", \"එන්නත් වාර්තාව ඉල්ලන්න.\", \"ඔබ නොදුටු සතෙකු සඳහා ප්‍රවාහනය, කූඩුව හෝ 'රක්ෂණය' සඳහා කිසිවිටෙක කල්තියා ගෙවන්න එපා.\"]",
    "checklist_ta": "[\"நேரில் சென்று விலங்கைப் பாருங்கள். நாய்க்குட்டி அல்லது பூனைக்குட்டி என்றால், அதன் தாயைப் பார்க்கக் கேளுங்கள்.\", \"தடுப்பூசிப் பதிவைக் கேளுங்கள்.\", \"நீங்கள் பார்க்காத விலங்குக்கான போக்குவரத்து, கூண்டு அல்லது 'காப்புறுதி'க்கு ஒருபோதும் முன்கூட்டியே பணம் செலுத்த வேண்டாம்.\"]",
    "basis": "Advance payments for animals shipped from far away are a known pattern [R]; gated category (07 §3)."
+  },
+  {
+   "key": "services",
+   "title_en": "Hiring a service",
+   "title_si": "සේවාවක් ලබා ගැනීම",
+   "title_ta": "சேவையைப் பெறுதல்",
+   "short_en": "Agree the work and the price in writing before it starts. Never pay the full amount before the work is done.",
+   "short_si": "වැඩ ආරම්භ කිරීමට පෙර කළ යුතු වැඩ සහ මිල ලිඛිතව එකඟ වන්න. වැඩ අවසන් වීමට පෙර සම්පූර්ණ මුදල කිසිවිටෙක නොගෙවන්න.",
+   "short_ta": "வேலை தொடங்குவதற்கு முன் வேலையையும் விலையையும் எழுத்தில் ஒப்புக்கொள்ளுங்கள். வேலை முடிவதற்கு முன் முழுத் தொகையையும் ஒருபோதும் செலுத்த வேண்டாம்.",
+   "checklist_en": "[\"Ask for the price in writing, with what it covers and when the work will be finished.\", \"Ask to see earlier work, or speak to an earlier customer.\", \"Pay in parts as the work is done. Never pay an advance to someone you have not met.\", \"'Registered business' on an ad is the advertiser's own statement. Ask to see the certificate.\", \"Get a bill or a receipt for every payment.\"]",
+   "checklist_si": "[\"මිල, එයට ඇතුළත් දේ සහ වැඩ අවසන් වන දිනය ලිඛිතව ඉල්ලන්න.\", \"කලින් කළ වැඩ බැලීමට ඉල්ලන්න, නැතහොත් කලින් සේවය ලැබූ කෙනෙකු සමඟ කතා කරන්න.\", \"වැඩ කෙරෙන ප්‍රමාණයට කොටස් වශයෙන් ගෙවන්න. ඔබ හමු නොවූ කෙනෙකුට කිසිවිටෙක අත්තිකාරම් නොගෙවන්න.\", \"දැන්වීමක ඇති 'ලියාපදිංචි ව්‍යාපාරයකි' යන්න දැන්වීම්කරුගේම ප්‍රකාශයකි. සහතිකය බැලීමට ඉල්ලන්න.\", \"සෑම ගෙවීමකටම බිල්පතක් හෝ රිසිට්පතක් ලබා ගන්න.\"]",
+   "checklist_ta": "[\"விலை, அதில் அடங்குபவை மற்றும் வேலை முடியும் நாள் ஆகியவற்றை எழுத்தில் கேளுங்கள்.\", \"முன்பு செய்த வேலைகளைப் பார்க்கக் கேளுங்கள், அல்லது முந்தைய வாடிக்கையாளருடன் பேசுங்கள்.\", \"வேலை நடைபெறும் அளவுக்கு ஏற்பப் பகுதி பகுதியாகச் செலுத்துங்கள். நீங்கள் சந்திக்காத ஒருவருக்கு ஒருபோதும் முற்பணம் செலுத்த வேண்டாம்.\", \"விளம்பரத்தில் உள்ள 'பதிவு செய்யப்பட்ட வணிகம்' என்பது விளம்பரதாரரின் சொந்தக் கூற்று. சான்றிதழைப் பார்க்கக் கேளுங்கள்.\", \"ஒவ்வொரு கட்டணத்துக்கும் பில் அல்லது பற்றுச்சீட்டைப் பெறுங்கள்.\"]",
+   "basis": "Advance payments for work that is never done are the common pattern in service ads [A]; 07 §3 (Services needs reviews and business checks). Added with the Services category (K-5-18)."
   },
   {
    "key": "general",

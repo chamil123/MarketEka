@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { SearchFilter } from "@/lib/api/search";
-import { carried, chosenCount, clearFilter, clearFilters, inCategory, inPlace, isSlug, readAddress, searchHref, searchPath, toggleValue, toggleYes, withPage, withSort, withWords } from "./address";
+import { carried, chosenCount, clearFilter, clearFilters, inCategory, inPlace, isSlug, readAddress, searchHref, searchPath, toggleValue, toggleYes, withPage, withRadius, withSort, withWords } from "./address";
 
 function filter(key: string, kind: SearchFilter["kind"], rest: Partial<SearchFilter> = {}): SearchFilter {
   return { key, label: key, kind, multiple: kind === "options", depends_on: null, options: [], count: null, selected: false, units: [], unit: null, min: null, max: null, ...rest };
@@ -104,6 +104,16 @@ describe("the address of a results page (K-3-06)", () => {
     // Clearing the filters or the category keeps the place.
     expect(clearFilters(address)).toEqual({ q: "axio", place: "colombo", category: "cars" });
     expect(inCategory(address, null)).toEqual({ q: "axio", place: "colombo" });
+  });
+
+  it("adds a distance around a town, takes it off, and leaves it behind in another place (K-5-14)", () => {
+    const address = { q: "axio", place: "maharagama", category: "cars", fuel: "hybrid", page: "3" };
+
+    expect(withRadius(address, 10)).toEqual({ q: "axio", place: "maharagama", category: "cars", fuel: "hybrid", radius: "10" });
+    expect(withRadius({ ...address, radius: "10" }, 25).radius).toBe("25");
+    expect(withRadius({ ...address, radius: "10" }, null)).toEqual({ q: "axio", place: "maharagama", category: "cars", fuel: "hybrid" });
+    expect(inPlace({ ...address, radius: "10" }, "colombo")).toEqual({ q: "axio", place: "colombo", category: "cars", fuel: "hybrid" });
+    expect(searchHref("en", withRadius(address, 5))).toBe("/en/ads/maharagama/cars?fuel=hybrid&q=axio&radius=5");
   });
 
   it("knows a slug", () => {

@@ -52,6 +52,12 @@ return [
             'page' => ['int', 1, 1000],
         ]],
 
+        // Do buyers pass ads on (08 §14 "share")? Share pressed on an ad page, and how: the
+        // phone's own share sheet, the link copied, WhatsApp or Facebook. Never which ad.
+        'ad.share' => ['props' => [
+            'method' => ['in', ['native', 'copy', 'whatsapp', 'facebook']],
+        ]],
+
         // Are warnings read? A chat warning shown, and "Report" opened in a conversation that showed one.
         'chat.warning_shown' => ['props' => ['warning' => ['slug']]],
         'chat.warning_report' => ['props' => ['warning' => ['slug']]],

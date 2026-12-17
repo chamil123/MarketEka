@@ -77,5 +77,5 @@ it('gives the website the public flags and the notice in its language', function
 
     $this->getJson('/api/v1/meta', ['X-Locale' => 'si'])->assertOk()
         ->assertJsonPath('data.notice', 'වංචා අනතුරු ඇඟවීම')
-        ->assertJsonPath('data.features', ['posting' => true, 'chat' => false, 'otp_email' => true, 'google_sign_in' => false, 'business_accounts' => false, 'promo_codes' => false, 'member_checkout' => false]);
+        ->assertJsonPath('data.features', ['posting' => true, 'chat' => false, 'otp_email' => true, 'google_sign_in' => false, 'ai_suggestions' => false, 'chat_images' => false, 'chat_offers' => false, 'business_accounts' => false, 'identity_verification' => false, 'promo_codes' => false, 'member_checkout' => false, 'bank_transfer' => false, 'reviews' => false]);
 });

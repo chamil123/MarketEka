@@ -7,7 +7,7 @@ namespace App\Modules\Identity\Contracts;
 use Carbon\CarbonImmutable;
 
 /**
- * A business's verification as other modules see it (K-5-01): what was sent, and what staff
+ * A verification (a business's, K-5-01; or a member's identity, K-5-10) as other modules see it: what was sent, and what staff
  * decided. The papers themselves are read through Verifications::document(), by staff only.
  */
 final readonly class VerificationData
@@ -19,6 +19,8 @@ final readonly class VerificationData
         public int $id,
         public string $publicId,
         public int $memberId,
+        /** Verifications::BUSINESS or Verifications::IDENTITY (K-5-10). */
+        public string $type,
         public ?int $businessId,
         /** The business's name as the member gave it, which staff check against the papers. */
         public string $name,

@@ -65,6 +65,11 @@ return [
         'title' => ':name ගෙන් නව පණිවිඩයක්',
         'text' => '“:title” ගැන. එය කියවා පිළිතුරු දීමට Marketeka හි සංවාදය විවෘත කරන්න.',
     ],
+    // A business's lead inbox (K-5-04): :name is the buyer's, :title the ad's, :count minutes.
+    'lead_unanswered' => [
+        'title' => 'ගැනුම්කරුවෙක් ඔබේ පිළිතුර බලාපොරොත්තුවෙන් සිටී',
+        'text' => '“:title” ගැන :name ගෙන් ලැබුණු පණිවිඩයට මිනිත්තු :count කට වැඩි කාලයක් පිළිතුරක් ලැබී නැත. ඔබේ ව්‍යාපාරය වෙනුවෙන් පිළිතුරු දීමට Marketeka හි සංවාදය විවෘත කරන්න.',
+    ],
     // Reports (K-4-08): the acknowledgement, and what came of it, without saying what was done.
     'report_received' => [
         'title' => 'ඔබේ වාර්තාව අපට ලැබුණා',
@@ -78,10 +83,20 @@ return [
         'title' => 'ඔබේ වාර්තාව අපි සලකා බැලුවෙමු',
         'text' => 'එය අපගේ නීති කඩ කළ බවක් අපට සොයාගත නොහැකි විය. අලුත් දෙයක් සිදු වුවහොත්, කරුණාකර නැවත වාර්තා කරන්න. ඔබ අනතුරක සිටී නම්, 119 ඔස්සේ පොලිසිය අමතන්න. යොමු අංකය: :reference.',
     ],
+    // A review of the member's ad (K-5-09): :title the ad, :count the rating.
+    'review_received' => [
+        'title' => 'ඔබේ දැන්වීමට නව සමාලෝචනයක්',
+        'text' => 'ගැනුම්කරුවෙකු “:title” සඳහා 5න් :count ලබා දුන්නා. ඔබට එය කියවා මාකටේකා හි පිළිතුරු දිය හැක.',
+    ],
     // A saved search's daily digest (K-4-12): :title is the search in words, :count the new ads.
     'search_alert' => [
         'title' => 'ඔබ සුරැකි සෙවුමට නව දැන්වීම්',
         'text' => '{1} ඔබගේ අවසන් දැනුම්දීමෙන් පසු :title සඳහා නව දැන්වීමක්.|[2,*] ඔබගේ අවසන් දැනුම්දීමෙන් පසු :title සඳහා නව දැන්වීම් :count ක්.',
+    ],
+    // A saved ad's lower price (K-5-16): :title the ad, :was the price the member knew, :amount the price now.
+    'price_dropped' => [
+        'title' => 'ඔබ සුරැකි දැන්වීමක මිල අඩු විය',
+        'text' => '“:title” හි මිල :was සිට :amount දක්වා අඩු විය.',
     ],
     // The copy of their data a member asked for (K-4-18): :date is the last day to download it.
     'data_export_ready' => [
@@ -101,6 +116,19 @@ return [
         'title' => 'ඔබේ "තහවුරු කළ ව්‍යාපාරය" ලාංඡනය ඉවත් කර ඇත',
         'text' => 'පරීක්ෂාවකින් පසු :title හි ලාංඡනය ඉවත් කරන ලදී. හේතුව දැන ගැනීමට Marketeka සහාය අමතන්න.',
     ],
+    // A member's identity check (K-5-10).
+    'identity_checked' => [
+        'title' => 'ඔබේ අනන්‍යතාව පරීක්ෂා කර ඇත',
+        'text' => 'දැන් ඔබේ දැන්වීම්, පැතිකඩ සහ චැට් වල "හැඳුනුම්පත පරීක්ෂා කර ඇත" ලෙස පෙන්වයි.',
+    ],
+    'identity_not_checked' => [
+        'title' => 'අපට ඔබේ අනන්‍යතාව පරීක්ෂා කළ නොහැකි විය',
+        'text' => 'ඔබ එවූ ඡායාරූපයෙන් අපට ඔබේ අනන්‍යතාව පරීක්ෂා කළ නොහැකි විය. හේතුව ගිණුම → අනන්‍යතා පරීක්ෂාව හි බලා, නව ඡායාරූපයක් එවන්න.',
+    ],
+    'identity_withdrawn' => [
+        'title' => 'ඔබේ "හැඳුනුම්පත පරීක්ෂා කර ඇත" සලකුණ ඉවත් කර ඇත',
+        'text' => 'පරීක්ෂාවකින් පසු සලකුණ ඉවත් කරන ලදී. හේතුව දැන ගැනීමට Marketeka සහාය අමතන්න.',
+    ],
     // A business's plan (K-6-09): :title is the plan's name ("Business Pro"), :date its last day.
     'business_plan_offer' => [
         'title' => 'දියත් කිරීමේ දීමනාව: :title නොමිලේ',
@@ -113,6 +141,27 @@ return [
     'business_plan_ending' => [
         'title' => 'ඔබේ ව්‍යාපාරික සැලැස්ම ඉක්මනින් අවසන් වේ',
         'text' => ':title :date දින අවසන් වන අතර එය ඉබේ අලුත් නොවේ. ඉන්පසු ඔබේ ව්‍යාපාරයට Business Free ලැබේ. ගිණුම → ව්‍යාපාරය බලන්න.',
+    ],
+    // A business's team (K-5-02): :title is the business's name, :role a role, :name the member's.
+    'team_invited' => [
+        'title' => 'ඔබට ව්‍යාපාරයක කණ්ඩායමකට ආරාධනා ලැබී ඇත',
+        'text' => ':title ඔබට :role ලෙස එහි කණ්ඩායමට ආරාධනා කරයි. ඔබේ ගිණුමේ එය පිළිගන්න හෝ ප්‍රතික්ෂේප කරන්න. ඔබ එහි සේවය කරන තාක් ඔබේ දැන්වීම්වල එහි "තහවුරු කළ ව්‍යාපාරය" ලාංඡනය පෙන්වයි.',
+    ],
+    'team_joined' => [
+        'title' => ':name ඔබේ කණ්ඩායමට එක් විය',
+        'text' => ':name ඔබේ ආරාධනාව පිළිගෙන :role ලෙස :title හි සේවය කරයි.',
+    ],
+    'team_left' => [
+        'title' => ':name ඔබේ කණ්ඩායමෙන් ඉවත් විය',
+        'text' => ':name තවදුරටත් :title හි සේවය නොකරයි. ඔවුන්ගේ දැන්වීම් ඔබේ ලාංඡනය නොමැතිව ඔවුන් සතුව පවතී.',
+    ],
+    'team_removed' => [
+        'title' => 'ඔබ තවදුරටත් ව්‍යාපාරයක කණ්ඩායමේ නැත',
+        'text' => 'ඔබ තවදුරටත් :title හි සේවය නොකරයි. ඔබේ දැන්වීම් එහි "තහවුරු කළ ව්‍යාපාරය" ලාංඡනය නොමැතිව ඔබ සතුව පවතී.',
+    ],
+    'team_role_changed' => [
+        'title' => 'ව්‍යාපාරයක කණ්ඩායමේ ඔබේ භූමිකාව වෙනස් විය',
+        'text' => 'ඔබ දැන් :title හි කණ්ඩායමේ :role වේ.',
     ],
     // Free boosts (K-6-10): :count of them, usable until :date.
     'credits_given' => [
@@ -131,6 +180,8 @@ return [
     ],
     // Plan names for the plan notices (K-6-09): :title when the notice names a plan.
     'plans' => ['free' => 'Business Free සැලැස්ම', 'plus' => 'Business Plus සැලැස්ම', 'pro' => 'Business Pro සැලැස්ම'],
+    // Roles in a business's team (K-5-02), for :role.
+    'roles' => ['owner' => 'හිමිකරු', 'manager' => 'කළමනාකරු', 'agent' => 'නියෝජිත'],
     // The sender, when they have not given a name.
     'someone' => 'Marketeka සාමාජිකයෙක්',
 ];

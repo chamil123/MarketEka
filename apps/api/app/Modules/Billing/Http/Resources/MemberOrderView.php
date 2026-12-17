@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Billing\Http\Resources;
 
+use App\Modules\Billing\Actions\BankTransfers;
 use App\Modules\Billing\Contracts\OrderStatus;
 use App\Modules\Billing\Gateways\Gateways;
 use App\Modules\Billing\Models\Invoice;
@@ -20,10 +21,11 @@ final readonly class MemberOrderView
     public function __construct(
         private AdPlacements $placements,
         private Gateways $gateways,
+        private BankTransfers $bank,
     ) {}
 
     /**
-     * @return array{id: string, status: 'pending'|'paid'|'failed'|'cancelled'|'refunded', offer: string|null, promo_code: string|null, subtotal_minor: int, discount_minor: int, total_minor: int, currency: string, created_at: string, paid_at: string|null, cancelled_at: string|null, items: list<array{product: string, name: string, ad: array{id: string, title: string}|null, starts_at: string|null, ends_at: string|null, state: 'scheduled'|'active'|'waiting'|'ended'|'cancelled'|'refunded'|null, refund_on: string|null}>, can_pay: bool, refunded_minor: int, invoice: array{number: string, issued_at: string}|null, credit_notes: list<array{number: string, issued_at: string}>}
+     * @return array{id: string, status: 'pending'|'paid'|'failed'|'cancelled'|'refunded', offer: string|null, promo_code: string|null, subtotal_minor: int, discount_minor: int, total_minor: int, currency: string, created_at: string, paid_at: string|null, cancelled_at: string|null, items: list<array{product: string, name: string, ad: array{id: string, title: string}|null, starts_at: string|null, ends_at: string|null, state: 'scheduled'|'active'|'waiting'|'ended'|'cancelled'|'refunded'|null, refund_on: string|null}>, can_pay: bool, bank_transfer: array{bank: string, branch: string, account_name: string, account_number: string, reference: string, amount_minor: int, currency: string, pay_until: string, confirm_days: int}|null, refunded_minor: int, invoice: array{number: string, issued_at: string}|null, credit_notes: list<array{number: string, issued_at: string}>}
      */
     public function of(Order $order): array
     {
@@ -62,7 +64,10 @@ final readonly class MemberOrderView
                 ];
             })->values()->all(),
             // Waiting for payment, and a gateway to pay on (POST /api/v1/me/orders/{id}/checkout).
-            'can_pay' => $order->status === OrderStatus::Pending && $order->total_minor > 0 && $this->gateways->current() !== null,
+            'can_pay' => $order->status === OrderStatus::Pending && $order->total_minor > 0 && $order->pay_by === null && $this->gateways->current() !== null,
+            // K-6-13: the order waits for a bank transfer. Where to send the money, the reference to
+            // write on it, and until when; null for every other order, and once it is paid or closed.
+            'bank_transfer' => $this->bank->instructions($order),
             // Given back so far, in whole or in parts (K-6-11), by staff or by the fair-delivery rule (K-6-08).
             'refunded_minor' => (int) Refund::query()->where('order_id', $order->id)->where('status', Refund::REFUNDED)->sum('amount_minor'),
             'invoice' => $invoice === null ? null : ['number' => $invoice->number, 'issued_at' => $invoice->issued_at->toIso8601ZuluString()],
@@ -111,7 +116,7 @@ final readonly class MemberOrderView
 
     /**
      * @param  iterable<Order>  $orders
-     * @return list<array{id: string, status: 'pending'|'paid'|'failed'|'cancelled'|'refunded', offer: string|null, promo_code: string|null, subtotal_minor: int, discount_minor: int, total_minor: int, currency: string, created_at: string, paid_at: string|null, cancelled_at: string|null, items: list<array{product: string, name: string, ad: array{id: string, title: string}|null, starts_at: string|null, ends_at: string|null, state: 'scheduled'|'active'|'waiting'|'ended'|'cancelled'|'refunded'|null, refund_on: string|null}>, can_pay: bool, refunded_minor: int, invoice: array{number: string, issued_at: string}|null, credit_notes: list<array{number: string, issued_at: string}>}>
+     * @return list<array{id: string, status: 'pending'|'paid'|'failed'|'cancelled'|'refunded', offer: string|null, promo_code: string|null, subtotal_minor: int, discount_minor: int, total_minor: int, currency: string, created_at: string, paid_at: string|null, cancelled_at: string|null, items: list<array{product: string, name: string, ad: array{id: string, title: string}|null, starts_at: string|null, ends_at: string|null, state: 'scheduled'|'active'|'waiting'|'ended'|'cancelled'|'refunded'|null, refund_on: string|null}>, can_pay: bool, bank_transfer: array{bank: string, branch: string, account_name: string, account_number: string, reference: string, amount_minor: int, currency: string, pay_until: string, confirm_days: int}|null, refunded_minor: int, invoice: array{number: string, issued_at: string}|null, credit_notes: list<array{number: string, issued_at: string}>}>
      */
     public function list(iterable $orders): array
     {

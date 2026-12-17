@@ -98,7 +98,7 @@ Reason for the focus [R]: Vehicles, Property, Mobiles and Electronics hold about
 | 9 | **Agriculture** | Crops, seeds & plants; Farming tools & machinery; Farm produce; Other | sell, wanted | Open |
 | 10 | **Animals & Pets** | Pets; Pet food & accessories; Farm animals; Veterinary services | sell, service | Open, **gated** (manual review; no protected species) |
 | 11 | **Education** | Tuition; Higher education; Vocational courses; Textbooks | service, sell | Open |
-| 12 | **Services** | Trade services; Domestic services; Events; Health & wellbeing; Travel & tourism; Other | service | Later (R2): needs reviews and business verification to be trustworthy |
+| 12 | **Services** | Trade services; Domestic services; Events; Health & wellbeing; Travel & tourism; Other | service | Later (R2): needs reviews and business verification to be trustworthy. **Opened 16 Dec 2026 (K-5-18)** with these six, every ad read by a person [A] |
 | 13 | **Jobs** | By job function | job | Later (R3 at the earliest): fake job ads are a documented problem [C][O]; overseas jobs need SLBFE approval [O] |
 | 14 | **Other** | — | sell, wanted | Open |
 
@@ -244,7 +244,7 @@ Animal type R (Dog / Cat / Bird / Fish / Rabbit / Cattle / Goat / Poultry / Othe
 
 **Tuition** — Subject R, Level (Primary / O-Level / A-Level / University / Professional / Language) R, Mode (Home visit / Class / Online) R, Medium (Sinhala / Tamil / English) R.
 
-**Services (R2)** — Service type R, Service area (districts, multiselect) R, Experience (years) O, Business registration O.
+**Services (R2)** — Service type R, Service area (districts, multiselect) R, Experience (years) O, Business registration O. As built (K-5-18): one service-type list, of which each subcategory offers its own part; "Registered business" is a yes/no the advertiser states, not checked by Marketeka; the types are listed in `data/catalogue/src/fields.py` [A].
 
 ### 4.11 Jobs (R3 at the earliest)
 

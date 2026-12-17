@@ -28,6 +28,7 @@ GROUPS = {
     "F": ("Scams and fraud", "වංචා", "மோசடிகள்"),
     "A": ("Accounts and behaviour", "ගිණුම් සහ හැසිරීම", "கணக்குகளும் நடத்தையும்"),
     "L": ("Legal requests", "නීතිමය ඉල්ලීම්", "சட்டக் கோரிக்கைகள்"),
+    "R": ("Reviews", "සමාලෝචන", "மதிப்புரைகள்"),
 }
 
 FIX_REMOVE = ("This ad cannot be published. Please do not post it again.",
@@ -359,6 +360,38 @@ rule("A04", "account", "major",
       "බොහෝ පරිශීලකයින්ට එකම පණිවිඩය යැවීම, හෝ චැට් හරහා දැන්වීම් කිරීමට ඉඩ නොදේ.",
       "பல பயனர்களுக்கு ஒரே செய்தியை அனுப்புவதும், அரட்டையில் விளம்பரம் செய்வதும் அனுமதிக்கப்படமாட்டாது."),
      basis="First-message limits for new accounts (MSG-07).", detect="risk")
+
+# ---------------------------------------------------------------- R: reviews (K-5-09)
+# A review that breaks one of these is hidden; the account is not sanctioned for it (minor) unless
+# staff use an A or F code as well. Reviews are never edited by staff (BR6).
+rule("R01", "account", "minor",
+     ("Not about a real dealing", "සැබෑ ගනුදෙනුවක් ගැන නොවේ", "உண்மையான பரிவர்த்தனை பற்றியதல்ல"),
+     ("A review must describe your own dealing with the seller about this ad. Reviews that are paid for, swapped, or written for someone else are not allowed.",
+      "සමාලෝචනයක් මෙම දැන්වීම ගැන විකුණන්නා සමඟ ඔබේම ගනුදෙනුව විස්තර කළ යුතුය. මුදල් ගෙවා ලියවූ, හුවමාරු කරගත්, හෝ වෙනත් අයෙකු වෙනුවෙන් ලියූ සමාලෝචනවලට ඉඩ නොදේ.",
+      "ஒரு மதிப்புரை இந்த விளம்பரம் குறித்து விற்பனையாளருடன் உங்கள் சொந்த பரிவர்த்தனையை விவரிக்க வேண்டும். பணம் பெற்று, பரிமாற்றம் செய்து, அல்லது வேறொருவருக்காக எழுதப்பட்ட மதிப்புரைகள் அனுமதிக்கப்படமாட்டாது."),
+     basis="CAA direction on fake reviews (04; FEATURE-CATALOG TRS-06) [O].", detect="risk", appealable=False,
+     note="Hides the review only. The reviewer may write to support; there is no appeal form for reviews [A].")
+rule("R02", "account", "minor",
+     ("Abuse or personal details", "අපහාස හෝ පුද්ගලික තොරතුරු", "அவதூறு அல்லது தனிப்பட்ட விவரங்கள்"),
+     ("Insults, threats, and anyone's phone number, address or other personal details are not allowed in a review or a reply.",
+      "සමාලෝචනයක හෝ පිළිතුරක අපහාස, තර්ජන, සහ කිසිවෙකුගේ දුරකථන අංකය, ලිපිනය හෝ වෙනත් පුද්ගලික තොරතුරු ඇතුළත් කිරීමට ඉඩ නොදේ.",
+      "மதிப்புரையிலோ பதிலிலோ அவமதிப்புகள், அச்சுறுத்தல்கள், மற்றும் எவருடைய தொலைபேசி எண், முகவரி அல்லது பிற தனிப்பட்ட விவரங்களும் அனுமதிக்கப்படமாட்டாது."),
+     basis="Personal data (PDPA No. 9 of 2022, 06 §9) [O]; Marketeka's choice for abuse [R].", detect="report", appealable=False,
+     note="Hides the review or the seller's reply. No appeal form for reviews: the reviewer or seller may write to support [A].")
+rule("R03", "account", "minor",
+     ("Off topic or advertising", "මාතෘකාවට අදාළ නැති හෝ දැන්වීම්", "தலைப்புக்கு அப்பாற்பட்டது அல்லது விளம்பரம்"),
+     ("A review is about the dealing, not about other sellers, other ads, politics, or advertising. Links are not allowed.",
+      "සමාලෝචනයක් ගනුදෙනුව ගැනයි; වෙනත් විකුණන්නන්, වෙනත් දැන්වීම්, දේශපාලනය හෝ දැන්වීම් ගැන නොවේ. සබැඳිවලට ඉඩ නොදේ.",
+      "மதிப்புரை பரிவர்த்தனை பற்றியது; பிற விற்பனையாளர்கள், பிற விளம்பரங்கள், அரசியல் அல்லது விளம்பரம் பற்றியதல்ல. இணைப்புகள் அனுமதிக்கப்படமாட்டாது."),
+     basis="Marketeka's choice; no links in messages (BR11) [R].", detect="report", appealable=False,
+     note="Hides the review or the reply. No appeal form for reviews: write to support [A].")
+rule("R04", "account", "minor",
+     ("Conflict of interest", "අවශ්‍යතා ගැටුම", "நலன் முரண்பாடு"),
+     ("You may not review yourself, your own business or team, or a seller you are paid by or related to.",
+      "ඔබට ඔබ ගැනම, ඔබේම ව්‍යාපාරය හෝ කණ්ඩායම ගැන, හෝ ඔබට ගෙවන හෝ ඔබට ඥාති විකුණන්නෙකු ගැන සමාලෝචනය කළ නොහැක.",
+      "உங்களைப் பற்றியோ, உங்கள் சொந்த வணிகம் அல்லது குழுவைப் பற்றியோ, உங்களுக்குப் பணம் தரும் அல்லது உறவினரான விற்பனையாளரைப் பற்றியோ நீங்கள் மதிப்புரை எழுதக்கூடாது."),
+     basis="CAA direction on fake reviews (04) [O]; BR12.", detect="system", appealable=False,
+     note="A member of the seller's own team is refused by the product (K-5-09); staff use this for the rest. No appeal form for reviews: write to support [A].")
 
 # ---------------------------------------------------------------- L: legal
 rule("L01", "remove", "minor",

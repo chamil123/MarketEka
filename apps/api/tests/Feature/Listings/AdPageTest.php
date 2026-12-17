@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Modules\Catalogue\Models\Category;
 use App\Modules\Identity\Models\User;
 use App\Modules\Listings\Actions\ListingStateMachine;
 use App\Modules\Listings\Contracts\AdCards;
@@ -30,6 +31,31 @@ beforeEach(function (): void {
     $draft = finishedCar(['values' => [...CAR_VALUES, 'chassis_no' => 'NZE161-1234567']]);
     $this->id = (string) submitDraft($draft)->assertCreated()->json('data.id');
     $this->listing = Listing::query()->where('public_id', $this->id)->firstOrFail();
+});
+
+it('shows the area of a pin the seller put on the map, never the exact place (D28)', function (): void {
+    app(ListingLifecycle::class)->approve($this->id, 1);
+    // A car's form has no map field.
+    publicAd($this->id)->assertOk()->assertJsonPath('data.map', null);
+
+    // As a land sale with a pin at Colombo Fort (6.934521, 79.842913).
+    $this->listing->forceFill([
+        'category_id' => Category::query()->where('key', 'property.land_sale')->value('id'),
+        'attribute_values' => ['map_pin' => ['lat' => 6.934521, 'lng' => 79.842913]],
+    ])->save();
+
+    $ad = publicAd($this->id)->assertOk()
+        // The nearest point of the 0.005° grid, and the circle that covers the place.
+        ->assertJsonPath('data.map', ['lat' => 6.935, 'lng' => 79.845, 'radius_m' => 500])
+        ->json('data');
+    expect(json_encode($ad))->not->toContain('6.934521')
+        ->and(json_encode($ad))->not->toContain('79.842913')
+        // Never among the facts either.
+        ->and(collect($ad['facts'])->pluck('field'))->not->toContain('Approximate location on map');
+
+    // No pin: no map.
+    $this->listing->forceFill(['attribute_values' => []])->save();
+    publicAd($this->id)->assertOk()->assertJsonPath('data.map', null);
 });
 
 it('shows a live ad as buyers see it, without its private fields or phone numbers', function (): void {

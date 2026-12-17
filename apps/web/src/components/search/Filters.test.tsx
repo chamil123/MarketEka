@@ -157,6 +157,32 @@ describe("the filters of a results page (K-3-06)", () => {
     expect(markup).not.toContain('type="hidden" name="category"');
   });
 
+  it("offers the distances the API gives around a town, each a link, and none around a district (K-5-14)", () => {
+    for (const locale of ["en", "si", "ta"] as const) {
+      const t = getDictionary(locale).search;
+      const town = { slug: "maharagama", name: "Maharagama", level: "city" as const, path: [{ slug: "western-province", name: "Western" }, { slug: "colombo", name: "Colombo" }] };
+      const markup = render({
+        locale,
+        t,
+        address: { place: "maharagama", category: "cars", fuel: "hybrid", radius: "10", page: "2" },
+        search: { ...search, place: town, places: [], radius: { km: 10, choices: [5, 10, 25, 50] } },
+      });
+
+      expect(markup).toContain(t.distance);
+      expect(markup).toContain(t.distanceNone.replace("{place}", "Maharagama"));
+      expect(markup).toContain(t.distanceWithin.replace("{km}", "25").replace("{place}", "Maharagama"));
+      // Each distance keeps the rest of the search, back on page 1; the town alone drops the distance.
+      expect(markup).toContain(`href="/${locale}/ads/maharagama/cars?fuel=hybrid&amp;radius=5"`);
+      expect(markup).toContain(`href="/${locale}/ads/maharagama/cars?fuel=hybrid"`);
+      expect(markup.match(/aria-current="true" class="[^"]*font-semibold/g)).toHaveLength(1);
+      // Another place leaves the distance behind.
+      expect(markup).toContain(`href="/${locale}/ads/colombo/cars?fuel=hybrid"`);
+
+      const district = render({ locale, t, address: { place: "colombo" }, search: { ...search, place: { ...town, slug: "colombo", name: "Colombo", level: "district" as const }, radius: { km: null, choices: [] } } });
+      expect(district).not.toContain(t.distanceNote);
+    }
+  });
+
   it("lists the districts while no place is chosen", () => {
     const markup = render({ locale: "en", t: getDictionary("en").search, address: {}, search: { ...search, category: null, places: [{ slug: "colombo", name: "Colombo", count: 3 }] } });
 

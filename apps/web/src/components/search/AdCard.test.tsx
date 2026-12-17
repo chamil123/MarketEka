@@ -25,11 +25,21 @@ const car: SearchAdCard = {
   seller_kind: "trader",
   seller_phone_verified: true,
   seller_verified_business: false,
-  urgent: false,
+  urgent: false, reserved: false,
   published_at: "2026-11-30T04:00:00Z",
 };
 
 describe("an ad card (K-3-10)", () => {
+  it("labels a reserved ad plainly, never in amber, in every language (K-5-07)", () => {
+    for (const locale of ["en", "si", "ta"] as const) {
+      const t = getDictionary(locale);
+      const markup = renderToStaticMarkup(<AdCard ad={{ ...car, reserved: true }} locale={locale} t={t} now={now} />);
+      expect(markup).toContain(`>${t.ad.reserved}</span>`);
+      expect(markup).not.toContain("bg-paid");
+    }
+    expect(renderToStaticMarkup(<AdCard ad={car} locale="en" t={getDictionary("en")} now={now} />)).not.toContain(">Reserved<");
+  });
+
   it("labels a paid slot and an Urgent ad in amber, in every language (K-6-06, BR8)", () => {
     for (const locale of ["en", "si", "ta"] as const) {
       const t = getDictionary(locale);

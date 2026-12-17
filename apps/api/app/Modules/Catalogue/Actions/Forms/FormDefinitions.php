@@ -13,6 +13,7 @@ use App\Modules\Catalogue\Contracts\FieldDefinition;
 use App\Modules\Catalogue\Contracts\FieldOption;
 use App\Modules\Catalogue\Contracts\FieldUnit;
 use App\Modules\Catalogue\Contracts\Markets;
+use App\Modules\Catalogue\Models\Attribute;
 use App\Modules\Catalogue\Models\AttributeOption;
 use App\Modules\Catalogue\Models\Category;
 use App\Modules\Catalogue\Models\CategoryAttribute;
@@ -120,10 +121,45 @@ final class FormDefinitions
                     $option->value,
                     self::texts($option, 'label'),
                     $option->parent_option_id === null ? null : (string) ($parents[$option->parent_option_id] ?? ''),
+                    $option->implies,
                 );
             }
         }
 
+        $type = AttributeType::from($attribute->type);
+
+        return new FieldDefinition(
+            key: $attribute->key,
+            type: $type,
+            labels: self::texts($attribute, 'label'),
+            help: $attribute->help_en === null ? null : self::texts($attribute, 'help'),
+            group: $field->group,
+            units: self::fieldUnits($attribute, $units),
+            // A category's own range replaces the field's (07 §2.3).
+            validation: $field->validation ?? $attribute->validation,
+            requiredFor: array_map(static fn (string $t): AdType => AdType::from($t), $field->required_for_types),
+            requiredUnless: $field->required_unless,
+            visibleWhen: $field->visible_when,
+            dependsOn: $attribute->dependsOn?->key,
+            filterable: $field->is_filterable,
+            onCard: $field->show_on_card,
+            private: $attribute->is_private,
+            options: $options,
+            // Only a public single choice is read from photos (D29): never a multiselect, a number,
+            // text, or a field staff made private.
+            visionPrompt: in_array($type, [AttributeType::Select, AttributeType::DependentSelect], true) && ! $attribute->is_private
+                ? $attribute->vision_prompt : null,
+        );
+    }
+
+    /**
+     * The field's units, the first being the one values are stored in, each with its factor to it.
+     *
+     * @param  array<string, Unit>  $units
+     * @return list<FieldUnit>
+     */
+    private static function fieldUnits(Attribute $attribute, array $units): array
+    {
         $base = isset($attribute->allowed_units[0], $units[$attribute->allowed_units[0]]) ? $units[$attribute->allowed_units[0]]->factor_to_base : 1;
         $fieldUnits = [];
         foreach ($attribute->allowed_units as $key) {
@@ -136,24 +172,7 @@ final class FormDefinitions
             );
         }
 
-        return new FieldDefinition(
-            key: $attribute->key,
-            type: AttributeType::from($attribute->type),
-            labels: self::texts($attribute, 'label'),
-            help: $attribute->help_en === null ? null : self::texts($attribute, 'help'),
-            group: $field->group,
-            units: $fieldUnits,
-            // A category's own range replaces the field's (07 §2.3).
-            validation: $field->validation ?? $attribute->validation,
-            requiredFor: array_map(static fn (string $t): AdType => AdType::from($t), $field->required_for_types),
-            requiredUnless: $field->required_unless,
-            visibleWhen: $field->visible_when,
-            dependsOn: $attribute->dependsOn?->key,
-            filterable: $field->is_filterable,
-            onCard: $field->show_on_card,
-            private: $attribute->is_private,
-            options: $options,
-        );
+        return $fieldUnits;
     }
 
     /**

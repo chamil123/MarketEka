@@ -40,6 +40,7 @@ describe("the photos step (K-2-05)", () => {
     url: `https://api.test/${id}/full`,
     thumb_url: `https://api.test/${id}/thumb`,
     rejection: null,
+    advice: [] as string[],
   });
   const draft = (photos: Draft["photos"], min = 1): Draft =>
     ({
@@ -57,6 +58,7 @@ describe("the photos step (K-2-05)", () => {
       contact: null,
       created_at: null,
       progress: null,
+      schedule: { at: null, failed: null },
       updated_at: null,
     }) as Draft;
   const t = getDictionary("si");
@@ -72,6 +74,8 @@ describe("the photos step (K-2-05)", () => {
     expect(markup).toContain("ඡායාරූප 10 න් 0");
     expect(markup).toMatch(/aria-disabled="true"[^>]*>විස්තර වෙත ඉදිරියට/);
     expect(markup).toContain("ඡායාරූප පසුව එක් කරන්න");
+    // The seller is told that the Marketeka mark goes on their photos (D27).
+    expect(markup).toContain("Marketeka ලකුණක්");
   });
 
   it("shows the photos in order, the first ready one as the cover, with buttons to move and remove", () => {
@@ -91,6 +95,20 @@ describe("the photos step (K-2-05)", () => {
     // Two kept photos of ten; Continue is open.
     expect(markup).toContain("ඡායාරූප 10 න් 2");
     expect(markup).not.toMatch(/aria-disabled="true"[^>]*>විස්තර වෙත ඉදිරියට/);
+  });
+
+  it("tells the seller when a photo looks dark or blurred, and keeps the photo all the same (K-7-05)", () => {
+    const dark = "මෙම ඡායාරූපය අඳුරු ලෙස පෙනේ. හැකි නම්, දිවා එළියේ හෝ විදුලි පහන් දල්වා නැවත ගන්න. ඔබට එය තබා ගැනීමටද හැකිය.";
+    const blurred = "මෙම ඡායාරූපය බොඳ වී ඇති ලෙස පෙනේ. හැකි නම්, දුරකථනය නොසෙල්වී අල්ලාගෙන නැවත ගන්න. ඔබට එය තබා ගැනීමටද හැකිය.";
+    const markup = renderToStaticMarkup(<PhotosStep locale="si" draft={draft([ready("a"), { ...ready("b"), advice: [dark, blurred] }])} t={text} />);
+
+    expect(markup).toContain(dark);
+    expect(markup).toContain(blurred);
+    // Advice, not a refusal: it is not an alert, both photos count, and Continue is open.
+    expect(markup).not.toContain('role="alert"');
+    expect(markup).toContain("ඡායාරූප 10 න් 2");
+    expect(markup).not.toMatch(/aria-disabled="true"[^>]*>විස්තර වෙත ඉදිරියට/);
+    expect(audit(markup)).toEqual([]);
   });
 
   it("passes the accessibility audit, empty or with photos (K-4-26)", () => {
@@ -124,8 +142,8 @@ describe("the check step (K-2-08)", () => {
       { key: "mileage_km", field: "ධාවන දුර", value: 85000, label: "85000 km" },
     ],
     photos: [
-      { id: "p1", status: "ready", position: 0, width: 800, height: 600, url: "https://api.test/p1/full", thumb_url: "https://api.test/p1/thumb", rejection: null },
-      { id: "p2", status: "ready", position: 1, width: 800, height: 600, url: "https://api.test/p2/full", thumb_url: "https://api.test/p2/thumb", rejection: null },
+      { id: "p1", status: "ready", position: 0, width: 800, height: 600, url: "https://api.test/p1/full", thumb_url: "https://api.test/p1/thumb", rejection: null, advice: [] },
+      { id: "p2", status: "ready", position: 1, width: 800, height: 600, url: "https://api.test/p2/full", thumb_url: "https://api.test/p2/thumb", rejection: null, advice: [] },
     ],
     photo_rules: { min: 1, max: 10 },
     missing: [],
@@ -134,6 +152,7 @@ describe("the check step (K-2-08)", () => {
     contact: { chat: true, phones: ["071 222 3333"], whatsapp: true },
     created_at: null,
     progress: null,
+    schedule: { at: null, failed: null },
     updated_at: null,
   } as Draft;
 
@@ -197,6 +216,7 @@ describe("saving as the seller types (K-2-09)", () => {
     contact: null,
     progress: { step: "place", data: { district: "kandy", city: "peradeniya", phones: [], whatsapp: false }, saved_at: "2026-12-09T10:00:00Z" },
     created_at: null,
+    schedule: { at: null, failed: null },
     updated_at: null,
   } as Draft;
 

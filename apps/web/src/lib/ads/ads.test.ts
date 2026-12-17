@@ -38,16 +38,17 @@ describe("an ad's structured data (12 §3.2, K-3-15)", () => {
     condition: "used",
     price: { amount_minor: 485_000_000, currency: "LKR", period: null },
     negotiable: true,
-    urgent: false,
+    urgent: false, reserved: false,
     place: { city: "Angulana", district: "Colombo" },
     facts: [],
     photos: [{ full: "https://api.test/a/full", screen: "https://api.test/a/screen", medium: "https://api.test/a/medium", thumb: "https://api.test/a/thumb", width: 800, height: 600, screen_width: 800, medium_width: 800, thumb_width: 480 }],
-    seller: { id: "s", name: null, kind: "private", verified_business: null, member_since: null, phone_verified: true, live_ads: 1, response: null },
+    seller: { id: "s", name: null, kind: "private", verified_business: null, shop: null, member_since: null, phone_verified: true, id_checked: false, live_ads: 1, response: null, rating: null },
     contact: { chat: true, phone: true, whatsapp: false },
     safety: null,
     published_at: null,
     expires_at: null,
     sold_at: null,
+    map: null,
   } as Ad;
   const site = "https://marketeka.com";
   const href = `/en/ad/toyota-axio-2017-${id}`;

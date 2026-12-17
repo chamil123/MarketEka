@@ -68,6 +68,11 @@ final class DraftResource extends JsonResource
             'contact' => self::contact($draft->user_id, $payload['contact'] ?? null),
             /** @var array{step: string, data: array<string, mixed>, saved_at: string}|null What was typed on a step and not yet saved by it (K-2-09): step "details" or "place", the form as typed, and when it was saved. The website starts that step from it. */
             'progress' => isset($payload['progress']) ? ['step' => (string) $payload['progress']['step'], 'data' => (array) $payload['progress']['data'], 'saved_at' => (string) $payload['progress']['saved_at']] : null,
+            /** @var array{at: string|null, failed: array{code: string, message: string}|null} Posting later (K-5-07): when it will be sent for review (PUT …/schedule), or, when it could not be sent then, why (the code of the refusal, and a sentence to show). */
+            'schedule' => [
+                'at' => $draft->submit_at?->toIso8601ZuluString(),
+                'failed' => $draft->schedule_error === null ? null : ['code' => (string) $draft->schedule_error, 'message' => (string) __('listings::errors.schedule_failed')],
+            ],
             'created_at' => $draft->created_at?->toIso8601ZuluString(),
             'updated_at' => $draft->updated_at?->toIso8601ZuluString(),
         ];

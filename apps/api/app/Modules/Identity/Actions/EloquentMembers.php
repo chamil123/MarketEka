@@ -7,6 +7,7 @@ namespace App\Modules\Identity\Actions;
 use App\Modules\Identity\Contracts\MemberData;
 use App\Modules\Identity\Contracts\Members;
 use App\Modules\Identity\Contracts\MemberStatus;
+use App\Modules\Identity\Contracts\PhoneNumber;
 use App\Modules\Identity\Models\User;
 use App\Modules\Identity\Models\UserPhone;
 
@@ -54,6 +55,14 @@ final class EloquentMembers implements Members
         $id = User::query()->where('public_id', $publicId)->value('id');
 
         return $id === null ? null : $this->find((int) $id);
+    }
+
+    public function withVerifiedPhone(PhoneNumber $phone): ?MemberData
+    {
+        $id = UserPhone::query()->where('e164', $phone->e164)->whereNull('released_at')->whereNotNull('verified_at')->value('user_id');
+        $member = $id === null ? null : $this->find((int) $id);
+
+        return $member !== null && $member->isActive() ? $member : null;
     }
 
     /**

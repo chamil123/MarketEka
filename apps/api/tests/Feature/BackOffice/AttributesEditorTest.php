@@ -157,3 +157,19 @@ it('refuses to reload the seed over staff edits, unless forced', function (): vo
     expect(Artisan::call('catalogue:import', ['--force' => true]))->toBe(0)
         ->and(attribute('mileage_km')->label_en)->not->toBe('Odometer');
 });
+
+it('reloads only the photo hints over staff edits (catalogue:vision, D29)', function (): void {
+    signInAsStaff(staffMember(StaffRole::ContentManager));
+    $mileage = attribute('mileage_km');
+    $this->post("/staff/attributes/{$mileage->id}", attributeInput($mileage, ['label_en' => 'Odometer']));
+    // Hints the pack has since changed.
+    attribute('colour')->update(['vision_prompt' => null]);
+    option('vehicle_model', 'toyota_aqua')->update(['implies' => ['fuel' => 'petrol']]);
+
+    expect(Artisan::call('catalogue:vision'))->toBe(0)
+        ->and(Artisan::output())->toMatch('/attributes\s*\|\s*0\s*\|\s*1\s*\|\s*139\s*\|\s*0/')
+        ->and(attribute('colour')->vision_prompt)->toBe('a photo of a {} vehicle')
+        ->and(option('vehicle_model', 'toyota_aqua')->implies)->toBe(['fuel' => 'hybrid', 'transmission' => 'automatic', 'body_type' => 'hatchback'])
+        // Everything else staff edited stays.
+        ->and(attribute('mileage_km')->label_en)->toBe('Odometer');
+});

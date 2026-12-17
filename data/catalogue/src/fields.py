@@ -34,9 +34,13 @@ UNITS = [
 # ---------------------------------------------------------------- attributes
 # Fields of each attribute:
 #   key, label, type, group, and optionally unit / units, min, max,
-#   depends_on, visible_when, private, fixed, help, note.
+#   depends_on, visible_when, private, fixed, help, note, vision.
 # type is one of 07 §2.2 plus "location" (07 §4.2 uses it for the map pin).
 # group orders the posting form: basics, details, features, extras, private.
+# vision: the English sentence the photo reader matches each option against, "{}" standing for
+#   the option's English name (AI-PHOTO-SUGGESTIONS.md §6, D29). Only select fields; a field
+#   without one is never suggested from photos. A dependent field's "{}" is "<parent> <option>"
+#   ("Toyota Aqua"). Kept or dropped by the evaluation in §9 of that plan: data, not code.
 A = []
 
 
@@ -51,12 +55,14 @@ attr("condition", ("Condition", "තත්ත්වය", "நிலை"), "selec
            "வாகனங்களுக்கு: 'புதியது' என்றால் ஒருபோதும் பதிவு செய்யப்படாதது; 'ரீகண்டிஷன்' என்றால் இறக்குமதி செய்யப்பட்டு இலங்கையில் இன்னும் பதிவு செய்யப்படாத பாவித்த வாகனம்."))
 
 # --- vehicles
-attr("vehicle_brand", ("Brand", "වෙළඳ නාමය", "வர்த்தக நாமம்"), "select", "basics", note="Cars, SUVs, vans, lorries, buses. List in 'Brands & models'.")
-attr("vehicle_model", ("Model", "මාදිලිය", "மாடல்"), "dependent_select", "basics", depends_on="vehicle_brand")
-attr("motorbike_brand", ("Brand", "වෙළඳ නාමය", "வர்த்தக நாமம்"), "select", "basics")
-attr("motorbike_model", ("Model", "මාදිලිය", "மாடல்"), "dependent_select", "basics", depends_on="motorbike_brand")
-attr("three_wheeler_brand", ("Brand", "වෙළඳ නාමය", "வர்த்தக நாமம்"), "select", "basics")
-attr("three_wheeler_model", ("Model", "මාදිලිය", "மாடல்"), "dependent_select", "basics", depends_on="three_wheeler_brand")
+attr("vehicle_brand", ("Brand", "වෙළඳ නාමය", "வர்த்தக நாமம்"), "select", "basics", note="Cars, SUVs, vans, lorries, buses. List in 'Brands & models'.",
+     vision="a photo of a {} car")
+attr("vehicle_model", ("Model", "මාදිලිය", "மாடல்"), "dependent_select", "basics", depends_on="vehicle_brand", vision="a photo of a {}")
+attr("motorbike_brand", ("Brand", "වෙළඳ නාමය", "வர்த்தக நாமம்"), "select", "basics", vision="a photo of a {} motorbike")
+attr("motorbike_model", ("Model", "මාදිලිය", "மாடல்"), "dependent_select", "basics", depends_on="motorbike_brand", vision="a photo of a {}")
+attr("three_wheeler_brand", ("Brand", "වෙළඳ නාමය", "வர்த்தக நாமம்"), "select", "basics", vision="a photo of a {} three-wheeler")
+attr("three_wheeler_model", ("Model", "මාදිලිය", "மாடல்"), "dependent_select", "basics", depends_on="three_wheeler_brand",
+     vision="a photo of a {}")
 attr("trim", ("Trim / edition", "උප මාදිලිය / සංස්කරණය", "டிரிம் / பதிப்பு"), "text", "basics", max=40,
      help=("For example 'G Grade' or 'Safety Edition'.", "උදා: 'G Grade' හෝ 'Safety Edition'.", "உதா: 'G Grade' அல்லது 'Safety Edition'."))
 attr("year_made", ("Year of manufacture", "නිෂ්පාදිත වර්ෂය", "உற்பத்தி ஆண்டு"), "year", "basics", min=1950, max="current_year+1")
@@ -69,8 +75,8 @@ attr("transmission", ("Transmission", "ගියර් පද්ධතිය", "
 attr("engine_cc", ("Engine capacity", "එන්ජින් ධාරිතාව", "இயந்திரக் கொள்ளளவு"), "integer", "details", unit="cc", min=50, max=20_000)
 attr("battery_kwh", ("Battery capacity", "බැටරි ධාරිතාව", "பற்றரி கொள்ளளவு"), "decimal", "details", unit="kwh", min=1, max=300,
      visible_when={"fuel": ["electric", "plug_in_hybrid"]})
-attr("body_type", ("Body type", "බඳ වර්ගය", "உடல் வகை"), "select", "details")
-attr("colour", ("Colour", "වර්ණය", "நிறம்"), "select", "details")
+attr("body_type", ("Body type", "බඳ වර්ගය", "உடல் வகை"), "select", "details", vision="a photo of a {} car")
+attr("colour", ("Colour", "වර්ණය", "நிறம்"), "select", "details", vision="a photo of a {} vehicle")
 attr("previous_owners", ("Number of previous owners", "පෙර අයිතිකරුවන් ගණන", "முந்தைய உரிமையாளர்களின் எண்ணிக்கை"), "integer", "details", min=0, max=20)
 attr("registered_owner", ("Seller is the registered owner", "විකුණුම්කරු ලියාපදිංචි අයිතිකරු වේ", "விற்பனையாளரே பதிவு செய்யப்பட்ட உரிமையாளர்"), "boolean", "basics",
      help=("Shown on the ad. Answer 'No' if the vehicle is sold on open papers or for someone else.",
@@ -90,9 +96,9 @@ attr("exchange", ("Exchange considered", "හුවමාරුවට සලක�
 attr("payload_kg", ("Payload", "භාර ධාරිතාව", "சுமை கொள்ளளவு"), "integer", "details", unit="kg", min=100, max=60_000)
 attr("seats", ("Seats", "ආසන ගණන", "இருக்கைகள்"), "integer", "details", min=1, max=90)
 attr("truck_body", ("Body", "බඳ", "உடல் அமைப்பு"), "select", "details")
-attr("machinery_type", ("Machine type", "යන්ත්‍ර වර්ගය", "இயந்திர வகை"), "select", "basics")
+attr("machinery_type", ("Machine type", "යන්ත්‍ර වර්ගය", "இயந்திர வகை"), "select", "basics", vision="a photo of a {}")
 attr("operating_hours", ("Operating hours", "ක්‍රියාකාරී පැය", "இயங்கிய மணித்தியாலங்கள்"), "integer", "details", min=0, max=200_000)
-attr("bike_type", ("Type", "වර්ගය", "வகை"), "select", "basics")
+attr("bike_type", ("Type", "වර්ගය", "வகை"), "select", "basics", vision="a photo of a {}")
 attr("start_type", ("Start type", "ස්ටාර්ට් කරන ක්‍රමය", "ஸ்டார்ட் முறை"), "select", "details")
 attr("stroke", ("Engine stroke", "එන්ජින් ස්ට්‍රෝක්", "இயந்திர ஸ்ட்ரோக்"), "select", "details")
 attr("meter_fitted", ("Meter fitted", "මීටරය සවි කර ඇත", "மீட்டர் பொருத்தப்பட்டுள்ளது"), "boolean", "extras")
@@ -110,7 +116,7 @@ attr("deposit", ("Deposit", "තැන්පතුව", "வைப்புத�
 attr("vehicle_service_type", ("Service type", "සේවා වර්ගය", "சேவை வகை"), "select", "basics")
 
 # --- property
-attr("property_type", ("Property type", "දේපළ වර්ගය", "சொத்து வகை"), "select", "basics")
+attr("property_type", ("Property type", "දේපළ වර්ගය", "சொத்து வகை"), "select", "basics", vision="a photo of a {}")
 attr("bedrooms", ("Bedrooms", "නිදන කාමර", "படுக்கையறைகள்"), "integer", "basics", min=0, max=20,
      help=("0 means a studio.", "0 යනු ස්ටුඩියෝ එකකි.", "0 என்றால் ஸ்டுடியோ."))
 attr("bathrooms", ("Bathrooms", "නාන කාමර", "குளியலறைகள்"), "integer", "basics", min=0, max=20)
@@ -229,6 +235,18 @@ attr("teaching_mode", ("Mode", "ක්‍රමය", "முறை"), "multisele
 attr("medium", ("Medium", "මාධ්‍යය", "மொழிமூலம்"), "multiselect", "basics")
 attr("course_field", ("Field of study", "අධ්‍යයන ක්ෂේත්‍රය", "கற்கைத் துறை"), "text", "basics", max=60)
 attr("duration_months", ("Duration", "කාලසීමාව", "காலம்"), "integer", "details", unit="month", min=1, max=120)
+
+# --- services (K-5-18; 07 §4.10). One "service type" list; each subcategory offers its own part of it.
+attr("service_type", ("Service type", "සේවා වර්ගය", "சேவை வகை"), "select", "basics",
+     note="The subcategories are ikman's (research note A); the types inside each are Claude's proposal [A].")
+attr("service_area", ("Service area", "සේවා සපයන ප්‍රදේශ", "சேவை வழங்கும் பகுதிகள்"), "multiselect", "basics",
+     help=("Choose every district you work in.", "ඔබ සේවා සපයන සෑම දිස්ත්‍රික්කයක්ම තෝරන්න.", "நீங்கள் சேவை வழங்கும் ஒவ்வொரு மாவட்டத்தையும் தெரிவு செய்யுங்கள்."),
+     note="The 25 districts, spelled as in data/locations.")
+attr("experience_years", ("Experience (years)", "පළපුරුද්ද (අවුරුදු)", "அனுபவம் (வருடங்கள்)"), "integer", "details", min=0, max=60)
+attr("business_registered", ("Registered business", "ලියාපදිංචි ව්‍යාපාරයකි", "பதிவு செய்யப்பட்ட வணிகம்"), "boolean", "details",
+     help=("Tick only if the business has a business registration certificate. Marketeka has not checked it.",
+           "ව්‍යාපාර ලියාපදිංචි සහතිකයක් ඇත්නම් පමණක් තෝරන්න. මාකටේකා එය පරීක්ෂා කර නැත.",
+           "வணிகப் பதிவுச் சான்றிதழ் இருந்தால் மட்டும் தெரிவு செய்யுங்கள். மார்க்கெட்டேகா அதைச் சரிபார்க்கவில்லை."))
 
 ATTRIBUTES = A
 
@@ -744,5 +762,86 @@ OPTIONS = {
         ("sinhala", ("Sinhala", "සිංහල", "சிங்களம்")),
         ("tamil", ("Tamil", "දෙමළ", "தமிழ்")),
         ("english", ("English", "ඉංග්‍රීසි", "ஆங்கிலம்")),
+    ],
+    # services (K-5-18)
+    "service_type": [
+        ("electrical", ("Electricians", "විදුලි කාර්මිකයින්", "மின்னியலாளர்கள்")),
+        ("plumbing", ("Plumbers", "ජලනල කාර්මිකයින්", "குழாய் வேலையாட்கள்")),
+        ("masonry", ("Masons and builders", "මේසන් සහ ගොඩනැගිලි වැඩ", "மேசன் மற்றும் கட்டிட வேலை")),
+        ("carpentry", ("Carpenters", "වඩු වැඩ", "தச்சு வேலை")),
+        ("painting", ("Painters", "තීන්ත ආලේප කිරීම", "வர்ணம் பூசுதல்")),
+        ("welding", ("Welding and metal work", "වෙල්ඩින් සහ යකඩ වැඩ", "வெல்டிங் மற்றும் இரும்பு வேலை")),
+        ("tiling", ("Tiling and flooring", "ටයිල් සහ බිම් ඇතිරීම", "டைல்ஸ் மற்றும் தரை வேலை")),
+        ("roofing", ("Roofing and ceilings", "වහල සහ සිවිලිම්", "கூரை மற்றும் சீலிங்")),
+        ("aluminium", ("Aluminium and glass work", "ඇලුමිනියම් සහ වීදුරු වැඩ", "அலுமினியம் மற்றும் கண்ணாடி வேலை")),
+        ("ac_refrigeration", ("AC and fridge repairs", "AC සහ ශීතකරණ අලුත්වැඩියා", "AC மற்றும் குளிர்சாதனப் பெட்டி பழுதுபார்ப்பு")),
+        ("appliance_repair", ("Electronics and appliance repairs", "ඉලෙක්ට්‍රොනික සහ ගෘහ උපකරණ අලුත්වැඩියා", "இலத்திரனியல் மற்றும் வீட்டு உபகரணப் பழுதுபார்ப்பு")),
+        ("cctv", ("CCTV and security systems", "CCTV සහ ආරක්ෂක පද්ධති", "CCTV மற்றும் பாதுகாப்பு அமைப்புகள்")),
+        ("computer_it", ("Computer and IT services", "පරිගණක සහ තොරතුරු තාක්ෂණ සේවා", "கணினி மற்றும் தகவல் தொழில்நுட்ப சேவைகள்")),
+        ("solar", ("Solar power installation", "සූර්ය බල පද්ධති සවි කිරීම", "சூரிய மின்சக்தி பொருத்துதல்")),
+        ("cleaning", ("Cleaning", "පිරිසිදු කිරීම", "சுத்தம் செய்தல்")),
+        ("house_help", ("Housemaids and home help", "ගෘහ සේවිකාවන් සහ ගෙදර වැඩ", "வீட்டுப் பணியாளர்கள்")),
+        ("child_care", ("Child care", "ළමයින් රැකබලා ගැනීම", "குழந்தை பராமரிப்பு")),
+        ("elder_care", ("Elder care", "වැඩිහිටියන් රැකබලා ගැනීම", "முதியோர் பராமரிப்பு")),
+        ("cooking", ("Cooks", "ආහාර පිසීම", "சமையல்")),
+        ("gardening", ("Gardening", "ගෙවතු වැඩ", "தோட்ட வேலை")),
+        ("pest_control", ("Pest control", "පළිබෝධ පාලනය", "பூச்சிக் கட்டுப்பாடு")),
+        ("laundry", ("Laundry", "රෙදි සේදීම", "சலவை")),
+        ("drivers", ("Drivers", "රියදුරන්", "சாரதிகள்")),
+        ("movers", ("House moving and transport", "ගෙවල් මාරු කිරීම සහ ප්‍රවාහනය", "வீடு மாற்றுதல் மற்றும் போக்குவரத்து")),
+        ("security", ("Security guards", "ආරක්ෂක සේවා", "பாதுகாப்புச் சேவை")),
+        ("photography", ("Photography and video", "ඡායාරූප සහ වීඩියෝ", "புகைப்படம் மற்றும் வீடியோ")),
+        ("catering", ("Catering", "ආහාර සැපයීම (කේටරින්)", "உணவு வழங்கல் (கேட்டரிங்)")),
+        ("decoration", ("Decorations and flowers", "සැරසිලි සහ මල්", "அலங்காரம் மற்றும் மலர்கள்")),
+        ("music_sound", ("Music, DJ and sound", "සංගීතය, DJ සහ ශබ්ද", "இசை, DJ மற்றும் ஒலி")),
+        ("performers", ("Dancers and performers", "නැටුම් සහ රංගන ශිල්පීන්", "நடனக் கலைஞர்கள் மற்றும் கலைஞர்கள்")),
+        ("bridal", ("Bridal dressing and make-up", "මනාලියන් හැඩගැන්වීම", "மணப்பெண் அலங்காரம்")),
+        ("venues", ("Halls and venues", "ශාලා සහ උත්සව ස්ථාන", "மண்டபங்கள் மற்றும் நிகழ்விடங்கள்")),
+        ("event_planning", ("Event planning", "උත්සව සංවිධානය", "நிகழ்வு ஒழுங்கமைப்பு")),
+        ("cakes", ("Cakes and sweets", "කේක් සහ රසකැවිලි", "கேக் மற்றும் இனிப்புகள்")),
+        ("event_hire", ("Chairs, tents and equipment hire", "පුටු, කූඩාරම් සහ උපකරණ කුලියට", "கதிரைகள், கூடாரங்கள் மற்றும் உபகரண வாடகை")),
+        ("salon", ("Hair and beauty salons", "කොණ්ඩා සහ රූපලාවන්‍ය සැලෝන්", "முடி மற்றும் அழகு நிலையங்கள்")),
+        ("ayurveda", ("Ayurveda treatment", "ආයුර්වේද ප්‍රතිකාර", "ஆயுர்வேத சிகிச்சை")),
+        ("fitness", ("Gyms and fitness training", "ව්‍යායාම ශාලා සහ පුහුණුව", "உடற்பயிற்சிக் கூடங்கள் மற்றும் பயிற்சி")),
+        ("yoga", ("Yoga and meditation", "යෝග සහ භාවනා", "யோகா மற்றும் தியானம்")),
+        ("physiotherapy", ("Physiotherapy", "භෞත චිකිත්සාව", "இயன்முறை மருத்துவம்")),
+        ("home_nursing", ("Home nursing", "නිවසේ හෙද සේවා", "வீட்டுத் தாதியர் சேவை")),
+        ("counselling", ("Counselling", "උපදේශන සේවා", "ஆலோசனை சேவை")),
+        ("nutrition", ("Diet and nutrition advice", "ආහාර සහ පෝෂණ උපදෙස්", "உணவு மற்றும் ஊட்டச்சத்து ஆலோசனை")),
+        ("tours", ("Tour packages", "සංචාර පැකේජ", "சுற்றுலாப் பொதிகள்")),
+        ("tour_guides", ("Tour guides", "සංචාරක මාර්ගෝපදේශකයින්", "சுற்றுலா வழிகாட்டிகள்")),
+        ("airport_transfers", ("Airport transfers", "ගුවන්තොටුපළ ප්‍රවාහනය", "விமான நிலையப் போக்குவரத்து")),
+        ("air_tickets", ("Air tickets", "ගුවන් ටිකට්පත්", "விமானச் சீட்டுகள்")),
+        ("hotel_booking", ("Hotel and room booking", "හෝටල් සහ කාමර වෙන් කිරීම", "ஹோட்டல் மற்றும் அறை முன்பதிவு")),
+        ("safaris", ("Safaris and excursions", "සෆාරි සහ විනෝද චාරිකා", "சஃபாரி மற்றும் உல்லாசப் பயணங்கள்")),
+        ("pilgrimages", ("Pilgrimage tours", "වන්දනා චාරිකා", "யாத்திரைப் பயணங்கள்")),
+        ("other", ("Other", "වෙනත්", "பிற")),
+    ],
+    "service_area": [
+        ("ampara", ("Ampara", "අම්පාර", "அம்பாறை")),
+        ("anuradhapura", ("Anuradhapura", "අනුරාධපුරය", "அனுராதபுரம்")),
+        ("badulla", ("Badulla", "බදුල්ල", "பதுளை")),
+        ("batticaloa", ("Batticaloa", "මඩකලපුව", "மட்டக்களப்பு")),
+        ("colombo", ("Colombo", "කොළඹ", "கொழும்பு")),
+        ("galle", ("Galle", "ගාල්ල", "காலி")),
+        ("gampaha", ("Gampaha", "ගම්පහ", "கம்பஹா")),
+        ("hambantota", ("Hambantota", "හම්බන්තොට", "அம்பாந்தோட்டை")),
+        ("jaffna", ("Jaffna", "යාපනය", "யாழ்ப்பாணம்")),
+        ("kalutara", ("Kalutara", "කළුතර", "களுத்துறை")),
+        ("kandy", ("Kandy", "මහනුවර", "கண்டி")),
+        ("kegalle", ("Kegalle", "කෑගල්ල", "கேகாலை")),
+        ("kilinochchi", ("Kilinochchi", "කිලිනොච්චිය", "கிளிநொச்சி")),
+        ("kurunegala", ("Kurunegala", "කුරුණෑගල", "குருணாகல்")),
+        ("mannar", ("Mannar", "මන්නාරම", "மன்னார்")),
+        ("matale", ("Matale", "මාතලේ", "மாத்தளை")),
+        ("matara", ("Matara", "මාතර", "மாத்தறை")),
+        ("monaragala", ("Monaragala", "මොණරාගල", "மொணராகலை")),
+        ("mullaitivu", ("Mullaitivu", "මුලතිව්", "முல்லைத்தீவு")),
+        ("nuwara_eliya", ("Nuwara Eliya", "නුවර එළිය", "நுவரேலியா")),
+        ("polonnaruwa", ("Polonnaruwa", "පොළොන්නරුව", "பொலன்னறுவை")),
+        ("puttalam", ("Puttalam", "පුත්තලම", "புத்தளம்")),
+        ("ratnapura", ("Ratnapura", "රත්නපුර", "இரத்தினபுரி")),
+        ("trincomalee", ("Trincomalee", "ත්‍රිකුණාමලය", "திருகோணமலை")),
+        ("vavuniya", ("Vavuniya", "වව්නියාව", "வவுனியா")),
     ],
 }

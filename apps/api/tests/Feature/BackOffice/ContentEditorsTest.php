@@ -57,7 +57,7 @@ it('shows the content screens to content managers only, with the pack\'s texts',
         ->where('pages.rows.0.key', 'reporting'));
     $this->get('/staff/content/safety')->assertOk()->assertInertia(fn (Inertia $page) => $page
         ->component('content/safety/Index')
-        ->where('notices.total', 8)
+        ->where('notices.total', 9)
         ->where('notices.rows', fn ($rows) => collect($rows)->firstWhere('key', 'vehicle')['used_by'] !== '' && collect($rows)->firstWhere('key', 'delivery')['used_by'] === 'No category'));
     $this->get('/staff/content/rules?filter[group]=F')->assertOk()->assertInertia(fn (Inertia $page) => $page
         ->component('content/rules/Index')

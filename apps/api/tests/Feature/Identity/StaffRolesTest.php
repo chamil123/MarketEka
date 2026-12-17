@@ -28,7 +28,7 @@ it('grants each role what 08 §10 gives it, and nothing else', function (StaffRo
     'administrator: all of the above, staff accounts, settings, the health dashboard, prices, free boosts, promo codes and refunds' => [StaffRole::Administrator, [
         'ads.view', 'ads.moderate', 'reports.handle', 'users.view', 'users.sanction', 'users.ban', 'users.sessions_reset',
         'catalogue.manage', 'locations.manage', 'content.manage', 'staff.manage', 'settings.manage', 'health.view', 'businesses.verify',
-        'billing.prices', 'billing.grant', 'billing.orders', 'billing.promos', 'billing.refunds',
+        'billing.prices', 'billing.grant', 'billing.orders', 'billing.promos', 'billing.refunds', 'billing.payments',
     ]],
     'super administrator: administrator plus flags, roles, audit log, data requests, legal requests' => [StaffRole::SuperAdministrator, StaffPermission::values()],
 ]);

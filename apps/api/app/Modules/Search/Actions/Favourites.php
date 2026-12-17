@@ -84,15 +84,23 @@ final class Favourites
      * One page of the member's saved ads, the newest saved first, as cards that say what each ad
      * is now (`shown`, `available`); an ad deleted for good has no card and is left out.
      *
-     * @return array{cards: list<AdCard>, total: int}
+     * `known`: by public id, the lowest price the member knows of each (when they saved it, or
+     * their last price alert, K-5-16), so the list can say what a cheaper ad cost before.
+     *
+     * @return array{cards: list<AdCard>, total: int, known: array<string, int|null>}
      */
     public function page(int $memberId, int $page, int $perPage, Locale $locale): array
     {
         $saved = Favourite::query()->where('user_id', $memberId);
         $total = (clone $saved)->count();
-        $ids = array_values(array_map('intval', $saved->orderByDesc('created_at')->orderByDesc('listing_id')->forPage(max(1, $page), max(1, $perPage))->pluck('listing_id')->all()));
+        $rows = $saved->orderByDesc('created_at')->orderByDesc('listing_id')->forPage(max(1, $page), max(1, $perPage))->get();
+        $ids = array_values(array_map('intval', $rows->pluck('listing_id')->all()));
         $cards = $this->cards->ofListings($ids, $locale);
+        $known = [];
+        foreach ($rows as $row) {
+            $known[$row->listing_public_id] = $row->price_at_save_minor;
+        }
 
-        return ['cards' => array_values(array_filter(array_map(static fn (int $id): ?AdCard => $cards[$id] ?? null, $ids))), 'total' => $total];
+        return ['cards' => array_values(array_filter(array_map(static fn (int $id): ?AdCard => $cards[$id] ?? null, $ids))), 'total' => $total, 'known' => $known];
     }
 }

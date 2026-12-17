@@ -18,7 +18,9 @@ use Illuminate\Support\Facades\DB;
  * A member's conversations, the numbers they were shown and the members they blocked (K-4-18;
  * 11 §7).
  *
- * The copy holds each conversation as the member saw it, both sides' messages [A]. Closing needs
+ * The copy holds each conversation as the member saw it, both sides' messages [A]; for a member of
+ * a business's team (K-5-04), also the messages they wrote for the business in its conversations,
+ * without the buyers' (their copy is the seller's and the buyer's) [A]. Closing needs
  * nothing here: no one can write to a closed account (`member_unavailable`). Erasing keeps the
  * messages for the other member until the conversation's own period ends (24 months after its last
  * message, 11 §7) [A], under a name that is no longer shown; it removes the member's blocks, and
@@ -39,11 +41,19 @@ final readonly class MessagingPersonalData implements PersonalData
     public function export(int $memberId): array
     {
         $conversations = Conversation::query()->where('buyer_id', $memberId)->orWhere('seller_id', $memberId)->orderBy('id')->get();
+        // Conversations of a business the member wrote in for its team (K-5-04).
+        $team = Conversation::query()->whereIn('id', Message::query()->where('sender_id', $memberId)->whereNotIn('conversation_id', $conversations->pluck('id'))->distinct()->select('conversation_id'))
+            ->orderBy('id')->get();
         $reveals = ContactReveal::query()->where('viewer_user_id', $memberId)->orderBy('id')->get();
         $cards = $this->cards->ofListings(
-            array_values(array_unique([...$conversations->pluck('listing_id')->map('intval')->all(), ...$reveals->pluck('listing_id')->map('intval')->all()])),
+            array_values(array_unique([
+                ...$conversations->pluck('listing_id')->map('intval')->all(),
+                ...$team->pluck('listing_id')->map('intval')->all(),
+                ...$reveals->pluck('listing_id')->map('intval')->all(),
+            ])),
             Locale::English,
         );
+        $written = Message::query()->whereIn('conversation_id', $team->pluck('id'))->where('sender_id', $memberId)->orderBy('id')->get()->groupBy('conversation_id');
         $messages = Message::query()->whereIn('conversation_id', $conversations->pluck('id'))->orderBy('id')->get()->groupBy('conversation_id');
 
         $blocked = DB::table('user_blocks')->where('blocker_id', $memberId)->orderBy('created_at')->get();
@@ -56,11 +66,27 @@ final readonly class MessagingPersonalData implements PersonalData
                 'you_were' => $conversation->buyer_id === $memberId ? 'buyer' : 'seller',
                 'started_at' => $conversation->created_at->toIso8601ZuluString(),
                 'messages' => ($messages[$conversation->id] ?? collect())->map(static fn (Message $message): array => [
-                    'from' => $message->sender_id === $memberId ? 'you' : 'other',
+                    // `team`: a member of the seller's business's team wrote it for the seller (K-5-04).
+                    'from' => match (true) {
+                        $message->sender_id === $memberId => 'you',
+                        ! $conversation->isBuyer($memberId) && ! $conversation->isBuyer($message->sender_id) => 'team',
+                        default => 'other',
+                    },
                     'kind' => $message->kind,
                     'text' => $message->body,
+                    // A price offered, or the answer to one (K-5-13), in minor units; null for other kinds.
+                    'offer' => $message->meta['offer'] ?? $message->meta['answer'] ?? null,
                     'sent_at' => $message->created_at?->toIso8601ZuluString(),
                     'read_at' => $message->read_at?->toIso8601ZuluString(),
+                ])->values()->all(),
+            ])->all(),
+            'messages_for_your_team' => $team->map(static fn (Conversation $conversation): array => [
+                'id' => $conversation->public_id,
+                'ad' => ($cards[$conversation->listing_id] ?? null)?->publicId,
+                'ad_title' => ($cards[$conversation->listing_id] ?? null)?->title,
+                'messages' => ($written[$conversation->id] ?? collect())->map(static fn (Message $message): array => [
+                    'text' => $message->body,
+                    'sent_at' => $message->created_at?->toIso8601ZuluString(),
                 ])->values()->all(),
             ])->all(),
             'numbers_seen' => $reveals->map(static fn (ContactReveal $reveal): array => [

@@ -58,7 +58,8 @@ Not usable here: Oracle's two free Autonomous Databases (they are Oracle Databas
 | Meilisearch | 2 GB (indexing limited to 1 thread and 1 GB) |
 | Valkey | 0.5 GB |
 | imgproxy, when added | 0.5 GB |
-| **Total** | **about 7.2 GB**, leaving 4–5 GB for the system, file cache and deploy overlap |
+| Photo reader (`vision`, D29): about 0.36 GB used with the model loaded, measured on a PC 12 Dec 2026 [O] | 0.75 GB |
+| **Total** | **about 8 GB**, leaving about 4 GB for the system, file cache and deploy overlap |
 
 If HeatWave Always Free is not available in the chosen region, MySQL runs in a container on the same server with a 3 GB buffer pool: about 11 GB in total, tight but workable for the beta [A].
 
@@ -251,6 +252,19 @@ Items marked "to build" are engineering work not done yet (K-1-03, K-1-04, K-1-0
     - A load test is run.
     - The launch checklist (`LAUNCH-READINESS.md`, K-L items) is done.
 13. **Open.** Turn on Cloudflare's proxy for the public host names. Until launch, this server is the staging site; at launch it becomes production, and staging becomes a second A1 that runs only when needed (paid by the hour).
+
+## A first deploy before there is a domain (17 Dec 2026)
+
+The owner asked to deploy first without a domain and add it later. The steps for someone new to Oracle Cloud are in `deploy/STEP-BY-STEP.md`. What differs from the plan above, each as a setting in `deploy/.env` and none a code change:
+
+| Plan above | First private deploy [A] | Why |
+|---|---|---|
+| A domain on Cloudflare, reached through a tunnel | `EDGE=direct`: a free DuckDNS name; Caddy on the server's ports 80 and 443 with its own certificates | A tunnel needs a domain on Cloudflare. Sign-in needs HTTPS, and a certificate needs a name. `www.`, `api.` and `ws.` under a DuckDNS name resolve to the same address, and `duckdns.org` is on the Public Suffix List, so the certificate limits are the name's own [V, 17 Dec 2026]. `sslip.io` and `nip.io` are not on it [V], so they share one limit with every other user |
+| MySQL HeatWave Always Free | `DB_HOST=mysql`: MySQL in a container on the server | One Oracle service fewer to learn for a trial without real members. Move to HeatWave before real members come |
+| Turnstile | Cloudflare's public test key, which lets everyone pass | No Cloudflare account yet. Sign-in codes are only in the log anyway |
+| Nightly backups to R2 | None | No Cloudflare account yet. Nothing in the trial may be data that cannot be lost |
+
+It is a trial for the owner, not a launch: ports 80 and 443 are open to the internet without Cloudflare's WAF and cache in front. Not run on a server yet [NV].
 
 ## Decisions taken in this document [A]
 

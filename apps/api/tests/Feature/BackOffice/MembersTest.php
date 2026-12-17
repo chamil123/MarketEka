@@ -9,6 +9,7 @@ use App\Modules\Identity\Models\UserPhone;
 use App\Modules\Listings\Contracts\ListingStatus;
 use App\Modules\Listings\Models\Listing;
 use App\Modules\Notifications\Channels\ArrayDriver;
+use App\Modules\Trust\Contracts\Sanctions;
 use App\Modules\Trust\Models\Sanction;
 use App\Shared\Audit\AuditEntry;
 use Inertia\Testing\AssertableInertia as Page;
@@ -140,5 +141,39 @@ it('shows the seller\'s strikes on the console, with a link to the member', func
 
     $this->get("/staff/moderation/{$ad->public_id}")->assertInertia(fn (Page $page) => $page
         ->where('ad.seller.strikes', 0)
+        // K-7-10: the seller's risk score beside the ad, with the lines that made it: a new
+        // account (15), and this ad, which the risk rules held for "copy watch" (5).
+        ->where('ad.seller.risk.score', 20)
+        ->where('ad.seller.risk.band', 'low')
+        ->where('ad.seller.risk.lines', [
+            ['factor' => 'new_account', 'text' => 'A new account (days since it was opened: 0)', 'points' => 15],
+            ['factor' => 'ads_held', 'text' => 'Their ads the risk rules held in the last 30 days: 1', 'points' => 5],
+        ])
         ->where('ad.seller.member_url', $this->url));
+});
+
+it('shows a member\'s risk score with every line that made it, in the staff member\'s language (K-7-10)', function (): void {
+    $moderator = staffMember(StaffRole::Moderator);
+    app(Sanctions::class)->warn($this->member->id, $moderator->id, 'F01', 'Asked a buyer for an advance before viewing.');
+    app(Sanctions::class)->suspend($this->member->id, $moderator->id, 'F01', 'Asked three buyers for an advance before viewing.', 7);
+    $staff = signInAsStaff(staffMember(StaffRole::Support));
+
+    $this->get($this->url)->assertOk()->assertInertia(fn (Page $page) => $page
+        ->where('risk', [
+            'score' => 40,
+            'band' => 'medium',
+            'lines' => [
+                ['factor' => 'new_account', 'text' => 'A new account (days since it was opened: 0)', 'points' => 15],
+                ['factor' => 'sanctions', 'text' => 'Suspensions, blocks on new ads and bans in the last 365 days: 1', 'points' => 20],
+                ['factor' => 'warnings', 'text' => 'Warnings in the last 365 days: 1', 'points' => 5],
+            ],
+        ]));
+
+    foreach (['si' => 'Sinhala', 'ta' => 'Tamil'] as $locale => $script) {
+        $staff->update(['locale' => $locale]);
+        $this->get($this->url)->assertInertia(fn (Page $page) => $page
+            ->where('risk.lines.1.text', fn (string $text) => preg_match("/\\p{{$script}}/u", $text) === 1 && str_contains($text, '365'))
+            ->where('t.members.risk.title', fn (string $title) => preg_match("/\\p{{$script}}/u", $title) === 1)
+            ->where('t.members.risk.bands.medium', fn (string $band) => preg_match("/\\p{{$script}}/u", $band) === 1));
+    }
 });

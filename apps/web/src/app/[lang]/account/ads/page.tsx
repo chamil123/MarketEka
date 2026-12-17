@@ -146,6 +146,8 @@ function AdRow({ ad, locale, t, boost }: { ad: MyListing; locale: Locale; t: Dic
             {m.statuses[ad.status as Tab] ?? ad.status}
             {ad.status === "live" && ad.expires_at ? ` · ${fill(m.daysLeft, { days: daysLeft(ad.expires_at) })}` : ""}
             {ad.held ? ` · ${m.held}` : ""}
+            {ad.reserved ? ` · ${m.reservedTag}` : ""}
+            {ad.auto_renew && ad.status === "live" ? ` · ${m.autoRenewTag}` : ""}
           </p>
           {stopped ? (
             <p className="text-sm">

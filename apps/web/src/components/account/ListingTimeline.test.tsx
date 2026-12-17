@@ -9,6 +9,8 @@ const base: MyListing = {
   slug: "toyota-axio-2017",
   status: "pending_review",
   held: false,
+  reserved: false,
+  auto_renew: false,
   title: "Toyota Axio 2017",
   category: { slug: "cars", path: ["Vehicles", "Cars"] },
   ad_type: "sell",
@@ -18,8 +20,8 @@ const base: MyListing = {
   cover_url: null,
   photo_count: 2,
   review: { mode: "risk_based", usual_minutes: 20 },
-  history: [{ status: "pending_review", at: "2026-11-28T04:45:00Z", rule_code: null, rule: null, reason: null }],
-  actions: { edit: false, pause: false, resume: false, sold: false, renew: false, delete: true },
+  history: [{ status: "pending_review", at: "2026-11-28T04:45:00Z", rule_code: null, rule: null, reason: null, by_team: null }],
+  actions: { edit: false, pause: false, resume: false, sold: false, renew: false, delete: true, reserve: false },
   editing: null,
   submitted_at: "2026-11-28T04:45:00Z",
   published_at: null,
@@ -55,6 +57,7 @@ describe("the ad's status page (K-2-08)", () => {
             rule_code: "C04",
             rule: { title: "ඡායාරූප", explanation: "ඡායාරූප දැන්වීමේ භාණ්ඩය පෙන්විය යුතුය.", fix_hint: "භාණ්ඩයේම ඡායාරූපයක් එක් කරන්න." },
             reason: "Add a photo of the car itself, not a brochure.",
+            by_team: null,
           },
         ],
       },
@@ -76,10 +79,40 @@ describe("the ad's status page (K-2-08)", () => {
       status: "live",
       published_at: "2026-11-28T05:00:00Z",
       expires_at: "2027-01-27T05:00:00Z",
-      history: [...base.history, { status: "live", at: "2026-11-28T05:00:00Z", rule_code: null, rule: null, reason: null }],
+      history: [...base.history, { status: "live", at: "2026-11-28T05:00:00Z", rule_code: null, rule: null, reason: null, by_team: null }],
     });
 
     expect(markup).toContain("Live");
     expect(markup).toContain("On Marketeka until 27 Jan 2027.");
+  });
+
+  it("says who in the business's team made the latest move (K-5-05), and nothing for the seller's own", () => {
+    const live = { ...base, status: "live" as const, published_at: "2026-11-28T05:00:00Z", expires_at: "2027-01-27T05:00:00Z" };
+    const paused = (by_team: MyListing["history"][number]["by_team"]) =>
+      render({
+        ...live,
+        status: "paused",
+        history: [
+          ...base.history,
+          { status: "live", at: "2026-11-28T05:00:00Z", rule_code: null, rule: null, reason: null, by_team: null },
+          { status: "paused", at: "2026-11-30T05:00:00Z", rule_code: null, rule: null, reason: null, by_team },
+        ],
+      });
+    const t = getDictionary("en").account.ad;
+
+    expect(paused({ name: "Kamal Silva" })).toContain("Changed by Kamal Silva, in your business&#x27;s team.");
+    expect(paused({ name: null })).toContain(t.byTeamUnnamed.replaceAll("'", "&#x27;"));
+    expect(paused(null)).not.toContain("Changed by");
+    // A team member's earlier move says nothing once the ad has moved on.
+    expect(
+      render({
+        ...live,
+        history: [
+          ...base.history,
+          { status: "paused", at: "2026-11-29T05:00:00Z", rule_code: null, rule: null, reason: null, by_team: { name: "Kamal Silva" } },
+          { status: "live", at: "2026-11-30T05:00:00Z", rule_code: null, rule: null, reason: null, by_team: null },
+        ],
+      }),
+    ).not.toContain("Changed by");
   });
 });

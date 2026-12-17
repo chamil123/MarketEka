@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Billing\Actions;
 
+use App\Modules\Billing\Gateways\BankTransfer;
 use App\Modules\Billing\Models\Invoice;
 use App\Modules\Billing\Models\Order;
 use App\Modules\Billing\Models\Payment;
@@ -64,7 +65,7 @@ final readonly class InvoicePdf
         $date = static fn (string|CarbonImmutable $at): string => e(LocalTime::date(CarbonImmutable::parse($at), $locale, $zone));
         $credit = $invoice->kind === Invoice::CREDIT_NOTE;
         $corrects = $invoice->corrects_id === null ? null : Invoice::query()->whereKey($invoice->corrects_id)->value('number');
-        $method = $invoice->payment_id === null ? null : Payment::query()->whereKey($invoice->payment_id)->value('method');
+        $method = $invoice->payment_id === null ? null : BankTransfer::methodName(Payment::query()->whereKey($invoice->payment_id)->value('method'));
 
         $seller = [(string) config('billing.invoices.seller.name'), (string) config('billing.invoices.seller.address')];
         $sellerTax = config('billing.invoices.seller.tax_no');

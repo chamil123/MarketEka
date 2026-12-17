@@ -17,7 +17,7 @@ use Illuminate\Support\Facades\DB;
 /**
  * Chats' periods (K-4-19; 11 §7).
  *
- * - conversations: deleted with their messages 24 months after the last message (or after they
+ * - conversations: deleted with their messages and photos (K-5-12) 24 months after the last message (or after they
  *   began, if none came). One under an open report is held until the case closes; members are
  *   told that reported conversations can be read by moderators.
  * - contact_reveals: who saw which number, 12 months.
@@ -27,7 +27,7 @@ use Illuminate\Support\Facades\DB;
  */
 final readonly class MessagingRetention implements RetentionTask
 {
-    public function __construct(private Holds $holds) {}
+    public function __construct(private Holds $holds, private ChatImages $images) {}
 
     public function rules(): array
     {
@@ -62,7 +62,7 @@ final readonly class MessagingRetention implements RetentionTask
             ->whereNotIn('seller_id', $held)
             ->where(static fn (Builder $query) => $query->where('last_message_at', '<', $before)
                 ->orWhere(static fn (Builder $silent) => $silent->whereNull('last_message_at')->where('created_at', '<', $before)))
-            ->select('id')
+            ->select(['id', 'public_id'])
             ->chunkById(200, function (Collection $conversations) use (&$count): void {
                 $ids = $this->holds->without(Holds::CONVERSATION, $conversations->pluck('id')->map(static fn (mixed $id): int => (int) $id)->all());
                 if ($ids === []) {
@@ -72,6 +72,10 @@ final readonly class MessagingRetention implements RetentionTask
                     Message::query()->whereIn('conversation_id', $ids)->delete();
                     Conversation::query()->whereIn('id', $ids)->delete();
                 });
+                // Their photos go with them (K-5-12).
+                foreach ($conversations->whereIn('id', $ids) as $conversation) {
+                    $this->images->deleteConversation((string) $conversation->public_id);
+                }
                 $count += count($ids);
             });
 

@@ -48,6 +48,8 @@ final class AdCardResource extends JsonResource
             'seller_verified_business' => (bool) $card->sellerVerifiedBusiness,
             // A paid "Urgent" label runs on the ad now (K-6-06): always shown as paid for (BR8).
             'urgent' => (bool) $card->urgent,
+            // Its seller marked the item reserved for a buyer (K-5-07): still on the site.
+            'reserved' => (bool) $card->reserved,
             'published_at' => $card->publishedAt?->toIso8601ZuluString(),
         ];
     }

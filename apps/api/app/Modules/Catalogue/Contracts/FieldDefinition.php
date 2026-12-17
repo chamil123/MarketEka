@@ -21,6 +21,8 @@ final readonly class FieldDefinition
      * @param  array<string, list<string>>|null  $requiredUnless  not required when another field has one of these values
      * @param  array<string, list<string>>|null  $visibleWhen  shown only when another field has one of these values
      * @param  list<FieldOption>  $options
+     * @param  string|null  $visionPrompt  the photo reader's English sentence, "{}" for the option's name
+     *                                     (a dependent field's: "<parent> <option>"); null: never read from photos (D29)
      */
     public function __construct(
         public string $key,
@@ -38,6 +40,7 @@ final readonly class FieldDefinition
         public bool $onCard,
         public bool $private,
         public array $options,
+        public ?string $visionPrompt = null,
     ) {}
 
     public function label(Locale $locale): string

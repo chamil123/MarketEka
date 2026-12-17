@@ -61,7 +61,8 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/ad/[ad]">)
  */
 export default function AdPage({ params }: PageProps<"/[lang]/ad/[ad]">) {
   return (
-    <section className="mx-auto max-w-3xl space-y-8 lg:max-w-none">
+    // data-tinted-page: the page turns light grey under the ad's white cards (D30, globals.css).
+    <section data-tinted-page="" className="mx-auto max-w-3xl space-y-8 lg:max-w-none">
       <Suspense fallback={<Loading />}>
         <AdContent params={params} />
       </Suspense>
@@ -110,7 +111,7 @@ async function AdContent({ params }: { params: Promise<{ lang: string; ad: strin
   return (
     <>
       <OwnerStrip id={ad.id} locale={lang} t={ownerStripText(t)} />
-      <AdView ad={ad} locale={lang} t={t} now={new Date(answer.at)} shops={meta.features.business_accounts === true} />
+      <AdView ad={ad} locale={lang} t={t} now={new Date(answer.at)} shops={meta.features.business_accounts === true} shareUrl={site + adPath(lang, ad.slug, ad.id)} />
       {/* Recently viewed (K-4-15): the member's account, or a guest's device. */}
       <RecordView id={ad.id} locale={lang} />
       <Suspense fallback={null}>

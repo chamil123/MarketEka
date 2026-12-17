@@ -40,9 +40,11 @@
   --hero-mid: #fcf5e6;
   --hero-deep: #fffdf8;
   --on-hero: #121130;
-  /* The pale yellow panel behind an ad's photos, and the line above the home page's title. */
+  /* The pale yellow panel: a photo's place in a result card, and the line above the home page's title. */
   --panel: #fbeed0;
   --on-panel: #6e5416;
+  /* The ad page's light grey under its white cards (D30), and behind a photo that is not 4:3. */
+  --page-tint: #eef0f3;
   /* Elevation (09 §2: almost no shadow): a hairline lift for cards, a softer one for what floats. */
   --elev-card: 0 1px 2px rgb(17 16 50 / 0.05);
   --elev-raised: 0 2px 4px -1px rgb(17 16 50 / 0.06), 0 8px 20px -6px rgb(17 16 50 / 0.12);
@@ -81,6 +83,7 @@
     --on-hero: #f6ead0;
     --panel: #252031;
     --on-panel: #f1d38e;
+    --page-tint: #07070f;
     --elev-card: 0 1px 2px rgb(0 0 0 / 0.4);
     --elev-raised: 0 2px 4px -1px rgb(0 0 0 / 0.5), 0 8px 20px -6px rgb(0 0 0 / 0.6);
     --elev-overlay: 0 16px 40px -12px rgb(0 0 0 / 0.75);
@@ -117,6 +120,7 @@
   --color-on-hero: var(--on-hero);
   --color-panel: var(--panel);
   --color-on-panel: var(--on-panel);
+  --color-page-tint: var(--page-tint);
   --shadow-card: var(--elev-card);
   --shadow-raised: var(--elev-raised);
   --shadow-overlay: var(--elev-overlay);
@@ -286,6 +290,12 @@ html[data-offline] [data-offline-only] {
     scroll-padding-bottom: calc(11rem + env(safe-area-inset-bottom));
   }
 }
+/* The ad page (D30, the owner's choice of 11 Dec 2026): a light grey page under white cards, so
+   each part of the ad stands apart. The top bar and the foot keep their own colours. */
+body:has([data-tinted-page]) {
+  background: var(--page-tint);
+}
+
 /* A conversation's message box sticks to the bottom too (above the bottom bar): clear it as well. */
 html:has([data-sticky-composer]) {
   scroll-padding-bottom: calc(13rem + env(safe-area-inset-bottom));

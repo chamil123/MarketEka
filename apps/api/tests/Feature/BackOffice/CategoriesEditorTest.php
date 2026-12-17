@@ -47,14 +47,14 @@ it('lists categories in tree order and filters them', function (): void {
 
     $this->get('/staff/categories')->assertOk()->assertInertia(fn (Page $page) => $page
         ->component('categories/Index')
-        ->where('categories.total', 90)
+        ->where('categories.total', 96)
         ->where('categories.rows.0.key', 'vehicles')
         ->where('categories.rows.0.depth', 0)
         ->where('categories.rows.1.key', 'vehicles.cars')
         ->where('categories.rows.1.depth', 1));
 
     $this->get('/staff/categories?filter[top]=vehicles')->assertInertia(fn (Page $page) => $page->where('categories.total', 14));
-    $this->get('/staff/categories?filter[status]=hidden')->assertInertia(fn (Page $page) => $page->where('categories.total', 3));
+    $this->get('/staff/categories?filter[status]=hidden')->assertInertia(fn (Page $page) => $page->where('categories.total', 1));
     $this->get('/staff/categories?search=කාර්')->assertInertia(fn (Page $page) => $page->where('categories.rows.0.key', 'vehicles.cars'));
 });
 
@@ -115,7 +115,7 @@ it('makes a new subcategory hidden, with its parent\'s rules and a copy of anoth
     $vehicles = category('vehicles');
     $motorbikes = category('vehicles.motorbikes');
 
-    $this->get('/staff/categories/new')->assertOk()->assertInertia(fn (Page $page) => $page->component('categories/Create')->has('categories', 90));
+    $this->get('/staff/categories/new')->assertOk()->assertInertia(fn (Page $page) => $page->component('categories/Create')->has('categories', 96));
 
     $this->post('/staff/categories/new', [
         'parent_id' => $vehicles->id, 'key' => 'electric_scooters', 'slug' => 'electric-scooters',
@@ -217,9 +217,9 @@ it('previews the saved form as a seller sees it, checked by the same engine', fu
         ->assertJsonPath('errors.vehicle_model', 'මාදිලිය තෝරාගත් වෙළඳ නාමය ට අයත් නොවේ.');
 
     // A hidden category can be previewed before it opens; the public check cannot reach it.
-    $services = category('vehicles.services');
-    $this->postJson("/staff/categories/{$services->id}/preview", ['ad_type' => $services->allowed_ad_types[0], 'locale' => 'en', 'values' => []])->assertOk();
-    $this->postJson('/api/v1/categories/'.$services->slug.'/form/check', ['ad_type' => $services->allowed_ad_types[0], 'values' => []])->assertNotFound();
+    $hidden = category('jobs');
+    $this->postJson("/staff/categories/{$hidden->id}/preview", ['ad_type' => $hidden->allowed_ad_types[0], 'locale' => 'en', 'values' => []])->assertOk();
+    $this->postJson('/api/v1/categories/'.$hidden->slug.'/form/check', ['ad_type' => $hidden->allowed_ad_types[0], 'values' => []])->assertNotFound();
 
     $this->postJson("/staff/categories/{$cars->id}/preview", ['ad_type' => 'rent', 'locale' => 'en', 'values' => []])->assertUnprocessable();
 });

@@ -12,6 +12,7 @@ use App\Modules\Billing\Actions\EloquentOutages;
 use App\Modules\Billing\Actions\EloquentPriceBook;
 use App\Modules\Billing\Actions\EloquentPromoCodes;
 use App\Modules\Billing\Actions\EloquentRefunds;
+use App\Modules\Billing\Actions\LedgerRevenue;
 use App\Modules\Billing\Actions\PlanLiveAds;
 use App\Modules\Billing\Console\ExpireOrdersCommand;
 use App\Modules\Billing\Console\PlanRemindersCommand;
@@ -25,6 +26,7 @@ use App\Modules\Billing\Contracts\Outages;
 use App\Modules\Billing\Contracts\PriceBook;
 use App\Modules\Billing\Contracts\PromoCodes;
 use App\Modules\Billing\Contracts\Refunds;
+use App\Modules\Billing\Contracts\RevenueReport;
 use App\Modules\Billing\Listeners\GiveLaunchCredits;
 use App\Modules\Billing\Listeners\GiveLaunchOffer;
 use App\Modules\Identity\Events\BusinessVerificationChanged;
@@ -53,6 +55,7 @@ final class BillingServiceProvider extends ModuleServiceProvider
         Credits::class => EloquentCredits::class,
         Refunds::class => EloquentRefunds::class,
         Outages::class => EloquentOutages::class,
+        RevenueReport::class => LedgerRevenue::class,
         // Listings asks it at posting (K-6-09); off until plan limits are switched on (BR2).
         PlanAllowance::class => PlanLiveAds::class,
     ];

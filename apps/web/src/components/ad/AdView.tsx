@@ -7,28 +7,34 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Banner } from "@/components/ui/Banner";
-import { Card } from "@/components/ui/Card";
+import { cx } from "@/components/ui/cx";
 import { Icon } from "@/components/ui/Icon";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { fill } from "@/i18n/fill";
 import { formatPrice, formatRelative } from "@/i18n/format";
 import type { Ad } from "@/lib/api/ads";
+import { CompareButton } from "@/components/compare/CompareButton";
 import { FavouriteButton } from "@/components/favourites/FavouriteButton";
 import { favouriteText } from "@/components/favourites/favouriteText";
+import { RatingLine } from "@/components/reviews/RatingLine";
 import { TrustFacts } from "@/components/trust/TrustFacts";
 import { ShowAllPhotos } from "@/components/pwa/AppParts";
+import { AdMap } from "./AdMap";
 import { ContactActions } from "./ContactActions";
 import { Description } from "./Description";
+import { adPanel } from "./panel";
 import { PhotoViewer } from "./PhotoViewer";
+import { ShareButton } from "./ShareButton";
 
 /**
  * An ad page (K-2-12, 09 §5.4): the photos, the title and price, the place and age, the key facts
- * and the rest, the seller's own words in their own language, the seller, the category's safety
- * advice, "Report this ad" (K-4-08), and the ways to reach the seller that they offer. A sold or
- * ended ad says so first.
+ * and the rest, the seller's own words in their own language, the area on a map when the seller put
+ * a pin on one (D28), the seller, the category's safety advice, "Report this ad" (K-4-08), and the
+ * ways to reach the seller that they offer. A sold or ended ad says so first. `shareUrl`: the ad's
+ * full address, for "Share" (D28).
  */
-export function AdView({ ad, locale, t, now, shops = false }: { ad: Ad; locale: Locale; t: Dictionary; now: Date; shops?: boolean }) {
+export function AdView({ ad, locale, t, now, shops = false, shareUrl }: { ad: Ad; locale: Locale; t: Dictionary; now: Date; shops?: boolean; shareUrl?: string }) {
   const a = t.ad;
   const per = ad.price ? periodWord(ad.price.period, a.per) : null;
   const keyFacts = ad.facts.filter((fact) => fact.key);
@@ -47,16 +53,24 @@ export function AdView({ ad, locale, t, now, shops = false }: { ad: Ad; locale: 
           the safety advice, and last the ways to reach the seller (a bar over the foot of the screen).
           Wide screens keep that order but lay it out in two columns: the photos and the details on
           the left; on the right the title and price, and under them the ways to reach the seller,
-          which stay in view while the details scroll. */}
-      <div className="space-y-6 lg:grid lg:grid-cols-[minmax(0,1fr)_22rem] lg:grid-rows-[auto_1fr_auto] lg:gap-x-10 lg:gap-y-6 lg:space-y-0">
+          which stay in view while the details scroll. Each part is a white card on the page's
+          light grey (D30). */}
+      <div className="space-y-4 lg:grid lg:grid-cols-[minmax(0,1fr)_22rem] lg:grid-rows-[auto_1fr_auto] lg:gap-x-6 lg:gap-y-4 lg:space-y-0">
         <div className="lg:col-start-1 lg:row-span-2 lg:row-start-1">
           <Gallery ad={ad} t={a} showAll={fill(t.pwa.showPhotos, { count: ad.photos.length })} />
         </div>
 
-        <header className="relative z-10 mx-3 -mt-16 space-y-2 rounded-2xl border border-line/70 bg-bg p-4 shadow-raised sm:mx-6 lg:col-start-2 lg:row-start-1 lg:mx-0 lg:mt-0 lg:self-start lg:p-5 lg:shadow-card">
+        <header className={cx(adPanel, "space-y-2 lg:col-start-2 lg:row-start-1 lg:self-start")}>
           <h1 className="text-2xl leading-tight font-bold" lang={ad.text_lang ?? undefined}>
             {ad.title}
           </h1>
+          {ad.reserved ? (
+            // Kept for a buyer by its seller (K-5-07): still on the site, and a buyer may still ask.
+            <p className="flex flex-wrap items-center gap-2 text-sm">
+              <Badge icon="clock">{a.reserved}</Badge>
+              <span className="text-muted">{a.reservedNote}</span>
+            </p>
+          ) : null}
           {ad.price ? (
             <p className="flex flex-wrap items-center gap-2">
               <span className="text-3xl font-extrabold tabular-nums">
@@ -84,13 +98,22 @@ export function AdView({ ad, locale, t, now, shops = false }: { ad: Ad; locale: 
             ) : null}
           </p>
           {ad.available ? (
-            <div className="pt-1">
+            <div className="flex flex-wrap gap-2 pt-1">
               <FavouriteButton id={ad.id} locale={locale} t={favouriteText(t)} variant="page" />
+              {/* Compare (K-5-15): up to 3 ads of this category, on the visitor's own device. */}
+              <CompareButton id={ad.id} category={ad.category.slug} locale={locale} t={t.compare} />
+              {shareUrl ? (
+                <ShareButton
+                  url={shareUrl}
+                  title={ad.title}
+                  t={{ share: a.share, shareCopy: a.shareCopy, shareCopied: a.shareCopied, shareFailed: a.shareFailed, shareWhatsapp: a.shareWhatsapp, shareFacebook: a.shareFacebook }}
+                />
+              ) : null}
             </div>
           ) : null}
         </header>
 
-        <div className="space-y-6 lg:col-start-1 lg:row-start-3">
+        <div className="space-y-4 lg:col-start-1 lg:row-start-3">
           {keyFacts.length > 0 ? (
             <Section title={a.keyFacts}>
               <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -105,7 +128,7 @@ export function AdView({ ad, locale, t, now, shops = false }: { ad: Ad; locale: 
           ) : null}
 
           {ad.facts.length > 0 ? (
-            <details className="rounded-xl border border-line p-4" open={keyFacts.length === 0}>
+            <details className={adPanel} open={keyFacts.length === 0}>
               <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 font-semibold [&::-webkit-details-marker]:hidden">
                 {a.allFacts}
                 <Icon name="chevronDown" className="size-5 text-muted transition-transform duration-150 in-open:rotate-180" />
@@ -126,7 +149,9 @@ export function AdView({ ad, locale, t, now, shops = false }: { ad: Ad; locale: 
             <Description text={ad.description} lang={ad.text_lang ?? undefined} />
           </Section>
 
-          <Card className="space-y-3">
+          {ad.map ? <AdMap map={ad.map} place={ad.place ? `${ad.place.city}, ${ad.place.district}` : null} t={a} /> : null}
+
+          <section className={cx(adPanel, "space-y-3")}>
             <h2 className="text-lg font-bold">{a.seller}</h2>
             <div className="flex items-center gap-3">
               <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary">
@@ -138,13 +163,16 @@ export function AdView({ ad, locale, t, now, shops = false }: { ad: Ad; locale: 
                 <span className="block text-sm text-muted">{ad.seller.kind === "trader" ? a.trader : a.private}</span>
               </p>
             </div>
+            {/* Their rating from reviews (K-5-09), while reviews are on; the reviews are on their profile. */}
+            <RatingLine rating={ad.seller.rating} t={t.reviews} href={ad.seller.id ? `${localePath(locale, `/seller/${ad.seller.id}`)}#reviews` : undefined} />
             <TrustFacts facts={ad.seller} locale={locale} t={t} />
             {ad.seller.id ? (
               <p className="flex flex-wrap gap-x-5">
-                {/* A verified business's shop page (K-5-03), while business accounts are open. */}
-                {shops && ad.seller.verified_business ? (
+                {/* A verified business's shop page (K-5-03), while business accounts are open: the
+                    seller's own, or that of the business whose team they work for (K-5-02). */}
+                {shops && ad.seller.verified_business && ad.seller.shop ? (
                   <Link
-                    href={localePath(locale, `/shop/${ad.seller.id}`)}
+                    href={localePath(locale, `/shop/${ad.seller.shop}`)}
                     className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-primary hover:underline"
                   >
                     {t.shop.visit}
@@ -160,7 +188,7 @@ export function AdView({ ad, locale, t, now, shops = false }: { ad: Ad; locale: 
                 </Link>
               </p>
             ) : null}
-          </Card>
+          </section>
 
           {ad.safety ? (
             <Banner tone="caution" title={a.safety}>
@@ -223,7 +251,7 @@ export function AdView({ ad, locale, t, now, shops = false }: { ad: Ad; locale: 
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="space-y-3">
+    <section className={cx(adPanel, "space-y-3")}>
       <h2 className="text-lg font-bold">{title}</h2>
       {children}
     </section>
@@ -231,23 +259,25 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 }
 
 /**
- * The photos: one large with arrows and "3/5", the small ones under it to jump to (PhotoViewer).
- * Without photos, a quiet panel that says so.
+ * The photos: one large with arrows and "3/5", the small ones under it to jump to (PhotoViewer),
+ * in a white card like the rest of the page (D30: no coloured panel around them). Without photos,
+ * a quiet grey box that says so.
  */
 function Gallery({ ad, t, showAll }: { ad: Ad; t: Dictionary["ad"]; showAll: string }) {
   if (ad.photos.length === 0) {
     return (
-      <div className="flex aspect-[4/3] flex-col items-center justify-center gap-2 rounded-3xl bg-panel pb-10 text-on-panel lg:pb-0">
-        <Icon name="image" className="size-10 opacity-70" />
-        <span>{t.noPhotos}</span>
+      <div className="rounded-2xl border border-line/70 bg-bg p-2 shadow-card sm:p-3">
+        <div className="flex aspect-[4/3] flex-col items-center justify-center gap-2 rounded-xl bg-page-tint text-muted">
+          <Icon name="image" className="size-10 opacity-70" />
+          <span>{t.noPhotos}</span>
+        </div>
       </div>
     );
   }
 
   return (
     // With data saver on (K-4-23), only the cover loads; the others wait for "Show all photos".
-    // On the pale yellow panel (D24); on phones the title's card rests on its foot.
-    <div className="space-y-2 rounded-3xl bg-panel p-2 pb-14 sm:p-3 sm:pb-16 lg:pb-3" data-saver-gallery="">
+    <div className="space-y-2 rounded-2xl border border-line/70 bg-bg p-2 shadow-card sm:p-3" data-saver-gallery="">
       <PhotoViewer title={ad.title} photos={ad.photos} t={{ photos: t.photos, photo: t.photo, previous: t.previousPhoto, next: t.nextPhoto }} />
       {ad.photos.length > 1 ? <ShowAllPhotos label={showAll} /> : null}
     </div>

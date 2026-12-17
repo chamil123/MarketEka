@@ -17,14 +17,15 @@ function safety(string $path = '', string $locale = 'en'): TestResponse
 
 it('lists every topic, in the pack\'s order, in the request\'s language', function (): void {
     safety()->assertOk()
-        ->assertJsonCount(8, 'data')
+        ->assertJsonCount(9, 'data')
         ->assertJsonPath('data.0', [
             'key' => 'vehicle',
             'title' => 'Buying a vehicle',
             'short' => 'See the vehicle and the original registration book (CR) yourself, and check that the seller is the registered owner. Never pay an advance.',
         ])
-        ->assertJsonPath('data.6.key', 'general')
-        ->assertJsonPath('data.7.key', 'delivery');
+        ->assertJsonPath('data.6.key', 'services')
+        ->assertJsonPath('data.7.key', 'general')
+        ->assertJsonPath('data.8.key', 'delivery');
     safety('', 'si')->assertJsonPath('data.0.title', 'වාහනයක් මිලදී ගැනීම');
     safety('', 'ta')->assertJsonPath('data.3.title', 'தொலைபேசிகளும் மின்னணுப் பொருட்களும்');
 });

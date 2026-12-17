@@ -27,6 +27,8 @@ use Illuminate\Support\Str;
  * @property int $total_minor
  * @property string $currency
  * @property string $idempotency_key
+ * @property string|null $pay_by bank_transfer (K-6-13); null: the gateway's page, or nothing to pay
+ * @property string|null $pay_reference what the member writes on a bank transfer
  * @property OrderOffer|null $offer
  * @property int|null $promo_code_id
  * @property int|null $granted_by

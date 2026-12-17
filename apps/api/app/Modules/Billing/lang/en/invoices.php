@@ -22,6 +22,8 @@ return [
     'discount' => 'Discount',
     'tax' => ':name at :rate%',
     'total' => 'Total',
+    // How an invoice names a payment made by bank transfer (K-6-13).
+    'bank_transfer' => 'bank transfer',
     'paid_with' => 'Paid with :method',
     'footer' => 'Issued by Marketeka. Keep this copy for your records.',
 ];

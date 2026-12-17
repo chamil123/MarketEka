@@ -28,6 +28,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property string|null $help_ta
  * @property bool $is_private
  * @property bool $is_fixed
+ * @property string|null $vision_prompt the photo reader's sentence, "{}" for the option's name (D29)
  * @property string $status
  */
 final class Attribute extends Model

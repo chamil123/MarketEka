@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { AdPreview } from "@/components/post/AdPreview";
 import { DraftGate } from "@/components/post/DraftGate";
+import { PostLater } from "@/components/post/PostLater";
 import { SubmitDraftButton } from "@/components/post/SubmitDraftButton";
 import { Banner } from "@/components/ui/Banner";
 import { Card } from "@/components/ui/Card";
@@ -19,8 +20,8 @@ const STEPS = { photos: "/photos", details: "/details", place: "/place" } as con
 
 /**
  * Step 5 of posting (K-2-08, 09 §5.5): the ad as buyers will see it, what posting means now
- * (free, until when, how it is reviewed and how long that takes), and "Post ad". The API checks
- * everything again when it is pressed.
+ * (free, until when, how it is reviewed and how long that takes), and "Post ad", or "Post later"
+ * at a chosen time (K-5-07). The API checks everything again when it is pressed, or at that time.
  */
 export default function CheckPage({ params }: PageProps<"/[lang]/post/[draft]/check">) {
   return (
@@ -72,6 +73,8 @@ export default function CheckPage({ params }: PageProps<"/[lang]/post/[draft]/ch
                     </Banner>
                     {draft.listing_id ? <p className="text-sm text-muted">{c.changeNote}</p> : null}
                     <SubmitDraftButton locale={locale} draftId={draft.id} category={draft.category.slug} change={draft.listing_id !== null} t={{ ...c, network: t.errors.network, unknown: t.errors.unknown }} />
+                    {/* Post later (K-5-07): new ads only; a change to an ad is saved at once. */}
+                    {draft.listing_id ? null : <PostLater locale={locale} draftId={draft.id} schedule={draft.schedule} t={{ ...c, network: t.errors.network, unknown: t.errors.unknown }} />}
                   </>
                 ) : (
                   <Banner tone="caution" role="alert">

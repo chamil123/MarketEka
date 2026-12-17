@@ -22,6 +22,8 @@ return [
     'discount' => 'වට්ටම',
     'tax' => ':name, :rate% අනුපාතයෙන්',
     'total' => 'මුළු එකතුව',
+    // How an invoice names a payment made by bank transfer (K-6-13).
+    'bank_transfer' => 'බැංකු මාරුව',
     'paid_with' => ':method මගින් ගෙවා ඇත',
     'footer' => 'මාකටේකා විසින් නිකුත් කරන ලදී. මෙම පිටපත ඔබේ වාර්තා සඳහා තබා ගන්න.',
 ];

@@ -9,7 +9,7 @@ vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn(), refresh: 
 
 const card = (id: string, title: string): SearchAdCard => ({
   id, slug: "toyota-axio", title, text_lang: "en", ad_type: "sell", price: { amount_minor: 900_000_000, currency: "LKR", period: null },
-  place: { city: "Kandy", district: "Kandy" }, facts: ["2016"], photo: null, photo_count: 0, seller_kind: "private", seller_phone_verified: true, seller_verified_business: false, urgent: false, published_at: "2026-11-30T04:00:00Z",
+  place: { city: "Kandy", district: "Kandy" }, facts: ["2016"], photo: null, photo_count: 0, seller_kind: "private", seller_phone_verified: true, seller_verified_business: false, urgent: false, reserved: false, published_at: "2026-11-30T04:00:00Z",
 });
 
 describe("similar ads under an ad (K-3-12)", () => {

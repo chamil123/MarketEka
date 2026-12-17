@@ -39,6 +39,7 @@ final readonly class Checkout
         private Members $members,
         private Features $features,
         private Businesses $businesses,
+        private BankTransfers $bank,
     ) {}
 
     /** The member's own verified business, or 404. */
@@ -52,8 +53,13 @@ final readonly class Checkout
         return $business;
     }
 
-    /** @return array{order: Order, checkout: GatewayCheckout|null} */
-    public function plan(int $memberId, string $productCode, string $key, ?string $promoCode, Locale $locale): array
+    /**
+     * `$byBank` (K-6-13): the order waits for a bank transfer with its reference; nothing is sent
+     * to the gateway's page.
+     *
+     * @return array{order: Order, checkout: GatewayCheckout|null}
+     */
+    public function plan(int $memberId, string $productCode, string $key, ?string $promoCode, Locale $locale, bool $byBank = false): array
     {
         $business = $this->ownBusiness($memberId);
         if ($promoCode !== null && ! $this->features->enabled('promo_codes')) {
@@ -65,11 +71,21 @@ final readonly class Checkout
             throw new ApiException('not_for_sale', 'billing::errors.not_for_sale', 409);
         }
         $total = $promoCode === null ? $price->amountMinor : $this->promos->check($memberId, $promoCode, $productCode, $price->amountMinor)->totalMinor;
-        if ($this->gateways->current() === null && $total !== 0) {
+        if ($byBank && ! $this->bank->open()) {
+            throw new ApiException('bank_transfer_closed', 'billing::errors.bank_transfer_closed', 409);
+        }
+        if (! $byBank && $this->gateways->current() === null && $total !== 0) {
             throw new ApiException('payments_closed', 'billing::errors.payments_closed', 409);
         }
 
         $order = $this->place->plan($memberId, $business->id, $productCode, $key, promoCode: $promoCode);
+        if ($byBank) {
+            // An order that cost nothing is done already; one placed before with this key keeps its way.
+            return ['order' => $order->pay_by === null ? $this->bank->start($order) : $order, 'checkout' => null];
+        }
+        if ($order->pay_by !== null) {
+            return ['order' => $order, 'checkout' => null];
+        }
 
         return ['order' => $order, 'checkout' => $order->status === OrderStatus::Pending ? $this->checkout($order, $locale) : null];
     }

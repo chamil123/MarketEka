@@ -22,4 +22,5 @@ parameters:
         - app/Modules/Search/Database/Migrations
         - app/Modules/Business/Database/Migrations
         - app/Modules/Billing/Database/Migrations
+        - app/Modules/AI/Database/Migrations
     tmpDir: storage/framework/cache/phpstan

@@ -49,4 +49,13 @@ return [
     'ad_gone' => 'This ad is no longer on Marketeka.',
     // My ads (K-2-14).
     'edit_not_allowed' => 'This ad cannot be changed now: it is in review, sold, ended or removed.',
+    // A business team's tools (K-5-05).
+    'price_not_changeable' => 'Only an ad on the site or paused can get a new price here.',
+    // Reserved, automatic renewal and posting later (K-5-07).
+    'flag_not_switchable_reserved' => 'Only an ad on the site or paused can be marked reserved.',
+    'flag_not_switchable_auto_renew' => 'Only a business\'s ad, on the site or paused, can run again by itself.',
+    'schedule_incomplete' => 'Finish every step before choosing when to post.',
+    'schedule_new_only' => 'Only a new ad can be posted later; a change is sent at once.',
+    'schedule_time' => 'Choose a time from :min minutes to :days days from now.',
+    'schedule_failed' => 'This ad could not be sent at the time you chose. Open it, check it and post it.',
 ];

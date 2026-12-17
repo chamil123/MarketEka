@@ -1,6 +1,8 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import { LOCALES } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { fill } from "@/i18n/fill";
 import { audit } from "@/lib/a11y/audit";
 import { isUlid, type Conversation, type ConversationView as Data } from "@/lib/api/chat";
 import { ConversationView } from "./ConversationView";
@@ -11,9 +13,11 @@ const now = new Date("2026-12-03T06:00:00Z");
 const conversation: Conversation = {
   id: "01M8FZX2RVG0TVW4JPENH73C27",
   role: "buying",
+  business: null,
+  for_team: false,
   status: "open",
   blocked_by_me: false,
-  other: { id: "01M8SELLER0000000000000000", name: "Chathura P.", kind: "private", verified_business: null, phone_verified: true, member_since: "2026-03-01T00:00:00Z", new_member: false, reachable: true, response: null },
+  other: { id: "01M8SELLER0000000000000000", name: "Chathura P.", kind: "private", verified_business: null, phone_verified: true, id_checked: false, member_since: "2026-03-01T00:00:00Z", new_member: false, reachable: true, response: null },
   ad: {
     id: "01M8AD000000000000000000AA",
     slug: "toyota-axio-2017",
@@ -24,7 +28,7 @@ const conversation: Conversation = {
     shown: true,
     available: true,
   },
-  last_message: { body: "තවමත් තිබේද?", text_lang: "si", from_me: true, sent_at: "2026-12-03T05:30:00Z" },
+  last_message: { kind: "text", body: "තවමත් තිබේද?", text_lang: "si", from_me: true, sent_at: "2026-12-03T05:30:00Z" },
   unread: 2,
   last_message_at: "2026-12-03T05:30:00Z",
 };
@@ -38,8 +42,10 @@ const view: Data = {
     {
       id: "01M8MSG0000000000000000001",
       from_me: true,
+      by_us: true,
+      author: null,
       client_key: "0123456789abcdef0123456789abcdef",
-      kind: "text",
+      kind: "text", image: null, offer: null,
       body: "Is it still available?",
       text_lang: "en",
       sent_at: "2026-12-03T05:00:00Z",
@@ -50,8 +56,10 @@ const view: Data = {
     {
       id: "01M8MSG0000000000000000002",
       from_me: false,
+      by_us: false,
+      author: null,
       client_key: null,
-      kind: "text",
+      kind: "text", image: null, offer: null,
       body: "ඔව්. Pay the deposit at https://pay.example/x <script>alert(1)</script>",
       text_lang: null,
       sent_at: "2026-12-03T05:20:00Z",
@@ -62,8 +70,8 @@ const view: Data = {
         { key: "link", text: "Do not open links from people you do not know." },
       ],
     },
-    { id: "01M8MSG0000000000000000003", from_me: true, client_key: null, kind: "text", body: "தயவுசெய்து", text_lang: "ta", sent_at: "2026-12-03T05:30:00Z", delivered_at: "2026-12-03T05:31:00Z", read_at: null, warnings: [] },
-    { id: "01M8MSG0000000000000000004", from_me: true, client_key: null, kind: "text", body: "Hello?", text_lang: "en", sent_at: "2026-12-03T05:40:00Z", delivered_at: null, read_at: null, warnings: [] },
+    { id: "01M8MSG0000000000000000003", from_me: true, by_us: true, author: null, client_key: null, kind: "text", image: null, offer: null, body: "தயவுசெய்து", text_lang: "ta", sent_at: "2026-12-03T05:30:00Z", delivered_at: "2026-12-03T05:31:00Z", read_at: null, warnings: [] },
+    { id: "01M8MSG0000000000000000004", from_me: true, by_us: true, author: null, client_key: null, kind: "text", image: null, offer: null, body: "Hello?", text_lang: "en", sent_at: "2026-12-03T05:40:00Z", delivered_at: null, read_at: null, warnings: [] },
   ],
 };
 
@@ -101,6 +109,13 @@ describe("the inbox (K-4-01)", () => {
   it("says which conversations are blocked (K-4-07)", () => {
     expect(render("all", [conversation])).not.toContain(t.chat.blockedLabel);
     expect(render("all", [{ ...conversation, status: "blocked" }])).toContain(`<span> · ${t.chat.blockedLabel}</span>`);
+  });
+
+  it("says for which business the team answers a conversation (K-5-04)", () => {
+    expect(render("all", [conversation])).not.toContain("For Lanka Motors");
+    const team = render("selling", [{ ...conversation, role: "selling", business: "Lanka Motors", for_team: true }]);
+    expect(team).toContain("Chathura P. · You are the seller<span> · For Lanka Motors</span>");
+    expect(audit(team)).toEqual([]);
   });
 
   it("labels a new member (K-4-05)", () => {
@@ -233,6 +248,49 @@ describe("a conversation (K-4-01)", () => {
     expect(markup).not.toContain('href="/si/ad/');
     expect(markup).toContain(t.chat.adEnded);
     expect(markup).not.toContain("4,850,000");
+  });
+});
+
+describe("a business's conversation, on its team's side (K-5-04)", () => {
+  const team: Data = {
+    ...view,
+    role: "selling",
+    business: "Lanka Motors",
+    for_team: true,
+    other: { ...view.other!, name: "Ruwan", kind: "private" },
+    messages: [
+      { ...view.messages[1], id: "01M8MSG0000000000000000011", body: "Is the Axio still available?", text_lang: "en", warnings: [] },
+      { ...view.messages[0], id: "01M8MSG0000000000000000012", from_me: false, by_us: true, author: "Nimal Perera", client_key: null, body: "Yes, it is." },
+      { ...view.messages[0], id: "01M8MSG0000000000000000013", from_me: false, by_us: true, author: "", client_key: null, body: "Come on Saturday." },
+      { ...view.messages[2], id: "01M8MSG0000000000000000014", body: "I will answer too." },
+    ],
+  };
+
+  it("puts the team's messages on the business's side, a colleague's with their name, in every language", () => {
+    for (const locale of LOCALES) {
+      const t = getDictionary(locale);
+      const markup = renderToStaticMarkup(<ConversationView locale={locale} t={t} data={team} olderHref={null} />);
+
+      expect(audit(markup)).toEqual([]);
+      expect(markup).toContain(fill(t.chat.teamNote, { business: "Lanka Motors" }));
+      expect(markup.match(/<li class="flex flex-col gap-1 items-end">/g)).toHaveLength(3);
+      expect(markup).toContain(`<p class="text-xs text-muted" aria-hidden="true">Nimal Perera</p>`);
+      expect(markup).toContain(fill(t.chat.fromColleague, { name: "Nimal Perera" }));
+      // A colleague who gave no name.
+      expect(markup).toContain(`<p class="text-xs text-muted" aria-hidden="true">${t.chat.colleague}</p>`);
+      // The team's messages carry their mark; only the buyer's can be reported.
+      expect(markup.match(/aria-hidden="true">✓/g)).toHaveLength(3);
+      expect(markup.match(/\?message=/g)).toHaveLength(1);
+      expect(markup).toContain("?message=01M8MSG0000000000000000011");
+    }
+  });
+
+  it("shows the buyer no team: the business's messages are the other side's", () => {
+    const t = getDictionary("en");
+    const buyer: Data = { ...team, role: "buying", business: null, for_team: false, messages: team.messages.map((m) => ({ ...m, by_us: false, from_me: false, author: null })) };
+    const markup = renderToStaticMarkup(<ConversationView locale="en" t={t} data={buyer} olderHref={null} />);
+    expect(markup).not.toContain("Nimal Perera");
+    expect(markup).not.toContain(fill(t.chat.teamNote, { business: "Lanka Motors" }));
   });
 });
 

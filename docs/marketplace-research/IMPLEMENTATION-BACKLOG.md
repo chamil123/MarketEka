@@ -888,8 +888,8 @@ Also done:
   - **Stored as one row per ad and day** (`listing_daily_stats`, Listings). The totals are the sum of the rows; there are no counter columns on `listings` [A] (11 §5 listed them; the daily rows make them redundant, and nothing else needs them yet). My ads reads the figures of its page in one query.
   - **One way to count:** the `AdStats` contract of Listings. Messaging (reveals, chats) and Search (saves) call it, so no module writes the table but Listings.
   - Not yet:
-    - search impressions and shares (11 §5): they wait for the analytics events (K-5-08);
-    - trends, comparisons and "ads with views but no contacts" (K-5-08);
+    - search impressions and shares (11 §5): not in K-5-08 either (see its note);
+    - ~~trends, comparisons and "ads with views but no contacts" (K-5-08)~~: done on 14 Dec 2026;
     - the figures in the apps (K-4-24).
   - The daily rows are rolled up to months after 24 months by the retention job (K-4-19); the totals add both.
 - K-4-17: counters held in memory and written in batches (12 §2.4, 11 §15).
@@ -1381,7 +1381,7 @@ Also done:
     - Every decision is audited in three languages and announced (`BusinessVerificationChanged`): Business keeps the outcome, Listings marks the ads (`SellerAdsChanged`), Notifications tells the member (`business_verified`, `business_not_verified`, `business_withdrawn`, opening Account → Business).
   - **The badge** comes with the trust facts (`MemberFacts::verifiedBusiness`, the name staff checked): on ad cards (`seller_verified_business`, instead of "Trader"), the ad page and the seller's profile (`verified_business`, shown as the seller's name), and the chat header. Shown only while the flag is on.
   - **Website**: Account → Business (`/{lang}/account/business`, linked from the account while the flag is on): where the verification stands, the reason and what to do after a refusal, how the photos are kept, and the form. The badge in three languages (`ad.verifiedBusiness`).
-  - Not yet: team members (K-5-02), a renewal date for verification (`expires_at` exists, unused) [A], staff search by registration number.
+  - Not yet: a renewal date for verification (`expires_at` exists, unused) [A], staff search by registration number. (Team members came with K-5-02, 13 Dec 2026.)
 
 - K-6-01, K-6-02 (10 Dec 2026, R2, built ahead of the payment gateway): products, effective-dated prices, orders, payments and the ledger (PAY-02, PAY-03, ADM-06), with the staff grant. **No payment gateway** (K-6-03): an order that costs nothing (a boost staff give, later an offer) completes; a paid one has nowhere to go yet. Members cannot buy anything: nothing is on the website.
   - **Products** are code (each needs code to deliver it): `config/billing.php` lists them (Bump, Top ad 7 days, Urgent 7 days, Featured 7 days, and Business Plus and Pro for 1, 3 and 12 months) and the plans with their limits as 13 §4.2 proposes [A]. `php artisan billing:products` writes them to the market's tables (idempotent; the seeder runs it; a product that leaves the list is retired). Names and descriptions in three languages (`billing::products`).
@@ -1419,7 +1419,7 @@ Also done:
   - **Notices** (notification centre, push and email as the member chose): the launch offer given, a plan booked, and the plans ending in 14 and 3 days (`billing.plan_reminder_days`, `billing:plan-reminders` hourly), only when no plan follows.
   - **Website**: Account → Business shows a verified business its plan, until when, how it came, and the live-ad allowance once limits apply (GET /api/v1/me/plan). The price page lists each product with a published price, for every ad or a top category, and a price to come with the day it starts (GET /api/v1/prices); with none, the promise that prices are published there first.
   - **Deploy:** `php artisan migrate`, then `php artisan billing:products`.
-  - Not yet: team members (K-5-02); the bumps and Top ads a plan includes each month, full statistics and scheduled bumps (with the member's boost page, K-6-07); buying a plan (K-6-07, with the gateway); renewal by opt-in (PAY-06).
+  - Not yet: the bumps and Top ads a plan includes each month, full statistics and scheduled bumps (with the member's boost page, K-6-07); buying a plan (K-6-07, with the gateway); renewal by opt-in (PAY-06). (Team members came with K-5-02, 13 Dec 2026: with `plan_limits` on, a team has the plan's `team_members`.)
 
 - K-6-10 (10 Dec 2026, R2): promo codes and free credits (PAY-11, BR14).
   - **Promo codes** (`promo_codes`): Billing → Promo codes (permission `billing.promos`, administrators [A]). A code is 3 to 24 capital letters and digits (`AVURUDU25`; typed in any case, spaces ignored), a percentage (1 to 100, rounded down to the rupee [A]) or rupees off (never more than the price), for some products or all, from a first day to a last day (or until stopped), with uses in all (or no limit) and per member (default 1). Its terms never change once published: staff stop it, with a reason, and publish another [A]. Both are audited (`billing.promo.created`, `billing.promo.stopped`).
@@ -1441,6 +1441,261 @@ Also done:
   - **Members' data**: the shop's text, hours and branches are in the owner's copy; erasing the account deletes the logo's files with the business.
   - **Deploy:** `php artisan migrate`; a queue worker for `media` (as for ad photos).
   - Not yet: a map of the branches; a staff view of shop pages (staff see a business's page as anyone does) [A]; WhatsApp numbers per branch.
+
+- K-5-02 (13 Dec 2026, R2): team members, roles and invitations (BIZ-03; 08 §10). Behind the `business_accounts` flag, like K-5-01 (503 `feature_off` while it is off).
+  - **Who manages a team**: only the owner, the member who applied for the business. They invite people only while the business is verified and open; cancelling an invitation, changing a role and removing someone need only an open business they own (`not_business_owner`, 403). A business has one owner: the owner is never removed or given another role, and cannot leave (`owner_stays`, 409). There is no transfer of ownership [A].
+  - **One business per member** [A]: `business_members.user_id` is unique. A member who owns a business, at any stage of its verification, or works in a team cannot accept another invitation (`already_in_business`, 409). A team member cannot apply for a business of their own (`in_a_team`, 409).
+  - **Roles**: owner, manager and agent, stored and shown in three languages with what each may do (`business::team`). The owner alone runs the team, the plan, the shop page and billing, and managers and agents sell with the badge. Since K-5-04 the owner and managers answer and give out every lead, and an agent answers the leads on their own ads and those given to them. Since K-5-05 the owner and managers change every ad of the team with the team's tools, and an agent their own [A].
+  - **Inviting** (POST /api/v1/me/business/team/invitations): a Sri Lankan mobile number and a role (manager or agent; `team_role`).
+    - The answer is the same, 201 with the team, whether or not the number has an account, so the form cannot be used to find out who has an account.
+    - The table keeps a keyed hash of the number (`Destination::hash`) and its masked form for the owner's list (`077 ••• 4567`), never the whole number [A].
+    - A member who holds the number, verified, on an active account, is told (`team_invited`): in the notification centre, and by email or on their devices as they chose. Never by SMS, and no link is sent (BR11).
+    - Nothing is sent to a number without an account [A]: we do not text strangers at someone else's request. The invitation waits for whoever signs in with that number and verifies it.
+    - An invitation waits 7 days (`members.team.invitation_days`) [A]. Owners send at most 20 a day (`team_invite`, config/limits.php; 429 with the message in three languages) [A].
+    - Refused: the owner's own number or one that is not a Sri Lankan mobile (422 on `phone`), the owner role (422 on `role`), a number someone in the team already has (`already_in_team`, 409; it reveals only the owner's own team), a second invitation to the same number (`already_invited`, 409), a full team (`team_full`, 409), and a business that is not verified and open (`business_not_verified`, 409).
+  - **Team size**: at most 10 people, counting the owner and the invitations waiting (`members.team.max_members`) [A]. Once the `plan_limits` flag is on, a team has its plan's `team_members` instead (Free 1, Plus 2, Pro 6, the owner included: our reading of 13 §4.2 [A]). Business asks through `App\Shared\Limits\PlanAllowance::teamMembers`, which Billing implements: Business cannot depend on Billing. A team over the limit after a downgrade keeps its people and cannot invite more [A].
+  - **Answering** (GET /api/v1/me/business/invitations, POST …/{id}/accept and …/{id}/decline): the invitations sent to one of the member's verified numbers that have not expired, from a business still verified and open. Accepting checks again that the number is theirs and verified, that they are in no business, and that the team has room (`team_full`). They join with the role offered and the owner is told (`team_joined`). Declining tells nobody [A], and the invitation leaves the owner's list. An expired invitation is not stored as expired: `expires_at` says it.
+  - **Managing** (GET /api/v1/me/business/team; PATCH and DELETE /api/v1/me/business/team/{member}; DELETE /api/v1/me/business/team/invitations/{id}): everyone in the team with their role, joining date and masked number, the owner first, then managers and agents, and, for the owner, the invitations waiting. The member is told of a new role (`team_role_changed`) and of being removed (`team_removed`).
+  - **Leaving** (DELETE /api/v1/me/business/membership): the owner is told (`team_left`).
+  - **Ended memberships are deleted** [A]: the row goes, and the audit log keeps the history. The membership's `created_at` is the day the person joined; `invited_by` says who invited them.
+  - **Identity** knows who works for a business: `users.business_id` is set for team members only, through the new `Affiliations` contract (join, leave, team of an owner, owner of a member), with the event `MemberAffiliationChanged`.
+    - Joining makes the member a trader (07 §2.5).
+    - Leaving makes them private again, unless their own business verification was approved or later withdrawn [A].
+  - **The badge**: a team member's trust facts carry the business's verified name and its shop (`MemberFacts::shop`, the owner's public id). The badge shows while the flag is on, the business verification is approved and the owner's account is active [A]. Their ads therefore show "Verified business" on cards, the ad page, their profile and the chat header. The ad page and the seller's profile link to the business's shop through the new `seller.shop` field, not the seller's own id.
+  - **Ads follow the member** (Listings' `FollowAffiliation`): when they join or leave, the `seller_kind` of their current ads (draft, waiting, live, returned, paused) follows their kind; search re-indexes the live ones and the website forgets their pages (`SellerAdsChanged`). A member who leaves keeps their ads, without the badge. Verifying or withdrawing a business now marks its team's ads too (`MarkVerifiedBusiness`).
+  - **The business's pages**: the owner's seller profile and shop page list the live ads of the whole team, the newest first (`AdCards::ofSellers`), with the sold count summed [A]. A change to a member's ads also clears the owner's cached profile.
+  - **Notices** `team_invited`, `team_joined`, `team_left`, `team_removed` and `team_role_changed` are in three languages. They are account notices [A]: always in the centre, by email or push as the member chose, never by SMS.
+  - **Audit**: `business.team.invited`, `invitation_cancelled`, `joined`, `declined`, `role_changed`, `removed`, `left` and `closed` (the system closing a team), labelled in three languages. Entries name the invitation, member and role, never a number.
+  - **Members' data**:
+    - The copy lists the member's business and role, the invitations they sent and those they received (business, role, status, dates), without anyone's number.
+    - Closing the account closes an owner's business: the team is dissolved and its invitations cancelled. A team member who closes their account leaves the team.
+    - Erasure also deletes the invitations they sent and received.
+    - Ended invitations are deleted 30 days after they were answered, cancelled or expired (`team_invitations`, config/retention.php) [A], unless a legal hold keeps the owner or the member who answered.
+  - **Back office**: a business's page shows its team read-only: names linking to the members' pages, roles, joining dates and how many invitations are waiting. Staff see no numbers there and cannot change a team [A].
+  - **Website**:
+    - The Team page (`/{lang}/account/business/team`) shows the business, your role, the people in the team and what each role may do.
+      - The owner also changes roles, removes people after a question, invites by number with the form explaining what is sent, and cancels invitations. A full team, or a business not yet verified, says why there is no form.
+      - A team member also has "Leave the team", after a question.
+    - The account page lists the invitations waiting, first: the business, the role offered and what it may do, the masked number it went to, and the date by which to answer. "Accept" opens the team. A member already in a business is told to leave it first.
+    - Account → Business shows the owner a "Your team" card and a team member their business and role.
+    - Every text is in three languages, and Vitest renders each screen in all three through the accessibility audit. The rows wrap and nothing has a fixed width, for 360 px screens; this was not checked in a browser **[NV]**.
+  - **Deploy:** `php artisan migrate`.
+  - Not yet:
+    - Transferring ownership.
+    - Staff actions on a team.
+    - A reminder before an invitation expires.
+    - Counting the team's live ads in the plan's live-ad limit: `PlanAllowance::liveAds` still counts the owner's ads only [A].
+
+- K-5-04 (13 Dec 2026, R2): the lead inbox (BIZ-05; 09 §5.10). Behind the `business_accounts` flag, like K-5-01 (503 `feature_off` while it is off).
+  - **Leads** (Business's new `business_leads` table): one per business, ad and buyer, whichever ways the buyer used. For each way (chat, the number shown, WhatsApp opened) the lead keeps its first and last time. It also keeps the conversation's id once the buyer wrote, its status (new, contacted, closed), who it is given to, and four times: since when the buyer waits for an answer, when the team was told of that wait, the first answer and the last activity.
+    - Only a signed-in buyer makes a lead: a guest who sees the number has no one to answer [A].
+    - Only about the ad of someone in the team of a verified, open business. A team member's own contact with a colleague's ad is not a lead [A].
+    - Leads start with K-5-04: nothing is filled from earlier reveals or conversations [A].
+  - **Recording**: Business listens to Messaging's `MessageSent` and `ContactRevealed`: a new dependency, Business → Messaging (config/modules.php). The listener is synchronous, so a lead shows as soon as the buyer is in touch; a lead that cannot be written is reported and dropped, never failing what the buyer did [A]. `MessageSent` now carries the message's time.
+  - **Status** [A]: new until someone on the business's side answers in the chat, then contacted. Marking a lead contacted or closed by hand ends the buyer's wait (it was answered another way). A buyer who gets in touch again opens a closed lead: contacted if it was answered before, new if not.
+  - **A business's conversations**: Messaging fills `conversations.business_id` when a buyer starts a chat about the ad of someone in a verified, open business's team (new index on `business_id, last_message_at`).
+    - The seller's side of such a conversation is everyone in the team who may answer it. Messaging asks through a new Shared interface, `App\Shared\Teams\TeamAccess`, which Business implements (`EloquentTeamAccess`): Messaging cannot depend on Business. Messaging's `ConversationAccess` decides who reads and writes.
+    - Who answers [A]: the ad's seller, the owner and the managers answer every lead of the business; an agent the leads on their own ads and those given to them.
+    - A message keeps `sender_id`, the team member who wrote it. The buyer sees the business, by the seller's verified business name, and never who in the team wrote. The team sees a colleague's message as the business's, with the colleague's name (`by_us`, `author`); the conversation says `business` and `for_team`.
+    - The seller's side shares one unread count, and one of them reading marks it read for all.
+    - A conversation started before the business was verified, or while the flag was off, stays the seller's own [A].
+    - Blocks (K-4-07): a team member's block is the seller's, for the whole team [A]. Safety warnings (K-4-05) meant for the seller show to everyone on the seller's side. Reports (K-4-08): reporting a message in a business's conversation names the team member who wrote it.
+    - A member who leaves the team, or is removed, loses access at once: the next request is answered 404.
+  - **The inbox API**:
+    - GET /api/v1/me/business/leads: the leads the member may see, the latest activity first, 20 a page (`members.leads.per_page`). Filters: status, source, assignee (`mine`, `unassigned` or a team member's id) and ad. `meta` holds the counts per status, the overview, whether the member may give leads out, and the team to give them to.
+    - PATCH /api/v1/me/business/leads/{id}: `status`, `assignee` (a team member's id, or null).
+    - Who may do what [A]: the owner and managers see every lead and give leads to anyone in the team with an active account (`not_lead_manager`, 403; 422 on `assignee`). An agent sees the leads on their own ads and those given to them (others: 404). The status is changed by the owner, the managers, the person the lead is given to, or the agent whose ad it is while it is given to no one (`lead_not_yours`, 403).
+    - Someone in no team gets `no_team` (404); the team of a business not verified or not open gets `business_not_verified` (409).
+    - Lead status and assignment are members' own actions, not staff actions: they are not written to the audit log [A].
+  - **Notices**:
+    - A buyer's new message in a business's conversation is told to the person the lead is given to, or else to the ad's seller, as before. Preferences apply.
+    - The business's answer is told to the buyer under the business's name.
+    - Anyone on the seller's side reading the conversation marks the team's notices about it read.
+  - **Unanswered alerts**: `business:lead-alerts` runs every 5 minutes. A buyer whose message has had no answer for over an hour (`members.leads.unanswered_minutes`, 60) [A] is told once per wait; a new message after an answer starts a new wait.
+    - Who is told [A]: the person the lead is given to, or else the owner, the managers and the ad's seller. Closed leads are not told.
+    - The new notice `lead_unanswered` is in three languages. It names the buyer and the ad, never the message's text, and opens the conversation. It is of the "messages" kind [A], so the member's email and push choices apply. Never by SMS, and no link by SMS or WhatsApp (BR11).
+  - **Overview** (09 §5.10), on GET /api/v1/me/business (`leads`, null outside a verified business's team) and in the inbox's `meta`: leads since midnight in Sri Lanka, leads waiting for an answer, those waiting over the hour, and the typical time to a first answer.
+    - The typical time is the median of first answer minus first chat message over the last 90 days, shown once 5 leads were answered (`members.leads.response_days`, `response_min`) [A].
+  - **Members' data**:
+    - A lead is deleted 12 months after its last contact or answer (`leads`, config/retention.php) [A], unless a legal hold keeps its buyer or seller.
+    - Erasure deletes the leads where the member is the buyer or the seller, and gives the leads given to them to no one.
+    - The owner's copy lists the business's leads: the ad, the buyer's shown name, how and when they got in touch, the status and who it is given to, never a number. A buyer's copy lists the leads about them, with the business. A team member's copy holds the messages they wrote in the team's conversations (`messages_for_your_team`).
+    - A member who leaves the team [A]: the leads given to them are given to no one; the leads on their own ads leave the inbox (deleted), as the ads are theirs again.
+  - **Back office**: Health shows "Business leads waiting over an hour" (`contacts.business_leads_waiting`).
+  - **Website**:
+    - The Leads page (`/{lang}/account/business/leads`) shows the overview, then filter chips by status (with counts), by way of contact and by who answers, kept in the address; an ad's leads have their own filter.
+    - Each lead shows the ad, the buyer's chosen name ("A Marketeka member" without one), each way they got in touch as an icon with its word and how long ago, the last contact, "Waiting for an answer" (or "No answer for over 60 min"), the status and who answers. "Open the chat" leads to the conversation. Those who may change the status or give the lead to someone get the fields and one "Save".
+    - Account → Business shows everyone in a verified business's team the overview and "Open the leads".
+    - A business's conversation, on the team's side: the team's messages on the business's side, a colleague's with their name, and the line "You answer for {business}". The Messages list says "For {business}". Only the buyer's messages can be reported.
+    - Every text is in three languages. Vitest renders each screen in all three through the accessibility audit.
+    - 360 px: `scripts/perf/fit.mjs` found every screen fitting in all three languages **[O]**. It checked the page as a guest, and a temporary page drawing a full inbox and a team's conversation from test data, deleted afterwards. A signed-in team on real data was not checked **[NV]**.
+  - **Config**: `members.leads` (per page, unanswered minutes, response days and minimum), beside the shop and team settings in config/members.php rather than a new business file [A].
+  - **Test run**: the whole Pest suite had outgrown 512 MB by the time the architecture tests parse every file. phpunit.xml now gives it 1 GB. The photo jobs no longer lower PHP's memory limit to `media.photos.memory_limit`: they only raise it (`App\Shared\Media\MemoryLimit`), so a worker given more keeps it.
+  - **Deploy:** `php artisan migrate`. The scheduler runs `business:lead-alerts`.
+  - Not yet:
+    - Telling a member that a lead was given to them: they see it in the inbox and get the notices of its new messages.
+    - Notes on a lead, reminders to follow up, exporting leads.
+    - Live updates of the Leads page: it is current when opened and after a change (the chat itself is live).
+    - Per-member answer figures for the owner, and staff views of leads.
+
+- K-5-05 (14 Dec 2026, R2): the team's tools for its ads (BIZ-06; 09 §5.10 "Ads"). Behind the `business_accounts` flag, like K-5-01 (503 `feature_off` while it is off).
+  - **Who** [A]: everyone in the team of a verified, open business. The owner and managers manage every ad of the team (08 §10's "manage ads", read as the whole team's); an agent manages their own. Business decides whose ads (`TeamSeat::adSellers()`) and Listings changes them through the new `Listings\Contracts\TeamAds`: Business already depended on Listings, so there is no new dependency. Someone in no team gets `no_team` (404); the team of a business not verified or not open gets `business_not_verified` (409).
+  - **No plan needed** [A]: 13 §4.2 lists bulk tools under Plus, but, like the lead inbox, they are open to every verified business for now.
+  - **The list** (GET /api/v1/me/business/ads): the ads of the sellers the member manages, drafts left out, the last changed first, 50 a page (`members.ads.per_page`).
+    - Filters: status, category (one of those the ads are in), the team member whose ads (the owner and managers; an id outside the team finds nothing), and words in the title.
+    - `meta`: the count per status over all the member's ads, whatever the filters [A]; the categories; `whole_team`; the team to filter by; and `bulk_max`.
+    - Each ad: its title and the title's language, status and `held`, category, type, price and period, cover thumbnail, seller (name and "you"), end date, and what the tools can do with it now (`actions`).
+  - **Moves** (POST /api/v1/me/business/ads/moves: `move` and up to 50 ads, `members.ads.bulk_max` [A]):
+    - Pause (a live ad), put back on the site (a paused ad before its end date), mark sold (live or paused; final), renew free (an ended ad; BR3).
+    - Deleting is left to the seller [A]: it cannot be undone, and the ad is theirs.
+    - Each ad moves on its own through `ListingStateMachine::moveForTeam`, under its lock and with the rules of the seller's own moves. The ad must have a status the move starts from, so "put back on the site" never renews an ad that ended meanwhile.
+  - **Prices** (POST /api/v1/me/business/ads/prices: up to 50 of `{ad, price, confirmed}`):
+    - Only live and paused ads (`price_not_changeable`) [A].
+    - The price is read as typed and checked as in posting, by Listings' new `PriceCheck`, which the posting form's details step now uses too. A price is required unless the category asks for none or the ad is a Wanted ad, where an empty price clears it. Then `price_unreadable`, and `price_unusual` outside the category's usual range until the member confirms it.
+    - It shows at once, without review (D17): the price history records it, the quality score is worked out again, and search and the ad page follow (`ListingUpdated`).
+    - If the seller has a change of the ad open (an edit draft), the draft takes the new price, so sending it later does not bring the old one back [A].
+  - **Answers**: 200 with an outcome per ad (done, changed, status and price now; or the error's code and its sentence in the request's language), and `meta.done` and `meta.failed`. An ad the member does not manage answers `not_found`, like one that does not exist.
+  - **History and audit**:
+    - The ad's history names the team member who made the change.
+    - The seller's status page says "Changed by {name}, in your business's team." under the latest status when someone else in the team made it (`by_team` in GET /api/v1/me/listings/{id}) [A].
+    - One audit entry per request that changed ads, with the team member as actor: `business.ads.moved` (the move and the ads) and `business.ads.prices_changed` (each ad's new price), labelled in three languages. These are members' actions, not staff's; the entries keep a record of who changed whose ads [A].
+    - The seller is not sent a notice [A]: My ads and the status page show the change.
+  - **Limits**: 120 changes an hour per member (`business_ads`, config/limits.php; 429 with the message in three languages) [A].
+  - **Website**:
+    - The Ads page (`/{lang}/account/business/ads`) says whose ads the member manages, then the status chips with their counts and a small search form (category, whose ads for the owner and managers, words in the title), kept in the address.
+    - Each ad has a box to choose it, its cover, title (a link while buyers can open it), price, status with days left or "Off the site for now", category and whose it is. "Choose all on this page", "Choose none" and "Chosen: n" sit above the list.
+    - The bar shows only what the chosen ads allow, each button with its count: "Pause (3)", "Put back on the site (1)", "Mark as sold (2)" after a question (it cannot be undone), "Renew, free (1)" and "Change prices (4)".
+    - "Change prices" opens a sheet with a field per ad, filled with its price, which shows the typed price back as an amount, as the posting form does. Only changed prices are sent; an unusual one waits for "Yes, this price is right" while the rest are saved.
+    - After a change: a toast with how many ads changed, and a list of those not changed, each with why; those stay chosen. A selection larger than `bulk_max` is sent in parts.
+    - Account → Business shows everyone in a verified business's team an "Ads" card.
+    - Every text is in three languages. Vitest renders each state in all three through the accessibility audit. The rows wrap and nothing has a fixed width, for 360 px screens; this was not checked in a browser **[NV]**.
+  - **Deploy:** nothing beyond the code: no migration.
+  - Not yet:
+    - ~~CSV or Excel import (K-5-06)~~: done on 14 Dec 2026 (next note).
+    - Choosing ads across pages: the choice is per page of 50.
+    - A sticky bar on long pages, and figures per ad on this page (they are in My ads).
+    - The team changing an ad's words or photos: those stay the seller's, through an edit and review.
+    - Staff views of a team's changes beyond the audit log.
+
+- K-5-06 (14 Dec 2026, R2): stock files, CSV or Excel, with a preview and row-by-row errors (LST-12; 09 §5.10 "Ads"). Behind `business_accounts`, like K-5-01.
+  - **Who** [A]: everyone in the team of a verified, open business, each for their own ads: the drafts made are the uploader's, with their verified numbers. A member sees only the files they uploaded.
+  - **No plan needed** [A]: like the other team tools, open to every verified business for now.
+  - **One category and one kind of ad per file** [A], chosen on the page; up to 200 rows and 2 MB (`members.imports`).
+  - **Two steps**, so nothing is made before the member has seen the rows:
+    1. `POST /api/v1/me/business/imports` (multipart: `file`, `category`, `ad_type`) reads the file and checks every row with the posting wizard's own rules: Listings' new `BulkDrafts` (`StockRows`), which calls `DraftSteps::checkDetails` (the details step's check, split from saving) and `AttributeRules`. The answer lists every row with what to fix, by column, in the request's language.
+    2. `POST …/imports/{id}/confirm` makes a draft of each right row, once. A row that no longer passes (the form changed since) gets what to fix instead.
+  - **A draft, not an ad** [A]: it is at the photo step, with the place, the details and the member's verified numbers (WhatsApp off). The member adds the photos and posts it from Drafts; it is reviewed like any ad, and BR6 and the risk rules apply unchanged. Nothing is published by an import.
+  - **What a cell may hold**: the columns are the fixed ones (title, description, price, "unusual price is right", negotiable, district, town) and the category's own fields, minus the map pin, which cannot be written in a cell [A]. A heading is the column's key or its name in any of the three languages ("Title *" too). A choice is its value or its name in any language; yes or no in three languages; a number with its unit ("2 acres"); a place by its slug, name or alias (Catalogue's new `Places::named`). Other headings are listed as "not read".
+  - **Files**: CSV in UTF-8 (with or without a byte-order mark; commas, semicolons or tabs) or UTF-16 text; Excel `.xlsx`, the first sheet, read with PHP's ZipArchive and XMLReader (`Business\Actions\SheetReader`): no formulas run, nothing fetched, a workbook that unpacks to more than 20 MB refused. A date typed as an Excel date arrives as Excel's day number [A]; dates are best written as text. Old `.xls` files are not read [A].
+  - **API**: `GET /me/business/imports/columns?category=&ad_type=` (the columns, each with its name, required or not, what it holds and its first choices), `GET /me/business/imports` (the member's 20 newest files), `GET …/{id}` (with rows), `POST /me/business/imports`, `POST …/{id}/confirm`. Errors: `file_unreadable`, `file_empty`, `file_too_long`, `file_no_title` (422), `import_done` (409), and those of `GET /posting/quote`. Limit `business_import`, 20 an hour [A].
+  - **Kept**: `import_jobs` and `import_rows` (Business), not the file [A]. Rows are deleted 30 days after the upload, the job's summary after 12 months (`import_rows`, `import_jobs` in config/retention.php), unless a legal hold keeps the member. The member's copy lists their files; erasure deletes them.
+  - **Audit**: `business.import.created` once per confirmed file (the category, rows and drafts), with the member as actor, labelled in three languages.
+  - **Website**: `/{lang}/account/business/imports`, linked from Account → Business ("Stock file"). Step 1 chooses the category and kind of ad, lists its columns with what each holds, and offers a CSV template (the keys as headings, a second line naming them in the member's language; with a byte-order mark so Excel shows Sinhala and Tamil). Step 2 uploads the file. Then every row, right or with what to fix, and "Make n drafts"; each draft made links to its photo step. Earlier files are listed with their outcome and open with `?file=`. Every text is in three languages; Vitest renders each state in all three through the accessibility audit. Not checked in a browser at 360 px **[NV]**.
+  - **Deploy:** `php artisan migrate` (`import_jobs`, `import_rows`).
+  - Not yet:
+    - Photos in the file (by link or in a ZIP): the photos are added draft by draft [A]; a link to a photo elsewhere would also need a fetch from outside, which the photo pipeline does not do.
+    - Updating existing ads from a file (prices, stock): not in K-5-07 either (next note); the price tool of K-5-05 changes prices.
+    - A file for several categories at once, and a feed (K-8-06).
+    - Checking a native speaker reads the column names and messages well in Sinhala and Tamil **[NV]**.
+
+- K-5-07 (14 Dec 2026, R2): inventory status, automatic renewal and posting later (BIZ-08, BIZ-09, LST-11).
+  - **Reserved** [A]: a seller marks a live or paused ad "Reserved" (`POST /me/listings/{id}/reserved`, `{reserved}`), and back to available. It is a flag (`listings.reserved_at`), not a status: the ad stays on the site and in search, with a plain label (a clock and the word, never the paid amber) on its card and its page, where it says a buyer may still ask. It is cleared when the ad ends for good (sold, removed, deleted). No search filter for it yet [A].
+  - **Renews by itself** [A]: only a trader's live ads (members who are traders, so every business team), switched by the team's tools. When such an ad reaches its end, `listings:expire` runs its lifetime again (as a free renewal: no status change or new review, `renewed_count` counted), up to 12 times in a row (`listings.auto_renew.max`), then it ends as usual. Such an ad gets no "ends soon" reminder. A held ad is not renewed.
+  - **Team tools**: `POST /me/business/ads/flags` (`{flag: reserved|auto_renew, on, ads}`; each ad on its own, like the moves; limit `business_ads`), audited once as `business.ads.flagged` (the flag, on or off, and the ads), labelled in three languages. Each row says "Reserved" and "Renews by itself"; the bar offers "Mark reserved", "Mark available", "Renew by itself" and "Stop renewing by itself", each with how many ads it applies to.
+  - **Posting later** [A]: on the last step of posting, "Post later" takes a day and time in Sri Lanka, from 10 minutes to 30 days ahead (`listings.schedule`), and `PUT /posting/drafts/{id}/schedule` (`{at}`, null to drop it) keeps it on the draft (`submit_at`). `listings:submit-scheduled` (every minute) sends each due draft with the same `SubmitDraft` as "Post ad", in the member's language: the ad is reviewed as usual. When that fails (a repeat, a field no longer right, the limit), the draft keeps the reason (`schedule_error`), which the check step shows, and is not tried again. New ads only: a change to a live ad is saved at once (`schedule_new_only`). Open to every member, not only traders [A]. Choosing a time counts against the posting limit once, then posting does not count again.
+  - **A larger posting limit for traders** [A]: `ad_posting_trader`, 100 a day, instead of `ad_posting` (5 a day), so a business can post what a stock file made.
+  - **API**: the ad card and the ad's page carry `reserved`; My ads carries `reserved`, `auto_renew` and `actions.reserve`; the team's ads carry `reserved`, `auto_renew` and `actions.reserved`, `actions.auto_renew`; a draft carries `schedule {at, failed}`. Errors: `flag_not_switchable` (422, with the flag's own sentence), `schedule_new_only`, `schedule_incomplete` (422), and a validation error on `at`.
+  - **Website**: the reserved label on cards and the ad page; "Mark reserved" and "Mark available" in My ads, with the tags; the team bar's four switches with a note on renewing; "Post later" on the check step, with the time chosen, "Do not post later", and why a time failed. Every text is in three languages; Vitest renders them through the accessibility audit. Not checked in a browser at 360 px **[NV]**.
+  - **Deploy:** `php artisan migrate` (the columns above). The scheduler runs `listings:submit-scheduled` every minute.
+  - Not yet:
+    - A stock count (several of the same item) and "sold out" for a business's ads: not asked for by the plan's items [A].
+    - A repeating schedule ("every Monday") and bumps on a schedule (K-6's boosts have their own `scheduled_bumps`).
+    - Native-speaker review of the new Sinhala and Tamil texts **[NV]**.
+
+- K-5-08 (14 Dec 2026, R2): full analytics: trends, comparisons, ads with views but no contacts, and what a boost did (BIZ-04; 09 §5.10 "Analytics"; 04 "proof of delivery").
+  - **For whom** [A]: the team of a verified, open business, behind `business_accounts`, like the team's ads: the owner and managers see every ad of the team (or one member's), an agent their own. Every seller keeps the basic figures of K-4-16, free; the boost results are for every seller.
+  - **API**: `GET /me/business/figures?days=&member=`: the period is one of 30 (the default), 7 or 90 days, today included, in Sri Lanka's days (`members.figures.periods`) [A]. It gives the totals (views, numbers shown, WhatsApp opened, chats, saves, and contacts: the three ways a buyer reached the seller), the same for as many days just before, each day's views and contacts, the 50 most viewed ads (then live ads not yet seen; `listings.stats.report_ads`) with `ads_total`, and `quiet`: live ads seen at least 10 times with no contact (`quiet_min_views`, up to `quiet_ads` 20) [A].
+  - **Comparison with similar ads** [A]: each ad shows the views an ad of its category had on average in the same days, over the category's ads seen at least once then (an ad never seen has no daily row, so the figure leans high; said so in the contract). Comparison with the days before: up or down by a whole percent, the same, or "none before"; never a percent of nothing.
+  - **What a boost did** [A]: `GET /me/ads/{id}/boost-results` (the seller's own ad; whatever the checkout switch says, so a boost staff gave has results): for each boost that began (not cancelled or refunded), the latest 10 (`billing.results.shown`), the ad's figures on the days it ran (up to today while it runs) and on as many days just before. A bump has no length: it is measured over its day and the 2 after (`billing.results.bump_days`).
+  - **One way to read**: Listings' new `AdFigures` contract (`EloquentAdFigures`); Business and Billing call it, and only Listings reads the daily rows. Periods are at most 90 days, so the monthly roll-up (after 24 months) is never needed.
+  - **Website**: `/{lang}/account/business/figures`, linked from Account → Business ("Figures"): the period chips and, for the owner and managers, whose ads; six figures with their change in words; each day's views as bars (one series, the primary colour, a native tooltip per day, the whole read out as numbers) with a table of every day; "Seen, but no contact" with what often helps; the ads by views beside their category's average. The ad's own page in the account shows "What your boosts did" (before and during, as a small table). Every text in three languages; Vitest renders every state in all three through the accessibility audit. Not checked in a browser at 360 px **[NV]**.
+  - **Deploy:** nothing to migrate.
+  - Not yet:
+    - Search impressions and shares (11 §5; 12 §2.4): counting an ad shown in results needs the browser to report every result page, which costs more than the figure is worth now [A]. `listing_promotions.impressions` stays for paid places.
+    - A download of the figures (CSV), and figures by category or district for the whole team.
+    - Native-speaker review of the new Sinhala and Tamil texts **[NV]**.
+
+- K-5-09 (14–16 Dec 2026, R2): reviews and ratings of sellers (TRS-06; BR12). Behind the flag `reviews`, which is **off** until there is enough activity for reviews to mean something and moderators to read the queue.
+  - **Who may write** [A]: a member who was in contact with the seller about that ad: a chat the seller answered, or the number shown while signed in (Messaging's new `ContactHistory` contract). From 24 hours after that contact until 90 days after it (`reviews.wait_hours`, `window_days`), once per ad. Never about their own ad or someone in their own business team (refused by the product; rule R04).
+  - **What it holds** [A]: 1 to 5 stars, up to 4 of 8 offered words (as described, fair price, quick reply, on time, friendly; not as described, slow reply, no show: `reviews.tags`), and optional words up to 1,000 characters without phone numbers, emails or links (BR11). Stored as written, with its script.
+  - **Checks** [A]: a review is held for a person, not shown, when its writer joined under 7 days ago, when the seller got 5 reviews in 24 hours, or when the writer reviewed the same seller in the last 30 days (`reviews.checks`). Otherwise it shows at once, and the seller is told (the ad and the stars, never who wrote it).
+  - **The rating** [A]: an average to one decimal shows once a seller has 3 published reviews (`reviews.min_shown`); before that only the count. Shown on the ad page, the seller's profile and a shop page (the whole team's reviews together). Trust keeps the reviews; the other modules read `App\Shared\Reviews\SellerRatings`.
+  - **The seller's answer**: one per published review, up to 600 characters, same words rule; the seller may change or remove it. The writer may delete their review.
+  - **Reports**: any signed-in member reports a published review; one report puts it in the staff's queue (`reviews.report_queue`) [A]. The same member's report counts once.
+  - **Staff** (back office → Moderation → Reviews, with `reports.handle`): three queues, held, reported and hidden. Publish a held one, keep a reported one, or hide one under a review rule (R01 not a real dealing, R02 abuse or personal details, R03 off topic or advertising, R04 conflict of interest; `data/policy`) with a reason. A hidden one can be published again. Staff never change a review's words or stars (BR6); the screen has no edit control. Every decision is audited (`trust.review.published`, `hidden`, `kept`) with labels in three languages. Hiding a review does not sanction the account, and there is no appeal form for reviews: the writer writes to support [A].
+  - **API**: `GET /sellers/{id}/reviews`; `GET /me/reviews` (written, and the ads still open to review), `GET /me/reviews/check?ad=`, `POST /me/reviews` (10 a day, `review_write`), `DELETE /me/reviews/{id}`, `GET /me/reviews/received`, `PUT /me/reviews/{id}/reply` (30 an hour), `POST /reviews/{id}/report` (20 a day). Errors: `review_own_ad`, `review_own_team`, `review_no_contact` (403), `review_exists`, `review_not_published` (409), `review_too_soon`, `review_too_late` (422).
+  - **Website**: the rating on the ad page, the seller's profile (with the list of reviews and the seller's answers) and the shop page; `/{lang}/account/reviews` (the ads you can review, what you wrote, what was written of your ads, with the answer box) and `/{lang}/account/reviews/new?ad=`; linked from the account page while the flag is on. Every text in three languages; Vitest renders the states in all three through the accessibility audit. Not checked in a browser at 360 px **[NV]**.
+  - **Personal data**: a member's copy of their data has the reviews they wrote and those of their ads (the writers unnamed). Erasing an account deletes the reviews about its ads; those it wrote stay, without a name (11 §8).
+  - **Deploy:** `php artisan migrate` (`reviews`); `php artisan catalogue:import` for the R codes (it refuses once staff have edited the catalogue; no server is in that state yet, and a command that loads only the rule codes would be needed then); then the flag `reviews` when wanted.
+  - Not yet:
+    - Reviews by sellers of buyers, and photos in a review: not asked for by the plan.
+    - Hiding only the seller's answer: hiding takes the whole review with its answer off the site [A].
+    - ~~The services category's own review rules (K-5-18)~~: decided on 16 Dec 2026, the same rules as every category (K-5-18 note).
+    - Native-speaker review of the new Sinhala and Tamil texts **[NV]**.
+
+- K-5-10 (16 Dec 2026, R2): optional identity verification (ACC-08; 05 §E: the badge says what was checked, not "safe"). Behind the flag `identity_verification`, which is **off** [A]: until moderators have time for the queue and the privacy notice names the check.
+  - **What it is** [A]: a member may send a photo of their national identity card, passport or driving licence. Staff check that the name and the end of the number match the paper. Then the member's ad pages, profile and chat header say "ID checked". Nobody has to do it, and nothing else depends on it: no limit, ranking or category asks for it. It does not change how the member sells (a private seller stays private).
+  - **Built on K-5-01's papers** (`user_verifications`, `type` identity): the same private disk, cleaning by `ImageProcessor` (no metadata, no location; tested with a GPS photo), staff-only view, and deletion 30 days after the decision. Of the number only the last four characters are kept; the name on the paper is seen by staff only and is not written to the audit log.
+  - **API** (Identity): `GET /me/identity-check` (where it stands; the papers accepted; never the name, number or photos) and `POST /me/identity-check` (multipart: `name`, `document`, `number`, 1 to 3 `photos`; 5 tries a day, `identity_apply`). Errors: `verification_pending`, `identity_verified` (409: checked once, until withdrawn). The ad's seller, the seller's profile and the other person in a chat carry `id_checked`.
+  - **Staff** (back office → People → Identity checks, with `businesses.verify`: the same people who see business papers [A]): the queue, the oldest first; one check shows the name and the number's end beside the photos. Mark as checked, refuse with one of the five reasons (worded for an identity paper where that differs) and an optional note, or withdraw a mark with a written reason. Opening the paper and every decision are audited (`identity.id_check.submitted`, `viewed`, `approved`, `rejected`, `revoked`), labelled in three languages. An identity check cannot be opened through the businesses' pages, nor a business's papers here. The pages are those of business verification, with their own words.
+  - **The member is told** (`identity_checked`, `identity_not_checked`, `identity_withdrawn`), and the notice opens Account → Identity check. The seller's live ad pages are refreshed on the website when the mark comes or goes.
+  - **Website**: `/{lang}/account/identity`, linked from the account page while the flag is on: what the check is and is not, how the photo is kept, where the check stands, the reason and what to do after a refusal, and the form (the number is never remembered by the browser). The "ID checked" badge is among the seller's facts. Every text in three languages; Vitest renders the states in all three through the accessibility audit. Not checked in a browser at 360 px **[NV]**.
+  - **Deploy:** nothing to migrate. Before the flag goes on: add the identity check to the privacy notice (what is collected, why, 30 days) **[A]**, and tell moderators how to read each paper.
+  - Not yet:
+    - "ID checked" on ad cards in lists: only where a buyer meets the seller (the ad page, the profile, the chat) [A].
+    - A check against a government register, a selfie match or an expiry date for the mark (`expires_at` exists, unused): staff read the paper by eye.
+    - Requiring the check for some categories or limits (the catalogue's `VerificationLevel` could ask for it): a product decision for the owner.
+    - Native-speaker review of the new Sinhala and Tamil texts **[NV]**.
+- K-5-12 (16 Dec 2026, R2): quick replies and photos in chat (MSG-05, MSG-06).
+  - **Quick replies** (website only, no switch): four ready-made lines for the buyer (still available, last price, where to see it, today) and four for the seller, in the page's language, above the message box. A tap puts the line **in the box**; it is never sent on its own, so the member can change it first [A]. No line holds a number, a price or a link (tested).
+  - **Photos** behind the flag `chat_images`, which is **off** [A]: turn it on once moderators have seen the report screen with photos. `POST /conversations/{id}/images` (multipart, one `photo`, optional `client_key`); the message has `kind` `image`, an empty `body` and `image` sizes.
+  - Every photo goes through `ImageProcessor` with the same rules as ad photos (`config/media.php`): re-encoded to WebP, no location or other metadata, the original never kept. Two files are kept, a large one and a small one, on a **private** disk (`chat.images.disk`, env `CHAT_IMAGES_DISK`, default `local`); they have no public address.
+  - A photo is read only through `GET /conversations/{id}/messages/{message}/image` by the people in the conversation (anyone else gets 404). The website passes it on with the member's session at `/{lang}/messages/{id}/photos/{message}`.
+  - A photo can be sent only **after the other side has written** (409 `image_too_early`) [A]: a stranger cannot open a conversation with a picture. Limit `chat_images`: 20 an hour, 60 a day [A] (`config/limits.php`).
+  - **Receipt warning:** a photo from the buyer shows the seller the policy pack's `receipt_image` warning ("a payment slip can be faked; check your own bank account"), on every such photo [A]. We do not try to read the picture.
+  - **Staff** see a chat photo only inside a report case that includes the conversation (`/staff/moderation/reports/{id}/photos/{message}`, permission as for the case), never in a list [A]. They cannot remove one photo: they act on the member or the conversation as before.
+  - Photos are deleted with their conversation by the retention job (`MessagingRetention`). They are **not** in the member's data copy yet [A]: the copy lists the message as a photo with its time. Decide with Q28 whether the files belong in it.
+  - **Not done:** photo messages have no outbox on a weak signal (a failed one must be chosen again); no scanning of chat photos for banned content (reports only).
+  - **Deploy:** nothing changes while the flag is off. Before turning it on in production, point `CHAT_IMAGES_DISK` at a private object-storage disk.
+- K-5-13 (16 Dec 2026, R2): offers in chat (BUY-04; 05: "a structured offer message with accept / decline / counter; no payment involved").
+  - Behind the flag `chat_offers`, which is **off** [A]: the owner should try it before members see it.
+  - `POST /conversations/{id}/offers` (`amount` in whole rupees, optional `client_key`) stores a message of `kind` `offer`. Either side can make one: the buyer's offer, or the seller's price back (the "counter"). `POST …/offers/{message}/accept` and `…/decline` are for the side that did **not** make it, and store a message of `kind` `offer_answer`, so the other side hears of it like any message.
+  - **One open offer per conversation** [A]: a new offer from either side marks the open one `replaced`. An answered or replaced offer cannot be answered again (409 `offer_closed`).
+  - **Never a payment (BR14):** nothing is charged or held, the ad's price and status do not change, and nothing marks the ad sold. Under an accepted offer the website says so: "This is an agreement between the two of you. Marketeka takes no payment. Do not pay before you have seen the item."
+  - Bounds: Rs. 1 to Rs. 1,000,000,000 (`chat.offers.max`) [A]; only while the ad is on the site (409 `offer_ad_ended`); limit `chat_offers`, 10 an hour and 30 a day [A]. Blocks, closed conversations and unreachable members stop offers as they stop messages.
+  - An offer has no words (`body` is empty): the website draws it from `offer {amount_minor, currency, status, answers}` in the reader's language. Staff reading a reported conversation see "Offered Rs. X", "Accepted the offer of Rs. X" in their language. The member's data copy has the amounts.
+  - **Not done:** an offer does not expire on its own; no "offers" figure in the seller's statistics; no push text of its own (it is "a new message").
+- K-5-14 (16 Dec 2026, R2): radius search (SRC-08: "within 10 km of Maharagama").
+  - With a **town** chosen, a buyer can add the towns within **5, 10, 25 or 50 km** [A] (`search.radius.choices`): `GET /search?place=maharagama&radius=10`. The answer's `radius {km, choices}` says what can be chosen; the website draws the choices as links under the place filter ("Maharagama only", "Within 10 km of Maharagama").
+  - **How distance is measured** [A]: between **town centres**, in a straight line, from the positions in the places data (2,127 of 2,156 places have one **[V]**, counted in `data/locations/out/locations.csv`). Ads are placed by town, so nothing uses or reveals a seller's or a buyer's own position. The filter says so in words.
+  - It works the same on every search engine (Meilisearch, the test engine, the database fallback): the API turns the distance into the list of towns inside it (`Places::townsWithin()`), and filters by town. No geo index is needed.
+  - A district or a province has no distance around it; a town without a position offers none. A value that is not one of the choices is ignored, never an error. A results page with a distance is not the canonical page (its town's page is).
+  - A saved search keeps its distance and counts it as one filter.
+  - **Not done (BUY-08):** the distance of each ad from the chosen town on its card; "near me" from the phone's position (it needs the visitor's location, so a privacy decision first); roads instead of straight lines.
+- K-5-15 (16 Dec 2026, R2): compare ads (BUY-02; 05: "side-by-side of attribute values within one category; free from the dynamic attribute system").
+  - Website only; no API change and no switch [A]. "Compare" on an ad page puts the ad on a list kept **on the visitor's device** (`localStorage` key `marketeka.compare`), for guests and members alike. Nothing about it is sent to Marketeka or stored for a member [A].
+  - Up to **3 ads** [A] of **one category**: the rows are that category's fields, taken from the ads' own `facts` (data, not code). An ad of another category starts the list again, and the visitor is told so [A].
+  - `/{lang}/compare?ids=a,b,c`: price, place, seller kind, then every field any of the ads gives, in the form's order. A value an ad does not give reads "Not given". The address names the ads, so the page can be reopened or shared; it is never indexed. Opened without ids, it reads the device's list.
+  - Sold or ended ads stay in the comparison while their page is shown, marked "No longer available"; one whose page is gone is left out.
+  - **Not done:** no "Compare" on result cards (kept light); no highlighting of the rows that differ; the list does not follow a member to another device.
+- K-5-16 (16 Dec 2026, R2): price-drop alerts on saved ads (BUY-03).
+  - When a seller lowers the price of an ad on the site, each member who saved it is told: a notice under "Alerts" ("The price of “…” went down from Rs. X to Rs. Y"), with the email and push they chose for alerts (K-4-14). It opens the ad.
+  - "Lower" means lower than **the lowest price the member knows**: the price when they saved it, or the one of their last alert (`favourites.price_alerted_minor`). A price put up and brought back down is not a drop [A], so a seller cannot make alerts by raising a price first.
+  - Bounds, in `config/search.php` `favourites.price_alerts`: a drop under 1% is not told [A]; one alert per saved ad in 24 hours [A]; `on` (env `PRICE_DROP_ALERTS`) stops them all. No alert while the ad is off the site, to the seller for their own ad, or to an account that is not active.
+  - The saved-ads page shows "Price went down. It was Rs. X when you saved it." under an ad that costs less now (`price_was_minor` in `GET /me/favourites`).
+  - How: a queued listener on `ListingUpdated` (`Search\Actions\PriceDropAlerts`); no scheduled job. Search raises `SavedAdPriceDropped`; Notifications writes the notice (`price_dropped`).
+  - **Not done:** a second drop inside the 24 hours is not told later on its own (the member sees it in the list); no "price went up" notice; no alert for guests' saved ads (guests cannot save).
+  - **Deploy:** one migration (two columns on `favourites`). On by default.
 
 - K-6-03, K-6-04, K-6-05, K-6-07, K-6-11 (11 Dec 2026, R2): PayHere, the member's checkout, the daily check, invoices and refunds (PAY-02, PAY-03, PAY-12). Members can buy only while the flag `member_checkout` is **on**; it is **off**, and no gateway is set.
   - **Gateway (K-6-03)**: `Billing\Contracts\Gateway`, implemented by `Billing\Gateways\PayHere`, chosen by `BILLING_GATEWAY`. Hosted checkout: the member's browser posts a signed form to PayHere's page, and the card is typed there, never on Marketeka. PayHere's word comes by a signed callback (POST /api/v1/payments/payhere/notify, `md5sig` checked with the merchant secret; a bad signature is refused with 400 `invalid_callback`; 300 a minute per address). Refunds and payment look-ups use PayHere's merchant API (OAuth). Amounts are converted to and from minor units without floating point. The hash, the signature and the status codes follow PayHere's documentation **[O]**; nothing was tried against PayHere's sandbox, which needs merchant keys **[NV]**. With no gateway, a paid boost cannot be bought (`payments_closed`), and free ones still work.
@@ -1500,11 +1755,120 @@ Also done:
   - **Photos** (`PhotoViewer`): one photo large with previous and next arrows and "3/5" on it, and a row of small photos under it to jump to one (the current one outlined). Still a scroll-snapped row underneath, so a phone swipes without the script. With data saver on, only the cover shows, without arrows or small photos, until "Show all photos" (K-4-23). The data saver's "show" puts back the browser's own `display` on what it hid, so `data-saver-defer` sits on a plain wrapper, never on a flex row: on the row itself the small photos stood one above the other (found by the owner; checked in Chrome with data saver on, all five in one line) **[V]**.
   - **Description formatting** [A]: bold words, bulleted and numbered lists, from three buttons over the description box (and Ctrl+B). Kept as plain text with marks a seller can also type (`**bold**`, `- point`, `1. point`), so the text is stored as written and no HTML, link or style can be added; the ad page and the preview draw the marks, the page's meta description and structured data leave them out. Staff see the text with its marks. No headings, links, colours or sizes: they would let an ad shout or point elsewhere.
 
+- Owner's requests (11 Dec 2026, built 11–12 Dec): the Marketeka mark on photos (D27), a map pin and Share (D28), the ad page's look (D30), and details suggested from photos (D29). The decisions and their reasons are in `18` §0; the photo and map details in `10` §8.
+  - **The mark on photos (D27):** `App\Shared\Media\Watermark`, asked for by `ProcessPhoto` alone (`ImageRules::withWatermark()`), so shop logos, verification papers and sizes remade by `listings:photo-sizes` are never stamped. The name over the centre of the 2048, 1280 and 800 px sizes, at 40% opacity and 45% of the width; the 480 px thumbnail stays clean [A] (`config/media.php` `watermark`). The perceptual hash is taken before the mark. Photos processed before stay as they were; `PHOTO_WATERMARK=false` turns it off for new uploads. The photo step tells the seller, in three languages.
+  - **The map pin (D28):** the catalogue's `map_pin` (type `location`, optional), already on the property and land categories, now has a picker in the posting form (`MapPicker`: drag, tap, arrow keys, or the phone's location, so `Permissions-Policy` allows `geolocation` for the site itself). The API never sends the pin: `Listings\Actions\AdMapPoint` moves it to a grid of 0.005° and the ad's `map` adds a circle of 500 m (`config/listings.php` `map`) [A]. The ad page's map (`AdMap`) is drawn on the server from map tiles, with no script; it loads when scrolled to and waits for "Show" under data saver (K-4-23); "Open in Google Maps" goes to the area. Tiles come from OpenStreetMap's servers until `MAP_TILES` names a tile service [A].
+  - **Share (D28):** `ShareButton` on every available ad: the phone's own share sheet on a touch screen; elsewhere copy the link, WhatsApp or Facebook. The visitor sends the link from their own account; Marketeka sends nothing, so BR11 is untouched. Counted as `ad.share` with the method only (K-4-25). An ad's views stay for its seller (My ads), not shown to buyers.
+  - **The ad page's look (D30):** a light grey page (#eef0f3) with the photos, the title and price, the details, the description, the map and the seller each in a white card (`components/ad/panel.ts`); on phones the title's card no longer overlaps the photos. The rest of the site keeps D24's palette.
+  - **Details from photos (D29):** K-7-04 brought forward in a self-hosted first form, **off**. Plan, as built and what is left: `AI-PHOTO-SUGGESTIONS.md` §12 and §15. Left: the owner's 60–100 evaluation photos (§9), then the flags. On 13 Dec 2026 heavy machinery's machine type was added to what photos can fill, and `composer dev`'s worker now takes the `ai` queue (§15 rows 12–13).
+  - **Also fixed (12 Dec 2026):** two index names were over MySQL's 64 characters (`listing_promotions`, `legal_request_targets`); the SQLite tests could not see it, and the first migration on the server would have stopped. Both are named now, and `tests/Feature/Platform/MySqlNameLimitsTest.php` checks every table and index name on each test run (rule in `apps/api/.ai/rules/modules.md`).
+  - **Also fixed (13 Dec 2026):** every `ApiException` was logged as an error with a stack trace of about 100 lines, including the API's routine answers (not found, account closed, photo too large). On the server, where each container keeps 50 MB of log, ordinary 404s would soon have pushed the real failures out. An `ApiException` under 500 is no longer logged; a 5xx one still is (`bootstrap/app.php`; test in `tests/Feature/Api/ErrorFormatTest.php`; rule in `apps/api/.ai/rules/api.md`).
+  - **Also fixed (13 Dec 2026):** a refusal's "Try again in …" chose its unit before rounding up, so a wait of 3,541–3,599 seconds read "60 minutes" and one just under a day "24 hours". An hour's limit is worded a moment after it is hit, so members met it; a slow test run showed it in `ChatTest`. Now "one hour" and "one day" (`Limits::message`; the edges in `tests/Feature/Platform/LimitsTest.php`).
+  - **Deploy:** `php artisan migrate` (`ai_results`; the photo hint columns of the catalogue), then `php artisan catalogue:vision` (`deploy.sh` runs it); `VISION_TOKEN` (made by `init-env.sh`), `MAP_TILES` and `PHOTO_WATERMARK` in `deploy/.env`; build the `vision` image (`deploy/vision.Dockerfile`; not yet built in Docker [NV]).
+
 - **Id:** `K-` plus phase and sequence. **Feature:** the id in `FEATURE-CATALOG.md`.
 - **Size:** S up to 2 days · M up to 1 week · L up to 2 weeks · XL more than 2 weeks (split before starting). Sizes are estimates **[A]** for one experienced developer.
 - **Pri:** P1 must · P2 should · P3 could.
 - **Depends on:** items that must be finished first.
 - Phases, effort totals and acceptance criteria are in `15-development-roadmap.md`. Every item includes its automated tests and its strings in three languages; that is part of "done", not a separate item.
+
+- K-6-12 (16 Dec 2026, R2): finance screens (ADM-07). Orders with their payments, refunds, prices, promo codes and outages were built with K-6-01 to K-6-11. This adds the last part: **revenue from the ledger**.
+  - `/staff/billing/revenue`: the last 12 months (`billing.revenue.months`), the current one first, and their total. For each month: sales (without tax), given back, net, tax, the gateway's fees, and how many payments and refunds.
+  - Read from `ledger_entries` **only** (11 §10), through Billing's `RevenueReport` contract; never from orders or payments. A month is a calendar month in Sri Lanka's time, so a payment at 00:10 on the 1st belongs to the new month (tested).
+  - Who sees it [A]: staff who may set prices (`billing.prices`, administrators). There is still no Finance role: add one when someone is hired for it (08 §10).
+  - Figures only: the screen changes nothing, so it writes nothing to the audit log.
+  - **Not done:** a list of invoices and credit notes for staff (members download their own; staff find them through the order); a CSV or accounting export; revenue by product; a day-by-day view. Tax lines stay empty until Q26 is answered.
+
+- K-6-13, the bank transfer part (16 Dec 2026, R2): a business plan paid by bank transfer (PAY-03: "bank transfer with reference for plans"). Behind the flag `bank_transfer`, which is **off**. The other half of K-6-13, a second gateway for LANKAQR, still waits for the gateways' answers (Q15: no QR-capable gateway is chosen).
+  - **The member**: on the plan page (`/{lang}/account/business/plan`) a "How to pay" choice shows while the flag is on and the account is filled in: PayHere's page (when a gateway is set), or bank transfer. Nothing is chosen for them. Bank transfer places the order and opens its page, which shows Marketeka's bank, branch, account name and number, the amount, **a reference to write on the transfer** (`MK` and 8 letters and digits that are not mistaken for each other), the last day, and a line that money goes only to the account on that page (BR11). Works without any gateway.
+  - **How long it waits** [A]: 7 days (`billing.bank_transfer.days`), not the 120 minutes of a card order. Then `billing:expire-orders` cancels it. Money that arrives later still pays it: staff can record a transfer for a cancelled order.
+  - **Staff**: Billing → Orders shows the reference on such an order (and finds the order by it: search). An administrator presses "Record the transfer" once the transfer is on the bank statement, and enters the bank's own reference, the amount and the day it arrived.
+    - New permission `billing.payments` (administrators and super administrators) [A]: seeing orders is not enough, since this delivers a paid plan and writes revenue.
+    - **Only the order's exact total pays it** [A]. Any other amount is sent back by hand and nothing is recorded: no part payments, no credit kept.
+    - One bank reference pays one order, once. The day cannot be before the order or in the future.
+    - Audited: `billing.bank_transfer.confirmed`, with the order's reference, the bank's reference, the amount and the day, under the staff member's name.
+  - **From there it is a payment like any other**: `RecordPayment` with the source `bank_transfer` in `payments.gateway`, so the ledger, the invoice ("Paid with bank transfer"), the plan's period, the member's notice and the revenue screen need no second path. The daily check against PayHere leaves these payments alone.
+  - **Refunds** [A]: the same two people as any refund (K-6-11). Nothing can send the money back for us, so the approval writes the ledger and the credit note, and tells the approver to send the amount back by bank transfer to the account it came from. Check with the accountant whether the books want the bank's reference of that transfer too **[NV]**.
+  - **Only Marketeka's own products, only to Marketeka's own account** (BR14). Only plans: boosts are small and wanted at once, so they stay on the gateway [A].
+  - **Not done:** matching a bank statement file to orders by itself; a reminder to the member before the last day; a notice to staff when a new bank order is placed (they see it under Orders, status "Waiting for payment"); labels for the newer flags on the flags screen (it shows their keys).
+  - **Deploy:** `php artisan migrate` (two columns on `orders`; the permission). Set `BANK_TRANSFER_BANK`, `BANK_TRANSFER_BRANCH`, `BANK_TRANSFER_ACCOUNT_NAME`, `BANK_TRANSFER_ACCOUNT_NUMBER`; then turn on `bank_transfer` (needs `member_checkout` and `business_accounts`). **The owner has not given the account yet.** Someone must read the account's statement every working day: the order page tells the member "usually within 2 working days" (`billing.bank_transfer.confirm_days`).
+  - Native-speaker review of the new Sinhala and Tamil texts **[NV]**. Not tried in a browser **[NV]**.
+
+- K-5-18 (16 Dec 2026, R2): the Services category. Decided by Claude at the owner's instruction (16 Dec 2026: "use the services categories ikman.lk uses, from the competitor research") **[A]**.
+  - **Subcategories**: Trade services; Domestic services; Events & entertainment; Health & wellbeing; Travel & tourism; Other services. These are ikman's six (`_research-notes/A-sri-lanka-competitors.md`, Services, 15,446 ads when counted **[O]**), and the list 07 §3 row 12 proposed.
+  - **Vehicle services** (under Vehicles) opened with it: ikman lists "Auto Services" under Vehicles **[O]**. Veterinary services was already open.
+  - **Fields** (07 §4.10), all data in `data/catalogue`, no per-category code:
+    - Service type, required, a filter: one list, of which each subcategory offers its own part (Trade: electricians, plumbers, masons, carpenters, painters, welding, tiling, roofing, aluminium, AC and fridge repairs, appliance repairs, CCTV, computer and IT, solar; Domestic: cleaning, home help, child care, elder care, cooks, gardening, pest control, laundry, drivers, movers, security; Events: photography, catering, decorations, music and sound, performers, bridal, halls, planning, cakes, equipment hire; Health: salons, Ayurveda, fitness, yoga, physiotherapy, home nursing, counselling, nutrition; Travel: tours, guides, airport transfers, air tickets, hotel booking, safaris, pilgrimages), each closed by "Other". "Other services" has no type. **The types inside each subcategory are Claude's proposal [A]**: the research recorded ikman's subcategories, not what is under them.
+    - Service area, required, a filter: the districts the advertiser works in (the 25, spelled as in `data/locations`).
+    - Experience in years, optional. Registered business (yes/no), optional: **the advertiser's own statement**; the field's help and the safety notice both say Marketeka has not checked it.
+  - **Left out on purpose** [A]: a "spa / massage" type (rule P on sexual services; a real one posts under Other and is read by a person), and "visa" or "foreign jobs" types (foreign employment needs an SLBFE licence, 07 §4.11). The owner can add them in the back office.
+  - **Review rules** [A]: every services ad is read by a person before it shows (`always_manual`, as Veterinary services), whatever the risk rules or `auto_approve` say: 07 §3 keeps Services back because it "needs reviews and business verification to be trustworthy". Price optional (Rs. 100 to Rs. 10,000,000 when given); photos optional; ad type `service` only.
+  - **Members' reviews of sellers** (K-5-09) work for services as for any ad: who may write, the checks and the R rules are the same. No separate rule set was made [A]: nothing in the plan says what would differ.
+  - **Safety notice** `services` (new, `data/policy`): agree the work and the price in writing; never pay the whole amount before the work is done; pay in parts; "registered business" is the advertiser's statement; get a receipt.
+  - Catalogue now: 96 categories, 140 fields, 972 options. The workbook's open question on scope is replaced by one asking the reviewer to check the type lists.
+  - **Deploy:** `php artisan catalogue:import` loads it. It **refuses once staff have edited the catalogue** in the back office; then add the categories there by hand (Categories → New), or load them on a copy first. Not yet in search synonyms (`src/synonyms.py`): "plumber", "බාස්" and the like would help **[A]**.
+  - Native-speaker review of the Sinhala and Tamil names **[NV]** (the review workbook lists them).
+
+- K-5-19 (16 Dec 2026, R2): the public rules page was built with K-2-18 (`/{lang}/rules`). This adds **the figures for the transparency note** (TRS-13; 14: "a yearly transparency note (ads reviewed, removed, appeals upheld)"). The note itself is not written: there is nothing to report before launch.
+  - `/staff/transparency` (menu: Transparency figures): a calendar year of Sri Lanka's time, this year and the four before it. Counts only; no member, ad or staff member is named, so the page can be copied into a note as it is.
+    - Ads: sent in for review, published.
+    - Review by staff: reviewed, approved, returned, removed; published by the risk rules without a person.
+    - Returns and removals **by rule**, with the rule's public title, the most used first.
+    - Appeals: received, decided, decision kept, decision changed, and the share changed.
+    - Reports from members: received, acted on, closed without action.
+    - Account measures: warnings, blocks on new ads, suspensions, bans, and measures lifted.
+    - Requests from authorities: for information, to take content down, to keep records.
+    - Reviews of sellers hidden under a review rule.
+  - A year that is not over says so: publish a note only for a finished year [A].
+  - Who sees it [A]: those who see the health dashboard (`health.view`, administrators).
+  - How: Trust's `TransparencyFigures` contract gives the counts; the ads come from the health figures (`Health`). Counted at most every 15 minutes. Figures only: the screen changes nothing, so it writes nothing to the audit log.
+  - **Not done:** the note's own page on the website (write the first one after the first full year, or the first half-year if the owner wants one sooner); a download (CSV); figures by category or district; requests from authorities by how they ended.
+
+- K-7-05, the part that needs no AI (17 Dec 2026, R3): **advice to the seller when a photo looks dark or blurred.** The other half of the item (screenshots, and phone numbers written on photos) needs OCR or a vision model and is not built.
+  - How: image statistics only (`App\Shared\Media\ImageQuality`), measured by the worker as it processes a new ad photo, on a copy 512 px on its longer side, before the Marketeka mark goes on. Four numbers are kept with the photo (`listing_media.quality`): brightness, the brightness of its brightest parts, contrast, and sharpness (its strongest edges as a share of its contrast). No model, no outside service.
+  - Cost **[O]**, timed on the owner's development PC (two slow cores, busy at the time): the measurement took 0.1 to 0.25 s for a photo, most of it shrinking the 2048 px master to 512 px. Processing an 8-megapixel photo took 3.7 s without it and 3.8 s with it (about 3 % more). Not timed on the server.
+  - The numbers are kept, not a verdict: the limits are configuration (`config/media.php`, `photos.advice`) and are applied when the photo is shown, so they can change without reading photos again.
+    - Dark: the average brightness is under 50 of 255 and even the brightest parts are under 150. A lit item in a dark room is not called dark.
+    - Blurred: sharpness under 18 of 100, in a photo with real contrast. A plain wall or a blank page has nothing to judge and is never called blurred.
+  - Measured on 15 sample photographs that ship with Windows, sharp and then blurred by me **[O]**: sharp ones gave 34 to 87, slightly soft ones 10 to 30, visibly blurred ones 17 or less. So 18 calls no sharp photo blurred and catches what a buyer would see. The limits are starting values **[A]**: check them against real ad photos in the closed beta. The local ad photos were not used (they carry another site's mark).
+  - What the seller sees: one sentence under the photo in their language ("This photo looks dark. If you can, take it again in daylight… You can also keep it."), on the photos step of posting and of changing an ad. **Nothing is refused**: the photo is kept, counts, and can be the cover. The API's photo gains `advice` (a list of sentences, empty when nothing was found).
+  - On by default **[A]**; `PHOTO_ADVICE=false` switches it off (then nothing is measured either). Photos processed before this have no numbers and get no advice.
+  - **Not done:** screenshots and numbers written on photos (OCR); the same advice for photos in chat and shop logos (not wanted there); using it in the ad's quality score; a moderator's view of the numbers.
+  - Sinhala and Tamil sentences are mine, not reviewed by a native speaker **[NV]**.
+
+- K-7-07 (17 Dec 2026, R3): **a photo that is also on another account's ad holds the ad for a person.** A new risk rule, `photo_reused`, beside the seven of K-2-17. It never rejects an ad (BR6, BR7).
+  - How: the perceptual hash every ad photo already has (K-2-16). When an ad is sent for review, its photos are compared with the photos other accounts put on ads in the last 365 days (the newest 50,000; exact copies are found beyond that too). The same picture resized or saved again is still found (up to 6 of 64 bits apart, as for the same-account check). Plain photos (a white wall) are not compared: they would match each other. No model reads a photo.
+  - What happens: the ad goes to the high-risk queue with 40 points **[A]**, and the moderator reads: "Photos of this ad that are also on ads of other accounts: 1 (ads: 2, accounts: 2, in the last 365 days). It can be a dealer's stock photo, or a copied ad: open the other ads and compare. Staff removed 1 of those ads." with links to up to three of the other ads (those staff removed first) and the rule it points to, C04 "Photos". The moderator decides, and chooses the rule.
+  - Why only hold: a stock photo of a new phone, one person with two accounts and a scammer who copied an ad all look the same to a hash.
+  - It counts photos of ads in any state, removed ones included: a photo from an ad staff removed, on a new account, is the strongest sign. Photos of deleted ads count until retention removes them; a deleted ad is in the numbers but is never one of the links, because staff cannot open it.
+  - Settings (`config/risk.php`): `rules.photo_reused` (on, weight 40, queue), `photo_reused.days` and `max_photos`. The seller's own photos on another of their ads stay the same-account check's business.
+  - **Not done:** the same text on another account's ad (blueprint: "perceptual hash plus text similarity"); at Phase 9 size the comparison should move into the database or the search engine (it reads up to 50,000 small rows in PHP per ad, in a queued job) **[A]**; photos of a business's own team members' accounts are not treated as one seller.
+
+- K-7-10 (17 Dec 2026, R3): **a seller's risk score from plain rules**, for staff. Points for what Marketeka already records about an account, added up, kept between 0 and 100, and shown **with every line that made it**. No model (05: "a trained model needs months of labelled outcomes we do not have"), nothing hidden, nothing stored: it is worked out when the page opens.
+  - Where: the member's page in the back office (a "Risk score" panel), and beside an ad in review (the seller's panel of the moderation console). Members and buyers never see it.
+  - **It informs; it does not act** **[A]**. It never holds an ad, never changes an account, and no screen has a button that uses it. The ad queues keep their own rules, two of which already read the seller's history (a new seller, an earlier removal), so nothing is counted twice into a queue.
+  - What counts (`config/risk.php`, `seller.factors`; all starting values **[A]**):
+
+    | What | Points | Looks back |
+    |---|---|---|
+    | The account is under 30 days old | +15 | — |
+    | None of their ads has been live | +10 | — |
+    | Strikes that count now | +15 each, up to 45 | 180 days (the strike rules) |
+    | Suspensions, blocks on new ads, bans | +20 each, up to 40 | 365 days |
+    | Warnings | +5 each, up to 10 | 365 days |
+    | Things reported about them where staff acted | +10 each, up to 30 | 180 days |
+    | Their ads the risk rules held | +5 each, up to 15 | 30 days |
+    | Staff checked their identity paper | −10 | — |
+    | A business staff verified from its papers | −15 | — |
+    | A member for over a year, 5 or more ads that have been live, no strikes now | −10 | — |
+
+  - Bands: low under 30, medium from 30, high from 60 **[A]**.
+  - Fairness choices **[A]**: a sanction a staff member lifted does not count (lifting is how a wrong one is undone; one that ended on its date does); ten reports of one ad count once; an ad held only as "new seller" is not a held ad (the account's age is already a line).
+  - Each factor can be switched off, and its points and limits changed, in configuration.
+  - **Not done:** using the score to sort a queue or to ask for a ban review; a list of members by score; signals this needs other work for (reused devices and addresses wait for the lawyer's answer on device data; buyers' reviews are not counted because few exist yet); a trained model (Future, AI-10).
+  - Sinhala and Tamil lines are mine, not reviewed by a native speaker **[NV]**.
+
+- Local development, not a backlog item (17 Dec 2026): **`API_TIMEOUT_MS`** for the website (`apps/web/src/lib/api/patience.ts`). The website's server gives the API 3 to 5 seconds per call, which is right for production. On a slow development PC the local API (`php artisan serve`) answers one request at a time on Windows, a page asks for several things at once, and the short limits show "Search is not working right now" although the API would have answered. Measured on the owner's PC (2 cores, 8 GB) **[O]**: one call 0.6 to 3 s with the PC otherwise idle; the home page's calls made together finished in 1 to 3 s at best and 4 to 6 s at other times; one call took 20 to 30 s while a test run was going. Set `API_TIMEOUT_MS=20000` in `apps/web/.env.local` there. Empty in production: a page must say "try again" rather than hang.
 
 ## Phase 0 — Research and planning (no production code)
 
@@ -1675,8 +2039,8 @@ Also done:
 | K-5-15 | Compare ads | BUY-02 | P3 | M | K-2-12 |
 | K-5-16 | Price-drop alerts | BUY-03 | P2 | S | K-4-11 |
 | K-5-17 | WhatsApp alerts with consent | NTF-05 | P2 | M | K-4-14 |
-| K-5-18 | Services category with its attributes and review rules | LST-07 | P2 | M | K-5-09 |
-| K-5-19 | Public rules page and first transparency note | TRS-13 | P3 | S | K-2-18 |
+| K-5-18 | Services category with its attributes and review rules. **Built 16 Dec 2026** with ikman's six subcategories (note above) | LST-07 | P2 | M | K-5-09 |
+| K-5-19 | Public rules page and first transparency note. Rules page: K-2-18. **Figures screen built 16 Dec 2026**; the note itself after launch | TRS-13 | P3 | S | K-2-18 |
 
 ## Phase 6 — Payments and monetization (R2)
 
@@ -1694,7 +2058,7 @@ Also done:
 | K-6-10 | Promo codes and launch credits | PAY-11 | P2 | M | K-6-02 |
 | K-6-11 | Refunds: published policy, request, two-person approval, gateway refund | PAY-12 | P1 | M | K-6-03 |
 | K-6-12 | Finance screens: orders, payments, invoices, refunds, revenue from the ledger | ADM-07 | P1 | M | K-6-02 |
-| K-6-13 | Second gateway for LANKAQR; bank transfer with reference for plans | PAY-03 | P2 | L | Q15 |
+| K-6-13 | Second gateway for LANKAQR; bank transfer with reference for plans. **Bank transfer built 16 Dec 2026, off**; LANKAQR waits for Q15 | PAY-03 | P2 | L | Q15 |
 | K-6-14 | Penetration test of billing flows before go-live | — | P1 | M | K-6-07 |
 
 ## Phase 7 — AI and automation (R3)
@@ -1704,13 +2068,13 @@ Also done:
 | K-7-01 | Repeat the language test on current models; choose vendors; processor contracts | — | P1 | M | K-0-09 |
 | K-7-02 | AI gateway: interface, personal-data removal, routing, schema validation, logging, budget cap, kill switch | AI-01 | P1 | L | K-7-01 |
 | K-7-03 | Evaluation sets per language and task; run on every prompt or model change | — | P1 | M | K-7-01 |
-| K-7-04 | Listing draft from photos with a mandatory check step | AI-01 | P1 | L | K-7-02 |
-| K-7-05 | Image quality checks: blur and darkness (no AI); screenshots and numbers in images | AI-02 | P2 | M | K-7-02 |
+| K-7-04 | Listing draft from photos with a mandatory check step. **Brought forward, 11 Dec 2026 (D29):** a self-hosted first form (select fields from photos, implied values from the model; no description) without the vendor gateway of K-7-02; plan in `AI-PHOTO-SUGGESTIONS.md`. **Built 12 Dec 2026, off** until the evaluation on the owner's photos (§9) | AI-01 | P1 | L | D29 (first form); K-7-02 (vendor models) |
+| K-7-05 | Image quality checks: blur and darkness (no AI); screenshots and numbers in images. **Blur and darkness built 17 Dec 2026** (advice to the seller, nothing refused; note above). Screenshots and numbers in images wait for OCR or a vision model | AI-02 | P2 | M | K-7-02 (the OCR half) |
 | K-7-06 | Moderation pre-screen sorting the queue; measured on a labelled set | AI-05, TRS-08 | P1 | L | K-7-02 |
-| K-7-07 | Cross-account duplicate detection | AI-04 | P2 | M | K-2-16 |
+| K-7-07 | Cross-account duplicate detection. **Photos: built 17 Dec 2026** as the risk rule `photo_reused` (holds the ad for a person; note above). Text similarity across accounts: not built | AI-04 | P2 | M | K-2-16 |
 | K-7-08 | Translation on request, cached, marked as machine translation, not indexed | AI-06, LST-13 | P2 | M | K-7-02 |
 | K-7-09 | Price guidance from comparable ads where at least 30 exist; anonymised history | AI-03 | P1 | L | Volume |
-| K-7-10 | Seller risk score from transparent rules | TRS-09 | P2 | M | K-2-17 |
+| K-7-10 | Seller risk score from transparent rules. **Built 17 Dec 2026**: shown to staff with every line; informs, never acts (note above) | TRS-09 | P2 | M | K-2-17 |
 | K-7-11 | Reply drafts for businesses | MSG-08 | P3 | M | K-7-02 |
 
 ## Phase 8 — Advanced marketplace features (R3) — choose by evidence

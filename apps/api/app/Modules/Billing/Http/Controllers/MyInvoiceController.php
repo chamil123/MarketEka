@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Billing\Http\Controllers;
 
+use App\Modules\Billing\Gateways\BankTransfer;
 use App\Modules\Billing\Models\Invoice;
 use App\Modules\Billing\Models\Order;
 use App\Modules\Billing\Models\Payment;
@@ -49,7 +50,7 @@ final readonly class MyInvoiceController
             'total_minor' => $invoice->total_minor,
             'currency' => $invoice->currency,
             // How it was paid, as the gateway said ("VISA"); null when it did not say.
-            'paid_with' => self::text($method),
+            'paid_with' => BankTransfer::methodName($method),
         ]]);
     }
 

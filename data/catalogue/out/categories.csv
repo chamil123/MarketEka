@@ -12,7 +12,7 @@ vehicles.bicycles,vehicles,2,10,Bicycles,බයිසිකල්,சைக்�
 vehicles.boats,vehicles,2,11,Boats,බෝට්ටු,படகுகள்,,depth,active,"sell,wanted",risk_based,phone,Y,10000,500000000,proposal,60,1,10,vehicle,
 vehicles.rentals,vehicles,2,12,Vehicle rentals,කුලියට වාහන,வாடகைக்கு வாகனங்கள்,,depth,active,"rent,wanted",risk_based,phone,Y,500,5000000,proposal,60,1,10,rental,
 vehicles.parts,vehicles,2,13,Parts & accessories,අමතර කොටස් සහ උපාංග,உதிரிப் பாகங்கள் மற்றும் துணைக்கருவிகள்,,depth,active,"sell,wanted",risk_based,phone,Y,100,20000000,proposal,60,1,10,general,
-vehicles.services,vehicles,2,14,Vehicle services,වාහන සේවා,வாகன சேவைகள்,,later,hidden,service,risk_based,phone,,,,,60,0,10,general,"07 lists this under Vehicles (Depth) with the 'service' ad type, but 08 keeps Services out of the MVP. Marked 'later' here: confirm."
+vehicles.services,vehicles,2,14,Vehicle services,වාහන සේවා,வாகன சேவைகள்,,open,active,service,always_manual,phone,,,,,60,0,10,services,"Opened with Services (K-5-18, 16 Dec 2026): ikman lists 'Auto Services' under Vehicles (research note A). Every ad is read by a person [A]."
 property,,1,15,Property,දේපළ,சொத்துக்கள்,house,depth,active,"sell,rent,wanted",risk_based,phone,Y,100000,10000000000,07,60,1,10,property_sale,
 property.houses_sale,property,2,16,Houses for sale,විකිණීමට නිවාස,விற்பனைக்கு வீடுகள்,,depth,active,"sell,wanted",risk_based,phone,Y,100000,10000000000,07,60,1,10,property_sale,
 property.apartments_sale,property,2,17,Apartments for sale,විකිණීමට මහල් නිවාස,விற்பனைக்கு அடுக்குமாடி வீடுகள்,,depth,active,"sell,wanted",risk_based,phone,Y,100000,10000000000,07,60,1,10,property_sale,
@@ -80,12 +80,18 @@ animals,,1,78,Animals & Pets,සතුන් සහ සුරතල් සතු
 animals.pets,animals,2,79,Pets,සුරතල් සතුන්,செல்லப்பிராணிகள்,,open,active,"sell,wanted",always_manual,phone,Y,0,10000000,proposal,60,1,10,pets,Gated (07 §3): every ad reviewed by a person; protected and wild species prohibited.
 animals.pet_supplies,animals,2,80,Pet food & accessories,සුරතල් සතුන්ගේ ආහාර සහ උපාංග,செல்லப்பிராணி உணவு மற்றும் துணைப்பொருட்கள்,,open,active,"sell,wanted",risk_based,phone,Y,50,50000000,proposal,60,1,10,general,
 animals.farm,animals,2,81,Farm animals,ගොවිපළ සතුන්,பண்ணை விலங்குகள்,,open,active,"sell,wanted",always_manual,phone,Y,0,10000000,proposal,60,1,10,pets,Gated (07 §3): every ad reviewed by a person; protected and wild species prohibited.
-animals.vet,animals,2,82,Veterinary services,පශු වෛද්‍ය සේවා,கால்நடை மருத்துவ சேவைகள்,,open,active,service,always_manual,phone,,,,,60,0,10,general,Uses the 'service' ad type at launch although Services is R2: confirm.
+animals.vet,animals,2,82,Veterinary services,පශු වෛද්‍ය සේවා,கால்நடை மருத்துவ சேவைகள்,,open,active,service,always_manual,phone,,,,,60,0,10,general,Uses the 'service' ad type; Services itself opened in K-5-18.
 education,,1,83,Education,අධ්‍යාපනය,கல்வி,cap,open,active,"service,sell,wanted",risk_based,phone,,100,10000000,proposal,60,0,10,general,
 education.tuition,education,2,84,Tuition,උපකාරක පන්ති,தனியார் வகுப்புகள்,,open,active,service,risk_based,phone,,100,10000000,proposal,60,0,10,general,
 education.higher,education,2,85,Higher education,උසස් අධ්‍යාපනය,உயர் கல்வி,,open,active,service,risk_based,phone,,100,10000000,proposal,60,0,10,general,
 education.vocational,education,2,86,Vocational courses,වෘත්තීය පාඨමාලා,தொழிற்பயிற்சிக் கற்கைநெறிகள்,,open,active,service,risk_based,phone,,100,10000000,proposal,60,0,10,general,
 education.textbooks,education,2,87,Textbooks,පෙළ පොත්,பாடப்புத்தகங்கள்,,open,active,"sell,wanted",risk_based,phone,Y,50,500000,proposal,60,1,10,general,
-services,,1,88,Services,සේවා,சேவைகள்,tools,later,hidden,service,risk_based,phone,,,,,60,0,10,general,R2: needs reviews and business verification to be trustworthy (07 §3). Subcategories to be defined then.
-jobs,,1,89,Jobs,රැකියා,வேலைவாய்ப்புகள்,idCard,later,hidden,job,blocked,phone,,,,,60,0,10,general,"R3 at the earliest: fake job ads; overseas jobs need SLBFE approval (07 §3, §4.11)."
-other,,1,90,Other,වෙනත්,பிற,box,open,active,"sell,wanted",risk_based,phone,Y,50,50000000,proposal,60,1,10,general,
+services,,1,88,Services,සේවා,சேவைகள்,tools,open,active,service,always_manual,phone,,100,10000000,proposal,60,0,10,services,
+services.trade,services,2,89,Trade services,කාර්මික සේවා,தொழில்நுட்ப வேலைச் சேவைகள்,,open,active,service,always_manual,phone,,100,10000000,proposal,60,0,10,services,
+services.domestic,services,2,90,Domestic services,ගෘහ සේවා,வீட்டுச் சேவைகள்,,open,active,service,always_manual,phone,,100,10000000,proposal,60,0,10,services,
+services.events,services,2,91,Events & entertainment,උත්සව සහ විනෝදාස්වාදය,நிகழ்வுகள் மற்றும் பொழுதுபோக்கு,,open,active,service,always_manual,phone,,100,10000000,proposal,60,0,10,services,
+services.health,services,2,92,Health & wellbeing,සෞඛ්‍ය සහ යහපැවැත්ම,சுகாதாரம் மற்றும் நல்வாழ்வு,,open,active,service,always_manual,phone,,100,10000000,proposal,60,0,10,services,No 'spa' or 'massage' type on purpose (rule P on sexual services); a real one posts under Other [A].
+services.travel,services,2,93,Travel & tourism,ගමන් සහ සංචාරක සේවා,பயணம் மற்றும் சுற்றுலா,,open,active,service,always_manual,phone,,100,10000000,proposal,60,0,10,services,No visa or foreign-job type on purpose: foreign employment needs an SLBFE licence (07 §4.11) [A].
+services.other,services,2,94,Other services,වෙනත් සේවා,பிற சேவைகள்,,open,active,service,always_manual,phone,,100,10000000,proposal,60,0,10,services,
+jobs,,1,95,Jobs,රැකියා,வேலைவாய்ப்புகள்,idCard,later,hidden,job,blocked,phone,,,,,60,0,10,general,"R3 at the earliest: fake job ads; overseas jobs need SLBFE approval (07 §3, §4.11)."
+other,,1,96,Other,වෙනත්,பிற,box,open,active,"sell,wanted",risk_based,phone,Y,50,50000000,proposal,60,1,10,general,

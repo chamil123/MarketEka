@@ -27,10 +27,13 @@ use App\Shared\Audit\AuditLog;
 use App\Shared\Http\ApiException;
 use App\Shared\I18n\Locale;
 use App\Shared\I18n\Script;
+use App\Shared\Money\Money;
+use App\Shared\Money\MoneyFormatter;
 use App\Shared\Table\TableQuery;
 use Closure;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response as HttpResponse;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -132,7 +135,7 @@ final class ReportsController
             // Ready notes for the seller when the ad is removed from here (K-L-04), and the seller's language.
             'replies' => $removable ? $this->replies->active() : [],
             'seller_locale' => $this->members->find($case['subject_id'])?->locale->value ?? 'en',
-            'conversation' => $target === ReportTarget::Conversation ? $this->conversation($case['target_id'], $case['subject_id'], array_values(array_filter(array_column($case['reports'], 'message')))) : null,
+            'conversation' => $target === ReportTarget::Conversation ? $this->conversation($case['target_id'], $case['subject_id'], array_values(array_filter(array_column($case['reports'], 'message'))), (string) $case['id']) : null,
             'ad' => $target === ReportTarget::Ad ? [
                 'title' => $ad->title ?? '',
                 'status' => $ad?->status->value,
@@ -203,7 +206,7 @@ final class ReportsController
      * @param  list<string>  $reported  the ids of messages reports point at
      * @return array{title: string, ad_url: string|null, messages: list<array{id: string, by_member: bool, reported: bool, name: string, text: string, lang: string|null, warnings: list<string>, at: string}>, earlier: list<array{id: string, by_member: bool, reported: bool, name: string, text: string, lang: string|null, warnings: list<string>, at: string}>, limit: int, cut: bool}|null
      */
-    private function conversation(int $conversationId, int $subjectId, array $reported = []): ?array
+    private function conversation(int $conversationId, int $subjectId, array $reported = [], string $caseId = ''): ?array
     {
         $parties = $this->conversations->find($conversationId);
         if ($parties === null) {
@@ -225,7 +228,12 @@ final class ReportsController
             'by_member' => $message->senderId === $subjectId,
             'reported' => in_array($message->publicId, $reported, true),
             'name' => $names[$message->senderId] ?? '',
-            'text' => $message->body,
+            // An offer or its answer (K-5-13) has no words: what it was, in the staff member's language.
+            'text' => $message->offer === null ? $message->body : (string) __('backoffice::moderation.reports.conversation.'.$message->offer, [
+                'amount' => MoneyFormatter::format(Money::ofMinor((int) $message->amountMinor, (string) $message->currency), Locale::current()),
+            ]),
+            // A photo sent in the conversation (K-5-12): its address for staff, on this case only.
+            'image_url' => $message->image && $caseId !== '' ? route('backoffice.moderation.reports.photo', [$caseId, $message->publicId], false) : null,
             'lang' => self::lang($message->script),
             'warnings' => $message->warnings,
             'at' => $this->summary->time($message->sentAt->toIso8601ZuluString()),
@@ -239,6 +247,26 @@ final class ReportsController
             'limit' => ReportDesk::TRANSCRIPT,
             'cut' => count($messages) >= ReportDesk::TRANSCRIPT,
         ];
+    }
+
+    /**
+     * A photo sent in the reported conversation (K-5-12): private, never cached, for staff who
+     * handle reports, and only through the case that reports its conversation.
+     */
+    public function photo(string $id, string $message): HttpResponse
+    {
+        $case = $this->desk->find($id) ?? abort(404);
+        if (ReportTarget::from($case['target']) !== ReportTarget::Conversation) {
+            abort(404);
+        }
+        $bytes = $this->conversations->image((int) $case['target_id'], $message) ?? abort(404);
+
+        return response($bytes, 200, [
+            'Content-Type' => 'image/webp',
+            'Cache-Control' => 'private, no-store',
+            'X-Content-Type-Options' => 'nosniff',
+            'Content-Disposition' => 'inline',
+        ]);
     }
 
     /** What a case is about, in the list: the ad's title (of the conversation's ad, for a conversation), or the member's name. */

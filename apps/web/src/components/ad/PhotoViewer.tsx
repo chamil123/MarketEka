@@ -102,7 +102,7 @@ export function PhotoViewer({
                 loading={index === 0 ? "eager" : "lazy"}
                 fetchPriority={index === 0 ? "high" : undefined}
                 decoding="async"
-                className="aspect-[4/3] w-full bg-panel object-contain"
+                className="aspect-[4/3] w-full bg-page-tint object-contain"
               />
             </li>
           ))}

@@ -32,6 +32,7 @@ enum StaffPermission: string
     case BillingOrders = 'billing.orders';           // see orders
     case BillingPromos = 'billing.promos';           // publish and stop promo codes (K-6-10)
     case BillingRefunds = 'billing.refunds';         // approve or reject a refund another staff member asked for (K-6-11)
+    case BillingPayments = 'billing.payments';       // record a bank transfer that reached our account (K-6-13)
 
     // Content
     case CatalogueManage = 'catalogue.manage';      // categories, attributes, options

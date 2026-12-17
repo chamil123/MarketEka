@@ -10,6 +10,7 @@ use App\Modules\Listings\Models\ListingMedia;
 use App\Shared\Media\ImageProcessor;
 use App\Shared\Media\ImageRejected;
 use App\Shared\Media\ImageRules;
+use App\Shared\Media\MemoryLimit;
 use Illuminate\Console\Command;
 
 /**
@@ -26,10 +27,7 @@ final class AddPhotoSizesCommand extends Command
 
     public function handle(ImageProcessor $processor, PhotoFiles $files): int
     {
-        $memory = (string) config('media.photos.memory_limit', '');
-        if ($memory !== '') {
-            ini_set('memory_limit', $memory);
-        }
+        MemoryLimit::atLeast((string) config('media.photos.memory_limit', ''));
         $rules = ImageRules::fromConfig((array) config('media.photos', []));
         $disk = $files->disk();
         $made = 0;

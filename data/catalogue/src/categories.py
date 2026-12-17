@@ -49,6 +49,13 @@ def vehicle_common(extra_after_model=(), extra_end=()):
     ]
 
 
+# Every services subcategory asks these after its service type (07 §4.10).
+SERVICE_COMMON = [
+    r("service_area", "service", True, True),
+    r("experience_years", "", False, True),
+    r("business_registered", "", True),
+]
+
 SETS = {
     # ---------------- vehicles
     "cars": vehicle_common([r("body_type", "sell", True, opts=["hatchback", "saloon", "estate", "coupe", "convertible", "mpv"])]),
@@ -490,6 +497,34 @@ SETS = {
         r("education_level", "", True, True),
         r("medium", "", True, True),
     ],
+    # ---------------- services (K-5-18; 07 §4.10). Each subcategory offers its own part of the
+    # one "service type" list; "other" closes every part.
+    "services_trade": [
+        r("service_type", "service", True, True, ["electrical", "plumbing", "masonry", "carpentry", "painting", "welding", "tiling", "roofing",
+                                                  "aluminium", "ac_refrigeration", "appliance_repair", "cctv", "computer_it", "solar", "other"]),
+        *SERVICE_COMMON,
+    ],
+    "services_domestic": [
+        r("service_type", "service", True, True, ["cleaning", "house_help", "child_care", "elder_care", "cooking", "gardening", "pest_control",
+                                                  "laundry", "drivers", "movers", "security", "other"]),
+        *SERVICE_COMMON,
+    ],
+    "services_events": [
+        r("service_type", "service", True, True, ["photography", "catering", "decoration", "music_sound", "performers", "bridal", "venues",
+                                                  "event_planning", "cakes", "event_hire", "other"]),
+        *SERVICE_COMMON,
+    ],
+    "services_health": [
+        r("service_type", "service", True, True, ["salon", "ayurveda", "fitness", "yoga", "physiotherapy", "home_nursing", "counselling",
+                                                  "nutrition", "other"]),
+        *SERVICE_COMMON,
+    ],
+    "services_travel": [
+        r("service_type", "service", True, True, ["tours", "tour_guides", "airport_transfers", "air_tickets", "hotel_booking", "safaris",
+                                                  "pilgrimages", "other"]),
+        *SERVICE_COMMON,
+    ],
+    "services_other": [*SERVICE_COMMON],
     "none": [],
 }
 
@@ -534,9 +569,9 @@ cat("vehicles.rentals", "vehicles", ("Vehicle rentals", "කුලියට ව�
     price=(500, 5_000_000, "proposal"), safety="rental")
 cat("vehicles.parts", "vehicles", ("Parts & accessories", "අමතර කොටස් සහ උපාංග", "உதிரிப் பாகங்கள் மற்றும் துணைக்கருவிகள்"), "depth", "sell,wanted",
     "vehicle_parts", price=(100, 20_000_000, "proposal"), safety="general")
-cat("vehicles.services", "vehicles", ("Vehicle services", "වාහන සේවා", "வாகன சேவைகள்"), "later", "service", "vehicle_services",
-    price_required=False, price=(None, None, ""), photo_min=0, safety="general",
-    note="07 lists this under Vehicles (Depth) with the 'service' ad type, but 08 keeps Services out of the MVP. Marked 'later' here: confirm.")
+cat("vehicles.services", "vehicles", ("Vehicle services", "වාහන සේවා", "வாகன சேவைகள்"), "open", "service", "vehicle_services",
+    review="always_manual", price_required=False, price=(None, None, ""), photo_min=0, safety="services",
+    note="Opened with Services (K-5-18, 16 Dec 2026): ikman lists 'Auto Services' under Vehicles (research note A). Every ad is read by a person [A].")
 
 # 2 Property
 PS = dict(price=(100_000, 10_000_000_000, "07"), safety="property_sale")
@@ -648,7 +683,7 @@ cat("animals.pet_supplies", "animals", ("Pet food & accessories", "සුරත�
 cat("animals.farm", "animals", ("Farm animals", "ගොවිපළ සතුන්", "பண்ணை விலங்குகள்"), "open", "sell,wanted", "farm_animals", **AN)
 cat("animals.vet", "animals", ("Veterinary services", "පශු වෛද්‍ය සේවා", "கால்நடை மருத்துவ சேவைகள்"), "open", "service", "vet_services",
     review="always_manual", price_required=False, price=(None, None, ""), photo_min=0, safety="general",
-    note="Uses the 'service' ad type at launch although Services is R2: confirm.")
+    note="Uses the 'service' ad type; Services itself opened in K-5-18.")
 
 # 11 Education
 ED = dict(price_required=False, price=(100, 10_000_000, "proposal"), photo_min=0, safety="general")
@@ -659,9 +694,23 @@ cat("education.vocational", "education", ("Vocational courses", "වෘත්ත
 cat("education.textbooks", "education", ("Textbooks", "පෙළ පොත්", "பாடப்புத்தகங்கள்"), "open", "sell,wanted", "textbooks",
     price=(50, 500_000, "proposal"), safety="general")
 
-# 12 Services (R2), 13 Jobs (R3 at the earliest), 14 Other
-cat("services", None, ("Services", "සේවා", "சேவைகள்"), "later", "service", "none", price_required=False, price=(None, None, ""), photo_min=0,
-    safety="general", note="R2: needs reviews and business verification to be trustworthy (07 §3). Subcategories to be defined then.")
+# 12 Services (R2; opened in K-5-18, 16 Dec 2026). The six subcategories are the ones ikman.lk uses
+# (research note A-sri-lanka-competitors, Services) and 07 §3 row 12 proposes. Every services ad is
+# read by a person before it shows (always_manual) [A]: 07 §3 says the category needs reviews and
+# business checks to be trustworthy. A price is optional (many services quote per job).
+SV = dict(review="always_manual", price_required=False, price=(100, 10_000_000, "proposal"), photo_min=0, safety="services")
+cat("services", None, ("Services", "සේවා", "சேவைகள்"), "open", "service", "none", **SV)
+cat("services.trade", "services", ("Trade services", "කාර්මික සේවා", "தொழில்நுட்ப வேலைச் சேவைகள்"), "open", "service", "services_trade", **SV)
+cat("services.domestic", "services", ("Domestic services", "ගෘහ සේවා", "வீட்டுச் சேவைகள்"), "open", "service", "services_domestic", **SV)
+cat("services.events", "services", ("Events & entertainment", "උත්සව සහ විනෝදාස්වාදය", "நிகழ்வுகள் மற்றும் பொழுதுபோக்கு"), "open", "service",
+    "services_events", **SV)
+cat("services.health", "services", ("Health & wellbeing", "සෞඛ්‍ය සහ යහපැවැත්ම", "சுகாதாரம் மற்றும் நல்வாழ்வு"), "open", "service",
+    "services_health", **SV, note="No 'spa' or 'massage' type on purpose (rule P on sexual services); a real one posts under Other [A].")
+cat("services.travel", "services", ("Travel & tourism", "ගමන් සහ සංචාරක සේවා", "பயணம் மற்றும் சுற்றுலா"), "open", "service",
+    "services_travel", **SV, note="No visa or foreign-job type on purpose: foreign employment needs an SLBFE licence (07 §4.11) [A].")
+cat("services.other", "services", ("Other services", "වෙනත් සේවා", "பிற சேவைகள்"), "open", "service", "services_other", **SV)
+
+# 13 Jobs (R3 at the earliest), 14 Other
 cat("jobs", None, ("Jobs", "රැකියා", "வேலைவாய்ப்புகள்"), "later", "job", "none", review="blocked", price_required=False, price=(None, None, ""),
     photo_min=0, safety="general", note="R3 at the earliest: fake job ads; overseas jobs need SLBFE approval (07 §3, §4.11).")
 cat("other", None, ("Other", "වෙනත්", "பிற"), "open", "sell,wanted", "generic", **GEN)
@@ -687,4 +736,5 @@ SAFETY_NOTICES = {
     "construction": "Do not pay in advance for materials or labour; check the supplier (police warning, 17 Aug 2026).",
     "pets": "See the animal in person; never pay in advance for delivery.",
     "general": "Meet in a public place; never pay in advance.",
+    "services": "Agree the work and the price in writing first; never pay the full amount before the work is done.",
 }

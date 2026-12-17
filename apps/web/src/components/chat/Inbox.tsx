@@ -19,7 +19,8 @@ export function inboxHref(locale: Locale, box: InboxBox, page = 1): string {
  * The member's conversations (K-4-01, 09 §5.6): the boxes (all, buying, selling, unread), then a
  * row per conversation with the ad's photo and title, the other person ("New member" on a young
  * account, K-4-05), the start of the last message in its own language, how long ago, and the
- * unread count in words.
+ * unread count in words. A business's conversation says, on its team's side, for which business
+ * (K-5-04).
  */
 export function Inbox({ locale, t, box, inbox, now }: { locale: Locale; t: Dictionary; box: InboxBox; inbox: InboxData; now: Date }) {
   const c = t.chat;
@@ -68,6 +69,8 @@ export function Inbox({ locale, t, box, inbox, now }: { locale: Locale; t: Dicti
                   </span>
                   <span className="block truncate text-sm text-muted">
                     {conversation.other?.name ?? t.ad.unnamed} · {conversation.role === "buying" ? c.buying : c.selling}
+                    {/* A business's conversation, on its team's side (K-5-04). */}
+                    {conversation.business ? <span> · {fill(c.forBusiness, { business: conversation.business })}</span> : null}
                     {conversation.other?.new_member ? <span className="font-semibold text-warning"> · {c.newMember}</span> : null}
                     {conversation.status === "blocked" ? <span> · {c.blockedLabel}</span> : null}
                   </span>
@@ -75,7 +78,7 @@ export function Inbox({ locale, t, box, inbox, now }: { locale: Locale; t: Dicti
                     <span className="flex items-center justify-between gap-2 text-sm">
                       <span className="truncate">
                         {conversation.last_message.from_me ? c.you : ""}
-                        <span lang={conversation.last_message.text_lang ?? undefined}>{conversation.last_message.body}</span>
+                        {conversation.last_message.kind === "image" ? <span>{c.photo.label}</span> : conversation.last_message.kind === "offer" || conversation.last_message.kind === "offer_answer" ? <span>{c.offer.label}</span> : <span lang={conversation.last_message.text_lang ?? undefined}>{conversation.last_message.body}</span>}
                       </span>
                       {conversation.unread > 0 ? (
                         <span className="shrink-0 rounded-full bg-primary px-2 text-xs font-semibold text-on-primary">

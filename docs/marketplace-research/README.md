@@ -236,6 +236,8 @@ Then **Milestone 1 (about week 10):** a deployed staging site where a person sig
 | `LAUNCH-READINESS.md` | Pre-check of the launch gate: each MVP acceptance criterion, its evidence, and what is left |
 | `USABILITY-TEST-POSTING.md` | The kit for K-2-24: who to invite, the script in three languages, the sheet, the pass marks |
 | `SECURITY-REVIEW-2026-12.md` | Internal security review of 9 Dec 2026: the findings, what was fixed, what waits for hosting |
+| `HOSTING-ORACLE-CLOUD.md` | Starting on Oracle Cloud's free tier: what fits, the plan, and how to grow from it |
+| `AI-PHOTO-SUGGESTIONS.md` | Ad details suggested from photos with a self-hosted open model (D29): assessment, design and the build brief |
 | `_research-notes/` | Raw research with every source URL (files A–E) |
 
 ## Professional recommendation

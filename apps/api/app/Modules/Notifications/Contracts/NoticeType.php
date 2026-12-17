@@ -38,6 +38,19 @@ enum NoticeType: string
     case BusinessNotVerified = 'business_not_verified';
     case BusinessWithdrawn = 'business_withdrawn';
 
+    // A member's identity check (K-5-10): checked, not checked (with the reason on the page), or withdrawn.
+    case IdentityChecked = 'identity_checked';
+    case IdentityNotChecked = 'identity_not_checked';
+    case IdentityWithdrawn = 'identity_withdrawn';
+
+    // A business's team (K-5-02): an invitation to a member who holds the number; to the owner, someone
+    // joined or left; to a member, they were removed (or the business closed) or given another role.
+    case TeamInvited = 'team_invited';
+    case TeamJoined = 'team_joined';
+    case TeamLeft = 'team_left';
+    case TeamRemoved = 'team_removed';
+    case TeamRoleChanged = 'team_role_changed';
+
     // A business's plan (K-6-09): the launch offer given, a plan booked, the plans ending soon.
     case BusinessPlanOffer = 'business_plan_offer';
     case BusinessPlanBooked = 'business_plan_booked';
@@ -50,14 +63,22 @@ enum NoticeType: string
 
     // Messages (K-4-01): a message still unread some minutes after it came, once per conversation.
     case MessageReceived = 'message_received';
+    // A business's lead inbox (K-5-04): a buyer has waited too long for the team's answer, once per wait.
+    // A message notice [A]: the member's choices for messages decide its email and push.
+    case LeadUnanswered = 'lead_unanswered';
 
     // Saved searches (K-4-12): the daily digest of new ads, under "Alerts" (09 §5.7).
     case SearchAlert = 'search_alert';
+    // A saved ad costs less than the member knew (K-5-16), under "Alerts" too.
+    case PriceDropped = 'price_dropped';
 
     // Reports (K-4-08): the acknowledgement, and whether action was taken (never what).
     case ReportReceived = 'report_received';
     case ReportActioned = 'report_actioned';
     case ReportDismissed = 'report_dismissed';
+
+    // A review of the member's ad went on the site (K-5-09).
+    case ReviewReceived = 'review_received';
 
     /** The kind of notice: the centre's filter, and what the member chooses channels for (K-4-14). */
     public function kind(): NoticeKind
@@ -69,9 +90,9 @@ enum NoticeType: string
     public function group(): string
     {
         return match (true) {
-            str_starts_with($this->value, 'ad_') || $this === self::AppealUpheld => 'ads',
-            $this === self::MessageReceived => 'messages',
-            $this === self::SearchAlert => 'alerts',
+            str_starts_with($this->value, 'ad_') || $this === self::AppealUpheld || $this === self::ReviewReceived => 'ads',
+            $this === self::MessageReceived, $this === self::LeadUnanswered => 'messages',
+            $this === self::SearchAlert, $this === self::PriceDropped => 'alerts',
             default => 'account',
         };
     }

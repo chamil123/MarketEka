@@ -37,6 +37,7 @@ use Illuminate\Support\Str;
  * @property int|null $height
  * @property int|null $bytes
  * @property string|null $phash
+ * @property array<string, int>|null $quality brightness, light, contrast, sharpness (ImageQuality, K-7-05); null for photos processed before it
  * @property int $position
  * @property array<string, mixed>|null $moderation_flags
  * @property CarbonImmutable|null $processed_at
@@ -104,6 +105,7 @@ final class ListingMedia extends Model
             'bytes' => 'integer',
             'position' => 'integer',
             'moderation_flags' => 'array',
+            'quality' => 'array',
             'processed_at' => 'immutable_datetime',
             'created_at' => 'immutable_datetime',
             'updated_at' => 'immutable_datetime',

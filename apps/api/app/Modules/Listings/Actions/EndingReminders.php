@@ -33,6 +33,8 @@ final class EndingReminders
                 // Not yet reminded this day or closer, and not so close that a smaller reminder is due instead.
                 ->where(static fn ($query) => $query->whereNull('reminded_days')->orWhere('reminded_days', '>', $day))
                 ->when($smaller !== null, static fn ($query) => $query->where('expires_at', '>', now()->addDays((int) $smaller)))
+                // An ad that runs again by itself does not end (K-5-07).
+                ->whereNotIn('id', ListingStateMachine::renewable()->select('id'))
                 ->orderBy('id')
                 ->each(function (Listing $listing) use ($day, &$sent): void {
                     $listing->forceFill(['reminded_days' => $day])->save();

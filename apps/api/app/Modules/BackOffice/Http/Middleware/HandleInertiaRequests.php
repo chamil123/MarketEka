@@ -59,11 +59,13 @@ final class HandleInertiaRequests extends Middleware
                 'moderation' => (array) trans('backoffice::moderation'),
                 'members' => (array) trans('backoffice::members'),
                 'businesses' => (array) trans('backoffice::businesses'),
+                'identity_checks' => (array) trans('backoffice::identity_checks'),
                 'billing' => (array) trans('backoffice::billing'),
                 'privacy' => (array) trans('backoffice::privacy'),
                 'legal_requests' => (array) trans('backoffice::legal_requests'),
                 'content' => (array) trans('backoffice::content'),
                 'health' => (array) trans('backoffice::health'),
+                'transparency' => (array) trans('backoffice::transparency'),
                 'legal_fields' => (array) trans('identity::legal.fields'),
             ],
             'staff' => $staff === null ? null : [

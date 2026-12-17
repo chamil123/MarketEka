@@ -9,7 +9,7 @@ import type { Dictionary } from "@/i18n/dictionaries";
 import { fill } from "@/i18n/fill";
 import { formatCount } from "@/i18n/format";
 import type { SearchData, SearchFilter } from "@/lib/api/search";
-import { carried, chosenCount, clearFilter, clearFilters, inCategory, inPlace, searchHref, searchPath, toggleValue, toggleYes, type Address } from "@/lib/search/address";
+import { carried, chosenCount, clearFilter, clearFilters, inCategory, inPlace, searchHref, searchPath, toggleValue, toggleYes, withRadius, type Address } from "@/lib/search/address";
 
 /** Values shown before "Show all": enough for fuel or condition, a start for brands. */
 const SHORT_LIST = 8;
@@ -32,10 +32,10 @@ export function Filters({
   locale: Locale;
   t: Dictionary["search"];
   address: Address;
-  search: Pick<SearchData, "filters" | "categories" | "category" | "place" | "places">;
+  search: Pick<SearchData, "filters" | "categories" | "category" | "place" | "places"> & { radius?: SearchData["radius"] };
   idPrefix: string;
 }) {
-  const { filters, categories, category, place, places } = search;
+  const { filters, categories, category, place, places, radius } = search;
 
   return (
     <div className="space-y-6">
@@ -65,6 +65,19 @@ export function Filters({
             below={places.map((item) => ({ key: item.slug, href: searchHref(locale, inPlace(address, item.slug)), label: item.name, count: item.count }))}
             more={t.showAll}
           />
+        </Group>
+      ) : null}
+
+      {place && radius && radius.choices.length > 0 ? (
+        // Radius search (K-5-14): the towns within a distance of the chosen town, as the API offers them.
+        <Group label={t.distance}>
+          <ul>
+            <Pick href={searchHref(locale, withRadius(address, null))} label={fill(t.distanceNone, { place: place.name })} selected={radius.km === null} chosenWord={t.chosen} />
+            {radius.choices.map((km) => (
+              <Pick key={km} href={searchHref(locale, withRadius(address, km))} label={fill(t.distanceWithin, { km, place: place.name })} selected={radius.km === km} chosenWord={t.chosen} />
+            ))}
+          </ul>
+          <p className="px-2 text-xs text-muted">{t.distanceNote}</p>
         </Group>
       ) : null}
 
@@ -200,6 +213,23 @@ function Choice({ href, label, count, selected, chosenWord }: { href: string; la
           {selected ? <span className="sr-only"> ({chosenWord})</span> : null}
         </span>
         <Count value={count} />
+      </Link>
+    </li>
+  );
+}
+
+/** One of several choices of which exactly one holds (a distance): a link, marked when it is the chosen one. */
+function Pick({ href, label, selected, chosenWord }: { href: string; label: string; selected: boolean; chosenWord: string }) {
+  return (
+    <li>
+      <Link href={href} rel="nofollow" aria-current={selected ? "true" : undefined} className={cx("flex min-h-11 items-center gap-3 rounded-xl px-2 hover:bg-surface", selected && "font-semibold")}>
+        <span className={cx("flex size-5 shrink-0 items-center justify-center rounded-full border", selected ? "border-primary bg-primary text-on-primary" : "border-muted")}>
+          {selected ? <Icon name="check" className="size-4" /> : null}
+        </span>
+        <span className="min-w-0 flex-1">
+          {label}
+          {selected ? <span className="sr-only"> ({chosenWord})</span> : null}
+        </span>
       </Link>
     </li>
   );

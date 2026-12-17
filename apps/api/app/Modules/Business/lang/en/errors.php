@@ -20,4 +20,33 @@ return [
     'branch_address' => 'Give the street address, in 3 to 200 characters.',
     'whatsapp_phone' => 'Choose one of your verified numbers.',
     'logo_type' => 'Send the logo as a JPEG, PNG or WebP image.',
+    // Teams (K-5-02).
+    'team_phone' => 'Give a Sri Lankan mobile number, such as 077 123 4567.',
+    'team_role' => 'Choose manager or agent.',
+    'own_number' => 'This is one of your own numbers.',
+    'not_business_owner' => 'Only the owner of a business can change its team.',
+    'business_not_verified' => 'Your business must be verified before you can invite people to its team.',
+    'already_in_team' => 'Someone in your team already has this number.',
+    'already_invited' => 'An invitation to this number is already waiting for an answer.',
+    'team_full' => 'Your team is full. Its size limit is :max, counting you and the invitations waiting.',
+    'invitation_closed' => 'This invitation was cancelled, answered or has expired.',
+    'already_in_business' => 'You already own or work for a business on Marketeka. A member belongs to one business at a time: leave it first.',
+    'in_a_team' => 'You work for another business\'s team. Leave it before applying for your own business.',
+    'no_team' => 'You do not own a business and do not work for one.',
+    'owner_stays' => 'The owner stays in the business with their role: they cannot be removed or given another one.',
+    'owner_leaves' => 'The owner cannot leave their own business. Closing your account closes the business.',
+    // The lead inbox (K-5-04).
+    'leads_not_verified' => 'Leads come once your business is verified.',
+    'lead_not_yours' => 'Only the owner, the managers and the person this lead is given to can change it.',
+    'not_lead_manager' => 'Only the owner and the managers can give a lead to someone.',
+    'lead_assignee' => 'Choose someone in your team.',
+    // The team's ads (K-5-05).
+    'ads_not_verified' => 'The team\'s tools for its ads come once your business is verified.',
+    // Stock files (K-5-06).
+    'import_not_verified' => 'Stock files can be uploaded once your business is verified.',
+    'file_unreadable' => 'This file could not be read. Save it as CSV (UTF-8) or as an Excel workbook (.xlsx), with the headings on the first line.',
+    'file_empty' => 'This file has headings but no rows.',
+    'file_too_long' => 'A file may hold up to :max ads. Split it into smaller files.',
+    'file_no_title' => 'This file has no “title” column. Start from the template for this category.',
+    'import_done' => 'The drafts of this file were already made.',
 ];

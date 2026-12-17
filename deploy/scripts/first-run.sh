@@ -18,7 +18,14 @@ if [ ! -f .env ]; then
     echo "No deploy/.env: run bash deploy/scripts/init-env.sh, then fill it in." >&2
     exit 1
 fi
-for key in DOMAIN TUNNEL_TOKEN DB_HOST APP_KEY DB_PASSWORD DB_AUDIT_PASSWORD; do
+# The way in (EDGE): the Cloudflare tunnel, or the server's own ports before there is a domain there.
+files=(-f compose.yaml)
+edge_key=TUNNEL_TOKEN
+if [ "$(get EDGE)" = "direct" ]; then
+    files+=(-f compose.direct.yaml)
+    edge_key=ACME_EMAIL
+fi
+for key in DOMAIN "$edge_key" DB_HOST APP_KEY DB_PASSWORD DB_AUDIT_PASSWORD; do
     if [ -z "$(get "$key")" ]; then
         echo "deploy/.env: $key is empty. Fill it (nano deploy/.env), then run this again." >&2
         exit 1
@@ -41,7 +48,7 @@ profile=()
 if [ "$db_host" = "mysql" ]; then
     profile=(--profile localdb)
 fi
-compose() { docker compose "${profile[@]}" "$@"; }
+compose() { docker compose "${files[@]}" "${profile[@]}" "$@"; }
 
 echo "== 2/7 Build (10-20 minutes the first time on a 2-core server)"
 compose build

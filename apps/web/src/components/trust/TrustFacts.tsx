@@ -13,6 +13,8 @@ export type Facts = {
   /** The name of their business, verified by staff from its papers (K-5-01); null: not a verified business. */
   verified_business?: string | null;
   phone_verified: boolean;
+  /** Staff checked their identity paper (K-5-10): it says what was checked, never that they are safe. */
+  id_checked?: boolean;
   member_since: string | null;
   new_member?: boolean;
   live_ads?: number;
@@ -22,7 +24,7 @@ export type Facts = {
 /**
  * A member's trust facts (K-4-09, TRS-05; 05 §E "facts, not a promise"), the same wherever a buyer
  * meets them: on the ad page, in the chat header, and on the seller's profile. A verified business
- * (K-5-01), a verified phone and a new account are badges, with their icon as well as their colour; the rest are words:
+ * (K-5-01), a verified phone, a checked identity (K-5-10) and a new account are badges, with their icon as well as their colour; the rest are words:
  * since when they have an account, their live ads, and how they usually answer buyers.
  */
 export function TrustFacts({ facts, locale, t, className }: { facts: Facts; locale: Locale; t: Dictionary; className?: string }) {
@@ -40,6 +42,7 @@ export function TrustFacts({ facts, locale, t, className }: { facts: Facts; loca
         </Badge>
       ) : null}
       {facts.phone_verified ? <Badge tone="verified">{t.ad.phoneVerified}</Badge> : null}
+      {facts.id_checked ? <Badge tone="verified">{t.ad.idChecked}</Badge> : null}
       {facts.new_member ? <Badge tone="caution">{t.chat.newMember}</Badge> : null}
       {words.map((part, index) => (
         <span key={part} className="text-muted">

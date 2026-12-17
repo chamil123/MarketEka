@@ -57,16 +57,47 @@ it('shows the moderator what the risk rules found, with the rule each points to'
             'text' => 'The description contains “air rifle”, a screening term.',
             'code' => 'P01',
             'code_title' => 'Weapons and explosives',
+            'links' => [],
         ])
         // The sequential id stays on the server (12).
         ->missing('ad.listing_id'));
 
     $this->get("/staff/moderation/{$this->newSeller->public_id}")->assertInertia(fn (Page $page) => $page
-        ->where('risk.signals', [['rule' => 'new_seller', 'text' => 'A new account (days since it was opened: 0).', 'code' => null, 'code_title' => null]]));
+        ->where('risk.signals', [['rule' => 'new_seller', 'text' => 'A new account (days since it was opened: 0).', 'code' => null, 'code_title' => null, 'links' => []]]));
 
     $this->get("/staff/moderation/{$this->standard->public_id}")->assertInertia(fn (Page $page) => $page
         ->where('risk.checked', true)
         ->where('risk.signals', []));
+});
+
+it('shows where else an ad\'s photos are, with the other ads to open beside it (K-7-07)', function (): void {
+    $scam = sentWithPhotos(establishedSeller(), ['a5a5a5a5a5a5a5a5'], ['title' => 'Toyota Aqua 2015 pay advance']);
+    app(ListingStateMachine::class)->remove($scam->public_id, staffMember(StaffRole::Moderator)->id, 'F03', 'Uses another seller\'s photos and name.');
+    $other = sentWithPhotos(establishedSeller(), ['a5a5a5a5a5a5a5a5'], ['title' => 'Toyota Aqua 2015']);
+    $copy = sentWithPhotos(establishedSeller(), ['a5a5a5a5a5a5a5a2'], ['title' => 'Aqua 2015 quick sale']);
+
+    $this->get("/staff/moderation/{$copy->public_id}")->assertOk()->assertInertia(fn (Page $page) => $page
+        ->where('ad.review_queue', 'high_risk')
+        ->where('risk.signals', [[
+            'rule' => 'photo_reused',
+            'text' => 'Photos of this ad that are also on ads of other accounts: 1 (ads: 2, accounts: 2, in the last 365 days). It can be a dealer’s stock photo, or a copied ad: open the other ads and compare. Staff removed 1 of those ads.',
+            'code' => 'C04',
+            'code_title' => 'Photos',
+            // The removed ad first: it says the most.
+            'links' => [
+                ['label' => 'Other ad 1', 'url' => "/staff/moderation/{$scam->public_id}"],
+                ['label' => 'Other ad 2', 'url' => "/staff/moderation/{$other->public_id}"],
+            ],
+        ]]));
+
+    // The other ads open in the console, the removed one too.
+    $this->get("/staff/moderation/{$scam->public_id}")->assertOk()->assertInertia(fn (Page $page) => $page->where('ad.status', 'removed'));
+
+    // In the staff member's language.
+    signInAsStaff(staffMember(StaffRole::Moderator))->update(['locale' => 'ta']);
+    $this->get("/staff/moderation/{$copy->public_id}")->assertInertia(fn (Page $page) => $page
+        ->where('risk.signals.0.text', fn (string $text) => preg_match('/\p{Tamil}/u', $text) === 1 && ! str_contains($text, 'Photos of this ad'))
+        ->where('risk.signals.0.links.0.label', 'மற்ற விளம்பரம் 1'));
 });
 
 it('shows the findings in the staff member\'s language, with the seller\'s words as written', function (): void {

@@ -30,6 +30,18 @@ declare(strict_types=1);
 | shop               A verified business's shop page (K-5-03, BIZ-02): its text up to `about_max`
 |                    characters, at most `max_branches` branches [A]. The logo is an image like an
 |                    ad photo (config/media.php `logos`), cleaned of metadata by a worker.
+| team               A verified business's team (K-5-02, BIZ-03): at most `max_members` people,
+|                    the owner and the invitations waiting included [A], or its plan's
+|                    `team_members` once the `plan_limits` flag is on; an invitation waits
+|                    `invitation_days` days for an answer [A]. Ended invitations are deleted after
+|                    `team_invitations` (config/retention.php).
+| leads              A business's lead inbox (K-5-04, BIZ-05): `per_page` leads a page; a buyer's
+|                    message without an answer for `unanswered_minutes` makes the lead "waiting
+|                    over an hour" in the overview (09 §5.10) and tells the team once
+|                    (`business:lead-alerts`, every 5 minutes) [A]. The team's typical response
+|                    time is the median over the last `response_days` days, shown once at least
+|                    `response_min` leads were answered [A]. Leads are deleted 12 months after
+|                    their last activity (config/retention.php `leads`).
 |
 | How long a website session lasts when idle is config/session.php `lifetime` (30 days, 12 §1.3).
 */
@@ -52,5 +64,33 @@ return [
     'shop' => [
         'about_max' => 1000,
         'max_branches' => 20,
+    ],
+    'team' => [
+        'max_members' => 10,
+        'invitation_days' => 7,
+    ],
+    'leads' => [
+        'per_page' => 20,
+        'unanswered_minutes' => 60,
+        'response_days' => 90,
+        'response_min' => 5,
+    ],
+    // A business's ads and its team's tools on many at once (K-5-05) [A]: a page holds as many ads
+    // as one change may name, so "choose all on this page" is one change.
+    'ads' => [
+        'per_page' => 50,
+        'bulk_max' => 50,
+    ],
+    // A business's stock files (K-5-06, LST-12) [A]: a file holds at most `max_rows` ads and
+    // `max_bytes`; a member's page lists their `list` newest files. Rows are deleted after
+    // `import_rows`, files after `import_jobs` (config/retention.php).
+    'imports' => [
+        'max_rows' => 200,
+        'max_bytes' => 2 * 1024 * 1024,
+        'list' => 20,
+    ],
+    // A business's analytics (K-5-08, BIZ-04) [A]: the periods offered, in days, the default first.
+    'figures' => [
+        'periods' => [30, 7, 90],
     ],
 ];

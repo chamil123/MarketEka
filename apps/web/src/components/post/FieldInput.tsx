@@ -1,10 +1,13 @@
 "use client";
 
+import { Badge } from "@/components/ui/Badge";
 import { CheckboxField, SelectField, TextField } from "@/components/ui/Field";
 import { fill } from "@/i18n/fill";
+import { pointOf } from "@/lib/maps/tiles";
 import { optionsFor, type Field, type FormValues } from "@/lib/posting/form";
+import { MapPicker, type MapText } from "./MapPicker";
 
-export type FieldText = { choose: string; chooseFirst: string; yes: string; no: string; unit: string; lat: string; lng: string };
+export type FieldText = { choose: string; chooseFirst: string; yes: string; no: string; unit: string; map: MapText; suggestions: { tag: string } };
 
 type Props = {
   field: Field;
@@ -12,6 +15,8 @@ type Props = {
   values: FormValues;
   required: boolean;
   error?: string;
+  /** Filled from the seller's photos (D29) and not changed since: says so in the hint's place. */
+  suggested?: boolean;
   t: FieldText;
   onChange: (value: unknown) => void;
   onBlur: () => void;
@@ -20,13 +25,19 @@ type Props = {
 /**
  * One field of a category's form (K-2-06), drawn from its definition: a choice, a dependent
  * choice (model of a brand), several choices, yes or no, a number (in one of several units), a
- * date, text or a map point. A required field says so in its label.
+ * date, text or a pin on a map. A required field says so in its label. A value suggested from
+ * the photos is marked until the seller changes it; the field's own hint still follows.
  */
-export function FieldInput({ field, fields, values, required, error, t, onChange, onBlur }: Props) {
+export function FieldInput({ field, fields, values, required, error, suggested = false, t, onChange, onBlur }: Props) {
   const id = `field-${field.key}`;
   const value = values[field.key];
   const label = required ? `${field.label} *` : field.label;
-  const hint = field.help ?? undefined;
+  const hint = suggested ? (
+    <>
+      <Badge icon="camera">{t.suggestions.tag}</Badge>
+      {field.help ? <> {field.help}</> : null}
+    </>
+  ) : (field.help ?? undefined);
   const common = { id, label, hint, error, onBlur };
 
   switch (field.type) {
@@ -120,19 +131,9 @@ export function FieldInput({ field, fields, values, required, error, t, onChange
     }
     case "date":
       return <TextField {...common} type="date" value={typeof value === "string" ? value : ""} onChange={(e) => onChange(e.target.value)} />;
-    case "location": {
-      const point = (value as { lat?: string; lng?: string } | null) ?? {};
-      return (
-        <fieldset className="space-y-1">
-          <legend className="font-semibold">{label}</legend>
-          <div className="grid grid-cols-2 gap-2">
-            <TextField id={`${id}-lat`} label={t.lat} inputMode="decimal" value={point.lat ?? ""} onBlur={onBlur} onChange={(e) => onChange({ ...point, lat: e.target.value })} />
-            <TextField id={`${id}-lng`} label={t.lng} inputMode="decimal" value={point.lng ?? ""} onBlur={onBlur} onChange={(e) => onChange({ ...point, lng: e.target.value })} />
-          </div>
-          {error ? <p className="text-sm font-medium text-danger">{error}</p> : null}
-        </fieldset>
-      );
-    }
+    case "location":
+      // A pin on a map (D28), not two boxes of numbers.
+      return <MapPicker id={id} label={label} hint={field.help ?? undefined} error={error} value={pointOf(value)} t={t.map} onChange={onChange} onBlur={onBlur} />;
     default:
       return <TextField {...common} value={typeof value === "string" ? value : ""} onChange={(e) => onChange(e.target.value)} />;
   }

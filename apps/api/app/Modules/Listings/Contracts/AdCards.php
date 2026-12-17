@@ -49,4 +49,13 @@ interface AdCards
      * @return array{cards: list<AdCard>, total: int}
      */
     public function ofSeller(int $sellerId, int $page, int $perPage, Locale $locale): array;
+
+    /**
+     * The same for several sellers together (K-5-02: a verified business's profile and shop page
+     * list its team's ads with its own), the newest first.
+     *
+     * @param  list<int>  $sellerIds
+     * @return array{cards: list<AdCard>, total: int}
+     */
+    public function ofSellers(array $sellerIds, int $page, int $perPage, Locale $locale): array;
 }

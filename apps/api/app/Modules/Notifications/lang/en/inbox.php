@@ -66,6 +66,11 @@ return [
         'title' => 'New message from :name',
         'text' => 'About “:title”. Open the conversation in Marketeka to read it and reply.',
     ],
+    // A business's lead inbox (K-5-04): :name is the buyer's, :title the ad's, :count minutes.
+    'lead_unanswered' => [
+        'title' => 'A buyer is waiting for your answer',
+        'text' => 'The message from :name about “:title” has had no answer for more than :count minutes. Open the conversation in Marketeka to answer for your business.',
+    ],
     // Reports (K-4-08): the acknowledgement, and what came of it, without saying what was done.
     'report_received' => [
         'title' => 'We received your report',
@@ -79,10 +84,20 @@ return [
         'title' => 'We looked into your report',
         'text' => 'We did not find that it broke our rules. If something new happens, please report it again. If you are in danger, call the police on 119. Reference: :reference.',
     ],
+    // A review of the member's ad (K-5-09): :title the ad, :count the rating.
+    'review_received' => [
+        'title' => 'A new review of your ad',
+        'text' => 'A buyer gave “:title” :count out of 5. You can read it and answer in Marketeka.',
+    ],
     // A saved search's daily digest (K-4-12): :title is the search in words, :count the new ads.
     'search_alert' => [
         'title' => 'New ads for your saved search',
         'text' => '{1} One new ad for :title since your last alert.|[2,*] :count new ads for :title since your last alert.',
+    ],
+    // A saved ad's lower price (K-5-16): :title the ad, :was the price the member knew, :amount the price now.
+    'price_dropped' => [
+        'title' => 'A saved ad costs less now',
+        'text' => 'The price of “:title” went down from :was to :amount.',
     ],
     // The copy of their data a member asked for (K-4-18): :date is the last day to download it.
     'data_export_ready' => [
@@ -102,6 +117,19 @@ return [
         'title' => 'Your "Verified business" badge was withdrawn',
         'text' => 'The badge of :title was withdrawn after a check. To ask why, contact Marketeka support.',
     ],
+    // A member's identity check (K-5-10).
+    'identity_checked' => [
+        'title' => 'Your identity is checked',
+        'text' => 'Your ads, your profile and your chats now say "ID checked".',
+    ],
+    'identity_not_checked' => [
+        'title' => 'We could not check your identity',
+        'text' => 'We could not check your identity from the photo you sent. See why in Account → Identity check, and send a new photo.',
+    ],
+    'identity_withdrawn' => [
+        'title' => 'Your "ID checked" mark was withdrawn',
+        'text' => 'The mark was withdrawn after a check. To ask why, contact Marketeka support.',
+    ],
     // A business's plan (K-6-09): :title is the plan's name ("Business Pro"), :date its last day.
     'business_plan_offer' => [
         'title' => 'Launch offer: :title free',
@@ -114,6 +142,27 @@ return [
     'business_plan_ending' => [
         'title' => 'Your business plan ends soon',
         'text' => ':title ends on :date and does not renew by itself. After that your business has Business Free. See Account → Business.',
+    ],
+    // A business's team (K-5-02): :title is the business's name, :role a role, :name the member's.
+    'team_invited' => [
+        'title' => 'You are invited to a business\'s team',
+        'text' => ':title invites you to its team as :role. Accept or decline it in your account. While you work for it, your ads show its "Verified business" badge.',
+    ],
+    'team_joined' => [
+        'title' => ':name joined your team',
+        'text' => ':name accepted your invitation and works for :title as :role.',
+    ],
+    'team_left' => [
+        'title' => ':name left your team',
+        'text' => ':name no longer works for :title. Their ads stay theirs, without your badge.',
+    ],
+    'team_removed' => [
+        'title' => 'You are no longer in a business\'s team',
+        'text' => 'You no longer work for :title. Your ads stay yours, without its "Verified business" badge.',
+    ],
+    'team_role_changed' => [
+        'title' => 'Your role in a business\'s team changed',
+        'text' => 'You are now :role in the team of :title.',
     ],
     // Free boosts (K-6-10): :count of them, usable until :date.
     'credits_given' => [
@@ -132,6 +181,8 @@ return [
     ],
     // Plan names for the plan notices (K-6-09): :title when the notice names a plan.
     'plans' => ['free' => 'Business Free', 'plus' => 'Business Plus', 'pro' => 'Business Pro'],
+    // Roles in a business's team (K-5-02), for :role.
+    'roles' => ['owner' => 'owner', 'manager' => 'a manager', 'agent' => 'an agent'],
     // The sender, when they have not given a name.
     'someone' => 'a Marketeka member',
 ];

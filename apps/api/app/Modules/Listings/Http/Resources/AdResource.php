@@ -11,13 +11,16 @@ use App\Modules\Catalogue\Contracts\PostingRules;
 use App\Modules\Catalogue\Contracts\SafetyNotices;
 use App\Modules\Identity\Contracts\Members;
 use App\Modules\Identity\Contracts\TrustFacts;
+use App\Modules\Listings\Actions\AdMapPoint;
 use App\Modules\Listings\Actions\AdVisibility;
 use App\Modules\Listings\Actions\PhotoFiles;
 use App\Modules\Listings\Actions\ValueLabels;
 use App\Modules\Listings\Contracts\ListingStatus;
 use App\Modules\Listings\Models\Listing;
 use App\Modules\Listings\Models\ListingMedia;
+use App\Shared\Features\Features;
 use App\Shared\I18n\Locale;
+use App\Shared\Reviews\SellerRatings;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -96,8 +99,12 @@ final class AdResource extends JsonResource
             'negotiable' => (bool) $listing->is_negotiable,
             // A paid "Urgent" label runs on the ad now (K-6-06): shown as paid for (BR8).
             'urgent' => $listing->urgent_until !== null && $listing->urgent_until->isFuture(),
+            // Its seller marked the item reserved for a buyer (K-5-07): it stays on the site; a buyer may still ask.
+            'reserved' => $listing->status === ListingStatus::Live && $listing->reserved_at !== null,
             /** @var array{city: string, district: string}|null */
             'place' => $city === null || $district === null ? null : ['city' => $city->name($locale), 'district' => $district->name($locale)],
+            /** @var array{lat: float, lng: float, radius_m: int}|null Where the ad is on a map, when the seller put a pin on one (D28: property and land): the area, never the exact place. The point is moved to the nearest point of a grid (about 550 m apart); `radius_m` is the circle to draw around it, which covers the place. Null: no pin. */
+            'map' => AdMapPoint::of($form, (array) $listing->attribute_values),
             /** @var list<array{field: string, label: string, key: bool}> Every public field, in the form's order; `key`: one of the few shown first ("Key facts"). */
             'facts' => array_values(array_map(static fn (array $fact): array => [
                 'field' => (string) $fact['field'],
@@ -122,13 +129,19 @@ final class AdResource extends JsonResource
                 'name' => $seller?->displayName,
                 // private or trader.
                 'kind' => (string) $listing->seller_kind,
-                // The name of the seller's business, verified by staff from its papers: the "Verified business" badge (K-5-01). Null: not a verified business.
+                // The name of the seller's business, verified by staff from its papers: the "Verified business" badge (K-5-01); or of the verified business whose team they work for (K-5-02). Null: neither.
                 'verified_business' => $trust?->verifiedBusiness,
+                // That business's shop page (/shop/{id}, K-5-03): its owner's public id, the seller's own or that of the business whose team they work for (K-5-02). Null: none.
+                'shop' => $trust?->shop,
                 'member_since' => $seller?->memberSince?->toIso8601ZuluString(),
                 'phone_verified' => (bool) $seller?->hasVerifiedPhone(),
+                // Staff checked the seller's identity paper (K-5-10): "ID checked". It says what was checked, not that the seller is safe. False while the check is not offered.
+                'id_checked' => (bool) $trust?->identityChecked,
                 'live_ads' => Listing::query()->where('user_id', $listing->user_id)->where('status', ListingStatus::Live->value)->count(),
                 /** @var array{speed: 'hour'|'hours'|'day'|'days', rate: int}|null How the seller answers buyers (K-4-09): usually within an hour, a few hours, a day, or more; and the share of chats they answer, in per cent. Null until there is enough to say. */
                 'response' => $trust?->replies?->shown(),
+                /** @var array{count: int, average: float|null}|null The seller's published reviews (K-5-09): how many, and the average to one decimal once there are enough. Null while reviews are off. */
+                'rating' => app(Features::class)->enabled('reviews') ? app(SellerRatings::class)->of($listing->user_id)->toArray() : null,
             ],
             // How buyers reach the seller, only what the seller offers: chat always (FR-M1); a call and WhatsApp when they chose numbers.
             'contact' => [

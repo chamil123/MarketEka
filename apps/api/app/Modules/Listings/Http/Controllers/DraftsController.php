@@ -5,13 +5,18 @@ declare(strict_types=1);
 namespace App\Modules\Listings\Http\Controllers;
 
 use App\Modules\Catalogue\Contracts\AdType;
+use App\Modules\Identity\Contracts\Members;
 use App\Modules\Listings\Actions\DraftPhotos;
 use App\Modules\Listings\Actions\DraftProgress;
 use App\Modules\Listings\Actions\DraftSteps;
 use App\Modules\Listings\Actions\Posting;
+use App\Modules\Listings\Actions\ScheduledDrafts;
 use App\Modules\Listings\Http\Resources\DraftResource;
 use App\Modules\Listings\Models\ListingDraft;
 use App\Shared\Http\ApiException;
+use App\Shared\Limits\Limits;
+use App\Shared\Limits\TooManyAttempts;
+use Carbon\CarbonImmutable;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
@@ -29,6 +34,9 @@ final class DraftsController
         private readonly DraftSteps $steps,
         private readonly DraftPhotos $photos,
         private readonly DraftProgress $progress,
+        private readonly ScheduledDrafts $scheduled,
+        private readonly Limits $limits,
+        private readonly Members $members,
     ) {}
 
     /**
@@ -159,6 +167,37 @@ final class DraftsController
         ]);
 
         return new DraftResource($this->progress->save(self::draft($request, $id), (string) $data['step'], (array) $data['data']));
+    }
+
+    /**
+     * Posts a finished new ad later (K-5-07, LST-11): it is sent for review at `at`, with every
+     * check that "Post" makes, and goes live once reviewed. `at` from 10 minutes to 30 days ahead;
+     * null takes the time away. Choosing a time counts as posting towards the day's limit.
+     *
+     * @throws ApiException not_found; schedule_new_only, schedule_incomplete (422)
+     * @throws ValidationException at
+     * @throws TooManyAttempts ad_posting, ad_posting_trader
+     */
+    public function schedule(Request $request, string $id): DraftResource
+    {
+        $data = $request->validate([
+            // When to send it for review, ISO 8601 with its offset; null: not later.
+            'at' => ['present', 'nullable', 'date'],
+        ]);
+        $draft = self::draft($request, $id);
+        $at = $data['at'] === null ? null : CarbonImmutable::parse((string) $data['at'])->utc();
+        $limit = SubmitDraftController::limitFor($this->members, self::userId($request));
+        // Counted once, when a time is first chosen; moving it or taking it away does not count again.
+        $counts = $at !== null && $draft->submit_at === null;
+        if ($counts) {
+            $this->limits->check($limit, $request);
+        }
+        $draft = $this->scheduled->schedule($draft, $at);
+        if ($counts) {
+            $this->limits->hit($limit, $request);
+        }
+
+        return new DraftResource($draft);
     }
 
     private static function draft(Request $request, string $id): ListingDraft

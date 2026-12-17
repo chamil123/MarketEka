@@ -2,12 +2,17 @@
 
 The files that put the whole site on one Ubuntu server: the website, the API and back office, the queue, the scheduler, live chat, search and the cache, each in its own container. The plan behind it, and how it grows: `docs/marketplace-research/HOSTING-ORACLE-CLOUD.md`. Status: **written 11 Dec 2026, not yet run on a real server** [NV]. Expect the first run to need small fixes.
 
+**New to Oracle Cloud, or no domain yet?** Follow `STEP-BY-STEP.md` instead: it starts at making the Oracle account and uses a free name, with the database on the server (`EDGE=direct`, `DB_HOST=mysql`). This page is the setup for launch: a domain on Cloudflare, the tunnel, Oracle's own database.
+
 | File | What it is |
 |---|---|
+| `STEP-BY-STEP.md` | The owner's guide to a first private deploy on the free tier, without a domain |
 | `compose.yaml` | The containers and how they connect |
+| `compose.direct.yaml`, `Caddyfile.direct` | Added by the scripts when `deploy/.env` says `EDGE=direct` (17 Dec 2026): no tunnel; Caddy answers on the server's ports 80 and 443 and gets its own certificates. Compose reads both setups; Caddy has not read this Caddyfile and no server has run it [NV] |
 | `Caddyfile` | The front door: sends each host name to its container |
 | `api.Dockerfile`, `api/` | The API image: PHP 8.4 on FrankenPHP, with the back office built in |
 | `web.Dockerfile` | The website image: Next.js as a self-contained server |
+| `vision.Dockerfile` | The photo reader for suggestions from photos (D29): `apps/vision`, an open model on onnxruntime; fetches its model files at build time (about 210 MB, sha256 checked). Not yet built in Docker [NV] |
 | `.env.example` | Every setting, explained. Copied to `deploy/.env` on the server, which is never committed |
 | `scripts/server-setup.sh` | Once per new server: updates, swap, Docker |
 | `scripts/init-env.sh` | Makes `deploy/.env` and fills every secret it can make itself |
@@ -21,6 +26,7 @@ Phone ──> Cloudflare ──tunnel──> cloudflared ──> caddy ──> w
                                                       ├──> api       (api.DOMAIN, /staff)
                                                       └──> reverb    (ws.DOMAIN)
 api, queue, scheduler, reverb ──> MySQL HeatWave (private IP), valkey, meilisearch
+api, queue ──> vision (photo reader, D29; reads nothing while its flags are off)
 ```
 
 The server publishes no port: `cloudflared` connects out to Cloudflare. TLS ends at Cloudflare.
@@ -92,6 +98,8 @@ Run these from the `marketeka` folder:
 | Restart one part | `docker compose -f deploy/compose.yaml restart web` |
 | Run an artisan command | `docker compose -f deploy/compose.yaml exec api php artisan <command>` |
 | After a change to `data/` | `... exec api php artisan catalogue:import`. It refuses if staff have edited the catalogue, which is right |
+| After a change to photo prompts or implied values only (`data/catalogue/src/fields.py` `vision=`, `src/defaults.py`, D29) | `deploy.sh` runs `catalogue:vision` on every deploy; by hand: `... exec api php artisan catalogue:vision`. Safe after staff edits: it loads only those two columns |
+| Suggestions from photos (D29) | Off until the photo reader passes its evaluation (`AI-PHOTO-SUGGESTIONS.md` §9). Then turn on "AI features" and "Details suggested from photos" in the back office. How sellers use them: `... exec api php artisan ai:suggestions-report` |
 | Memory and CPU per container | `docker stats --no-stream` |
 
 After changing `deploy/.env`, run `bash deploy/scripts/deploy.sh --no-pull`. The website needs a rebuild when `DOMAIN` or the Turnstile key change.

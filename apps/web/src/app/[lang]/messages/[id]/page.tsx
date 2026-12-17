@@ -16,6 +16,7 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { fill } from "@/i18n/fill";
 import { localePath } from "@/i18n/paths";
 import { getChatLive, getConversation, isUlid } from "@/lib/api/chat";
+import { getSiteMeta } from "@/lib/api/meta";
 import { signInPath } from "@/lib/auth/redirect";
 
 // A member's own page: never indexed. Its id is known only at request time, so the metadata
@@ -105,6 +106,11 @@ async function Conversation({
   const canWrite = data.status === "open" && data.other?.reachable === true;
   const name = data.other?.name ?? c.thisMember;
   const text = { ...c, network: t.errors.network, unknown: t.errors.unknown };
+  // A photo only once the other person has written (the API holds the rule; an older page may hold their message).
+  const features = canWrite ? (await getSiteMeta(locale)).features : {};
+  const photos = canWrite && (data.has_more || data.messages.some((m) => !m.by_us)) && features.chat_images === true;
+  // An offer (K-5-13) only while the ad is on the site; an open one can be answered while the conversation can be written in.
+  const offers = canWrite && features.chat_offers === true;
 
   return (
     <>
@@ -113,6 +119,7 @@ async function Conversation({
         t={t}
         data={data}
         olderHref={olderHref}
+        answerOffers={offers && !before}
         actions={<ChatMenu locale={locale} conversationId={data.id} name={name} canBlock={data.other !== null} blockedByMe={data.blocked_by_me} warning={data.messages.flatMap((m) => m.warnings).at(-1)?.key} t={text} />}
       />
 
@@ -136,7 +143,7 @@ async function Conversation({
           ) : !canWrite ? (
             <Banner tone="caution">{c.unreachable}</Banner>
           ) : (
-            <Composer locale={locale} conversationId={data.id} known={data.messages.flatMap((m) => (m.client_key ? [m.client_key] : []))} t={{ ...c, unknown: t.errors.unknown }} />
+            <Composer locale={locale} conversationId={data.id} known={data.messages.flatMap((m) => (m.client_key ? [m.client_key] : []))} side={data.role} photos={photos} offers={offers && data.ad?.available === true} t={{ ...c, unknown: t.errors.unknown }} />
           )}
           <MarkConversationRead locale={locale} conversationId={data.id} latest={data.unread > 0 && newest ? newest.id : null} />
           <LiveChat locale={locale} live={live} every={REFRESH_MS} conversationId={data.id} />

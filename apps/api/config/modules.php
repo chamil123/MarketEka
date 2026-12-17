@@ -92,9 +92,15 @@ return [
 
     'Business' => [
         'purpose' => 'Business accounts, shops, teams, leads, imports (R2)',
-        // added: Identity (members are users), Catalogue (category focus, branches' places)
-        'depends_on' => ['Listings', 'Identity', 'Catalogue'],
-        'tables' => ['businesses', 'business_members', 'business_branches', 'import_jobs', 'import_rows', 'api_clients'],
+        // added: Identity (members are users), Catalogue (category focus, branches' places);
+        // Messaging (K-5-04): the lead inbox listens to its messages and numbers shown. Messaging
+        // does not depend on Business: it asks App\Shared\Teams\TeamAccess, which Business binds.
+        'depends_on' => ['Listings', 'Identity', 'Catalogue', 'Messaging'],
+        'tables' => [
+            'businesses', 'business_members', 'business_branches', 'import_jobs', 'import_rows', 'api_clients',
+            'business_invitations', // added: invitations to a business's team, by a hash of the number (K-5-02)
+            'business_leads', // added: the lead inbox, one lead per business, ad and buyer (K-5-04)
+        ],
     ],
 
     'Billing' => [

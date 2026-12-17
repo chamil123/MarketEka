@@ -18,6 +18,10 @@ use Illuminate\Support\Facades\DB;
  * starts. The one who blocked may unblock; their conversations open again unless the other has
  * blocked them too. The one blocked is not told so: to them the member "can no longer be
  * reached", as when an account is closed. Both sides keep what was written.
+ *
+ * On the seller's side of a business's conversation (K-5-04), a team member who blocks the buyer
+ * blocks them for the seller, whose block it is: the seller sees it in their list and may lift it,
+ * and the whole team then cannot write to the buyer [A].
  */
 final class Blocks
 {
@@ -25,6 +29,7 @@ final class Blocks
     public function block(Conversation $conversation, int $memberId): void
     {
         $other = $conversation->otherThan($memberId);
+        $memberId = $conversation->partyOf($memberId);
         $changed = DB::transaction(static function () use ($memberId, $other): array {
             DB::table('user_blocks')->insertOrIgnore(['blocker_id' => $memberId, 'blocked_id' => $other, 'created_at' => now()]);
 
@@ -33,10 +38,10 @@ final class Blocks
         self::announce($changed, $memberId, $other);
     }
 
-    /** The member lifts their block on the other side of the conversation. */
+    /** The member lifts their block on the other side of the conversation (on a business's side, the seller's block). */
     public function unblock(Conversation $conversation, int $memberId): void
     {
-        $this->unblockMember($memberId, $conversation->otherThan($memberId));
+        $this->unblockMember($conversation->partyOf($memberId), $conversation->otherThan($memberId));
     }
 
     /**

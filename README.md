@@ -44,6 +44,10 @@ npm run check             # TypeScript, Vitest, production build
 # so the code is written to storage/logs/laravel.log ("[whatsapp to +9477...] Your Marketeka code is ...").
 # Set BOT_CHECK=none in apps/api/.env locally, unless you have Turnstile keys.
 
+# A slow PC: `php artisan serve` answers one request at a time on Windows, and the website gives the API
+# only 3 to 5 seconds, so pages can show "not working" although the API would have answered. Set
+# API_TIMEOUT_MS=20000 in apps/web/.env.local there (never in production).
+
 # public site
 cd apps/web
 npm install

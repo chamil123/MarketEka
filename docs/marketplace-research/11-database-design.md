@@ -94,6 +94,7 @@ erDiagram
   - `market_id` stays empty while there is one market.
   - `primary_phone_id` and `market_id` are plain numbers, with no foreign key across modules.
 - **As built (K-4-18):** closing sets `status` to deleted at once. 30 days later (the retention job, K-4-19) the name, its script, the email and `primary_phone_id` are emptied, and the profile, identities, phones, sessions and tokens are deleted. The row and its `public_id` stay, so others' chats, reports and the audit log still point somewhere.
+- **As built (K-5-02):** `business_id` (nullable, indexed, a plain number with no foreign key across modules): the business whose team the member works in, for team members only. An owner's business is found through their business verification. Written only through Identity's `Affiliations`. Joining a team sets `kind` to trader; leaving sets it back to private unless the member's own business verification was approved or withdrawn [A].
 
 ### `user_profiles`
 - **Purpose:** optional public details.
@@ -151,6 +152,7 @@ erDiagram
   - Columns: `public_id`, `subject_name` (the business name staff check against the paper), `document_type` (business_registration, incorporation, trade_licence) [A], `document_last4`, `documents` (JSON: each photo's file and state, processing/ready/failed) instead of `document_media_ids`, `status` (pending, approved, rejected, revoked: badge withdrawn, withdrawn: account closed while waiting), `rejection_reason` (unreadable, mismatch, not_accepted, expired, incomplete) [A], `note` (staff's words to the member), `documents_deleted_at`. `business_id` is a plain number (no foreign key across modules). `expires_at` exists and is not used yet [A].
   - The photos are cleaned by `ImageProcessor` before staff see them; only the cleaned copy is kept, on a private disk.
   - The 30 days are `verification_documents` in config/retention.php, counted from `reviewed_at`; a legal hold on the member keeps them. Closing the account deletes every photo at once; erasure deletes the rows. The member's copy lists the rows, not the photos [A].
+- **As built (K-5-10, a member's identity):** `type` identity, with no `business_id`; `document_type` national_id, passport or driving_licence [A]; `subject_name` is the name on the paper as the member gave it, seen by staff only and never shown to others; of the number only `document_last4` is kept (the number is not stored anywhere). One check waits at a time, and an approved identity is not checked again until it is withdrawn. The audit entries (`identity.id_check.*`) do not carry the name. The photos follow the same 30 days. The "ID checked" mark is read from an approved row while the flag `identity_verification` is on.
 
 ### `consents`
 - **Purpose:** proof of what the user agreed to (PDPA).
@@ -278,6 +280,8 @@ erDiagram
   - Statuses are `waiting` (upload URL given), `uploaded` (queued), `ready` and `rejected`.
   - `phash` is 16 hexadecimal digits (dHash).
   - Deleting a row deletes its files. A discarded draft leaves its photos without a draft (`nullOnDelete`); `model:prune` deletes them, uploads never confirmed and rejected photos, with their files, after 24 hours.
+- **As built (K-7-05, 17 Dec 2026):** `quality json`, null for photos processed before: `brightness`, `light`, `contrast` and `sharpness`, measured from image statistics as the photo is processed. Numbers, not a verdict: the limits that turn them into advice to the seller are configuration (`config/media.php`, `photos.advice`). `moderation_flags` is still unused.
+- **As built (K-7-07, 17 Dec 2026):** the `phash` index and the kept rows now serve the risk rule `photo_reused` too: a photo of an ad sent for review is compared with the photos other accounts put on ads in the last 365 days.
 
 ### `listing_status_history`
 - **Purpose:** every status change with who and why. Append-only.
@@ -317,6 +321,8 @@ erDiagram
 
 **As built (K-2-15):** `reminded_days`: the last reminder sent before the ad ends (5, then 1), cleared when its lifetime starts again.
 
+**As built (K-5-07):** `reserved_at` (the seller marked the item reserved for a buyer; the ad stays live and searchable, labelled so), `auto_renew` (bool: a trader's live ad runs again by itself when it ends) and `auto_renewals` (how many times it did; reset when the switch is set, at most `listings.auto_renew.max`, 12). Both flags are cleared when the ad is sold, removed or deleted. `listing_drafts` gains `submit_at` (indexed: when to send it for review; set by PUT …/schedule) and `schedule_error` (the code of the refusal when that failed).
+
 **As built (K-2-21):** `held_at`: the ad is off the site while its seller's account is suspended or banned, with its status untouched.
 
 **As built (K-2-17):** `review_queue` (high_risk, new_seller, standard; null until the risk rules have read the ad), next to `risk_score` (0–100). Both are set by Trust through `ListingRisk::rank()` each time the ad is sent for review, and cleared by the status machine when it is sent again. Index (`status`, `review_queue`).
@@ -335,6 +341,7 @@ erDiagram
 - **Retention:** until removed or the account is deleted; rows for ads gone more than 90 days are purged.
 - **As built (K-4-19):** the retention job removes a saved ad 90 days after the ad ended (sold, expired, removed or deleted), asking Listings' `EndedAds`.
 - **As built (K-4-11):** as listed, plus `listing_public_id`, so the website can ask which ads are saved without reading the ads, and an index on (`user_id`, `created_at`) for the list. No foreign keys across modules. The purges come with the retention job (K-4-19).
+- **As built (K-5-16, price-drop alerts):** `price_alerted_minor` (the lowest price the member was told of; null until the first alert) and `price_alerted_at`. A member is told when the ad's price is below `COALESCE(price_alerted_minor, price_at_save_minor)`, at most once in 24 hours per row.
 
 ### `saved_searches`
 - **Purpose:** a stored query and its alert settings (search alerts are a property of the saved search, not a separate table).
@@ -373,6 +380,10 @@ erDiagram
   - The unread counts are kept on the row: a message adds one to the other side's count, and opening the conversation sets one's own to 0. The inbox sums them for its badge.
   - Indexes as listed, without (`business_id`, `lead_status`). The counts are unsigned. On MySQL, a CHECK constraint keeps `status` to open, blocked or closed.
 - **As built (K-4-09):** `first_reply_at`, when the seller first answered (set by their first message; filled from the messages for conversations from before), and an index on `created_at` for the nightly reply facts.
+- **As built (K-5-04):**
+  - `business_id` is filled when a buyer starts a conversation about the ad of someone in a verified, open business's team, while business accounts are on: the business's team then answers it as the seller's side. It stays null for conversations from before, and stays set if the seller later leaves the team (the team then no longer answers it) [A]. New index (`business_id`, `last_message_at`).
+  - `assigned_member_id` and `lead_status` were not added: a lead is more than a conversation (a buyer may only see the number or open WhatsApp), so leads have their own table in Business, `business_leads`, which points at the conversation by its public id [A].
+  - `sender_id` is the team member who wrote. `seller_unread` is the whole seller's side's count, and `first_reply_at` is set by the first answer from anyone on that side.
 
 ### `messages`
 - **Purpose:** chat messages.
@@ -390,6 +401,8 @@ erDiagram
   - `client_key`: the sending device's key for the message, unique per (`conversation_id`, `sender_id`, `client_key`). A message sent again after a lost answer is stored once. Null when a client sends none.
   - **For partitioning:** MySQL requires every unique key of a partitioned table to include the partition column. When `messages` is partitioned by month, this key and the `public_id` key must include `created_at`, or move to a small table of their own [A].
 - **As built (K-4-05):** `meta.warnings` holds the keys of the chat warnings the message set off when it was stored (for example `["advance_payment", "link"]`); `meta` is null when there are none. Which of them each reader sees, and in which language, is worked out when they read. Warnings are not separate `warning` messages.
+- **As built (K-5-12, photos):** `kind` `image`, with an empty `body` and `meta.image` holding the sizes of the large and the small file (`width`, `height`, `thumb_width`, `thumb_height`). The files are not in the database: they are on a private disk at `chat/{conversation public id}/{message public id}.webp` and `…-t.webp`, written by `ImageProcessor` (WebP, no metadata, no original). The retention job deletes a conversation's folder with the conversation. A buyer's photo has `meta.warnings` `["receipt_image"]`.
+- **As built (K-5-13, offers):** `kind` `offer`, with an empty `body` and `meta.offer` = `amount_minor`, `currency`, `status` (`open`, `accepted`, `declined`, `replaced`) and `answered_at`; and `kind` `offer_answer`, with `meta.answer` = the offer's public id, `status` (`accepted` or `declined`) and the amount. The offer row's `meta` is updated when it is answered or replaced. No money is recorded anywhere else: an offer is a message.
 
 ### `contact_reveals`
 - **As built (K-4-03):**
@@ -458,6 +471,7 @@ erDiagram
 - **Constraints:** unique (`listing_id`, `reviewer_id`); `reviewer_id <> seller_id`; an evidence reference is required.
 - **Indexes:** (`seller_id`, `status`, `created_at`).
 - **Retention:** while the seller's account exists; the reviewer's name is anonymised if they delete their account.
+- **As built (K-5-09):** also `public_id`, `text_script` and `reply_script` (the scripts of the words and of the answer), `hold_reason` (new_account, burst or same_seller: the check that held it for a person), `rule_code`, `decided_by`, `decided_at` (a staff decision), `report_count`, `reported_at` (set when it enters the staff's queue), `updated_at`. `status` is published, held or hidden: a review its writer deletes is deleted, so there is no "removed". The evidence is two columns: `evidence_kind` (chat or reveal) and `evidence_id`. `reviewer_id` is nullable: emptied when the writer's account is erased. More indexes: (`reviewer_id`, `created_at`), (`status`, `created_at`), `reported_at`. CHECKs on MySQL for the status, the rating, the evidence kind and `reviewer_id <> seller_id`. Erasing a seller's account deletes the reviews about their ads. Who reported a review is not stored: a cache key for 90 days stops a second count by the same member [A].
 
 ### `legal_requests`
 - **Purpose:** requests from police or courts, and takedown orders.
@@ -478,6 +492,19 @@ erDiagram
 - **Columns:** `id`, `business_id`, `user_id`, `role` (owner/manager/agent), `invited_by`, `status`, `joined_at`.
 - **Constraints:** unique (`business_id`, `user_id`); exactly one owner.
 - **As built (K-5-01):** `id`, `business_id`, `user_id`, `role`, `created_at`; the owner's row only. Invitations and `status` come with K-5-02.
+- **As built (K-5-02):** also `invited_by` (null for the owner). `user_id` is unique: a member belongs to one business at a time [A]. `created_at` is the day they joined; there is no `joined_at` or `status`, because a membership that ends is deleted and the audit log keeps the history [A]. Rows are deleted with the business. One owner per business is kept by the code (the owner's row is written when they apply and never changed), not by a constraint [A].
+
+### `business_invitations` (K-5-02)
+- **Purpose:** an invitation to a business's team, sent to a phone number, waiting for whoever holds the number.
+- **As built:** `id`, `public_id` (ULID), `business_id` (deleted with the business), `phone_hash` (keyed hash of the E.164 number, `Destination::hash`; never the number itself), `phone_masked` (`077 ••• 4567`, for the owner's list), `role` (manager, agent), `invited_by`, `status` (pending, accepted, declined, cancelled), `expires_at` (sent plus `members.team.invitation_days`, 7 [A]), `responded_at`, `user_id` (who accepted or declined), timestamps. "Expired" is not stored: a pending invitation past `expires_at` is expired [A].
+- **Indexes:** unique `public_id`; (`phone_hash`, `status`) to find a member's invitations; (`business_id`, `status`); `invited_by`; `user_id`. On MySQL, CHECK constraints keep `role` and `status` to their values.
+- **Retention:** deleted 30 days after it was answered or cancelled, or after the expiry of one never answered (`team_invitations`, config/retention.php) [A], unless a legal hold keeps the owner or the member who answered. Erasing an account deletes the invitations it sent and answered.
+
+### `business_leads` (K-5-04)
+- **Purpose:** the lead inbox (BIZ-05): one row per business, ad and buyer, whichever ways the buyer got in touch.
+- **As built:** `id`, `public_id` (ULID), `business_id` (deleted with the business), `listing_id`, `seller_id` (the team member whose ad it is), `buyer_id`, `conversation_ref` (the conversation's public id, once the buyer wrote), `chat_first_at`, `chat_last_at`, `phone_first_at`, `phone_last_at`, `whatsapp_first_at`, `whatsapp_last_at`, `status` (new, contacted, closed), `assigned_member_id`, `waiting_since` (the buyer's oldest message without an answer), `answered_at` (the first answer from the business's side), `alerted_at` (when the team was last told of a wait), `last_activity_at`, timestamps. Members are plain numbers with no foreign key across modules. Only signed-in buyers make rows; nothing was filled from before K-5-04 [A].
+- **Indexes:** unique `public_id`; unique (`business_id`, `listing_id`, `buyer_id`); (`business_id`, `status`, `last_activity_at`); (`business_id`, `assigned_member_id`); (`business_id`, `seller_id`); `buyer_id`; `conversation_ref`; `waiting_since`; `last_activity_at`. On MySQL, a CHECK constraint keeps `status` to its values.
+- **Retention:** deleted 12 months after its last activity (`leads`, config/retention.php) [A], unless a legal hold keeps its buyer or seller. Erasing an account deletes the leads where the member is the buyer or the seller and clears the leads given to them. A member who leaves a team has the leads given to them cleared, and the leads on their own ads deleted [A].
 
 ### `business_branches`
 - **Columns:** `id`, `business_id`, `name`, `city_id`, `address`, `phone`, `lat`, `lng`.
@@ -487,6 +514,7 @@ erDiagram
 - **Purpose:** bulk uploads with row-by-row results.
 - **Columns:** `id`, `business_id`, `user_id`, `file_key`, `status`, `total`, `succeeded`, `failed`; rows carry the payload and the error.
 - **Retention:** files 30 days; job summaries 12 months.
+- **As built (K-5-06):** `import_jobs`: `id`, `public_id`, `business_id` (deleted with the business), `user_id` (who uploaded it; the drafts are theirs), `category_id`, `ad_type`, `file_name`, `format` (csv, xlsx), `status` (checked, imported), `total`, `ready`, `failed`, `created` (drafts made), `ignored_columns` (json: headings that named no column), `imported_at`, timestamps. No `file_key`: the file is read once and not kept [A]; its rows are. `import_rows`: `id`, `import_job_id` (cascade), `line` (its line in the file; unique per job), `cells` (json, by column key), `errors` (json, what to fix by column, in the language of the upload; null when right), `draft_ref` (the draft's public id; Listings owns drafts), `created_at`. Retention: rows 30 days after the upload (`import_rows`), jobs 12 months (`import_jobs`) [A]; erasing the member deletes both. On MySQL, CHECK constraints keep `status` and `format` to their values.
 
 ### `api_clients` (R3)
 - **Columns:** `id`, `business_id`, `name`, `token_hash`, `scopes`, `rate_limit`, `last_used_at`, `revoked_at`.
@@ -508,7 +536,7 @@ erDiagram
 - **Indexes:** (`business_id`, `ends_at`); partial on active.
 
 ### `orders` and `order_items`
-- **Columns (`orders`):** `id`, `public_id`, `user_id`, `business_id`, `status` (pending/paid/failed/cancelled/refunded), `subtotal_minor`, `tax_minor`, `total_minor`, `currency`, `idempotency_key` (unique), `promo_code_id`, `created_at`, `paid_at`.
+- **Columns (`orders`):** `id`, `public_id`, `user_id`, `business_id`, `status` (pending/paid/failed/cancelled/refunded), `subtotal_minor`, `tax_minor`, `total_minor`, `currency`, `idempotency_key` (unique), `promo_code_id`, `created_at`, `paid_at`. As built (K-6-13): `pay_by` (null: the gateway's page or nothing to pay; `bank_transfer`) and `pay_reference` (unique; what the member writes on a bank transfer). A bank transfer staff recorded is a row in `payments` with `gateway` = `bank_transfer`, the bank's own reference as `gateway_reference`, and who recorded it and the day in `raw_callback`.
 - **Columns (`order_items`):** `id`, `order_id`, `product_id`, `listing_id` (nullable), `unit_price_minor`, `quantity`, `starts_at`, `ends_at`.
 
 ### `payments`

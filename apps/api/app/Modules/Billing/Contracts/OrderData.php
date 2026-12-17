@@ -31,5 +31,9 @@ final readonly class OrderData
         public ?CarbonImmutable $paidAt,
         public array $items,
         public array $payments = [],
+        /** What the member writes on a bank transfer (K-6-13); null for any other order. */
+        public ?string $payReference = null,
+        /** Placed for a bank transfer and not paid yet: staff may record the transfer. */
+        public bool $awaitsBankTransfer = false,
     ) {}
 }

@@ -225,6 +225,8 @@ export function PhotosStep({ locale, draft, t }: { locale: Locale; draft: Draft;
         <p>{fill(t.intro, { max })}</p>
         <p className="text-sm text-muted">{min > 0 ? fill(t.need, { min }) : t.optional}</p>
         <p className="text-sm text-muted">{t.tip}</p>
+        {/* The mark goes on by itself when the photo is processed (D27): the seller is told, not asked. */}
+        <p className="text-sm text-muted">{t.watermark}</p>
       </div>
 
       {problem ? (
@@ -257,6 +259,14 @@ export function PhotosStep({ locale, draft, t }: { locale: Locale; draft: Draft;
                 ) : null}
               </Frame>
               {cover?.id === photo.id ? <Badge icon="star">{t.cover}</Badge> : null}
+              {/* Advice only (it looks dark, it looks blurred): the photo is kept either way. */}
+              {photo.status === "ready" && photo.advice.length > 0 ? (
+                <ul className="space-y-1 text-sm text-muted">
+                  {photo.advice.map((line) => (
+                    <li key={line}>{line}</li>
+                  ))}
+                </ul>
+              ) : null}
               <div className="flex flex-wrap gap-1">
                 {photo.status !== "rejected" ? (
                   <>

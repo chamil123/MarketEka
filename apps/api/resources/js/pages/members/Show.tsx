@@ -3,8 +3,10 @@ import { useState } from 'react';
 import CreditsPanel, { type Credits } from '@/components/CreditsPanel';
 import type { Rule } from '@/components/DecisionDialog';
 import SanctionDialog from '@/components/SanctionDialog';
+import SellerRiskPanel from '@/components/SellerRiskPanel';
 import ConfirmDialog from '@/kit/ConfirmDialog';
 import { buttonClass, linkClass } from '@/lib/catalogue';
+import type { SellerRisk } from '@/lib/moderation';
 import { useT } from '@/lib/useT';
 
 type Sanction = {
@@ -39,6 +41,8 @@ type Props = {
         phones: { number: string; verified: boolean; primary: boolean; released: boolean }[];
     };
     ads: Record<string, number>;
+    /** K-7-10: points from plain rules; it informs, and nothing on the page acts on it. */
+    risk: SellerRisk;
     strikes: { count: number; ban_review: boolean; items: { rule_code: string; rule_title: string | null; at: string; until: string }[] };
     sanctions: Sanction[];
     credits: Credits | null;
@@ -56,7 +60,7 @@ const alert = 'text-sm font-medium text-red-800 dark:text-red-300';
  * One member (K-2-21): their account, numbers, ads, strikes and sanctions, and the actions staff
  * may take on it, each under a rule and with a reason. Nothing here changes what they wrote.
  */
-export default function MembersShow({ member, ads, strikes, sanctions, credits, rules, can, urls }: Props) {
+export default function MembersShow({ member, ads, risk, strikes, sanctions, credits, rules, can, urls }: Props) {
     const t = useT();
     const [open, setOpen] = useState<Open>(null);
     const [processing, setProcessing] = useState(false);
@@ -138,6 +142,10 @@ export default function MembersShow({ member, ads, strikes, sanctions, credits, 
                     <p className="text-xs text-slate-500">{t('members.strikes.intro')}</p>
                 </section>
             </div>
+
+            <section className={panel}>
+                <SellerRiskPanel risk={risk} />
+            </section>
 
             <section className={panel}>
                 <h2 className="font-semibold">{t('members.actions.title')}</h2>

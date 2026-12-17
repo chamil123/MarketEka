@@ -1,0 +1,25 @@
+# Added to compose.yaml by the scripts when deploy/.env says EDGE=direct: the site before there is a
+# domain on Cloudflare (deploy/STEP-BY-STEP.md). Visitors reach the server's own address:
+#
+#   - Caddy answers on ports 80 and 443 and gets its own certificates (Let's Encrypt), so Oracle's
+#     security list must allow TCP 80 and 443 from anywhere;
+#   - the Cloudflare tunnel does not run.
+#
+# By hand:  docker compose -f compose.yaml -f compose.direct.yaml <command>
+# Going back to the tunnel: EDGE=tunnel and TUNNEL_TOKEN in deploy/.env, then deploy.sh --no-pull,
+# and close ports 80 and 443 in Oracle's security list.
+
+services:
+  caddy:
+    environment:
+      ACME_EMAIL: ${ACME_EMAIL:-}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      # Takes the place of the tunnel's Caddyfile (the same path in the container).
+      - ./Caddyfile.direct:/etc/caddy/Caddyfile:ro
+
+  cloudflared:
+    # A profile nothing turns on: the tunnel stays out.
+    profiles: [tunnel]

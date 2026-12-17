@@ -24,7 +24,7 @@ type OneReport = {
     reporter: Member;
 };
 
-type Message = { id: string; by_member: boolean; reported: boolean; name: string; text: string; lang: string | null; warnings: string[]; at: string };
+type Message = { id: string; by_member: boolean; reported: boolean; name: string; text: string; image_url: string | null; lang: string | null; warnings: string[]; at: string };
 
 type Props = {
     report: { id: string; target: ReportTarget; open: boolean; reports: OneReport[] };
@@ -200,9 +200,20 @@ function TranscriptItem({ message }: { message: Message }) {
                 {message.by_member && <> · {t('moderation.reports.conversation.member')}</>} · {message.at}
                 {message.reported && <span className="font-semibold text-red-800 dark:text-red-300"> · {t('moderation.reports.conversation.reported')}</span>}
             </p>
-            <p lang={message.lang ?? undefined} className="whitespace-pre-line">
-                {message.text}
-            </p>
+            {message.image_url ? (
+                // A photo sent in the conversation (K-5-12): private, shown here only.
+                <img
+                    src={message.image_url}
+                    alt={t('moderation.reports.conversation.photo', { name: message.name })}
+                    className="max-h-96 max-w-full rounded-md border border-slate-200 object-contain dark:border-slate-700"
+                    referrerPolicy="no-referrer"
+                    loading="lazy"
+                />
+            ) : (
+                <p lang={message.lang ?? undefined} className="whitespace-pre-line">
+                    {message.text}
+                </p>
+            )}
             {message.warnings.length > 0 && <p className="text-xs font-medium text-amber-800 dark:text-amber-300">{t('moderation.reports.conversation.warned', { keys: message.warnings.join(', ') })}</p>}
         </li>
     );

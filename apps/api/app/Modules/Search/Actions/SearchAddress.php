@@ -94,6 +94,7 @@ final readonly class SearchAddress
                 sort: $sort,
                 publishedFrom: $publishedFrom,
                 urgent: ($address['urgent'] ?? null) === '1',
+                radiusKm: self::radius($place, $address['radius'] ?? null),
             ),
         ];
     }
@@ -122,6 +123,29 @@ final readonly class SearchAddress
         }
 
         return $chosen;
+    }
+
+    /**
+     * The distances a buyer may choose around this place (K-5-14), in kilometres: only around a
+     * town whose position is known. `search.radius.choices`.
+     *
+     * @return list<int>
+     */
+    public static function radiusChoices(?Place $place): array
+    {
+        if ($place === null || $place->level !== LocationLevel::City || $place->lat === null || $place->lng === null) {
+            return [];
+        }
+
+        return array_values(array_map(intval(...), (array) config('search.radius.choices', [])));
+    }
+
+    /** The distance asked for, when it is one of the choices around this place; another value is ignored. */
+    private static function radius(?Place $place, mixed $value): ?int
+    {
+        $km = is_numeric($value) ? (int) $value : 0;
+
+        return in_array($km, self::radiusChoices($place), true) ? $km : null;
     }
 
     private static function whole(mixed $value): ?int

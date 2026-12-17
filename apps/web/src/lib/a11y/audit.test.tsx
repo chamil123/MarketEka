@@ -84,7 +84,7 @@ describe("the shared parts of every page pass the audit (K-4-26)", () => {
     const ad: SearchAdCard = {
       id: "01JD6S1E7Y0000000000000001", slug: "toyota-axio", title: "Toyota Axio 2017", text_lang: "en", ad_type: "sell",
       price: { amount_minor: 485_000_000, currency: "LKR", period: null }, place: { city: "Nugegoda", district: "Colombo" }, facts: ["2017"],
-      photo: "https://api.example/p/thumb", photo_count: 3, seller_kind: "private", seller_phone_verified: true, seller_verified_business: false, urgent: false, published_at: "2026-11-30T04:00:00Z",
+      photo: "https://api.example/p/thumb", photo_count: 3, seller_kind: "private", seller_phone_verified: true, seller_verified_business: false, urgent: false, reserved: false, published_at: "2026-11-30T04:00:00Z",
     };
     for (const card of [
       <AdCard key="1" ad={ad} locale="en" t={en} now={new Date("2026-12-01T00:00:00Z")} result={{ position: 1, page: 1 }} />,

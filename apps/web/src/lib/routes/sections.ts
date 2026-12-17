@@ -9,6 +9,7 @@ export const SECTIONS: ReadonlySet<string> = new Set([
   "account",
   "ad",
   "ads",
+  "compare",
   "design",
   "favourites",
   "help",

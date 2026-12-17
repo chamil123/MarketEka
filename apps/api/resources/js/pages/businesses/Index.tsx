@@ -18,6 +18,8 @@ type Row = {
 };
 
 type Props = {
+    /** Businesses' papers, or members' identity papers (K-5-10): the same page with its own words. */
+    kind: 'business' | 'identity';
     verifications: TablePage<Row>;
     query: TableQuery;
     statuses: Status[];
@@ -25,21 +27,22 @@ type Props = {
 };
 
 /** Businesses' papers (K-5-01): those waiting unless another status is chosen, the oldest first. */
-export default function BusinessesIndex({ verifications, query, statuses, waiting }: Props) {
+export default function BusinessesIndex({ kind, verifications, query, statuses, waiting }: Props) {
     const t = useT();
+    const ns = kind === 'identity' ? 'identity_checks' : 'businesses';
 
     return (
         <>
-            <Head title={t('businesses.title')} />
-            <h1 className="text-2xl font-semibold">{t('businesses.title')}</h1>
-            <p className="max-w-3xl text-sm text-slate-600 dark:text-slate-400">{t('businesses.intro')}</p>
+            <Head title={t(`${ns}.title`)} />
+            <h1 className="text-2xl font-semibold">{t(`${ns}.title`)}</h1>
+            <p className="max-w-3xl text-sm text-slate-600 dark:text-slate-400">{t(`${ns}.intro`)}</p>
             <p className="text-sm font-medium">{waiting}</p>
-            {verifications.total === 0 && <p className="text-sm">{t('businesses.empty')}</p>}
+            {verifications.total === 0 && <p className="text-sm">{t(`${ns}.empty`)}</p>}
 
             <DataTable
                 prop="verifications"
                 rowHref={(row) => row.url}
-                caption={t('businesses.title')}
+                caption={t(`${ns}.title`)}
                 page={verifications}
                 query={query}
                 defaults={{ sort: 'submitted_at', direction: 'asc' }}
@@ -47,27 +50,27 @@ export default function BusinessesIndex({ verifications, query, statuses, waitin
                 filters={[
                     {
                         key: 'status',
-                        label: t('businesses.filters.status'),
+                        label: t(`${ns}.filters.status`),
                         type: 'select',
-                        allLabel: t('businesses.statuses.pending'),
-                        options: statuses.filter((status) => status !== 'pending').map((status) => ({ value: status, label: t(`businesses.statuses.${status}`) })),
+                        allLabel: t(`${ns}.statuses.pending`),
+                        options: statuses.filter((status) => status !== 'pending').map((status) => ({ value: status, label: t(`${ns}.statuses.${status}`) })),
                     },
                 ]}
                 columns={[
                     {
                         key: 'name',
-                        label: t('businesses.columns.name'),
+                        label: t(`${ns}.columns.name`),
                         render: (row) => (
                             <Link href={row.url} className={linkClass}>
                                 {row.name}
                             </Link>
                         ),
                     },
-                    { key: 'document', label: t('businesses.columns.document') },
-                    { key: 'photos', label: t('businesses.columns.photos'), render: (row) => String(row.photos) },
-                    { key: 'status', label: t('businesses.columns.status'), render: (row) => t(`businesses.statuses.${row.status}`) },
-                    { key: 'submitted_at', label: t('businesses.columns.submitted_at'), sort: 'submitted_at' },
-                    { key: 'reviewed_at', label: t('businesses.columns.reviewed_at'), sort: 'reviewed_at', render: (row) => row.reviewed_at ?? '—' },
+                    { key: 'document', label: t(`${ns}.columns.document`) },
+                    { key: 'photos', label: t(`${ns}.columns.photos`), render: (row) => String(row.photos) },
+                    { key: 'status', label: t(`${ns}.columns.status`), render: (row) => t(`${ns}.statuses.${row.status}`) },
+                    { key: 'submitted_at', label: t(`${ns}.columns.submitted_at`), sort: 'submitted_at' },
+                    { key: 'reviewed_at', label: t(`${ns}.columns.reviewed_at`), sort: 'reviewed_at', render: (row) => row.reviewed_at ?? '—' },
                 ]}
             />
         </>

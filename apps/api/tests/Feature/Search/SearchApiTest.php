@@ -111,7 +111,7 @@ it('narrows by a category with the ones below it, a place, the kind of ad and th
 
 it('says not_found for a category or a place that does not exist', function (string $query): void {
     $this->getJson("/api/v1/search?{$query}")->assertNotFound()->assertJsonPath('error.code', 'not_found');
-})->with(['category=no-such-category', 'category=services', 'place=atlantis']);
+})->with(['category=no-such-category', 'category=jobs', 'place=atlantis']);
 
 it('refuses a price or a page that is not a number', function (): void {
     $this->getJson('/api/v1/search?price_min=cheap')->assertUnprocessable()->assertJsonPath('error.code', 'validation_failed');

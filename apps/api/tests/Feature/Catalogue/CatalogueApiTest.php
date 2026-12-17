@@ -1,6 +1,7 @@
 <?php
 
 declare(strict_types=1);
+use App\Modules\Catalogue\Models\Category;
 
 // The catalogue is seeded once per test process (tests/TestCase.php).
 
@@ -8,12 +9,46 @@ it('lists open categories in the reader\'s language, leaving out those not open 
     $response = $this->getJson('/api/v1/categories', ['X-Locale' => 'si'])->assertOk();
 
     $top = collect($response->json('data'));
-    expect($top->pluck('key')->all())->not->toContain('services', 'jobs')
+    expect($top->pluck('key')->all())->toContain('services')->not->toContain('jobs')
         ->and($top->firstWhere('key', 'vehicles')['name'])->toBe('වාහන')
         // The website's icon for each top category comes from the catalogue (K-1-09).
         ->and($top->pluck('icon', 'key')->only(['vehicles', 'property', 'other'])->all())->toBe(['vehicles' => 'car', 'property' => 'house', 'other' => 'box'])
         ->and(collect($top->firstWhere('key', 'vehicles')['children'])->pluck('key')->all())
-        ->toContain('vehicles.cars')->not->toContain('vehicles.services');
+        ->toContain('vehicles.cars', 'vehicles.services')
+        // Services (K-5-18): the six subcategories ikman uses, in its order.
+        ->and(collect($top->firstWhere('key', 'services')['children'])->pluck('key')->all())
+        ->toBe(['services.trade', 'services.domestic', 'services.events', 'services.health', 'services.travel', 'services.other']);
+});
+
+it('builds a services form from data: its own service types, the districts served, no price or photo needed', function (): void {
+    $slug = Category::query()->where('key', 'services.trade')->value('slug');
+    $data = $this->getJson("/api/v1/categories/{$slug}/form", ['X-Locale' => 'si'])->assertOk()->json('data');
+
+    expect($data['category'])->toMatchArray(['key' => 'services.trade', 'name' => 'කාර්මික සේවා', 'ad_types' => ['service'], 'price_required' => false])
+        ->and($data['category']['safety_notice']['checklist'])->toHaveCount(5);
+
+    $fields = collect($data['fields'])->keyBy('key');
+    $types = collect($fields['service_type']['options'])->pluck('value');
+    expect($fields->keys()->all())->toBe(['service_type', 'service_area', 'experience_years', 'business_registered'])
+        // only the trade part of the one list, closed by "other"
+        ->and($types->all())->toContain('electrical', 'plumbing', 'other')->not->toContain('catering', 'salon', 'tours')
+        ->and($fields['service_area']['type'])->toBe('multiselect')
+        ->and($fields['service_area']['options'])->toHaveCount(25)
+        ->and(collect($fields['service_area']['options'])->firstWhere('value', 'nuwara_eliya')['label'])->toBe('නුවර එළිය');
+
+    // The one engine checks a services ad as any other: type and districts are needed, the rest is not.
+    $this->postJson("/api/v1/categories/{$slug}/form/check", ['ad_type' => 'service', 'values' => []])
+        ->assertOk()->assertJsonPath('data.valid', false);
+    $this->postJson("/api/v1/categories/{$slug}/form/check", ['ad_type' => 'service', 'values' => [
+        'service_type' => 'plumbing', 'service_area' => ['colombo', 'gampaha'], 'experience_years' => 12, 'business_registered' => true,
+    ]])->assertOk()->assertJsonPath('data.valid', true);
+    $this->postJson("/api/v1/categories/{$slug}/form/check", ['ad_type' => 'service', 'values' => [
+        'service_type' => 'catering', 'service_area' => ['colombo'],
+    ]])->assertOk()->assertJsonPath('data.valid', false);
+
+    // Every services ad is read by a person before it shows (always_manual) [A].
+    expect(Category::query()->where('key', 'like', 'services%')->pluck('review_mode')->unique()->all())->toBe(['always_manual'])
+        ->and(Category::query()->where('key', 'vehicles.services')->value('review_mode'))->toBe('always_manual');
 });
 
 it('describes a category\'s posting form, with options in the reader\'s language', function (): void {
@@ -39,7 +74,7 @@ it('describes a category\'s posting form, with options in the reader\'s language
 
 it('says not_found for a category that does not exist or is not open', function (string $slug): void {
     $this->getJson("/api/v1/categories/{$slug}/form")->assertNotFound()->assertJsonPath('error.code', 'not_found');
-})->with(['no-such-category', 'services', 'jobs']);
+})->with(['no-such-category', 'jobs']);
 
 it('lists districts, then the towns of a district, sorted in the reader\'s language', function (): void {
     $districts = $this->getJson('/api/v1/locations', ['X-Locale' => 'en'])->assertOk()->json('data');

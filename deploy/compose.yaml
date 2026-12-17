@@ -6,6 +6,9 @@
 # published on the server's own ports: visitors arrive only through the Cloudflare tunnel
 # (cloudflared), which reaches Caddy on the internal network. The database is Oracle's MySQL
 # HeatWave (DB_HOST); for a server without it, `--profile localdb` adds MySQL here (README.md).
+#
+# Before there is a domain on Cloudflare (EDGE=direct in deploy/.env), the scripts add
+# compose.direct.yaml: no tunnel, and Caddy answers on the server's own ports 80 and 443.
 
 name: marketeka
 
@@ -49,6 +52,9 @@ x-api: &api
     SESSION_DOMAIN: .${DOMAIN}
     WEBSITE_HOOK_URLS: http://web:3000/hooks/cache
     BOT_CHECK: turnstile
+    # The photo reader (D29), on the internal network only. It reads nothing until the `ai` and
+    # `ai_suggestions` flags are on in the back office; VISION_TOKEN comes from deploy/.env.
+    VISION_URL: http://vision:8000
   volumes:
     # Photos (MEDIA_DISK=media), members' data copies, verification papers and the backup work folder.
     - storage:/app/storage
@@ -77,7 +83,8 @@ services:
 
   queue:
     <<: *api
-    command: ["php", "artisan", "queue:work", "--sleep=3", "--tries=3", "--max-time=3600", "--memory=200"]
+    # Photos and everything else first ("default"); readings of photos for suggestions after ("ai", D29).
+    command: ["php", "artisan", "queue:work", "--queue=default,ai", "--sleep=3", "--tries=3", "--max-time=3600", "--memory=200"]
     # Two workers, given a quarter of the CPU weight of the web containers when the CPU is busy,
     # so photo processing and PDFs never slow pages down.
     deploy:
@@ -106,6 +113,7 @@ services:
       args:
         NEXT_PUBLIC_API_URL: https://api.${DOMAIN}
         NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${TURNSTILE_SITE_KEY:-}
+        NEXT_PUBLIC_MAP_TILES: ${MAP_TILES:-}
         SITE_URL: https://www.${DOMAIN}
     environment:
       # Server-side calls go straight to the API container, never out to the internet and back.
@@ -138,12 +146,29 @@ services:
     image: cloudflare/cloudflared:latest
     command: ["tunnel", "--no-autoupdate", "run"]
     environment:
-      TUNNEL_TOKEN: ${TUNNEL_TOKEN:?set TUNNEL_TOKEN in deploy/.env}
+      # The scripts refuse to start without it, unless EDGE=direct (then this container does not run).
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:-}
     networks: [internal]
     restart: unless-stopped
     logging: *logging
     mem_limit: 128m
     depends_on: [caddy]
+
+  # The photo reader for suggestions from photos (D29; apps/vision). Reached by the API and the queue
+  # workers only, with VISION_TOKEN; no port on the server. About 360 MB with the model loaded
+  # (12 Dec 2026); a reading takes the CPU for a second or two, with the workers' low weight.
+  vision:
+    image: marketeka-vision:latest
+    build:
+      context: ..
+      dockerfile: deploy/vision.Dockerfile
+    environment:
+      VISION_TOKEN: ${VISION_TOKEN:?set VISION_TOKEN in deploy/.env (init-env.sh makes it)}
+    networks: [internal]
+    restart: unless-stopped
+    logging: *logging
+    cpu_shares: 256
+    mem_limit: 768m
 
   meilisearch:
     image: getmeili/meilisearch:v1.58.0

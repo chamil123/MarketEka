@@ -1,9 +1,10 @@
 import { Head, Link, router } from '@inertiajs/react';
 import { useEffect, useId, useState } from 'react';
 import DecisionDialog, { type Rule } from '@/components/DecisionDialog';
+import SellerRiskPanel from '@/components/SellerRiskPanel';
 import ConfirmDialog from '@/kit/ConfirmDialog';
 import { buttonClass, linkClass } from '@/lib/catalogue';
-import { queueLabelKey, shortcutFor, type ReviewQueue } from '@/lib/moderation';
+import { queueLabelKey, shortcutFor, type ReviewQueue, type SellerRisk } from '@/lib/moderation';
 import type { Reply } from '@/lib/replies';
 import { useT } from '@/lib/useT';
 
@@ -33,6 +34,8 @@ type Ad = {
         ads: Record<string, number>;
         decisions: { at: string | null; status: string; rule_code: string | null; title: string }[];
         strikes: number;
+        /** K-7-10: points from plain rules, with the lines that made them. */
+        risk: SellerRisk;
         member_url: string | null;
     };
     history: { status: string; at: string | null; actor: string; rule_code: string | null; note: string | null }[];
@@ -44,7 +47,7 @@ type Ad = {
 };
 
 /** A risk rule that fired (K-2-17), as a sentence, with the published rule it points to. */
-type Signal = { rule: string; text: string; code: string | null; code_title: string | null };
+type Signal = { rule: string; text: string; code: string | null; code_title: string | null; links: { label: string; url: string }[] };
 
 type Props = {
     ad: Ad;
@@ -229,6 +232,15 @@ export default function ModerationReview({ ad, risk, rules, replies, can_decide,
                                         {risk.signals.map((signal, index) => (
                                             <li key={index}>
                                                 {signal.text}
+                                                {signal.links.length > 0 && (
+                                                    <span className="flex flex-wrap gap-x-4">
+                                                        {signal.links.map((link) => (
+                                                            <Link key={link.url} href={link.url} className={linkClass}>
+                                                                {link.label}
+                                                            </Link>
+                                                        ))}
+                                                    </span>
+                                                )}
                                                 {signal.code && <span className="block text-slate-600 dark:text-slate-400">{t('moderation.risk.suggests', { code: signal.code, title: signal.code_title ?? '' })}</span>}
                                             </li>
                                         ))}
@@ -246,6 +258,7 @@ export default function ModerationReview({ ad, risk, rules, replies, can_decide,
                         </p>
                         {ad.seller.since && <p className="text-sm">{t('moderation.seller.since', { date: ad.seller.since })}</p>}
                         <p className={ad.seller.strikes > 0 ? 'text-sm font-medium text-red-800 dark:text-red-300' : 'text-sm'}>{t('moderation.seller.strikes', { count: ad.seller.strikes })}</p>
+                        <SellerRiskPanel risk={ad.seller.risk} heading="h3" />
                         {ad.seller.member_url && (
                             <Link href={ad.seller.member_url} className={linkClass}>
                                 {t('moderation.seller.open_member')}

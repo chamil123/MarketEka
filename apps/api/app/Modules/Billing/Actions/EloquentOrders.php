@@ -37,6 +37,7 @@ final readonly class EloquentOrders implements Orders
         private Markets $markets,
         private AuditLog $audit,
         private Businesses $businesses,
+        private BankTransfers $bank,
     ) {}
 
     public function list(TableQuery $query): TableResult
@@ -52,7 +53,7 @@ final readonly class EloquentOrders implements Orders
         } elseif (OrderOffer::tryFrom($offer) !== null) {
             $rows->where('offer', $offer);
         }
-        $query->applySearch($rows, ['public_id']);
+        $query->applySearch($rows, ['public_id', 'pay_reference']);
         $query->applySort($rows, ['created_at' => 'created_at', 'total' => 'total_minor']);
 
         return $query->paginate($rows, static fn (Order $order): OrderData => self::data($order));
@@ -131,6 +132,13 @@ final readonly class EloquentOrders implements Orders
         return self::data($order->load('items.product'));
     }
 
+    public function confirmBankTransfer(string $orderPublicId, int $staffId, string $bankReference, int $amountRupees, string $receivedOn): OrderData
+    {
+        $payment = $this->bank->confirm($orderPublicId, $staffId, $bankReference, $amountRupees, $receivedOn);
+
+        return self::data(Order::query()->with('items.product')->findOrFail($payment->order_id));
+    }
+
     public static function data(Order $order): OrderData
     {
         return new OrderData(
@@ -171,6 +179,8 @@ final readonly class EloquentOrders implements Orders
                 refund: Refund::query()->where('payment_id', $payment->id)->orderByDesc('id')->value('status'),
                 refundedMinor: (int) Refund::query()->where('payment_id', $payment->id)->where('status', Refund::REFUNDED)->sum('amount_minor'),
             ))->values()->all(),
+            payReference: $order->pay_reference,
+            awaitsBankTransfer: BankTransfers::awaiting($order),
         );
     }
 }

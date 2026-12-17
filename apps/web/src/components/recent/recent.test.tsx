@@ -169,7 +169,7 @@ describe("the recently viewed list (K-4-15)", () => {
       photo_count: 0,
       seller_kind: "private",
       seller_phone_verified: false,
-      seller_verified_business: false, urgent: false,
+      seller_verified_business: false, urgent: false, reserved: false,
       published_at: "2026-12-01T10:00:00Z",
     },
     available: true,

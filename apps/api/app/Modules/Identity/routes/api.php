@@ -8,6 +8,7 @@ use App\Modules\Identity\Http\Controllers\DataRequestsController;
 use App\Modules\Identity\Http\Controllers\EmailController;
 use App\Modules\Identity\Http\Controllers\EmailSignInController;
 use App\Modules\Identity\Http\Controllers\GoogleSignInController;
+use App\Modules\Identity\Http\Controllers\IdentityCheckController;
 use App\Modules\Identity\Http\Controllers\LegalDocumentController;
 use App\Modules\Identity\Http\Controllers\LogoutController;
 use App\Modules\Identity\Http\Controllers\MeController;
@@ -73,6 +74,13 @@ Route::middleware(['auth:sanctum', 'member-session'])->group(function (): void {
     Route::post('me/data-requests/export', [DataRequestsController::class, 'export'])->middleware('throttle:data_export')->name('identity.data.export');
     Route::get('me/data-requests/{id}/download', [DataRequestsController::class, 'download'])->where('id', '[0-9A-Za-z]{26}')->middleware('recently-verified')->name('identity.data.download');
     Route::delete('me', [DataRequestsController::class, 'close'])->middleware('recently-verified')->name('identity.me.close');
+
+    // A member's optional identity check (K-5-10, ACC-08), while it is offered: where it stands, and
+    // sending the paper for staff to check.
+    Route::middleware('feature:identity_verification')->group(function (): void {
+        Route::get('me/identity-check', [IdentityCheckController::class, 'show'])->name('identity.check.show');
+        Route::post('me/identity-check', [IdentityCheckController::class, 'store'])->middleware('throttle:identity_apply')->name('identity.check.store');
+    });
 
     // Re-verification before sensitive changes; those routes add `recently-verified`.
     Route::post('me/verify-again', [ReverifyController::class, 'send'])->name('identity.reverify.send');

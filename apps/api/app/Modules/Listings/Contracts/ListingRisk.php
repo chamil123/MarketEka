@@ -26,6 +26,23 @@ interface ListingRisk
     public function removedSince(int $sellerId, CarbonImmutable $since, int $exceptListingId): int;
 
     /**
+     * The ad's photos that are also on ads of other accounts (K-7-07), or null when none is. It
+     * compares with the photos other accounts put on ads since then, the newest `$limit` of them.
+     * Plain photos (a white wall) are not compared: they would match each other.
+     */
+    public function photosOnOtherAccounts(int $listingId, int $sellerId, CarbonImmutable $since, int $limit): ?ReusedPhotos;
+
+    /** How many of the seller's ads have been live, deleted ones included. */
+    public function publishedCount(int $sellerId): int;
+
+    /**
+     * The seller's ads sent for review since then, the newest first (their ids, at most `$limit`).
+     *
+     * @return list<int>
+     */
+    public function sentSince(int $sellerId, CarbonImmutable $since, int $limit): array;
+
+    /**
      * Puts an ad waiting for review in a queue, with its risk score (0–100). Does nothing once
      * the ad is decided.
      */

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Billing\Http\Controllers;
 
+use App\Modules\Billing\Actions\BankTransfers;
 use App\Modules\Billing\Actions\Checkout;
 use App\Modules\Billing\Contracts\BusinessPlans;
 use App\Modules\Billing\Contracts\GatewayCheckout;
@@ -38,6 +39,7 @@ final readonly class MyPlanCheckoutController
         private Gateways $gateways,
         private Features $features,
         private MemberOrderView $view,
+        private BankTransfers $bank,
     ) {}
 
     /**
@@ -66,6 +68,8 @@ final readonly class MyPlanCheckoutController
             'starts_at' => ($this->plans->runEnd($business->id)?->max($now) ?? $now)->toIso8601ZuluString(),
             // A gateway is set up: plans can be bought.
             'payments_open' => $this->gateways->current() !== null,
+            // A plan can be paid by bank transfer (K-6-13): send `pay_by: "bank_transfer"` with the order.
+            'bank_transfer' => $this->bank->open(),
             // The promo code box is shown (K-6-10).
             'promo_codes' => $this->features->enabled('promo_codes'),
         ]]);
@@ -111,9 +115,11 @@ final readonly class MyPlanCheckoutController
      * Buys a plan for the member's verified business, with a promo code or without. `key` is made
      * once on the device and sent again on every retry: the same key gives the same order. 201 with
      * the order and, when it must be paid, the gateway's page (`checkout`: post `fields` to `url`).
+     * With `pay_by: "bank_transfer"` (K-6-13) there is no page: the order's `bank_transfer` says
+     * where to send the money and the reference to write on it, and staff record it when it arrives.
      *
-     * @throws ValidationException product, promo_code, key
-     * @throws ApiException not_found (404); not_for_sale, payments_closed, promo_*, idempotency_conflict (409)
+     * @throws ValidationException product, promo_code, key, pay_by
+     * @throws ApiException not_found (404); not_for_sale, payments_closed, bank_transfer_closed, promo_*, idempotency_conflict (409)
      * @throws TooManyAttempts checkout
      */
     public function store(Request $request): JsonResponse
@@ -122,10 +128,11 @@ final readonly class MyPlanCheckoutController
             'product' => ['required', 'string', 'max:32'],
             'promo_code' => ['nullable', 'string', 'max:40'],
             'key' => ['required', 'string', 'min:16', 'max:64', 'regex:/^[A-Za-z0-9_-]+$/'],
+            'pay_by' => ['sometimes', 'nullable', 'string', 'in:bank_transfer'],
         ]);
         $memberId = (int) $request->user()?->getAuthIdentifier();
         $promo = isset($data['promo_code']) && trim((string) $data['promo_code']) !== '' ? (string) $data['promo_code'] : null;
-        $result = $this->checkout->plan($memberId, (string) $data['product'], 'member:'.$data['key'], $promo, Locale::current());
+        $result = $this->checkout->plan($memberId, (string) $data['product'], 'member:'.$data['key'], $promo, Locale::current(), ($data['pay_by'] ?? null) === 'bank_transfer');
 
         return response()->json(['data' => [
             'order' => $this->view->of($result['order']),

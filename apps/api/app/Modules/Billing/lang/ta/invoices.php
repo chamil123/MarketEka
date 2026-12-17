@@ -22,6 +22,8 @@ return [
     'discount' => 'தள்ளுபடி',
     'tax' => ':name, :rate% வீதத்தில்',
     'total' => 'மொத்தம்',
+    // How an invoice names a payment made by bank transfer (K-6-13).
+    'bank_transfer' => 'வங்கிப் பரிமாற்றம்',
     'paid_with' => ':method மூலம் செலுத்தப்பட்டது',
     'footer' => 'மார்க்கெட்டேகா வழங்கியது. இந்தப் பிரதியை உங்கள் பதிவுகளுக்காக வைத்திருங்கள்.',
 ];

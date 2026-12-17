@@ -1,0 +1,8 @@
+# The service. No PyTorch: the model runs on onnxruntime.
+fastapi==0.168.0
+uvicorn==0.56.0
+python-multipart==0.0.34
+onnxruntime==1.32.0
+tokenizers==0.23.3
+numpy==2.5.5
+pillow==13.0.0

@@ -9,6 +9,7 @@ use App\Modules\Identity\Models\UserVerification;
 use App\Shared\Media\ImageProcessor;
 use App\Shared\Media\ImageRejected;
 use App\Shared\Media\ImageRules;
+use App\Shared\Media\MemoryLimit;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 use Throwable;
@@ -42,10 +43,7 @@ final class CleanVerificationDocuments implements ShouldQueue
         if ($verification === null) {
             return;
         }
-        $memory = (string) config('media.photos.memory_limit', '');
-        if ($memory !== '') {
-            ini_set('memory_limit', $memory);
-        }
+        MemoryLimit::atLeast((string) config('media.photos.memory_limit', ''));
         $disk = $files->disk();
         $rules = ImageRules::fromConfig((array) config('media.photos', []));
         $documents = $verification->documents;

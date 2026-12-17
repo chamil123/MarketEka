@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Fragment } from "react";
 import { SellerAds } from "@/components/seller/SellerAds";
+import { RatingLine } from "@/components/reviews/RatingLine";
 import { TrustFacts } from "@/components/trust/TrustFacts";
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
@@ -56,6 +57,8 @@ export function ShopProfile({ shop, seller, locale, t, now }: { shop: Shop; sell
             {seller ? null : <Badge tone="verified">{t.ad.verifiedBusiness}</Badge>}
           </div>
         </div>
+        {/* The team's sellers' reviews together (K-5-09), while reviews are on. */}
+        <RatingLine rating={shop.rating} t={t.reviews} />
         {seller ? <TrustFacts facts={seller} locale={locale} t={t} /> : null}
         {shop.whatsapp ? (
           <div className="space-y-2">

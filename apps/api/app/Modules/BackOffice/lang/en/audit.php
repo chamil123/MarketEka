@@ -49,7 +49,7 @@ return [
         'platform' => 'platform',
         'catalogue' => 'catalogue',
         'staff' => 'staff sign-in and account',
-        'trust' => 'appeals, second looks, reports and legal requests',
+        'trust' => 'appeals, second looks, reports, reviews and legal requests',
     ],
 
     'subject_types' => [
@@ -68,8 +68,10 @@ return [
         'appeal' => 'Appeal',
         'check' => 'Second look',
         'report' => 'Report',
+        'review' => 'Review',
         'legal_request' => 'Legal request',
         'verification' => 'Business verification',
+        'id_check' => 'Identity check',
         'price' => 'Price',
         'order' => 'Order',
         'page' => 'Help page',
@@ -77,6 +79,7 @@ return [
         'rule_code' => 'Posting rule',
         'canned_reply' => 'Canned reply',
         'backup' => 'Backup',
+        'business' => 'Business',
     ],
 
     'actions' => [
@@ -120,6 +123,33 @@ return [
                 'rejected' => 'Business not verified',
                 'revoked' => 'Business\'s "Verified business" badge withdrawn',
             ],
+            'id_check' => [
+                'submitted' => 'Member sent an identity paper to be checked',
+                'viewed' => 'Staff opened a member\'s identity paper',
+                'approved' => 'Member\'s identity checked',
+                'rejected' => 'Member\'s identity not checked',
+                'revoked' => 'Member\'s "ID checked" mark withdrawn',
+            ],
+        ],
+        'business' => [
+            'team' => [
+                'invited' => 'Business owner invited someone to the team',
+                'invitation_cancelled' => 'Business owner cancelled an invitation to the team',
+                'joined' => 'Member joined a business\'s team',
+                'declined' => 'Member declined an invitation to a business\'s team',
+                'role_changed' => 'Business owner gave a team member another role',
+                'removed' => 'Business owner removed a member from the team',
+                'left' => 'Member left a business\'s team',
+                'closed' => 'Business closed: its team ended and its invitations were cancelled',
+            ],
+            'ads' => [
+                'moved' => 'Team member paused, put back, marked sold or renewed several of the business\'s ads',
+                'prices_changed' => 'Team member changed the prices of several of the business\'s ads',
+                'flagged' => 'Team member marked several of the business\'s ads reserved or set them to renew by themselves',
+            ],
+            'import' => [
+                'created' => 'Team member made drafts from a stock file',
+            ],
         ],
         'billing' => [
             'refund' => [
@@ -135,6 +165,9 @@ return [
             'promo' => [
                 'created' => 'Promo code published',
                 'stopped' => 'Promo code stopped',
+            ],
+            'bank_transfer' => [
+                'confirmed' => 'Bank transfer for a plan recorded as received',
             ],
             'credit' => [
                 'granted' => 'Free boosts given to a member by staff',
@@ -178,6 +211,11 @@ return [
                 'viewed' => 'Staff opened a report and the messages it is about',
                 'dismissed' => 'Reports closed: no rule broken',
                 'actioned' => 'Reports closed: action taken',
+            ],
+            'review' => [
+                'published' => 'Review published',
+                'hidden' => 'Review hidden under a review rule',
+                'kept' => 'Reported review kept on the site',
             ],
             'legal' => [
                 'opened' => 'Legal request entered, and what it names held',

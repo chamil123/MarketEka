@@ -16,6 +16,7 @@ import { isApiError } from "@/lib/api/errors";
 import type { CategoryForm, Draft } from "@/lib/api/posting";
 import type { operations } from "@/lib/api/schema";
 import { change, sections, suggestTitle, valuesOf, type FormValues } from "@/lib/posting/form";
+import { fillSuggestions, stillSuggested, SUGGESTIONS_POLL_MS, SUGGESTIONS_POLLS } from "@/lib/posting/suggestions";
 import { FieldInput } from "./FieldInput";
 import { useAutosave } from "@/lib/posting/autosave";
 import { AutosaveNote } from "./AutosaveNote";
@@ -34,8 +35,12 @@ const TITLE = { min: 8, max: 80 };
  * Step 3 of posting (K-2-06, 09 §5.5): the category's fields, drawn from its definition and
  * checked by the API while the seller types (errors show once a field is left), a title
  * suggested from the fields, and a price read as typed ("48.5 lakhs" is Rs. 4,850,000).
+ *
+ * With `suggest` (D29: the feature is on and the draft is a new ad), the details the photos
+ * suggest fill the fields the seller has left empty and untouched, marked, for the seller to check.
+ * Only on a first visit to the step: once typing is saved, the saved values come back instead.
  */
-export function DetailsForm({ locale, draft, form, t }: { locale: Locale; draft: Draft; form: CategoryForm; t: Text }) {
+export function DetailsForm({ locale, draft, form, t, suggest = false }: { locale: Locale; draft: Draft; form: CategoryForm; t: Text; suggest?: boolean }) {
   const api = useMemo(() => browserApi(locale), [locale]);
   const router = useRouter();
   const fields = form.fields;
@@ -56,6 +61,55 @@ export function DetailsForm({ locale, draft, form, t }: { locale: Locale; draft:
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [general, setGeneral] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+
+  // Suggestions from the photos (D29): what was filled, and whether the photos are still being read.
+  const [fromPhotos, setFromPhotos] = useState<Set<string>>(new Set());
+  const [filledCount, setFilledCount] = useState(0);
+  const [reading, setReading] = useState(false);
+  const latest = useRef(values);
+  const handled = useRef(new Set<string>());
+  const askSuggestions = suggest && !typed && !draft.details;
+
+  useEffect(() => {
+    latest.current = values;
+  }, [values]);
+
+  useEffect(() => {
+    if (!askSuggestions) return;
+    let stopped = false;
+    let polls = 0;
+    let timer: number | undefined;
+
+    async function ask() {
+      try {
+        const { data } = await api.GET("/posting/drafts/{id}/suggestions", { params: { path: { id: draft.id } } });
+        if (stopped) return;
+        const answer = data?.data;
+        if (answer?.status === "pending" && polls < SUGGESTIONS_POLLS) {
+          polls += 1;
+          setReading(true);
+          timer = window.setTimeout(ask, SUGGESTIONS_POLL_MS);
+          return;
+        }
+        setReading(false);
+        if (answer?.status !== "ready") return;
+        const result = fillSuggestions(fields, latest.current, handled.current, answer.fields);
+        if (result.filled.length === 0) return;
+        setValues(result.values);
+        setFromPhotos(new Set(result.filled));
+        setFilledCount(result.filled.length);
+      } catch {
+        // No suggestions: the seller fills the form as without them.
+        if (!stopped) setReading(false);
+      }
+    }
+    void ask();
+
+    return () => {
+      stopped = true;
+      window.clearTimeout(timer);
+    };
+  }, [api, askSuggestions, draft.id, fields]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -130,6 +184,14 @@ export function DetailsForm({ locale, draft, form, t }: { locale: Locale; draft:
         </Banner>
       ) : null}
 
+      {askSuggestions ? (
+        // In the page always, so a screen reader hears "Reading your photos…" when it comes.
+        <p role="status" aria-live="polite" className={reading ? "text-sm text-muted" : "sr-only"}>
+          {reading ? t.suggestions.reading : ""}
+        </p>
+      ) : null}
+      {filledCount > 0 ? <Banner tone="info">{filledCount === 1 ? t.suggestions.filledOne : fill(t.suggestions.filled, { count: filledCount })}</Banner> : null}
+
       {sections(fields, check?.visible ?? null).map((section) => (
         <fieldset key={section.group} className="space-y-4">
           <legend className="mb-1 text-lg font-semibold">{t.groups[section.group as keyof typeof t.groups] ?? section.group}</legend>
@@ -142,9 +204,18 @@ export function DetailsForm({ locale, draft, form, t }: { locale: Locale; draft:
               values={values}
               required={check?.required.includes(field.key) ?? false}
               error={fieldError(field.key)}
+              suggested={fromPhotos.has(field.key)}
               t={t}
-              onChange={(value) => setValues((current) => change(fields, current, field.key, value))}
-              onBlur={() => setTouched((current) => new Set(current).add(field.key))}
+              onChange={(value) => {
+                handled.current.add(field.key);
+                const next = change(fields, values, field.key, value);
+                setValues(next);
+                setFromPhotos((current) => stillSuggested(current, field.key, next));
+              }}
+              onBlur={() => {
+                handled.current.add(field.key);
+                setTouched((current) => new Set(current).add(field.key));
+              }}
             />
           ))}
         </fieldset>

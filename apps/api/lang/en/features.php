@@ -36,6 +36,10 @@ return [
         'label' => 'AI features',
         'help' => 'The kill switch for every AI feature (R3). Off: every flow works without AI.',
     ],
+    'ai_suggestions' => [
+        'label' => 'Details suggested from photos',
+        'help' => 'Suggests a new ad\'s brand, model, body type and colour from its photos, read by our own photo reader (no outside service), and what follows from the model. The seller checks every suggestion. Needs "AI features" on too. Off: the details step is as before.',
+    ],
     'auto_approve' => [
         'label' => 'Approval by the risk rules',
         'help' => 'On: ads the risk rules find nothing in go live without a person, in categories reviewed by risk. Off (at launch): every ad waits for a person.',

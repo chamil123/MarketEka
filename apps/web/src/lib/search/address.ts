@@ -218,11 +218,21 @@ export function inCategory(address: Address, slug: string | null): Address {
 
 /**
  * The address in another place, or in all of Sri Lanka: the words, the category and its filters
- * stay, since a place changes none of them.
+ * stay, since a place changes none of them. A distance around the place that is left goes with it
+ * (K-5-14).
  */
 export function inPlace(address: Address, slug: string | null): Address {
-  const { place: _left, ...rest } = without(address, []);
+  const { place: _left, ...rest } = without(address, ["radius"]);
   return slug === null ? rest : { ...rest, place: slug };
+}
+
+/**
+ * The address with the towns within this many kilometres of its town too (K-5-14), or with the
+ * town alone (null), back on page 1. The API says which distances can be chosen.
+ */
+export function withRadius(address: Address, km: number | null): Address {
+  const rest = without(address, ["radius"]);
+  return km === null ? rest : { ...rest, radius: String(km) };
 }
 
 /**

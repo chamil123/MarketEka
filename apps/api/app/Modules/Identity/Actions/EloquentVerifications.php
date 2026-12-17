@@ -11,6 +11,7 @@ use App\Modules\Identity\Contracts\VerificationRejection;
 use App\Modules\Identity\Contracts\Verifications;
 use App\Modules\Identity\Contracts\VerificationStatus;
 use App\Modules\Identity\Events\BusinessVerificationChanged;
+use App\Modules\Identity\Events\IdentityVerificationChanged;
 use App\Modules\Identity\Jobs\CleanVerificationDocuments;
 use App\Modules\Identity\Models\User;
 use App\Modules\Identity\Models\UserVerification;
@@ -33,15 +34,32 @@ final readonly class EloquentVerifications implements Verifications
 
     public function submitBusiness(int $memberId, int $businessId, string $name, VerificationDocument $document, ?string $numberEnd, array $photos): VerificationData
     {
-        $verification = DB::transaction(function () use ($memberId, $businessId, $name, $document, $numberEnd, $photos): UserVerification {
+        return $this->submit(UserVerification::BUSINESS, $memberId, $businessId, $name, $document, $numberEnd, $photos);
+    }
+
+    public function submitIdentity(int $memberId, string $name, VerificationDocument $document, ?string $numberEnd, array $photos): VerificationData
+    {
+        return $this->submit(UserVerification::IDENTITY, $memberId, null, $name, $document, $numberEnd, $photos);
+    }
+
+    /**
+     * @param  list<string>  $photos
+     */
+    private function submit(string $type, int $memberId, ?int $businessId, string $name, VerificationDocument $document, ?string $numberEnd, array $photos): VerificationData
+    {
+        $verification = DB::transaction(function () use ($type, $memberId, $businessId, $name, $document, $numberEnd, $photos): UserVerification {
             // One waits at a time; the lock keeps two quick submissions from both passing.
             User::query()->whereKey($memberId)->lockForUpdate()->first();
-            if (self::business($memberId)->where('status', VerificationStatus::Pending->value)->exists()) {
+            if (self::ofKind($memberId, $type)->where('status', VerificationStatus::Pending->value)->exists()) {
                 throw new ApiException('verification_pending', 'identity::errors.verification_pending', 409);
+            }
+            // An identity is checked once: a new paper is sent only after a refusal or a withdrawal.
+            if ($type === UserVerification::IDENTITY && self::ofKind($memberId, $type)->orderByDesc('id')->value('status') === VerificationStatus::Approved) {
+                throw new ApiException('identity_verified', 'identity::errors.identity_verified', 409);
             }
             $verification = UserVerification::query()->create([
                 'user_id' => $memberId,
-                'type' => UserVerification::BUSINESS,
+                'type' => $type,
                 'business_id' => $businessId,
                 'subject_name' => $name,
                 'document_type' => $document,
@@ -49,9 +67,10 @@ final readonly class EloquentVerifications implements Verifications
                 'documents' => array_map(static fn (): array => ['key' => '', 'state' => 'processing'], $photos),
                 'status' => VerificationStatus::Pending,
             ]);
-            $this->audit->record('identity.verification.submitted', 'verification', $verification->id, after: [
-                'name' => $name, 'document' => $document->value, 'photos' => count($photos),
-            ], actor: Actor::user($memberId));
+            // The name on an identity paper is not copied into the log: the row has it.
+            $this->audit->record(self::action($type, 'submitted'), self::subject($type), $verification->id, after: array_filter([
+                'name' => $type === UserVerification::BUSINESS ? $name : null, 'document' => $document->value, 'photos' => count($photos),
+            ], static fn (mixed $value): bool => $value !== null), actor: Actor::user($memberId));
 
             return $verification;
         });
@@ -64,9 +83,9 @@ final readonly class EloquentVerifications implements Verifications
         return self::data($verification->refresh());
     }
 
-    public function latestFor(int $memberId): ?VerificationData
+    public function latestFor(int $memberId, string $type = self::BUSINESS): ?VerificationData
     {
-        $verification = self::business($memberId)->orderByDesc('id')->first();
+        $verification = self::ofKind($memberId, $type)->orderByDesc('id')->first();
 
         return $verification === null ? null : self::data($verification);
     }
@@ -79,19 +98,19 @@ final readonly class EloquentVerifications implements Verifications
     }
 
     /** @return TableResult<VerificationData> */
-    public function list(TableQuery $query): TableResult
+    public function list(TableQuery $query, string $type = self::BUSINESS): TableResult
     {
         $status = VerificationStatus::tryFrom((string) $query->filter('status')) ?? VerificationStatus::Pending;
-        $rows = UserVerification::query()->where('type', UserVerification::BUSINESS)->where('status', $status->value);
+        $rows = UserVerification::query()->where('type', $type)->where('status', $status->value);
         $query->applySearch($rows, ['subject_name']);
         $query->applySort($rows, ['submitted_at' => 'created_at', 'reviewed_at' => 'reviewed_at']);
 
         return $query->paginate($rows, static fn (UserVerification $verification): VerificationData => self::data($verification));
     }
 
-    public function waiting(): int
+    public function waiting(string $type = self::BUSINESS): int
     {
-        return UserVerification::query()->where('type', UserVerification::BUSINESS)->where('status', VerificationStatus::Pending->value)->count();
+        return UserVerification::query()->where('type', $type)->where('status', VerificationStatus::Pending->value)->count();
     }
 
     public function document(string $publicId, int $index): ?string
@@ -110,7 +129,7 @@ final readonly class EloquentVerifications implements Verifications
     {
         $verification = UserVerification::query()->where('public_id', $publicId)->first();
         if ($verification !== null) {
-            $this->audit->record('identity.verification.viewed', 'verification', $verification->id, after: ['member' => $verification->user_id], actor: Actor::staff($staffId));
+            $this->audit->record(self::action($verification->type, 'viewed'), self::subject($verification->type), $verification->id, after: ['member' => $verification->user_id], actor: Actor::staff($staffId));
         }
     }
 
@@ -138,10 +157,10 @@ final readonly class EloquentVerifications implements Verifications
                 throw new ApiException('verification_not_approved', 'identity::errors.verification_not_approved', 409);
             }
             $verification->forceFill(['status' => VerificationStatus::Revoked, 'reviewed_by' => $staffId, 'reviewed_at' => now()])->save();
-            $this->audit->record('identity.verification.revoked', 'verification', $verification->id, before: ['status' => 'approved'], after: [
-                'status' => 'revoked', 'member' => $verification->user_id, 'name' => $verification->subject_name,
-            ], reason: $reason, actor: Actor::staff($staffId));
-            event(new BusinessVerificationChanged($verification->user_id, $verification->business_id, $verification->public_id, VerificationStatus::Revoked, $verification->subject_name));
+            $this->audit->record(self::action($verification->type, 'revoked'), self::subject($verification->type), $verification->id, before: ['status' => 'approved'], after: array_filter([
+                'status' => 'revoked', 'member' => $verification->user_id, 'name' => $verification->type === UserVerification::BUSINESS ? $verification->subject_name : null,
+            ], static fn (mixed $value): bool => $value !== null), reason: $reason, actor: Actor::staff($staffId));
+            self::announce($verification, VerificationStatus::Revoked);
 
             return self::data($verification);
         });
@@ -163,28 +182,47 @@ final readonly class EloquentVerifications implements Verifications
                 'reviewed_at' => now(),
             ])->save();
 
-            // A verified business sells as a trader (07 §2.5): its new ads say so.
-            if ($status === VerificationStatus::Approved) {
+            // A verified business sells as a trader (07 §2.5): its new ads say so. An identity
+            // check changes nothing about how the member sells (K-5-10).
+            if ($status === VerificationStatus::Approved && $verification->type === UserVerification::BUSINESS) {
                 User::query()->whereKey($verification->user_id)->update(['kind' => MemberKind::Trader->value]);
             }
 
-            $this->audit->record("identity.verification.{$status->value}", 'verification', $verification->id, before: ['status' => 'pending'], after: array_filter([
+            $this->audit->record(self::action($verification->type, $status->value), self::subject($verification->type), $verification->id, before: ['status' => 'pending'], after: array_filter([
                 'status' => $status->value,
                 'member' => $verification->user_id,
-                'name' => $verification->subject_name,
+                'name' => $verification->type === UserVerification::BUSINESS ? $verification->subject_name : null,
                 'document' => $verification->document_type->value,
                 'reason' => $reason?->value,
             ], static fn (mixed $value): bool => $value !== null), reason: $note, actor: Actor::staff($staffId));
-            event(new BusinessVerificationChanged($verification->user_id, $verification->business_id, $verification->public_id, $status, $verification->subject_name));
+            self::announce($verification, $status);
 
             return self::data($verification);
         });
     }
 
-    /** @return Builder<UserVerification> */
-    private static function business(int $memberId): Builder
+    private static function announce(UserVerification $verification, VerificationStatus $status): void
     {
-        return UserVerification::query()->where('user_id', $memberId)->where('type', UserVerification::BUSINESS);
+        event($verification->type === UserVerification::IDENTITY
+            ? new IdentityVerificationChanged($verification->user_id, $verification->public_id, $status)
+            : new BusinessVerificationChanged($verification->user_id, $verification->business_id, $verification->public_id, $status, $verification->subject_name));
+    }
+
+    /** The audit action: identity.verification.* for a business, identity.id_check.* for an identity. */
+    private static function action(string $type, string $step): string
+    {
+        return ($type === UserVerification::IDENTITY ? 'identity.id_check.' : 'identity.verification.').$step;
+    }
+
+    private static function subject(string $type): string
+    {
+        return $type === UserVerification::IDENTITY ? 'id_check' : 'verification';
+    }
+
+    /** @return Builder<UserVerification> */
+    private static function ofKind(int $memberId, string $type): Builder
+    {
+        return UserVerification::query()->where('user_id', $memberId)->where('type', $type);
     }
 
     private static function note(?string $note): ?string
@@ -200,6 +238,7 @@ final readonly class EloquentVerifications implements Verifications
             id: $verification->id,
             publicId: $verification->public_id,
             memberId: $verification->user_id,
+            type: $verification->type,
             businessId: $verification->business_id,
             name: $verification->subject_name,
             document: $verification->document_type,

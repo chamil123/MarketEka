@@ -56,6 +56,68 @@ it('uploads a photo through a signed URL without cookies and keeps a clean copy 
         ->assertJsonPath('data.photos.0.id', $id);
 });
 
+it('advises the seller about a dark or blurred photo, and keeps the photo either way (K-7-05)', function (): void {
+    $sharp = TestPhotos::noise(1200, 900, 11);
+    $fine = uploadPhoto($this->draft, TestPhotos::jpeg($sharp));
+    $dark = uploadPhoto($this->draft, TestPhotos::jpeg(TestPhotos::darkened($sharp)));
+    $soft = uploadPhoto($this->draft, TestPhotos::jpeg(TestPhotos::blurred(TestPhotos::noise(640, 480, 12))));
+
+    expect($fine['advice'])->toBe([])
+        ->and($dark['status'])->toBe('ready')
+        ->and($dark['advice'])->toBe(['This photo looks dark. If you can, take it again in daylight or with the lights on. You can also keep it.'])
+        ->and($soft['status'])->toBe('ready')
+        ->and($soft['advice'])->toBe(['This photo looks blurred. If you can, hold the phone still and take it again. You can also keep it.'])
+        // The numbers are kept, not the verdict: the limits are configuration.
+        ->and(array_keys((array) photoRow($fine['id'])->quality))->toBe(['brightness', 'light', 'contrast', 'sharpness']);
+
+    // In the seller's language.
+    $inSinhala = test()->withHeaders([...fromWebsite(), 'Accept-Language' => 'si'])->getJson("/api/v1/posting/drafts/{$this->draft}")->assertOk()->json('data.photos.1.advice.0');
+    expect($inSinhala)->toContain('අඳුරු');
+
+    // A stricter limit changes the advice without reading the photo again.
+    config(['media.photos.advice.dark_below' => 0]);
+    test()->withHeaders(fromWebsite())->getJson("/api/v1/posting/drafts/{$this->draft}")->assertOk()->assertJsonPath('data.photos.1.advice', []);
+});
+
+it('measures and advises nothing while the photo advice is switched off (K-7-05)', function (): void {
+    config(['media.photos.advice.enabled' => false]);
+
+    $dark = uploadPhoto($this->draft, TestPhotos::jpeg(TestPhotos::darkened(TestPhotos::noise(1200, 900, 11))));
+
+    expect($dark['advice'])->toBe([])->and(photoRow($dark['id'])->quality)->toBeNull();
+});
+
+it('stamps the Marketeka mark on a new photo as it is processed, with nothing for the seller to do (D27)', function (): void {
+    $photo = uploadPhoto($this->draft, TestPhotos::jpeg(TestPhotos::plain(1600, 1200)));
+    $row = photoRow((string) $photo['id']);
+    $disk = Storage::disk('media');
+
+    foreach ([$row->storage_key, $row->screen_key, $row->medium_key] as $key) {
+        expect(TestPhotos::markTrace((string) $disk->get((string) $key)))->toBeGreaterThan(15);
+    }
+    // The thumbnail in lists stays clean.
+    expect(TestPhotos::markTrace((string) $disk->get((string) $row->thumb_key)))->toBeLessThan(2);
+});
+
+it('leaves photos processed before the mark exactly as they are (D27)', function (): void {
+    config(['media.watermark.enabled' => false]);
+    $photo = uploadPhoto($this->draft, TestPhotos::jpeg(TestPhotos::plain(1600, 1200)));
+    $row = photoRow((string) $photo['id']);
+    $disk = Storage::disk('media');
+    $before = array_map(static fn (?string $key): string => (string) $disk->get((string) $key), [$row->storage_key, $row->screen_key, $row->thumb_key]);
+    // As a photo processed before the medium size existed, then the mark is switched on.
+    $disk->delete((string) $row->medium_key);
+    $row->forceFill(['medium_key' => null])->save();
+    config(['media.watermark.enabled' => true]);
+
+    $this->artisan('listings:photo-sizes')->assertSuccessful();
+
+    $row->refresh();
+    // The files it had are untouched, and the size made for it carries no mark either.
+    expect(array_map(static fn (?string $key): string => (string) $disk->get((string) $key), [$row->storage_key, $row->screen_key, $row->thumb_key]))->toBe($before)
+        ->and(TestPhotos::markTrace((string) $disk->get((string) $row->medium_key)))->toBeLessThan(2);
+});
+
 it('makes the sizes older photos are missing from their masters, once', function (): void {
     $photo = uploadPhoto($this->draft, TestPhotos::jpeg(TestPhotos::image(1600, 1200)));
     $row = photoRow((string) $photo['id']);

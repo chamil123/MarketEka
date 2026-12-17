@@ -20,4 +20,10 @@ interface Members
      * @return array<int, string>
      */
     public function activePublicIds(array $ids): array;
+
+    /**
+     * The member who holds this number, verified, on an active account (K-5-02: inviting someone
+     * to a business's team by their number); null otherwise. Never tell the asker which.
+     */
+    public function withVerifiedPhone(PhoneNumber $phone): ?MemberData;
 }

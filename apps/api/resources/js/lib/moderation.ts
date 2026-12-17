@@ -9,6 +9,17 @@ export function queueLabelKey(queue: ReviewQueue | null): string {
     return `moderation.queues.${queue ?? 'unchecked'}`;
 }
 
+/**
+ * A seller's risk score as the server sends it (K-7-10): 0 to 100, its band, and every line that
+ * counted, as a sentence with its points.
+ */
+export type SellerRisk = { score: number; band: 'low' | 'medium' | 'high'; lines: { factor: string; text: string; points: number }[] };
+
+/** A line's points with their sign: "+15" raises the score, "−10" lowers it. */
+export function signedPoints(points: number): string {
+    return points < 0 ? `−${Math.abs(points)}` : `+${points}`;
+}
+
 /** What a key does on the moderation console (K-2-20): A approve, R return, X remove, N next. */
 export type Shortcut = 'approve' | 'return' | 'remove' | 'next';
 

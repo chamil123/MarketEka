@@ -71,7 +71,8 @@ return new class extends Migration
             $table->unsignedBigInteger('data_request_id')->nullable();
             $table->timestamp('created_at');
 
-            $table->unique(['legal_request_id', 'target_type', 'target_id']);
+            // Named: the generated name is 67 characters, over MySQL's limit of 64.
+            $table->unique(['legal_request_id', 'target_type', 'target_id'], 'legal_request_targets_request_target_unique');
             $table->index(['target_type', 'target_id']);
         });
 

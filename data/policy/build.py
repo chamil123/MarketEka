@@ -42,7 +42,7 @@ for r in RULES:
     if c in codes:
         errors.append(f"{c}: duplicate code")
     codes[c] = r
-    if not re.fullmatch(r"[PGCDFAL]\d{2}", c):
+    if not re.fullmatch(r"[PGCDFALR]\d{2}", c):
         errors.append(f"{c}: code must be a group letter and two digits")
     if r["decision"] not in ("return", "remove", "account"):
         errors.append(f"{c}: unknown decision {r['decision']}")
